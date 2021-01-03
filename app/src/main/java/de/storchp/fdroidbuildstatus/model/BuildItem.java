@@ -1,17 +1,19 @@
 package de.storchp.fdroidbuildstatus.model;
 
+import com.google.gson.annotations.SerializedName;
+
 public class BuildItem {
     private String id;
-    private String appName;
-    private String currentVersion;
-    private String currentVersionCode;
+    @SerializedName("AutoName") private String autoName;
+    @SerializedName("CurrentVersion") private String currentVersion;
+    @SerializedName("CurrentVersionCode") private String currentVersionCode;
 
-    public String getAppName() {
-        return appName;
+    public String getAutoName() {
+        return autoName;
     }
 
-    public void setAppName(String appName) {
-        this.appName = appName;
+    public void setAutoName(String autoName) {
+        this.autoName = autoName;
     }
 
     public String getId() {

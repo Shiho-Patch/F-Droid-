@@ -1,27 +1,26 @@
 package de.storchp.fdroidbuildstatus.model;
 
-import java.util.Date;
 import java.util.List;
 
 public class BuildStatus {
 
-    private List<BuildItem> successfullBuilds;
+    private List<BuildItem> successfulBuilds;
 
-    private Date endTimestamp;
+    private long endTimestamp;
 
-    public List<BuildItem> getSuccessfullBuilds() {
-        return successfullBuilds;
+    public List<BuildItem> getSuccessfulBuilds() {
+        return successfulBuilds;
     }
 
-    public void setSuccessfullBuilds(List<BuildItem> successfullBuilds) {
-        this.successfullBuilds = successfullBuilds;
+    public void setSuccessfulBuilds(List<BuildItem> successfulBuilds) {
+        this.successfulBuilds = successfulBuilds;
     }
 
-    public Date getEndTimestamp() {
+    public long getEndTimestamp() {
         return endTimestamp;
     }
 
-    public void setEndTimestamp(Date endTimestamp) {
+    public void setEndTimestamp(long endTimestamp) {
         this.endTimestamp = endTimestamp;
     }
 

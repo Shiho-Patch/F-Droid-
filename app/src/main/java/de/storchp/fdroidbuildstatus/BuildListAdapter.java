@@ -38,7 +38,7 @@ public class BuildListAdapter extends ArrayAdapter<BuildItem> {
         }
 
         final BuildItem item = buildItems.get(position);
-        binding.appName.setText(item.getAppName());
+        binding.appName.setText(item.getAutoName());
         binding.appPackage.setText(item.getId());
         binding.appVersion.setText(item.getFullVersion());
 
