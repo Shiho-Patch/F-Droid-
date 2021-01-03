@@ -41,6 +41,6 @@ public class BuildItem {
     }
 
     public String getFullVersion() {
-        return currentVersion + " - " + currentVersionCode;
+        return currentVersionCode + (currentVersion != null ? " (" + currentVersion + ")" : "");
     }
 }

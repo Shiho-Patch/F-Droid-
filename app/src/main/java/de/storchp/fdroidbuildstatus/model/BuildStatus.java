@@ -1,10 +1,13 @@
 package de.storchp.fdroidbuildstatus.model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class BuildStatus {
 
     private List<BuildItem> successfulBuilds;
+
+    private List<FailedBuildItem> failedBuilds;
 
     private long endTimestamp;
 
@@ -24,4 +27,17 @@ public class BuildStatus {
         this.endTimestamp = endTimestamp;
     }
 
+    public List<FailedBuildItem> getFailedBuilds() {
+        return failedBuilds;
+    }
+
+    public void setFailedBuilds(List<FailedBuildItem> failedBuilds) {
+        this.failedBuilds = failedBuilds;
+    }
+
+    public List<BuildItem> getAllBuilds() {
+        List<BuildItem> allBuilds = new ArrayList<>(failedBuilds);
+        allBuilds.addAll(successfulBuilds);
+        return allBuilds;
+    }
 }

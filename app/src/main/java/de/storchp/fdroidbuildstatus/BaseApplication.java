@@ -12,6 +12,7 @@ import com.google.gson.GsonBuilder;
 import java.io.IOException;
 import java.util.Set;
 
+import de.storchp.fdroidbuildstatus.model.FailedBuildItem;
 import okhttp3.Interceptor;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
@@ -92,6 +93,8 @@ public class BaseApplication extends Application {
     public FDroidAPI getFDroidAPI() {
         if (api == null) {
             final GsonBuilder gson = new GsonBuilder();
+            gson.registerTypeAdapter(FailedBuildItem.class, new FailedBuildItem.Deserializer());
+
             final HttpLoggingInterceptor loggingInterceptor = new HttpLoggingInterceptor();
             loggingInterceptor.setLevel(HttpLoggingInterceptor.Level.BODY);
 

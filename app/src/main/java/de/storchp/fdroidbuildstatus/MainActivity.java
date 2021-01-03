@@ -1,10 +1,13 @@
 package de.storchp.fdroidbuildstatus;
 
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.AdapterView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -14,6 +17,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Date;
 
 import de.storchp.fdroidbuildstatus.databinding.ActivityMainBinding;
+import de.storchp.fdroidbuildstatus.model.BuildItem;
 import de.storchp.fdroidbuildstatus.model.BuildStatus;
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -42,7 +46,7 @@ public class MainActivity extends AppCompatActivity {
                 if (response.isSuccessful()) {
                     BuildStatus buildStatus = response.body();
                     binding.progressBar.setVisibility(View.GONE);
-                    adapter = new BuildListAdapter(MainActivity.this, buildStatus.getSuccessfulBuilds());
+                    adapter = new BuildListAdapter(MainActivity.this, buildStatus.getAllBuilds());
                     binding.buildList.setAdapter(adapter);
                     binding.buildStatus.setText(new Date(buildStatus.getEndTimestamp()).toString());
                 }
@@ -53,6 +57,15 @@ public class MainActivity extends AppCompatActivity {
                 binding.progressBar.setVisibility(View.GONE);
                 Log.e(TAG, "Error loading build status", t);
                 Toast.makeText(getBaseContext(), getString(R.string.update_failed) + t.getMessage(), Toast.LENGTH_LONG).show();
+            }
+        });
+
+        binding.buildList.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                final BuildItem item = adapter.getItem(position);
+                final Intent detailIntent = new Intent( Intent.ACTION_VIEW, Uri.parse("https://f-droid.org/packages/" + item.getId()));
+                startActivity(detailIntent);
             }
         });
     }
