@@ -1,12 +1,15 @@
 package de.storchp.fdroidbuildstatus;
 
 import android.app.Activity;
+import android.graphics.drawable.Drawable;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
+import androidx.core.graphics.drawable.DrawableCompat;
 
 import java.util.List;
 
@@ -41,6 +44,10 @@ public class BuildListAdapter extends ArrayAdapter<BuildItem> {
         binding.appName.setText(item.getAutoName());
         binding.appPackage.setText(item.getId());
         binding.appVersion.setText(item.getFullVersion());
+        Drawable unwrappedDrawable = ContextCompat.getDrawable(getContext(), item.getStatusIcon());
+        Drawable wrappedDrawable = DrawableCompat.wrap(unwrappedDrawable);
+        DrawableCompat.setTint(wrappedDrawable, binding.appName.getCurrentTextColor());
+        binding.statusIcon.setImageDrawable(wrappedDrawable);
 
         return rowView;
     }

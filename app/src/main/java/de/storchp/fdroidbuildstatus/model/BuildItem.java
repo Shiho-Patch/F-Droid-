@@ -2,11 +2,14 @@ package de.storchp.fdroidbuildstatus.model;
 
 import com.google.gson.annotations.SerializedName;
 
+import de.storchp.fdroidbuildstatus.R;
+
 public class BuildItem {
     private String id;
     @SerializedName("AutoName") private String autoName;
     @SerializedName("CurrentVersion") private String currentVersion;
     @SerializedName("CurrentVersionCode") private String currentVersionCode;
+    private int statusIcon = R.drawable.ic_check_24px;
 
     public String getAutoName() {
         return autoName;
@@ -42,5 +45,13 @@ public class BuildItem {
 
     public String getFullVersion() {
         return currentVersionCode + (currentVersion != null ? " (" + currentVersion + ")" : "");
+    }
+
+    public int getStatusIcon() {
+        return statusIcon;
+    }
+
+    public void setStatusIcon(int statusIcon) {
+        this.statusIcon = statusIcon;
     }
 }
