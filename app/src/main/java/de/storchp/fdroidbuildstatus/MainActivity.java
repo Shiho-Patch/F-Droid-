@@ -22,7 +22,6 @@ import retrofit2.Response;
 public class MainActivity extends AppCompatActivity {
 
     private static final String TAG = MainActivity.class.getSimpleName();
-    private static final String BUILD_STATUS_URL = "https://f-droid.org/repo/status/build.json";
 
     private ActivityMainBinding binding;
     private BuildListAdapter adapter;

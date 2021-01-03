@@ -42,12 +42,6 @@ public class BuildListAdapter extends ArrayAdapter<BuildItem> {
         binding.appPackage.setText(item.getId());
         binding.appVersion.setText(item.getFullVersion());
 
-        if (position % 2 == 1) {
-            rowView.setBackgroundResource(R.drawable.item_list_backgroundcolor);
-        } else {
-            rowView.setBackgroundResource(R.drawable.item_list_backgroundcolor2);
-        }
-
         return rowView;
     }
 

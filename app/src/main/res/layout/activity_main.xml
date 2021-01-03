@@ -1,25 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/content_main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    app:layout_behavior="@string/appbar_scrolling_view_behavior"
     tools:context="de.storchp.fdroidbuildstatus.MainActivity"
     tools:showIn="@layout/activity_main">
-
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        tools:context="de.storchp.fdroidbuildstatus.MainActivity">
 
         <ProgressBar
             android:id="@+id/progressBar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_alignParentTop="true"
-            android:background="#f0f0f0"
             style="?android:attr/progressBarStyleHorizontal"
             android:indeterminate="true"
             android:visibility="gone"
@@ -30,7 +23,6 @@
             android:layout_height="wrap_content"
             android:gravity="center"
             android:textSize="16sp"
-            android:background="#f0f0f0"
             android:layout_centerHorizontal="true"
             android:paddingTop="16dp"
             android:paddingBottom="16dp"
@@ -46,6 +38,5 @@
             android:layout_below="@+id/build_status"
             />
 
-    </RelativeLayout>
+</RelativeLayout>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
