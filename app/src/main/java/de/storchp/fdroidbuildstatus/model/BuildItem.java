@@ -1,10 +1,13 @@
 package de.storchp.fdroidbuildstatus.model;
 
+import android.os.Parcel;
+import android.os.Parcelable;
+
 import com.google.gson.annotations.SerializedName;
 
 import de.storchp.fdroidbuildstatus.R;
 
-public class BuildItem {
+public class BuildItem implements Parcelable {
     private String id;
     @SerializedName("AutoName") private String autoName;
     @SerializedName("CurrentVersion") private String currentVersion;
@@ -54,4 +57,39 @@ public class BuildItem {
     public void setStatusIcon(int statusIcon) {
         this.statusIcon = statusIcon;
     }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    public void writeToParcel(Parcel out, int flags) {
+        out.writeString(id);
+        out.writeString(autoName);
+        out.writeString(currentVersion);
+        out.writeString(currentVersionCode);
+    }
+
+    public static final Parcelable.Creator<BuildItem> CREATOR
+            = new Parcelable.Creator<BuildItem>() {
+        public BuildItem createFromParcel(Parcel in) {
+            return new BuildItem(in);
+        }
+
+        public BuildItem[] newArray(int size) {
+            return new BuildItem[size];
+        }
+    };
+
+    public BuildItem() {
+        super();
+    }
+
+    protected BuildItem(Parcel in) {
+        id = in.readString();
+        autoName = in.readString();
+        currentVersion = in.readString();
+        currentVersionCode = in.readString();
+    }
+
 }

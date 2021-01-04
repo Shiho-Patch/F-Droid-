@@ -1,0 +1,11 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context="de.storchp.fdroidbuildstatus.MainActivity">
+    <item
+        android:id="@+id/action_open"
+        android:orderInCategory="100"
+        android:title="@string/action_open"
+        android:icon="@drawable/ic_open_with_24px"
+        app:showAsAction="ifRoom" />
+</menu>

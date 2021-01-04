@@ -1,5 +1,8 @@
 package de.storchp.fdroidbuildstatus.model;
 
+import android.os.Parcel;
+import android.os.Parcelable;
+
 import com.google.gson.JsonArray;
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
@@ -42,6 +45,36 @@ public class FailedBuildItem extends BuildItem {
                 return null;
             }
         }
+    }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    public void writeToParcel(Parcel out, int flags) {
+        super.writeToParcel(out, flags);
+        out.writeString(error);
+    }
+
+    public static final Parcelable.Creator<FailedBuildItem> CREATOR
+            = new Parcelable.Creator<FailedBuildItem>() {
+        public FailedBuildItem createFromParcel(Parcel in) {
+            return new FailedBuildItem(in);
+        }
+
+        public FailedBuildItem[] newArray(int size) {
+            return new FailedBuildItem[size];
+        }
+    };
+
+    public FailedBuildItem() {
+        super();
+    }
+
+    private FailedBuildItem(Parcel in) {
+        super(in);
+        error = in.readString();
     }
 
 }

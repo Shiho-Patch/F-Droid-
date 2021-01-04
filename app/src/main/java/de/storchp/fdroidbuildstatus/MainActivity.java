@@ -1,13 +1,11 @@
 package de.storchp.fdroidbuildstatus;
 
 import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.AdapterView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -24,6 +22,8 @@ import retrofit2.Callback;
 import retrofit2.Response;
 
 public class MainActivity extends AppCompatActivity {
+
+    public static final String EXTRA_BUILD_ITEM = "EXTRA_BUILD_ITEM";
 
     private static final String TAG = MainActivity.class.getSimpleName();
 
@@ -60,20 +60,18 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        binding.buildList.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-            @Override
-            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                final BuildItem item = adapter.getItem(position);
-                final Intent detailIntent = new Intent( Intent.ACTION_VIEW, Uri.parse("https://f-droid.org/packages/" + item.getId()));
-                startActivity(detailIntent);
-            }
+        binding.buildList.setOnItemClickListener((parent, view, position, id) -> {
+            final BuildItem item = adapter.getItem(position);
+            final Intent detailIntent = new Intent( this, DetailActivity.class );
+            detailIntent.putExtra(EXTRA_BUILD_ITEM, item);
+            startActivity(detailIntent);
         });
     }
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         // Inflate the menu; this adds items to the action bar if it is present.
-        getMenuInflater().inflate(R.menu.menu_scrolling, menu);
+        getMenuInflater().inflate(R.menu.menu_main, menu);
         return true;
     }
 
