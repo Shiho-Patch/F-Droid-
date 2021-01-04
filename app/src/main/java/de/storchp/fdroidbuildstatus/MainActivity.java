@@ -1,5 +1,7 @@
 package de.storchp.fdroidbuildstatus;
 
+import android.app.SearchManager;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
@@ -9,6 +11,7 @@ import android.view.View;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.SearchView;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -21,6 +24,8 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
+import static de.storchp.fdroidbuildstatus.Util.setMenuIconTint;
+
 public class MainActivity extends AppCompatActivity {
 
     public static final String EXTRA_BUILD_ITEM = "EXTRA_BUILD_ITEM";
@@ -31,7 +36,7 @@ public class MainActivity extends AppCompatActivity {
     private BuildListAdapter adapter;
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
+    protected void onCreate(final Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
@@ -44,7 +49,7 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onResponse(@NotNull final Call<BuildStatus> call, @NotNull final Response<BuildStatus> response) {
                 if (response.isSuccessful()) {
-                    BuildStatus buildStatus = response.body();
+                    final BuildStatus buildStatus = response.body();
                     binding.progressBar.setVisibility(View.GONE);
                     adapter = new BuildListAdapter(MainActivity.this, buildStatus.getAllBuilds());
                     binding.buildList.setAdapter(adapter);
@@ -61,7 +66,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         binding.buildList.setOnItemClickListener((parent, view, position, id) -> {
-            final BuildItem item = adapter.getItem(position);
+            final BuildItem item = adapter.getItemForPosition(position);
             final Intent detailIntent = new Intent( this, DetailActivity.class );
             detailIntent.putExtra(EXTRA_BUILD_ITEM, item);
             startActivity(detailIntent);
@@ -69,15 +74,44 @@ public class MainActivity extends AppCompatActivity {
     }
 
     @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
+    public boolean onCreateOptionsMenu(final Menu menu) {
         // Inflate the menu; this adds items to the action bar if it is present.
         getMenuInflater().inflate(R.menu.menu_main, menu);
+
+        setMenuIconTint(this, menu, R.id.action_search, R.color.design_default_color_on_primary);
+
+        final SearchManager manager = (SearchManager) getSystemService(Context.SEARCH_SERVICE);
+        final MenuItem searchMenu = menu.findItem(R.id.action_search);
+        final SearchView search = (SearchView) searchMenu.getActionView();
+        search.setSearchableInfo(manager.getSearchableInfo(getComponentName()));
+        search.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+
+            @Override
+            public boolean onQueryTextSubmit(final String s) {
+                Log.d(TAG, "onQueryTextSubmit: " + s);
+                updateList(s);
+                return false;
+            }
+
+            @Override
+            public boolean onQueryTextChange(final String s) {
+                Log.d(TAG, "onQueryTextChange: " + s);
+                updateList(s);
+                return false;
+            }
+
+        });
+
         return true;
     }
 
+    private void updateList(final String search) {
+        adapter.getFilter().filter(search);
+    }
+
     @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        int id = item.getItemId();
+    public boolean onOptionsItemSelected(final MenuItem item) {
+        final int id = item.getItemId();
 
         //noinspection SimplifiableIfStatement
         if (id == R.id.action_settings) {

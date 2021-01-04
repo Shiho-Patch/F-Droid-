@@ -4,4 +4,5 @@
     <string name="update_failed">"Updating build status failed: "</string>
     <string name="status_icon">Status icon</string>
     <string name="action_open">Open App Details</string>
+    <string name="action_search">Search App</string>
 </resources>

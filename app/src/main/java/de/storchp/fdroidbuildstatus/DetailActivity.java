@@ -1,19 +1,18 @@
 package de.storchp.fdroidbuildstatus;
 
 import android.content.Intent;
-import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.ContextCompat;
-import androidx.core.graphics.drawable.DrawableCompat;
 
 import de.storchp.fdroidbuildstatus.databinding.ActivityDetailBinding;
 import de.storchp.fdroidbuildstatus.model.BuildItem;
 import de.storchp.fdroidbuildstatus.model.FailedBuildItem;
+
+import static de.storchp.fdroidbuildstatus.Util.setMenuIconTint;
 
 public class DetailActivity extends AppCompatActivity {
 
@@ -23,7 +22,7 @@ public class DetailActivity extends AppCompatActivity {
     private BuildItem buildItem;
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
+    protected void onCreate(final Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding = ActivityDetailBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
@@ -35,7 +34,7 @@ public class DetailActivity extends AppCompatActivity {
     }
 
     @Override
-    protected void onNewIntent(Intent intent) {
+    protected void onNewIntent(final Intent intent) {
         super.onNewIntent(intent);
 
         if (intent != null) {
@@ -44,28 +43,23 @@ public class DetailActivity extends AppCompatActivity {
             binding.appPackage.setText(buildItem.getId());
             binding.appVersion.setText(buildItem.getFullVersion());
             if (buildItem instanceof FailedBuildItem) {
-                FailedBuildItem failedBuildItem = (FailedBuildItem) buildItem;
+                final FailedBuildItem failedBuildItem = (FailedBuildItem) buildItem;
                 binding.appError.setText(failedBuildItem.getError());
             }
         }
     }
 
     @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
+    public boolean onCreateOptionsMenu(final Menu menu) {
         // Inflate the menu; this adds items to the action bar if it is present.
         getMenuInflater().inflate(R.menu.menu_detail, menu);
-
-        Drawable drawable = menu.findItem(R.id.action_open).getIcon();
-        drawable = DrawableCompat.wrap(drawable);
-        DrawableCompat.setTint(drawable, ContextCompat.getColor(this,R.color.design_default_color_on_primary));
-        menu.findItem(R.id.action_open).setIcon(drawable);
-
+        setMenuIconTint(this, menu, R.id.action_open, R.color.design_default_color_on_primary);
         return true;
     }
 
     @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        int id = item.getItemId();
+    public boolean onOptionsItemSelected(final MenuItem item) {
+        final int id = item.getItemId();
 
         //noinspection SimplifiableIfStatement
         if (id == R.id.action_open) {
