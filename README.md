@@ -1,4 +1,4 @@
-# <img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="F-Droid Build Status" height="40"></img> F-Droid Build Status
+# <img src="app/src/main/ic_launcher-playstore.png" alt="F-Droid Build Status" height="40"></img> F-Droid Build Status
 
 Android App to show the F-Droid build status from https://f-droid.org/repo/status/build.json
 
@@ -6,7 +6,12 @@ Android App to show the F-Droid build status from https://f-droid.org/repo/statu
 
 Work in progress
 
+## Features
+
+- Show failed and successfull builds
+- Show build errors in detail screen
+- Mark apps as favourite for sorting
+
 ## Ideas
 
-- favorites 
-- notifications when your apps are build (of failed)
+- notifications when your favourite apps have a new build status

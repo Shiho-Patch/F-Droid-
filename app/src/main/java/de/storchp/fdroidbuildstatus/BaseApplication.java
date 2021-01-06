@@ -28,6 +28,7 @@ public class BaseApplication extends Application {
 
     private FDroidAPI api;
     private SharedPreferences preferences;
+    private DbAdapter dbAdapter;
 
     @Override
     protected void attachBaseContext(final Context base) {
@@ -37,8 +38,14 @@ public class BaseApplication extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
+        dbAdapter = new DbAdapter(this);
+        dbAdapter.open();
 
         preferences = getSharedPreferences(PREF_FILE, MODE_PRIVATE);
+    }
+
+    public DbAdapter getDbAdapter() {
+        return dbAdapter;
     }
 
     private void putBoolean(final int key, final boolean value) {

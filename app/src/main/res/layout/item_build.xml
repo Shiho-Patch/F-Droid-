@@ -18,6 +18,15 @@
         android:layout_alignParentEnd="true"
         android:contentDescription="@string/status_icon" />
 
+    <ImageView
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:id="@+id/favouriteIcon"
+        android:src="@drawable/ic_star_border_24px"
+        android:layout_alignParentEnd="true"
+        android:layout_below="@+id/statusIcon"
+        android:contentDescription="@string/favourite_icon" />
+
     <TextView
         android:id="@+id/app_name"
         android:layout_width="wrap_content"
@@ -32,7 +41,10 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textAppearance="?android:attr/textAppearanceMedium"
-        android:layout_below="@id/app_name"/>
+        android:layout_below="@id/app_name"
+        android:layout_alignParentStart="true"
+        android:layout_toStartOf="@+id/favouriteIcon"
+        />
 
     <TextView
         android:id="@+id/app_version"

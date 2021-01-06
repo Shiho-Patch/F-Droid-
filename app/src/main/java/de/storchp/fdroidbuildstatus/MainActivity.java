@@ -10,6 +10,7 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.Toast;
 
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SearchView;
 
@@ -34,15 +35,18 @@ public class MainActivity extends AppCompatActivity {
 
     private ActivityMainBinding binding;
     private BuildListAdapter adapter;
+    private BaseApplication baseApplication;
 
     @Override
     protected void onCreate(final Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        final BaseApplication app = (BaseApplication) getApplication();
-        final FDroidAPI fDroidAPI = app.getFDroidAPI();
+        baseApplication = (BaseApplication) getApplication();
+        final FDroidAPI fDroidAPI = baseApplication.getFDroidAPI();
+
         final Call<BuildStatus> buildStatusCall = fDroidAPI.getBuildStatus();
         binding.progressBar.setVisibility(View.VISIBLE);
         buildStatusCall.enqueue(new Callback<BuildStatus>() {
@@ -51,7 +55,7 @@ public class MainActivity extends AppCompatActivity {
                 if (response.isSuccessful()) {
                     final BuildStatus buildStatus = response.body();
                     binding.progressBar.setVisibility(View.GONE);
-                    adapter = new BuildListAdapter(MainActivity.this, buildStatus.getAllBuilds());
+                    adapter = new BuildListAdapter(MainActivity.this, buildStatus.getAllBuilds(), baseApplication.getDbAdapter().getApps());
                     binding.buildList.setAdapter(adapter);
                     binding.buildStatus.setText(new Date(buildStatus.getEndTimestamp()).toString());
                 }
@@ -69,7 +73,15 @@ public class MainActivity extends AppCompatActivity {
             final BuildItem item = adapter.getItemForPosition(position);
             final Intent detailIntent = new Intent( this, DetailActivity.class );
             detailIntent.putExtra(EXTRA_BUILD_ITEM, item);
-            startActivity(detailIntent);
+            startActivityForResult(detailIntent, 0);
+        });
+
+        binding.buildList.setOnItemLongClickListener((parent, view, position, id) -> {
+            final BuildItem item = adapter.getItemForPosition(position);
+            baseApplication.getDbAdapter().toggleFavourite(item.getId());
+            adapter.setApps(baseApplication.getDbAdapter().getApps());
+            adapter.notifyDataSetChanged();
+            return true;
         });
     }
 
@@ -118,6 +130,15 @@ public class MainActivity extends AppCompatActivity {
             return true;
         }
         return super.onOptionsItemSelected(item);
+    }
+
+    @Override
+    protected void onActivityResult(final int requestCode, final int resultCode, @Nullable final Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (adapter != null) {
+            adapter.setApps(baseApplication.getDbAdapter().getApps());
+            adapter.notifyDataSetChanged();
+        }
     }
 
 }

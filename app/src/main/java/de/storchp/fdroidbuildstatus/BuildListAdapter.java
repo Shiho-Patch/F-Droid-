@@ -1,25 +1,26 @@
 package de.storchp.fdroidbuildstatus;
 
 import android.app.Activity;
-import android.content.Context;
-import android.graphics.drawable.Drawable;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.Filter;
 import android.widget.Filterable;
-import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
-import androidx.core.content.ContextCompat;
-import androidx.core.graphics.drawable.DrawableCompat;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 import de.storchp.fdroidbuildstatus.databinding.ItemBuildBinding;
+import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.BuildItem;
+import de.storchp.fdroidbuildstatus.model.FailedBuildItem;
 
 public class BuildListAdapter extends BaseAdapter implements Filterable {
     private final Activity context;
@@ -27,12 +28,15 @@ public class BuildListAdapter extends BaseAdapter implements Filterable {
     private final List<BuildItem> originalBuildItems;
     private List<BuildItem> buildItems;
     private ArrayFilter filter;
+    private Map<String, App> apps;
 
-    public BuildListAdapter(final Activity context, final List<BuildItem> buildItems) {
+    public BuildListAdapter(final Activity context, final List<BuildItem> buildItems, final Map<String, App> apps) {
         super();
         this.originalBuildItems = buildItems;
         this.buildItems = new ArrayList<>(buildItems);
+        this.apps = apps;
         this.context = context;
+        sort();
     }
 
     public BuildItem getItemForPosition(final int position) {
@@ -74,6 +78,7 @@ public class BuildListAdapter extends BaseAdapter implements Filterable {
         binding.appPackage.setText(item.getId());
         binding.appVersion.setText(item.getFullVersion());
         Util.setIconWithTint(context, binding.statusIcon, item.getStatusIcon(), binding.appName.getCurrentTextColor());
+        Util.setIconWithTint(context, binding.favouriteIcon, item.getFavouriteIcon(apps), binding.appName.getCurrentTextColor());
 
         return rowView;
     }
@@ -83,6 +88,10 @@ public class BuildListAdapter extends BaseAdapter implements Filterable {
             filter = new ArrayFilter();
         }
         return filter;
+    }
+
+    public void setApps(final Map<String, App> apps) {
+        this.apps = apps;
     }
 
     /**
@@ -128,6 +137,30 @@ public class BuildListAdapter extends BaseAdapter implements Filterable {
                 notifyDataSetInvalidated();
             }
         }
+    }
+
+    @Override
+    public void notifyDataSetChanged() {
+        sort();
+        super.notifyDataSetChanged();
+    }
+
+    private void sort() {
+        Collections.sort(buildItems, (o1, o2) -> {
+            final boolean fav1 = o1.isFavourite(apps);
+            final boolean fav2 = o2.isFavourite(apps);
+            if (fav1 && !fav2) {
+                return -1;
+            } else if (fav2 && !fav1) {
+                return 1;
+            }
+            if (o1 instanceof FailedBuildItem && !(o2 instanceof FailedBuildItem)) {
+                return -1;
+            } else if (o2 instanceof FailedBuildItem && !(o1 instanceof FailedBuildItem)) {
+                return 1;
+            }
+            return 0;
+        });
     }
 
 }

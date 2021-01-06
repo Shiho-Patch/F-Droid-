@@ -1,16 +1,19 @@
 package de.storchp.fdroidbuildstatus;
 
-import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.method.ScrollingMovementMethod;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.View;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.util.Map;
+
 import de.storchp.fdroidbuildstatus.databinding.ActivityDetailBinding;
+import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.BuildItem;
 import de.storchp.fdroidbuildstatus.model.FailedBuildItem;
 
@@ -22,6 +25,7 @@ public class DetailActivity extends AppCompatActivity {
 
     private ActivityDetailBinding binding;
     private BuildItem buildItem;
+    private BaseApplication baseApplication;
 
     @Override
     protected void onCreate(final Bundle savedInstanceState) {
@@ -29,8 +33,7 @@ public class DetailActivity extends AppCompatActivity {
         binding = ActivityDetailBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        final BaseApplication app = (BaseApplication) getApplication();
-        final FDroidAPI fDroidAPI = app.getFDroidAPI();
+        baseApplication = (BaseApplication) getApplication();
 
         onNewIntent(getIntent());
     }
@@ -50,6 +53,8 @@ public class DetailActivity extends AppCompatActivity {
                 binding.appError.setMovementMethod(new ScrollingMovementMethod());
             }
             Util.setIconWithTint(this, binding.statusIcon, buildItem.getStatusIcon(), binding.appName.getCurrentTextColor());
+            final Map<String, App> apps = baseApplication.getDbAdapter().getApps();
+            Util.setIconWithTint(this, binding.favouriteIcon, buildItem.getFavouriteIcon(apps), binding.appName.getCurrentTextColor());
         }
     }
 
@@ -72,6 +77,12 @@ public class DetailActivity extends AppCompatActivity {
             return true;
         }
         return super.onOptionsItemSelected(item);
+    }
+
+    public void toggleFavourite(final View view) {
+        baseApplication.getDbAdapter().toggleFavourite(buildItem.getId());
+        final Map<String, App> apps = baseApplication.getDbAdapter().getApps();
+        Util.setIconWithTint(this, binding.favouriteIcon, buildItem.getFavouriteIcon(apps), binding.appName.getCurrentTextColor());
     }
 
 }
