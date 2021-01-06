@@ -1,8 +1,10 @@
 package de.storchp.fdroidbuildstatus;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.text.method.ScrollingMovementMethod;
 import android.view.Menu;
 import android.view.MenuItem;
 
@@ -44,8 +46,10 @@ public class DetailActivity extends AppCompatActivity {
             binding.appVersion.setText(buildItem.getFullVersion());
             if (buildItem instanceof FailedBuildItem) {
                 final FailedBuildItem failedBuildItem = (FailedBuildItem) buildItem;
-                binding.appError.setText(failedBuildItem.getError());
+                binding.appError.setText(getString(R.string.build_error, failedBuildItem.getError()));
+                binding.appError.setMovementMethod(new ScrollingMovementMethod());
             }
+            Util.setIconWithTint(this, binding.statusIcon, buildItem.getStatusIcon(), binding.appName.getCurrentTextColor());
         }
     }
 

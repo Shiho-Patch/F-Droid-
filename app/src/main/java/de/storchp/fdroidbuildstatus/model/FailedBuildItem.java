@@ -16,9 +16,11 @@ import de.storchp.fdroidbuildstatus.R;
 @JsonAdapter(FailedBuildItem.Deserializer.class)
 public class FailedBuildItem extends BuildItem {
 
+    public static final int BUILD_FAILED_ICON = R.drawable.ic_error_outline_24px;
+
     private String error;
 
-    private void setError(String error) {
+    private void setError(final String error) {
         this.error = error;
     }
 
@@ -31,14 +33,12 @@ public class FailedBuildItem extends BuildItem {
         @Override
         public FailedBuildItem deserialize(final JsonElement json, final Type typeOfT, final JsonDeserializationContext context) {
             try {
-                FailedBuildItem item = new FailedBuildItem();
+                final FailedBuildItem item = new FailedBuildItem();
                 if (json.isJsonArray()) {
-                    JsonArray elements = json.getAsJsonArray();
-                    item.setAutoName("");
+                    final JsonArray elements = json.getAsJsonArray();
                     item.setId(elements.get(0).getAsString());
                     item.setCurrentVersionCode(elements.get(1).getAsString());
                     item.setError(elements.get(2).getAsString());
-                    item.setStatusIcon(R.drawable.ic_error_outline_24px);
                 }
                 return item;
             } catch (final Exception e) {
@@ -52,29 +52,31 @@ public class FailedBuildItem extends BuildItem {
         return 0;
     }
 
-    public void writeToParcel(Parcel out, int flags) {
+    public void writeToParcel(final Parcel out, final int flags) {
         super.writeToParcel(out, flags);
         out.writeString(error);
     }
 
     public static final Parcelable.Creator<FailedBuildItem> CREATOR
             = new Parcelable.Creator<FailedBuildItem>() {
-        public FailedBuildItem createFromParcel(Parcel in) {
+        public FailedBuildItem createFromParcel(final Parcel in) {
             return new FailedBuildItem(in);
         }
 
-        public FailedBuildItem[] newArray(int size) {
+        public FailedBuildItem[] newArray(final int size) {
             return new FailedBuildItem[size];
         }
     };
 
     public FailedBuildItem() {
         super();
+        setStatusIcon(BUILD_FAILED_ICON);
     }
 
-    private FailedBuildItem(Parcel in) {
+    private FailedBuildItem(final Parcel in) {
         super(in);
         error = in.readString();
+        setStatusIcon(BUILD_FAILED_ICON);
     }
 
 }

@@ -8,11 +8,13 @@ import com.google.gson.annotations.SerializedName;
 import de.storchp.fdroidbuildstatus.R;
 
 public class BuildItem implements Parcelable {
+    public static final int BUILD_SUCCESS_ICON = R.drawable.ic_check_24px;
+
     private String id;
-    @SerializedName("AutoName") private String autoName;
+    @SerializedName("AutoName") private String autoName = "";
     @SerializedName("CurrentVersion") private String currentVersion;
     @SerializedName("CurrentVersionCode") private String currentVersionCode;
-    private int statusIcon = R.drawable.ic_check_24px;
+    private int statusIcon = BUILD_SUCCESS_ICON;
 
     public String getAutoName() {
         return autoName;

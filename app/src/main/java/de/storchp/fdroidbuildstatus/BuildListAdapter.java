@@ -1,6 +1,7 @@
 package de.storchp.fdroidbuildstatus;
 
 import android.app.Activity;
+import android.content.Context;
 import android.graphics.drawable.Drawable;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -8,6 +9,7 @@ import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.Filter;
 import android.widget.Filterable;
+import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
@@ -33,7 +35,7 @@ public class BuildListAdapter extends BaseAdapter implements Filterable {
         this.context = context;
     }
 
-    public BuildItem getItemForPosition(int position) {
+    public BuildItem getItemForPosition(final int position) {
         if (buildItems == null) {
             return null;
         }
@@ -45,11 +47,11 @@ public class BuildListAdapter extends BaseAdapter implements Filterable {
         return buildItems != null ? buildItems.size() : 0;
     }
 
-    public Object getItem(int position) {
+    public Object getItem(final int position) {
         return position;
     }
 
-    public long getItemId(int position) {
+    public long getItemId(final int position) {
         return position;
     }
 
@@ -71,10 +73,7 @@ public class BuildListAdapter extends BaseAdapter implements Filterable {
         binding.appName.setText(item.getAutoName());
         binding.appPackage.setText(item.getId());
         binding.appVersion.setText(item.getFullVersion());
-        final Drawable unwrappedDrawable = ContextCompat.getDrawable(context, item.getStatusIcon());
-        final Drawable wrappedDrawable = DrawableCompat.wrap(unwrappedDrawable);
-        DrawableCompat.setTint(wrappedDrawable, binding.appName.getCurrentTextColor());
-        binding.statusIcon.setImageDrawable(wrappedDrawable);
+        Util.setIconWithTint(context, binding.statusIcon, item.getStatusIcon(), binding.appName.getCurrentTextColor());
 
         return rowView;
     }
