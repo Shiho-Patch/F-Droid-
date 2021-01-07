@@ -9,14 +9,12 @@ import android.util.Log;
 
 import androidx.annotation.NonNull;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 import de.storchp.fdroidbuildstatus.model.App;
+import de.storchp.fdroidbuildstatus.model.SuccessBuildItem;
 
 public class DbAdapter {
 
@@ -25,13 +23,12 @@ public class DbAdapter {
     private static final String DATABASE_NAME = "fdroidbuildstatus.db";
 
     private static final String DATABASE_TABLE_APPS = "apps";
-    private static final int DATABASE_VERSION = 1;
+    private static final int DATABASE_VERSION = 2;
 
     private static final String CREATE_STATEMENT_APPS = "CREATE TABLE " + DATABASE_TABLE_APPS + " ("
             + Constants.APPS.ID + " TEXT PRIMARY KEY,"
+            + Constants.APPS.NAME + " TEXT,"
             + Constants.APPS.FAVOURITE + " INTEGER)";
-
-    private static final String DROP_STATEMENT_APPS = "DROP TABLE IF EXISTS " + DATABASE_TABLE_APPS;
 
     private final Context context;
     private DbOpenHelper dbHelper;
@@ -79,6 +76,25 @@ public class DbAdapter {
         return apps;
     }
 
+    public void updateApps(final List<SuccessBuildItem> successfulBuilds) {
+        for (final SuccessBuildItem item : successfulBuilds) {
+            try (final Cursor cursor = db.query(DATABASE_TABLE_APPS, null, Constants.APPS.ID + "=?",
+                    new String[]{ String.valueOf(item.getId())}, null, null, null)) {
+                final ContentValues values = new ContentValues();
+                if (cursor.moveToFirst()) {
+                    values.put(Constants.APPS.NAME, item.getAppName());
+                    db.update(DATABASE_TABLE_APPS, values, Constants.APPS.ID + " = ?", new String[]{item.getId()});
+                } else {
+                    values.put(Constants.APPS.ID, item.getId());
+                    values.put(Constants.APPS.NAME, item.getAppName());
+                    values.put(Constants.APPS.FAVOURITE, 0);
+                    db.insert(DATABASE_TABLE_APPS, null, values);
+                }
+            }
+        }
+
+    }
+
     static class DbOpenHelper extends SQLiteOpenHelper {
 
         DbOpenHelper(final Context context) {
@@ -95,6 +111,13 @@ public class DbAdapter {
         @Override
         public void onUpgrade(final SQLiteDatabase db, final int oldVersion, final int newVersion) {
             Log.w(TAG, "Upgrade database from version" + oldVersion + " to " + newVersion);
+            db.beginTransaction();
+
+            if (oldVersion < 2) {
+                db.execSQL("ALTER TABLE " + DATABASE_TABLE_APPS + " ADD COLUMN " + Constants.APPS.NAME + " TEXT");
+            }
+            db.setTransactionSuccessful();
+            db.endTransaction();
         }
     }
 
@@ -102,6 +125,7 @@ public class DbAdapter {
     private App createAppFromCursor(@NonNull final Cursor cursor) {
         final App app = new App();
         app.setId(cursor.getString(cursor.getColumnIndex(Constants.APPS.ID)));
+        app.setName(cursor.getString(cursor.getColumnIndex(Constants.APPS.NAME)));
         app.setFavourite(cursor.getInt(cursor.getColumnIndex(Constants.APPS.FAVOURITE)) == 1);
         return app;
     }

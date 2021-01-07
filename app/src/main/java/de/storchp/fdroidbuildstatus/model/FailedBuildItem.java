@@ -1,5 +1,6 @@
 package de.storchp.fdroidbuildstatus.model;
 
+import android.content.Context;
 import android.os.Parcel;
 import android.os.Parcelable;
 
@@ -20,31 +21,23 @@ public class FailedBuildItem extends BuildItem {
 
     private String error;
 
+    public FailedBuildItem() {
+        super();
+        setStatusIcon(BUILD_FAILED_ICON);
+    }
+
+    private FailedBuildItem(final Parcel in) {
+        super(in);
+        error = in.readString();
+        setStatusIcon(BUILD_FAILED_ICON);
+    }
+
     private void setError(final String error) {
         this.error = error;
     }
 
     public String getError() {
         return error;
-    }
-
-    public static class Deserializer implements JsonDeserializer<FailedBuildItem> {
-
-        @Override
-        public FailedBuildItem deserialize(final JsonElement json, final Type typeOfT, final JsonDeserializationContext context) {
-            try {
-                final FailedBuildItem item = new FailedBuildItem();
-                if (json.isJsonArray()) {
-                    final JsonArray elements = json.getAsJsonArray();
-                    item.setId(elements.get(0).getAsString());
-                    item.setCurrentVersionCode(elements.get(1).getAsString());
-                    item.setError(elements.get(2).getAsString());
-                }
-                return item;
-            } catch (final Exception e) {
-                return null;
-            }
-        }
     }
 
     @Override
@@ -68,15 +61,27 @@ public class FailedBuildItem extends BuildItem {
         }
     };
 
-    public FailedBuildItem() {
-        super();
-        setStatusIcon(BUILD_FAILED_ICON);
+    public String getFullVersion(final Context context) {
+        return context.getString(R.string.failed_build_version) + getCurrentVersionCode();
     }
 
-    private FailedBuildItem(final Parcel in) {
-        super(in);
-        error = in.readString();
-        setStatusIcon(BUILD_FAILED_ICON);
+    public static class Deserializer implements JsonDeserializer<FailedBuildItem> {
+
+        @Override
+        public FailedBuildItem deserialize(final JsonElement json, final Type typeOfT, final JsonDeserializationContext context) {
+            try {
+                final FailedBuildItem item = new FailedBuildItem();
+                if (json.isJsonArray()) {
+                    final JsonArray elements = json.getAsJsonArray();
+                    item.setId(elements.get(0).getAsString());
+                    item.setCurrentVersionCode(elements.get(1).getAsString());
+                    item.setError(elements.get(2).getAsString());
+                }
+                return item;
+            } catch (final Exception e) {
+                return null;
+            }
+        }
     }
 
 }

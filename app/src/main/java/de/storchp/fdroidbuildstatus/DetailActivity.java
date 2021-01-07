@@ -44,17 +44,18 @@ public class DetailActivity extends AppCompatActivity {
 
         if (intent != null) {
             buildItem = intent.getParcelableExtra(MainActivity.EXTRA_BUILD_ITEM);
-            binding.appName.setText(buildItem.getAutoName());
+            final Map<String, App> apps = baseApplication.getDbAdapter().getApps();
+            buildItem.merge(apps);
+            binding.appName.setText(buildItem.getAppName());
             binding.appPackage.setText(buildItem.getId());
-            binding.appVersion.setText(buildItem.getFullVersion());
+            binding.appVersion.setText(buildItem.getFullVersion(this));
             if (buildItem instanceof FailedBuildItem) {
                 final FailedBuildItem failedBuildItem = (FailedBuildItem) buildItem;
                 binding.appError.setText(getString(R.string.build_error, failedBuildItem.getError()));
                 binding.appError.setMovementMethod(new ScrollingMovementMethod());
             }
             Util.setIconWithTint(this, binding.statusIcon, buildItem.getStatusIcon(), binding.appName.getCurrentTextColor());
-            final Map<String, App> apps = baseApplication.getDbAdapter().getApps();
-            Util.setIconWithTint(this, binding.favouriteIcon, buildItem.getFavouriteIcon(apps), binding.appName.getCurrentTextColor());
+            Util.setIconWithTint(this, binding.favouriteIcon, buildItem.getFavouriteIcon(), binding.appName.getCurrentTextColor());
         }
     }
 
@@ -82,7 +83,8 @@ public class DetailActivity extends AppCompatActivity {
     public void toggleFavourite(final View view) {
         baseApplication.getDbAdapter().toggleFavourite(buildItem.getId());
         final Map<String, App> apps = baseApplication.getDbAdapter().getApps();
-        Util.setIconWithTint(this, binding.favouriteIcon, buildItem.getFavouriteIcon(apps), binding.appName.getCurrentTextColor());
+        buildItem.merge(apps);
+        Util.setIconWithTint(this, binding.favouriteIcon, buildItem.getFavouriteIcon(), binding.appName.getCurrentTextColor());
     }
 
 }

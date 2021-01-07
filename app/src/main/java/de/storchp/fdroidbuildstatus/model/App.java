@@ -7,6 +7,7 @@ public class App {
     private String id;
 
     private boolean favourite;
+    private String name;
 
     public String getId() {
         return id;
@@ -35,6 +36,14 @@ public class App {
     @Override
     public int hashCode() {
         return Objects.hash(id);
+    }
+
+    public void setName(final String name) {
+        this.name = name;
+    }
+
+    public String getName() {
+        return name;
     }
 
 }

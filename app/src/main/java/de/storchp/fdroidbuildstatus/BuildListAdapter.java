@@ -12,29 +12,26 @@ import androidx.annotation.NonNull;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 import de.storchp.fdroidbuildstatus.databinding.ItemBuildBinding;
 import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.BuildItem;
+import de.storchp.fdroidbuildstatus.model.BuildStatus;
 import de.storchp.fdroidbuildstatus.model.FailedBuildItem;
 
 public class BuildListAdapter extends BaseAdapter implements Filterable {
     private final Activity context;
     private final Object lock = new Object();
-    private final List<BuildItem> originalBuildItems;
+    private final BuildStatus status;
     private List<BuildItem> buildItems;
     private ArrayFilter filter;
-    private Map<String, App> apps;
 
-    public BuildListAdapter(final Activity context, final List<BuildItem> buildItems, final Map<String, App> apps) {
+    public BuildListAdapter(final Activity context, final BuildStatus status) {
         super();
-        this.originalBuildItems = buildItems;
-        this.buildItems = new ArrayList<>(buildItems);
-        this.apps = apps;
+        this.status = status;
+        this.buildItems = status.getAllBuilds();
         this.context = context;
         sort();
     }
@@ -74,11 +71,11 @@ public class BuildListAdapter extends BaseAdapter implements Filterable {
         }
 
         final BuildItem item = buildItems.get(position);
-        binding.appName.setText(item.getAutoName());
+        binding.appName.setText(item.getAppName());
         binding.appPackage.setText(item.getId());
-        binding.appVersion.setText(item.getFullVersion());
+        binding.appVersion.setText(item.getFullVersion(context));
         Util.setIconWithTint(context, binding.statusIcon, item.getStatusIcon(), binding.appName.getCurrentTextColor());
-        Util.setIconWithTint(context, binding.favouriteIcon, item.getFavouriteIcon(apps), binding.appName.getCurrentTextColor());
+        Util.setIconWithTint(context, binding.favouriteIcon, item.getFavouriteIcon(), binding.appName.getCurrentTextColor());
 
         return rowView;
     }
@@ -90,8 +87,8 @@ public class BuildListAdapter extends BaseAdapter implements Filterable {
         return filter;
     }
 
-    public void setApps(final Map<String, App> apps) {
-        this.apps = apps;
+    public void merge(final Map<String, App> apps) {
+        status.merge(apps);
     }
 
     /**
@@ -103,18 +100,19 @@ public class BuildListAdapter extends BaseAdapter implements Filterable {
         protected FilterResults performFiltering(final CharSequence search) {
             final FilterResults results = new FilterResults();
 
+            final List<BuildItem> allBuilds = status.getAllBuilds();
             if (search == null || search.length() == 0) {
                 synchronized (lock) {
-                    final List<BuildItem> list = new ArrayList<>(originalBuildItems);
+                    final List<BuildItem> list = new ArrayList<>(allBuilds);
                     results.values = list;
                     results.count = list.size();
                 }
             } else {
                 final String searchString = search.toString().toLowerCase();
-                final List<BuildItem> newValues = new ArrayList<>(originalBuildItems.size());
+                final List<BuildItem> newValues = new ArrayList<>(allBuilds.size());
 
-                for (final BuildItem item : originalBuildItems) {
-                    if ((item.getAutoName() != null && item.getAutoName().toLowerCase().contains(searchString))
+                for (final BuildItem item : allBuilds) {
+                    if ((item.getAppName().toLowerCase().contains(searchString))
                         || (item.getId() != null && item.getId().toLowerCase().contains(searchString))) {
                         newValues.add(item);
                     }
@@ -147,8 +145,8 @@ public class BuildListAdapter extends BaseAdapter implements Filterable {
 
     private void sort() {
         Collections.sort(buildItems, (o1, o2) -> {
-            final boolean fav1 = o1.isFavourite(apps);
-            final boolean fav2 = o2.isFavourite(apps);
+            final boolean fav1 = o1.isFavourite();
+            final boolean fav2 = o2.isFavourite();
             if (fav1 && !fav2) {
                 return -1;
             } else if (fav2 && !fav1) {

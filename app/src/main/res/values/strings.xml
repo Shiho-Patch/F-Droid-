@@ -1,10 +1,14 @@
 <resources>
     <string name="app_name">F-Droid Build Status</string>
     <string name="action_settings">Settings</string>
-    <string name="update_failed">"Updating build status failed: "</string>
+    <string name="update_failed">"Updating build status failed: %1s"</string>
     <string name="status_icon">Status icon</string>
     <string name="action_open">Open App Details</string>
     <string name="action_search">Search App</string>
     <string name="build_error">Build error:\n%1s</string>
     <string name="favourite_icon">Favourite indicator</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="success_build_version">"Success: "</string>
+    <string name="failed_build_version">"Failed: "</string>
+    <string name="unknown_build_version">Unknown build version</string>
 </resources>
