@@ -3,7 +3,9 @@ package de.storchp.fdroidbuildstatus;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.text.method.ScrollingMovementMethod;
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
@@ -44,18 +46,21 @@ public class DetailActivity extends AppCompatActivity {
 
         if (intent != null) {
             buildItem = intent.getParcelableExtra(MainActivity.EXTRA_BUILD_ITEM);
-            final Map<String, App> apps = baseApplication.getDbAdapter().getApps();
-            buildItem.merge(apps);
-            binding.appName.setText(buildItem.getAppName());
-            binding.appPackage.setText(buildItem.getId());
-            binding.appVersion.setText(buildItem.getFullVersion(this));
-            if (buildItem instanceof FailedBuildItem) {
-                final FailedBuildItem failedBuildItem = (FailedBuildItem) buildItem;
-                binding.appError.setText(getString(R.string.build_error, failedBuildItem.getError()));
-                binding.appError.setMovementMethod(new ScrollingMovementMethod());
+
+            if (buildItem != null) {
+                final Map<String, App> apps = baseApplication.getDbAdapter().getApps();
+                buildItem.merge(apps);
+                binding.appName.setText(buildItem.getAppName());
+                binding.appPackage.setText(buildItem.getId());
+                binding.appVersion.setText(buildItem.getFullVersion(this));
+                if (buildItem instanceof FailedBuildItem) {
+                    final FailedBuildItem failedBuildItem = (FailedBuildItem) buildItem;
+                    binding.appError.setText(getString(R.string.build_error, failedBuildItem.getError()));
+                    binding.appError.setMovementMethod(new ScrollingMovementMethod());
+                }
+                Util.setIconWithTint(this, binding.statusIcon, buildItem.getStatusIcon(), binding.appName.getCurrentTextColor());
+                Util.setIconWithTint(this, binding.favouriteIcon, buildItem.getFavouriteIcon(), binding.appName.getCurrentTextColor());
             }
-            Util.setIconWithTint(this, binding.statusIcon, buildItem.getStatusIcon(), binding.appName.getCurrentTextColor());
-            Util.setIconWithTint(this, binding.favouriteIcon, buildItem.getFavouriteIcon(), binding.appName.getCurrentTextColor());
         }
     }
 

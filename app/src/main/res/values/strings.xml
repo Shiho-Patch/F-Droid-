@@ -11,4 +11,5 @@
     <string name="success_build_version">"Success: "</string>
     <string name="failed_build_version">"Failed: "</string>
     <string name="unknown_build_version">Unknown build version</string>
+    <string name="search_hint">Search apps</string>
 </resources>

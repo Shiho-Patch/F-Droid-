@@ -12,6 +12,7 @@ import com.google.gson.GsonBuilder;
 import java.io.IOException;
 import java.util.Set;
 
+import de.storchp.fdroidbuildstatus.model.BuildStatus;
 import de.storchp.fdroidbuildstatus.model.FailedBuildItem;
 import okhttp3.Interceptor;
 import okhttp3.OkHttpClient;
@@ -24,11 +25,14 @@ import retrofit2.converter.gson.GsonConverterFactory;
 public class BaseApplication extends Application {
 
     private static final String TAG = de.storchp.fdroidbuildstatus.BaseApplication.class.getSimpleName();
-    public static final String PREF_FILE = "APP_PREF_FILE";
+    private static final String PREF_FILE = "APP_PREF_FILE";
+    private static final long ONE_HOUR = 1000 * 60 * 60;
 
     private FDroidAPI api;
     private SharedPreferences preferences;
     private DbAdapter dbAdapter;
+    private long lastUpdate = 0;
+    private BuildStatus buildStatus;
 
     @Override
     protected void attachBaseContext(final Context base) {
@@ -140,6 +144,26 @@ public class BaseApplication extends Application {
             Log.e(TAG, "can't read Uri string " + uriString);
         }
         return null;
+    }
+
+    public void setLastUpdate(final long lastUpdate) {
+        this.lastUpdate = lastUpdate;
+    }
+
+    public long getLastUpdate() {
+        return lastUpdate;
+    }
+
+    public void setBuildStatus(final BuildStatus buildStatus) {
+        this.buildStatus = buildStatus;
+    }
+
+    public BuildStatus getBuildStatus() {
+        return buildStatus;
+    }
+
+    public boolean needsUpdate() {
+        return buildStatus == null || lastUpdate == 0 || System.currentTimeMillis() - lastUpdate > ONE_HOUR;
     }
 
     /* This interceptor adds a custom User-Agent. */

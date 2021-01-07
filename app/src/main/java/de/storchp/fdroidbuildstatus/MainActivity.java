@@ -3,7 +3,9 @@ package de.storchp.fdroidbuildstatus;
 import android.app.SearchManager;
 import android.content.Context;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -18,6 +20,8 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Date;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import de.storchp.fdroidbuildstatus.databinding.ActivityMainBinding;
 import de.storchp.fdroidbuildstatus.model.App;
@@ -34,6 +38,7 @@ public class MainActivity extends AppCompatActivity {
     public static final String EXTRA_BUILD_ITEM = "EXTRA_BUILD_ITEM";
 
     private static final String TAG = MainActivity.class.getSimpleName();
+    public static final String F_DROID_ORG_PACKAGES = "://f-droid.org/packages/";
 
     private ActivityMainBinding binding;
     private BuildListAdapter adapter;
@@ -47,7 +52,7 @@ public class MainActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
 
         baseApplication = (BaseApplication) getApplication();
-        loadData();
+        loadData(false);
 
         binding.buildList.setOnItemClickListener((parent, view, position, id) -> {
             final BuildItem item = adapter.getItemForPosition(position);
@@ -63,9 +68,74 @@ public class MainActivity extends AppCompatActivity {
             adapter.notifyDataSetChanged();
             return true;
         });
+
+        if (getIntent() != null) {
+            onNewIntent(getIntent());
+        }
     }
 
-    private void loadData() {
+    @Override
+    protected void onNewIntent(final Intent intent) {
+        super.onNewIntent(intent);
+
+        if (Intent.ACTION_SEARCH.equals(intent.getAction())) {
+            final String query = intent.getStringExtra(SearchManager.QUERY);
+            updateList(query);
+        } else if (intent.getAction().equals(Intent.ACTION_SEND)) {
+            final String text = intent.getStringExtra(Intent.EXTRA_TEXT);
+            if (text != null) {
+                final int pos = text.indexOf(F_DROID_ORG_PACKAGES);
+                if (pos > 0) {
+                    final String packageName = text.substring(pos + F_DROID_ORG_PACKAGES.length());
+                    updateList(packageName);
+                }
+            }
+        } else if (intent.getData() != null && intent.getAction().equals(Intent.ACTION_VIEW)) {
+            final Uri data = intent.getData();
+            final String scheme = data.getScheme();
+            final String path = data.getPath();
+            String packageName = null;
+            if (data.isHierarchical()) {
+                final String host = data.getHost();
+                if (host == null) {
+                    return;
+                }
+                switch (host) {
+                    case "f-droid.org":
+                    case "www.f-droid.org":
+                    case "staging.f-droid.org":
+                        if (path.startsWith("/app/") || path.startsWith("/packages/")
+                                || path.matches("^/[a-z][a-z][a-zA-Z_-]*/packages/.*")) {
+                            // http://f-droid.org/app/packageName
+                            packageName = data.getLastPathSegment();
+                        }
+                        break;
+                    case "details":
+                        // market://details?id=app.id
+                        packageName = data.getQueryParameter("id");
+                        break;
+                }
+            } else if ("fdroid.app".equals(scheme)) {
+                // fdroid.app:app.id
+                packageName = data.getSchemeSpecificPart();
+            }
+
+            if (!TextUtils.isEmpty(packageName)) {
+                Log.d(TAG, "FDroid launched via app link for '" + packageName + "'");
+                updateList(packageName);
+            }
+        }
+    }
+
+    private void loadData(final boolean forceUpdate) {
+        if (!forceUpdate && !baseApplication.needsUpdate()) {
+            final BuildStatus buildStatus = baseApplication.getBuildStatus();
+            buildStatus.merge(baseApplication.getDbAdapter().getApps());
+            adapter = new BuildListAdapter(MainActivity.this, buildStatus);
+            binding.buildList.setAdapter(adapter);
+            return;
+        }
+
         final Call<BuildStatus> buildStatusCall = baseApplication.getFDroidAPI().getBuildStatus();
         binding.progressBar.setVisibility(View.VISIBLE);
 
@@ -78,6 +148,7 @@ public class MainActivity extends AppCompatActivity {
                     binding.progressBar.setVisibility(View.GONE);
                     binding.buildStatus.setText(new Date(buildStatus.getEndTimestamp()).toString());
                     baseApplication.getDbAdapter().updateApps(buildStatus.getSuccessfulBuilds());
+                    baseApplication.setLastUpdate(System.currentTimeMillis());
                 } else {
                     buildStatus = new BuildStatus();
                     binding.buildStatus.setText(getString(R.string.update_failed, response.message()));
@@ -86,6 +157,7 @@ public class MainActivity extends AppCompatActivity {
                 buildStatus.merge(apps);
                 adapter = new BuildListAdapter(MainActivity.this, buildStatus);
                 binding.buildList.setAdapter(adapter);
+                baseApplication.setBuildStatus(buildStatus);
             }
 
             @Override
@@ -94,6 +166,7 @@ public class MainActivity extends AppCompatActivity {
                 binding.buildStatus.setText(getString(R.string.update_failed, t.getMessage()));
                 final BuildStatus status = new BuildStatus();
                 status.merge(apps);
+                baseApplication.setBuildStatus(status);
                 adapter = new BuildListAdapter(MainActivity.this, status);
                 binding.buildList.setAdapter(adapter);
                 binding.progressBar.setVisibility(View.GONE);
@@ -147,7 +220,7 @@ public class MainActivity extends AppCompatActivity {
         if (id == R.id.action_settings) {
             return true;
         } else if (id == R.id.action_refresh) {
-            loadData();
+            loadData(true);
         }
         return super.onOptionsItemSelected(item);
     }

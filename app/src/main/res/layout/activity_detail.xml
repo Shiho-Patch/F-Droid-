@@ -11,12 +11,23 @@
     tools:context="de.storchp.fdroidbuildstatus.DetailActivity"
     tools:showIn="@layout/activity_detail">
 
+        <ProgressBar
+            android:id="@+id/progressBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:indeterminate="true"
+            android:visibility="gone"
+            />
+
         <ImageView
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:id="@+id/statusIcon"
             android:src="@drawable/ic_error_outline_24px"
             android:layout_alignParentEnd="true"
+            android:layout_below="@+id/progressBar"
             android:contentDescription="@string/status_icon" />
 
         <ImageView
@@ -37,6 +48,7 @@
             android:textIsSelectable="true"
             android:layout_alignParentStart="true"
             android:layout_toStartOf="@+id/statusIcon"
+            android:layout_below="@+id/progressBar"
             android:textAppearance="?android:attr/textAppearanceMedium"/>
 
         <TextView
