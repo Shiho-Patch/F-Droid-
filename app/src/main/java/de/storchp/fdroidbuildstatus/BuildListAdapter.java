@@ -89,7 +89,10 @@ public class BuildListAdapter extends BaseAdapter implements Filterable {
 
     public void merge(final Map<String, App> apps) {
         status.merge(apps);
+        getFilter().filter(lastSearch);
     }
+
+    private CharSequence lastSearch;
 
     /**
      * An array filters constrains the content of the array adapter with a prefix. Each
@@ -98,6 +101,7 @@ public class BuildListAdapter extends BaseAdapter implements Filterable {
     private class ArrayFilter extends Filter {
         @Override
         protected FilterResults performFiltering(final CharSequence search) {
+            lastSearch = search;
             final FilterResults results = new FilterResults();
 
             final List<BuildItem> allBuilds = status.getAllBuilds();

@@ -50,6 +50,7 @@ public class BuildStatus {
      * Merge DB info about apps with current BuildStatus
      */
     public void merge(final Map<String, App> apps) {
+        unknownBuildsOfFavourites.clear();
         for (final App app : apps.values()) {
             if (app.isFavourite()) {
                 BuildItem buildItem = BuildItem.findById(successfulBuilds, app.getId());
