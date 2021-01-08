@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="PREF_LAST_UPDATE" translatable="false">PREF_LAST_UPDATE</string>
+    <string name="PREF_UPDATE_INVERVAL" translatable="false">PREF_UPDATE_INVERVAL</string>
+</resources>

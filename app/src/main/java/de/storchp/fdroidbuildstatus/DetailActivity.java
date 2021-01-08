@@ -3,9 +3,7 @@ package de.storchp.fdroidbuildstatus;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
-import android.text.TextUtils;
 import android.text.method.ScrollingMovementMethod;
-import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
@@ -18,8 +16,9 @@ import de.storchp.fdroidbuildstatus.databinding.ActivityDetailBinding;
 import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.BuildItem;
 import de.storchp.fdroidbuildstatus.model.FailedBuildItem;
+import de.storchp.fdroidbuildstatus.utils.DrawableUtils;
 
-import static de.storchp.fdroidbuildstatus.Util.setMenuIconTint;
+import static de.storchp.fdroidbuildstatus.utils.DrawableUtils.setMenuIconTint;
 
 public class DetailActivity extends AppCompatActivity {
 
@@ -58,8 +57,8 @@ public class DetailActivity extends AppCompatActivity {
                     binding.appError.setText(getString(R.string.build_error, failedBuildItem.getError()));
                     binding.appError.setMovementMethod(new ScrollingMovementMethod());
                 }
-                Util.setIconWithTint(this, binding.statusIcon, buildItem.getStatusIcon(), binding.appName.getCurrentTextColor());
-                Util.setIconWithTint(this, binding.favouriteIcon, buildItem.getFavouriteIcon(), binding.appName.getCurrentTextColor());
+                DrawableUtils.setIconWithTint(this, binding.statusIcon, buildItem.getStatusIcon(), binding.appName.getCurrentTextColor());
+                DrawableUtils.setIconWithTint(this, binding.favouriteIcon, buildItem.getFavouriteIcon(), binding.appName.getCurrentTextColor());
             }
         }
     }
@@ -89,7 +88,7 @@ public class DetailActivity extends AppCompatActivity {
         baseApplication.getDbAdapter().toggleFavourite(buildItem.getId());
         final Map<String, App> apps = baseApplication.getDbAdapter().getApps();
         buildItem.merge(apps);
-        Util.setIconWithTint(this, binding.favouriteIcon, buildItem.getFavouriteIcon(), binding.appName.getCurrentTextColor());
+        DrawableUtils.setIconWithTint(this, binding.favouriteIcon, buildItem.getFavouriteIcon(), binding.appName.getCurrentTextColor());
     }
 
 }

@@ -1,12 +1,70 @@
 package de.storchp.fdroidbuildstatus;
 
+import android.os.Build;
+
+import com.google.gson.GsonBuilder;
+
+import java.io.IOException;
+
 import de.storchp.fdroidbuildstatus.model.BuildStatus;
+import de.storchp.fdroidbuildstatus.model.FailedBuildItem;
+import okhttp3.Interceptor;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.Response;
+import okhttp3.logging.HttpLoggingInterceptor;
 import retrofit2.Call;
+import retrofit2.Retrofit;
+import retrofit2.converter.gson.GsonConverterFactory;
 import retrofit2.http.GET;
 
 public interface FDroidAPI {
 
     @GET("/repo/status/build.json")
     Call<BuildStatus> getBuildStatus();
+
+    static FDroidAPI create() {
+        final GsonBuilder gson = new GsonBuilder();
+        gson.registerTypeAdapter(FailedBuildItem.class, new FailedBuildItem.Deserializer());
+
+        final HttpLoggingInterceptor loggingInterceptor = new HttpLoggingInterceptor();
+        loggingInterceptor.setLevel(HttpLoggingInterceptor.Level.BODY);
+
+        final OkHttpClient.Builder builder = new OkHttpClient.Builder()
+                .addInterceptor(new UserAgentInterceptor(BuildConfig.APPLICATION_ID + "/" + BuildConfig.VERSION_NAME + "(" + BuildConfig.VERSION_CODE + "); Android " + Build.VERSION.RELEASE + "/" + Build.VERSION.SDK_INT));
+
+        if (BuildConfig.DEBUG) {
+            builder.addInterceptor(loggingInterceptor);
+        }
+
+        final OkHttpClient okHttp = builder.build();
+
+        final Retrofit retrofit = new Retrofit.Builder()
+                .baseUrl("https://f-droid.org")
+                .client(okHttp)
+                .addConverterFactory(GsonConverterFactory.create(gson.create()))
+                .build();
+
+        return retrofit.create(FDroidAPI.class);
+    }
+
+    /* This interceptor adds a custom User-Agent. */
+    class UserAgentInterceptor implements Interceptor {
+
+        private final String userAgent;
+
+        public UserAgentInterceptor(final String userAgent) {
+            this.userAgent = userAgent;
+        }
+
+        @Override
+        public Response intercept(final Interceptor.Chain chain) throws IOException {
+            final Request originalRequest = chain.request();
+            final Request requestWithUserAgent = originalRequest.newBuilder()
+                    .header("User-Agent", userAgent)
+                    .build();
+            return chain.proceed(requestWithUserAgent);
+        }
+    }
 
 }

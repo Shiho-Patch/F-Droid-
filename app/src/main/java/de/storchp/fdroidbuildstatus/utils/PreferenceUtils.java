@@ -1,0 +1,105 @@
+package de.storchp.fdroidbuildstatus.utils;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.net.Uri;
+import android.util.Log;
+
+import androidx.preference.PreferenceManager;
+
+import java.util.Set;
+
+import de.storchp.fdroidbuildstatus.R;
+
+public class PreferenceUtils {
+
+    private static final String TAG = PreferenceUtils.class.getSimpleName();
+    private static final long ONE_HOUR = 1000 * 60 * 60;
+
+    private static SharedPreferences getSharedPreferences(final Context context) {
+        return PreferenceManager.getDefaultSharedPreferences(context);
+    }
+
+    public static long getUpdateInterval(final Context context) {
+        return getSharedPreferences(context).getLong(context.getString(R.string.PREF_UPDATE_INVERVAL), ONE_HOUR);
+    }
+
+    public static void setUpdateInterval(final Context context, final long updateInterval) {
+        putLong(context, R.string.PREF_UPDATE_INVERVAL, updateInterval);
+    }
+
+    private static void putBoolean(final Context context, final int key, final boolean value) {
+        final SharedPreferences.Editor editor = getSharedPreferences(context).edit();
+        editor.putBoolean(context.getString(key), value);
+        editor.apply();
+    }
+
+    private static void putString(final Context context, final int key, final String value) {
+        final SharedPreferences.Editor editor = getSharedPreferences(context).edit();
+        if (value == null) {
+            editor.remove(context.getString(key));
+        } else {
+            editor.putString(context.getString(key), value.trim());
+        }
+        editor.apply();
+    }
+
+    private static void putStringSet(final Context context, final int key, final Set<String> value) {
+        final SharedPreferences.Editor editor = getSharedPreferences(context).edit();
+        editor.putStringSet(context.getString(key), value);
+        editor.apply();
+    }
+
+    private static void putLong(final Context context, final int key, final long value) {
+        final SharedPreferences.Editor editor = getSharedPreferences(context).edit();
+        editor.putLong(context.getString(key), value);
+        editor.apply();
+    }
+
+    private static void putDouble(final Context context, final int key, final double value) {
+        final SharedPreferences.Editor editor = getSharedPreferences(context).edit();
+        editor.putLong(context.getString(key), Double.doubleToRawLongBits(value));
+        editor.apply();
+    }
+
+    private static double getDouble(final Context context, final int key, final double defaultValue) {
+        if ( !getSharedPreferences(context).contains(context.getString(key)))
+            return defaultValue;
+
+        return Double.longBitsToDouble(getSharedPreferences(context).getLong(context.getString(key), 0));
+    }
+
+    private static Boolean getOptionalBoolean(final Context context, final int key) {
+        if (getSharedPreferences(context).contains(context.getString(key))) {
+            final String stringValue = getSharedPreferences(context).getString(context.getString(key), "false");
+            return Boolean.valueOf(stringValue);
+        }
+        return null;
+    }
+
+    private static void putUri(final Context context, final int key, final Uri uri) {
+        putString(context, key, uri != null ? uri.toString() : null);
+    }
+
+    private static Uri getUri(final Context context, final String key) {
+        return toUri(getSharedPreferences(context).getString(key, null));
+    }
+
+    public static Uri toUri(final String uriString) {
+        try {
+            return Uri.parse(uriString);
+        } catch (final Exception ignored) {
+            Log.e(TAG, "can't read Uri string " + uriString);
+        }
+        return null;
+    }
+
+    public static void setLastUpdate(final Context context, final long lastUpdate) {
+        putLong(context, R.string.PREF_LAST_UPDATE, lastUpdate);
+    }
+
+    public static long getLastUpdate(final Context context) {
+        return getSharedPreferences(context).getLong(context.getString(R.string.PREF_LAST_UPDATE), 0);
+    }
+
+}

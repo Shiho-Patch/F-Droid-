@@ -20,6 +20,7 @@ import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.BuildItem;
 import de.storchp.fdroidbuildstatus.model.BuildStatus;
 import de.storchp.fdroidbuildstatus.model.FailedBuildItem;
+import de.storchp.fdroidbuildstatus.utils.DrawableUtils;
 
 public class BuildListAdapter extends BaseAdapter implements Filterable {
     private final Activity context;
@@ -74,8 +75,8 @@ public class BuildListAdapter extends BaseAdapter implements Filterable {
         binding.appName.setText(item.getAppName());
         binding.appPackage.setText(item.getId());
         binding.appVersion.setText(item.getFullVersion(context));
-        Util.setIconWithTint(context, binding.statusIcon, item.getStatusIcon(), binding.appName.getCurrentTextColor());
-        Util.setIconWithTint(context, binding.favouriteIcon, item.getFavouriteIcon(), binding.appName.getCurrentTextColor());
+        DrawableUtils.setIconWithTint(context, binding.statusIcon, item.getStatusIcon(), binding.appName.getCurrentTextColor());
+        DrawableUtils.setIconWithTint(context, binding.favouriteIcon, item.getFavouriteIcon(), binding.appName.getCurrentTextColor());
 
         return rowView;
     }

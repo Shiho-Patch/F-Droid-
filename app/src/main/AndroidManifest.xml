@@ -3,6 +3,8 @@
     package="de.storchp.fdroidbuildstatus">
 
     <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <application
         android:name=".BaseApplication"
@@ -91,8 +93,21 @@
         </activity>
 
         <activity android:name=".DetailActivity">
-
         </activity>
+
+        <receiver android:name=".monitor.StartupReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <category android:name="android.intent.category.HOME"/>
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name=".monitor.MonitorJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false"/>
+
     </application>
+
 
 </manifest>

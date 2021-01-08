@@ -1,4 +1,4 @@
-package de.storchp.fdroidbuildstatus;
+package de.storchp.fdroidbuildstatus.utils;
 
 import android.content.Context;
 import android.graphics.drawable.Drawable;
@@ -8,7 +8,7 @@ import android.widget.ImageView;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.drawable.DrawableCompat;
 
-public class Util {
+public class DrawableUtils {
 
     public static void setMenuIconTint(final Context context, final Menu menu, final int itemId, final int color) {
         Drawable drawable = menu.findItem(itemId).getIcon();

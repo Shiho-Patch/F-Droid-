@@ -20,18 +20,17 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Date;
 import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 import de.storchp.fdroidbuildstatus.databinding.ActivityMainBinding;
 import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.BuildItem;
 import de.storchp.fdroidbuildstatus.model.BuildStatus;
+import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-import static de.storchp.fdroidbuildstatus.Util.setMenuIconTint;
+import static de.storchp.fdroidbuildstatus.utils.DrawableUtils.setMenuIconTint;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -148,7 +147,7 @@ public class MainActivity extends AppCompatActivity {
                     binding.progressBar.setVisibility(View.GONE);
                     binding.buildStatus.setText(new Date(buildStatus.getEndTimestamp()).toString());
                     baseApplication.getDbAdapter().updateApps(buildStatus.getSuccessfulBuilds());
-                    baseApplication.setLastUpdate(System.currentTimeMillis());
+                    PreferenceUtils.setLastUpdate(MainActivity.this, System.currentTimeMillis());
                 } else {
                     buildStatus = new BuildStatus();
                     binding.buildStatus.setText(getString(R.string.update_failed, response.message()));
