@@ -80,7 +80,7 @@ public class MainActivity extends AppCompatActivity {
         if (Intent.ACTION_SEARCH.equals(intent.getAction())) {
             final String query = intent.getStringExtra(SearchManager.QUERY);
             updateList(query);
-        } else if (intent.getAction().equals(Intent.ACTION_SEND)) {
+        } else if (Intent.ACTION_SEND.equals(intent.getAction())) {
             final String text = intent.getStringExtra(Intent.EXTRA_TEXT);
             if (text != null) {
                 final int pos = text.indexOf(F_DROID_ORG_PACKAGES);
@@ -132,6 +132,7 @@ public class MainActivity extends AppCompatActivity {
             buildStatus.merge(baseApplication.getDbAdapter().getApps());
             adapter = new BuildListAdapter(MainActivity.this, buildStatus);
             binding.buildList.setAdapter(adapter);
+            binding.buildStatus.setText(new Date(buildStatus.getEndTimestamp()).toString());
             return;
         }
 

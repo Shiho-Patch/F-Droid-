@@ -102,4 +102,12 @@ public class PreferenceUtils {
         return getSharedPreferences(context).getLong(context.getString(R.string.PREF_LAST_UPDATE), 0);
     }
 
+    public static void setLastEndTimestamp(final Context context, final long lastUpdate) {
+        putLong(context, R.string.PREF_LAST_END_TIMESTAMP, lastUpdate);
+    }
+
+    public static long getLastEndTimestamp(final Context context) {
+        return getSharedPreferences(context).getLong(context.getString(R.string.PREF_LAST_END_TIMESTAMP), 0);
+    }
+
 }

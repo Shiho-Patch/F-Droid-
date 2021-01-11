@@ -2,4 +2,5 @@
 <resources>
     <string name="PREF_LAST_UPDATE" translatable="false">PREF_LAST_UPDATE</string>
     <string name="PREF_UPDATE_INVERVAL" translatable="false">PREF_UPDATE_INVERVAL</string>
+    <string name="PREF_LAST_END_TIMESTAMP" translatable="false">PREF_LAST_END_TIMESTAMP</string>
 </resources>
