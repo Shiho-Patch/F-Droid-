@@ -15,3 +15,10 @@ Work in progress
 ## Ideas
 
 - notifications when your favourite apps have a new build status
+
+## Artwork
+
+Logo derived from F-Droid: https://gitlab.com/fdroid/artwork
+
+Acryl painting from @mondstern: https://pixelfed.social/p/mondstern/254646998685323264 (many thanks  :heart_eyes:)
+
