@@ -6,20 +6,16 @@ import java.util.Map;
 
 public class BuildStatus {
 
-    private List<BuildItem> unknownBuildsOfFavourites = new ArrayList<>();
+    private final List<BuildItem> unknownBuildsOfFavourites = new ArrayList<>();
 
-    private List<SuccessBuildItem> successfulBuilds = new ArrayList<>();
+    private final List<SuccessBuildItem> successfulBuilds = new ArrayList<>();
 
-    private List<FailedBuildItem> failedBuilds = new ArrayList<>();
+    private final List<FailedBuildItem> failedBuilds = new ArrayList<>();
 
-    private long endTimestamp;
+    private long endTimestamp = 0;
 
     public List<SuccessBuildItem> getSuccessfulBuilds() {
         return successfulBuilds;
-    }
-
-    public void setSuccessfulBuilds(final List<SuccessBuildItem> successfulBuilds) {
-        this.successfulBuilds = successfulBuilds;
     }
 
     public long getEndTimestamp() {
@@ -32,10 +28,6 @@ public class BuildStatus {
 
     public List<FailedBuildItem> getFailedBuilds() {
         return failedBuilds;
-    }
-
-    public void setFailedBuilds(final List<FailedBuildItem> failedBuilds) {
-        this.failedBuilds = failedBuilds;
     }
 
     public List<BuildItem> getAllBuilds() {
