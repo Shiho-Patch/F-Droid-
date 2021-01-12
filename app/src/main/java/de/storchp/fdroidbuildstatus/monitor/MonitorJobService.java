@@ -11,7 +11,6 @@ import android.app.job.JobService;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
-import android.os.Build;
 import android.util.Log;
 
 import androidx.core.app.NotificationCompat;
@@ -28,7 +27,8 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-import static android.os.Build.*;
+import static android.os.Build.VERSION;
+import static android.os.Build.VERSION_CODES;
 
 public class MonitorJobService extends JobService {
 

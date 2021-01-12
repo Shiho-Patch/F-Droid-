@@ -35,9 +35,9 @@ import static de.storchp.fdroidbuildstatus.utils.DrawableUtils.setMenuIconTint;
 public class MainActivity extends AppCompatActivity {
 
     public static final String EXTRA_BUILD_ITEM = "EXTRA_BUILD_ITEM";
-
+    private static final String DIALOG_TAG = "APP_INFO";
     private static final String TAG = MainActivity.class.getSimpleName();
-    public static final String F_DROID_ORG_PACKAGES = "://f-droid.org/packages/";
+    private static final String F_DROID_ORG_PACKAGES = "://f-droid.org/packages/";
 
     private ActivityMainBinding binding;
     private BuildListAdapter adapter;
@@ -89,7 +89,7 @@ public class MainActivity extends AppCompatActivity {
                     updateList(packageName);
                 }
             }
-        } else if (intent.getData() != null && intent.getAction().equals(Intent.ACTION_VIEW)) {
+        } else if (intent.getData() != null && Intent.ACTION_VIEW.equals(intent.getAction())) {
             final Uri data = intent.getData();
             final String scheme = data.getScheme();
             final String path = data.getPath();
@@ -221,6 +221,9 @@ public class MainActivity extends AppCompatActivity {
             return true;
         } else if (id == R.id.action_refresh) {
             loadData(true);
+        } else if (id == R.id.action_about) {
+            final AppInfoFragment appInfoFragment = new AppInfoFragment();
+            appInfoFragment.show(getSupportFragmentManager(), DIALOG_TAG);
         }
         return super.onOptionsItemSelected(item);
     }
