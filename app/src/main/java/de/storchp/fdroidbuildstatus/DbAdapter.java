@@ -76,6 +76,17 @@ public class DbAdapter {
         return apps;
     }
 
+    public Map<String, App> getFavourites() {
+        final Map<String, App> apps = new HashMap<>();
+        try (final Cursor cursor = db.rawQuery("SELECT * FROM " + DATABASE_TABLE_APPS + " WHERE " + Constants.APPS.FAVOURITE + " = 1", null)) {
+            while (cursor.moveToNext()) {
+                final App app = createAppFromCursor(cursor);
+                apps.put(app.getId(), app);
+            }
+        }
+        return apps;
+    }
+
     public void updateApps(final List<SuccessBuildItem> successfulBuilds) {
         for (final SuccessBuildItem item : successfulBuilds) {
             try (final Cursor cursor = db.query(DATABASE_TABLE_APPS, null, Constants.APPS.ID + "=?",

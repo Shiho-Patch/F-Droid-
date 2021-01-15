@@ -32,7 +32,7 @@ public class BuildListAdapter extends BaseAdapter implements Filterable {
     public BuildListAdapter(final Activity context, final BuildStatus status) {
         super();
         this.status = status;
-        this.buildItems = status.getAllBuilds();
+        this.buildItems = status.getAllBuilds(true);
         this.context = context;
         sort();
     }
@@ -105,7 +105,7 @@ public class BuildListAdapter extends BaseAdapter implements Filterable {
             lastSearch = search;
             final FilterResults results = new FilterResults();
 
-            final List<BuildItem> allBuilds = status.getAllBuilds();
+            final List<BuildItem> allBuilds = status.getAllBuilds(true);
             if (search == null || search.length() == 0) {
                 synchronized (lock) {
                     final List<BuildItem> list = new ArrayList<>(allBuilds);

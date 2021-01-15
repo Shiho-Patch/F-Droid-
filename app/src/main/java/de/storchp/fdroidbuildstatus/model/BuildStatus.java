@@ -30,10 +30,12 @@ public class BuildStatus {
         return failedBuilds;
     }
 
-    public List<BuildItem> getAllBuilds() {
+    public List<BuildItem> getAllBuilds(final boolean addFavouritesAsUnknown) {
         final List<BuildItem> allBuilds = new ArrayList<>(failedBuilds);
         allBuilds.addAll(successfulBuilds);
-        allBuilds.addAll(unknownBuildsOfFavourites);
+        if (addFavouritesAsUnknown) {
+            allBuilds.addAll(unknownBuildsOfFavourites);
+        }
 
         return allBuilds;
     }

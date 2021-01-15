@@ -1,27 +1,25 @@
 package de.storchp.fdroidbuildstatus.monitor;
 
-import android.app.Notification;
-import android.app.NotificationChannel;
-import android.app.NotificationManager;
-import android.app.PendingIntent;
 import android.app.job.JobInfo;
 import android.app.job.JobParameters;
 import android.app.job.JobScheduler;
 import android.app.job.JobService;
 import android.content.ComponentName;
 import android.content.Context;
-import android.content.Intent;
 import android.util.Log;
 
-import androidx.core.app.NotificationCompat;
 import androidx.core.content.ContextCompat;
 
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Map;
+
 import de.storchp.fdroidbuildstatus.BaseApplication;
-import de.storchp.fdroidbuildstatus.MainActivity;
 import de.storchp.fdroidbuildstatus.R;
+import de.storchp.fdroidbuildstatus.model.App;
+import de.storchp.fdroidbuildstatus.model.BuildItem;
 import de.storchp.fdroidbuildstatus.model.BuildStatus;
+import de.storchp.fdroidbuildstatus.utils.NotificationUtils;
 import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -36,17 +34,19 @@ public class MonitorJobService extends JobService {
 
     private static final int JOB_ID = 1000;
 
-    public static void schedule(final Context context, final long interval) {
+    public static void schedule(final Context context) {
+        final boolean updateCheckEnabled = PreferenceUtils.isUpdateCheckEnabled(context);
+
         final JobScheduler jobScheduler = ContextCompat.getSystemService(context, JobScheduler.class);
         jobScheduler.cancel(JOB_ID); // cancel previous scheduled job
 
-        if (interval <= 0) {
+        if (!updateCheckEnabled) {
             return; // job disabled
         }
 
         final ComponentName serviceComponent = new ComponentName(context, MonitorJobService.class);
         final JobInfo.Builder builder = new JobInfo.Builder(JOB_ID, serviceComponent);
-        builder.setPeriodic(interval)
+        builder.setPeriodic(PreferenceUtils.getUpdateInterval(context))
                .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY);
         if (VERSION.SDK_INT >= VERSION_CODES.O) {
             builder.setRequiresBatteryNotLow(true);
@@ -75,9 +75,18 @@ public class MonitorJobService extends JobService {
                     }
                     if (lastEndTimestamp != buildStatus.getEndTimestamp()) {
                         PreferenceUtils.setLastEndTimestamp(MonitorJobService.this, buildStatus.getEndTimestamp());
-
-                        // TODO: send notifications only if enabled by the user, optionally only notify on favourite apps
-                        createNewBuildNotification();
+                        final boolean favouritesOnly = PreferenceUtils.isNotifyFavouritesOnly(MonitorJobService.this);
+                        if (favouritesOnly) {
+                            final Map<String, App> favouriteApps = baseApplication.getDbAdapter().getFavourites();
+                            for (final BuildItem item : buildStatus.getAllBuilds(false)) {
+                                if (favouriteApps.containsKey(item.getId())) {
+                                    NotificationUtils.createNewBuildNotification(MonitorJobService.this, getString(R.string.new_build_notification_fav));
+                                    break; // one notification is enough
+                                }
+                            }
+                        } else {
+                            NotificationUtils.createNewBuildNotification(MonitorJobService.this, getString(R.string.new_build_notification));
+                        }
                     }
                 }
                 jobFinished(params, false);
@@ -90,36 +99,6 @@ public class MonitorJobService extends JobService {
             }
         });
         return true;
-    }
-
-    private void createNewBuildNotification() {
-        createNotificationChannel();
-
-        final Intent intent = new Intent(this, MainActivity.class);
-        final PendingIntent pIntent = PendingIntent.getActivity(this, (int) System.currentTimeMillis(), intent, 0);
-
-        final NotificationCompat.Builder builder = new NotificationCompat.Builder(this, CHANNEL_ID)
-                .setContentTitle(getString(R.string.app_name))
-                .setContentText(getString(R.string.new_build_notification))
-                .setSmallIcon(R.drawable.ic_fdroid_buildstatus)
-                .setContentIntent(pIntent)
-                .setAutoCancel(true);
-
-        final Notification notification = builder.build();
-        final NotificationManager notificationManager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-        notificationManager.notify(0, notification);
-    }
-
-    private static final String CHANNEL_ID = "general";
-
-    private void createNotificationChannel() {
-        if (VERSION.SDK_INT >= VERSION_CODES.O) {
-            final NotificationManager notificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
-            final NotificationChannel channel = new NotificationChannel(CHANNEL_ID, getString(R.string.channel_name), NotificationManager.IMPORTANCE_DEFAULT);
-            channel.setDescription(getString(R.string.channel_description));
-            channel.enableVibration(true);
-            notificationManager.createNotificationChannel(channel);
-        }
     }
 
     @Override

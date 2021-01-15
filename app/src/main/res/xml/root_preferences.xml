@@ -1,0 +1,27 @@
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory app:title="@string/update_check_category_title">
+
+        <SwitchPreferenceCompat
+            app:key="PREF_UPDATE_CHECK"
+            app:title="@string/update_check_title" />
+
+        <ListPreference
+            app:defaultValue="3600000"
+            app:entries="@array/update_interval_entries"
+            app:entryValues="@array/update_interval_values"
+            app:dependency="PREF_UPDATE_CHECK"
+            app:key="PREF_UPDATE_INTERVAL"
+            app:title="@string/update_interval_title"
+            app:useSimpleSummaryProvider="true" />
+
+        <SwitchPreferenceCompat
+            app:dependency="PREF_UPDATE_CHECK"
+            app:key="PREF_NOTIFY_FAVOURITES_ONLY"
+            app:summaryOff="@string/notify_favourites_summary_off"
+            app:summaryOn="@string/notify_favourites_summary_on"
+            app:title="@string/notify_favourites_title" />
+
+    </PreferenceCategory>
+
+</PreferenceScreen>

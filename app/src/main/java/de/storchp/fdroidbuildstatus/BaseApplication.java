@@ -5,6 +5,7 @@ import android.content.Context;
 
 import de.storchp.fdroidbuildstatus.model.BuildStatus;
 import de.storchp.fdroidbuildstatus.monitor.MonitorJobService;
+import de.storchp.fdroidbuildstatus.utils.NotificationUtils;
 import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
 
 public class BaseApplication extends Application {
@@ -27,7 +28,8 @@ public class BaseApplication extends Application {
         dbAdapter = new DbAdapter(this);
         dbAdapter.open();
 
-        MonitorJobService.schedule(this, PreferenceUtils.getUpdateInterval(this));
+        NotificationUtils.createNotificationChannel(this);
+        MonitorJobService.schedule(this);
     }
 
     public DbAdapter getDbAdapter() {

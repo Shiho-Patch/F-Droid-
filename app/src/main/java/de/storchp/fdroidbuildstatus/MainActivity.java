@@ -218,12 +218,15 @@ public class MainActivity extends AppCompatActivity {
 
         //noinspection SimplifiableIfStatement
         if (id == R.id.action_settings) {
+            startActivity(new Intent(this, SettingsActivity.class));
             return true;
         } else if (id == R.id.action_refresh) {
             loadData(true);
+            return true;
         } else if (id == R.id.action_about) {
             final AppInfoFragment appInfoFragment = new AppInfoFragment();
             appInfoFragment.show(getSupportFragmentManager(), DIALOG_TAG);
+            return true;
         }
         return super.onOptionsItemSelected(item);
     }

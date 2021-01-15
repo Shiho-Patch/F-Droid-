@@ -20,12 +20,16 @@ public class PreferenceUtils {
         return PreferenceManager.getDefaultSharedPreferences(context);
     }
 
-    public static long getUpdateInterval(final Context context) {
-        return getSharedPreferences(context).getLong(context.getString(R.string.PREF_UPDATE_INVERVAL), ONE_HOUR);
+    public static boolean isUpdateCheckEnabled(final Context context) {
+        return getSharedPreferences(context).getBoolean(context.getString(R.string.PREF_UPDATE_CHECK), true);
     }
 
-    public static void setUpdateInterval(final Context context, final long updateInterval) {
-        putLong(context, R.string.PREF_UPDATE_INVERVAL, updateInterval);
+    public static boolean isNotifyFavouritesOnly(final Context context) {
+        return getSharedPreferences(context).getBoolean(context.getString(R.string.PREF_NOTIFY_FAVOURITES_ONLY), true);
+    }
+
+    public static long getUpdateInterval(final Context context) {
+        return getSharedPreferences(context).getLong(context.getString(R.string.PREF_UPDATE_INVERVAL), ONE_HOUR);
     }
 
     private static void putBoolean(final Context context, final int key, final boolean value) {

@@ -14,6 +14,7 @@
     <string name="unknown_build_version">Unknown build version</string>
     <string name="search_hint">Search apps</string>
     <string name="new_build_notification">New F-Droid build available</string>
+    <string name="new_build_notification_fav">New F-Droid build for a favourite app</string>
     <string name="channel_name">General</string>
     <string name="channel_description">F-Droid build status notification channel</string>
     <string name="action_about">About</string>
@@ -27,5 +28,21 @@
         ]]>
     </string>
     <string name="app_info_title">About</string>
-    <string name="app_info_ok">Ok</string>
+    <string name="app_info_ok">OK</string>
+    <string name="title_activity_settings">SettingsActivity</string>
+
+    <!-- Preferences -->
+    <string name="update_check_category_title">Check for build updates</string>
+    <string name="update_check_title">Check build status periodically</string>
+    <string name="update_interval_title">Update interval</string>
+    <string name="notify_favourites_title">Notify favourites only</string>
+    <string name="notify_favourites_summary_off">Notify all build status updates</string>
+    <string name="notify_favourites_summary_on">Notify only build status updates of favourite apps</string>
+
+    <string name="update_interval_1_hour">1 hour</string>
+    <string name="update_interval_5_hours">5 hours</string>
+    <string name="update_interval_12_hours">12 hours</string>
+    <string name="update_interval_24_hours">24 hours</string>
+    <string name="update_interval_48_hours">48 hours</string>
+
 </resources>
