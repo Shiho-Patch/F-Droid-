@@ -11,10 +11,7 @@ Work in progress
 - Show failed and successfull builds
 - Show build errors in detail screen
 - Mark apps as favourite for sorting
-
-## Ideas
-
-- notifications when your favourite apps have a new build status
+- Notify about new build status, optionally only of your favourite apps
 
 ## Artwork
 
