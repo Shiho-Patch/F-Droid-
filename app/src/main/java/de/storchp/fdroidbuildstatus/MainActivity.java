@@ -25,6 +25,7 @@ import de.storchp.fdroidbuildstatus.databinding.ActivityMainBinding;
 import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.BuildItem;
 import de.storchp.fdroidbuildstatus.model.BuildStatus;
+import de.storchp.fdroidbuildstatus.utils.FormatUtils;
 import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -132,7 +133,7 @@ public class MainActivity extends AppCompatActivity {
             buildStatus.merge(baseApplication.getDbAdapter().getApps());
             adapter = new BuildListAdapter(MainActivity.this, buildStatus);
             binding.buildList.setAdapter(adapter);
-            binding.buildStatus.setText(new Date(buildStatus.getEndTimestamp()).toString());
+            binding.buildStatus.setText(getString(R.string.build_status, FormatUtils.formatShortDateTime(buildStatus.getStartTimestamp()), FormatUtils.formatShortDateTime(buildStatus.getEndTimestamp()), buildStatus.getSuccessfulBuilds().size(), buildStatus.getFailedBuilds().size()));
             return;
         }
 
@@ -146,7 +147,7 @@ public class MainActivity extends AppCompatActivity {
                 if (response.isSuccessful()) {
                     buildStatus = response.body();
                     binding.progressBar.setVisibility(View.GONE);
-                    binding.buildStatus.setText(new Date(buildStatus.getEndTimestamp()).toString());
+                    binding.buildStatus.setText(getString(R.string.build_status, FormatUtils.formatShortDateTime(buildStatus.getStartTimestamp()), FormatUtils.formatShortDateTime(buildStatus.getEndTimestamp()), buildStatus.getSuccessfulBuilds().size(), buildStatus.getFailedBuilds().size()));
                     baseApplication.getDbAdapter().updateApps(buildStatus.getSuccessfulBuilds());
                     PreferenceUtils.setLastUpdate(MainActivity.this, System.currentTimeMillis());
                 } else {

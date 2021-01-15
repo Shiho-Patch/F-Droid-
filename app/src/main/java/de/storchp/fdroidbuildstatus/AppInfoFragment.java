@@ -10,10 +10,8 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.DialogFragment;
 
-import java.text.DateFormat;
-import java.util.Date;
-
 import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
+import de.storchp.fdroidbuildstatus.utils.FormatUtils;
 
 public class AppInfoFragment extends DialogFragment {
 
@@ -27,8 +25,8 @@ public class AppInfoFragment extends DialogFragment {
         textView.setTextSize((float) 16);
         textView.setPadding(40, 40, 40, 40);
         textView.setMovementMethod(LinkMovementMethod.getInstance());
-        final String lastUpdate = formatDateTime(PreferenceUtils.getLastUpdate(getContext()));
-        final String lastEndTimestamp = formatDateTime(PreferenceUtils.getLastEndTimestamp(getContext()));
+        final String lastUpdate = FormatUtils.formatShortDateTime(PreferenceUtils.getLastUpdate(getContext()));
+        final String lastEndTimestamp = FormatUtils.formatShortDateTime(PreferenceUtils.getLastEndTimestamp(getContext()));
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.N) {
             textView.setText(Html.fromHtml(getString(R.string.app_info_text, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE, lastUpdate, lastEndTimestamp),Html.FROM_HTML_MODE_COMPACT));
         } else {
@@ -42,10 +40,6 @@ public class AppInfoFragment extends DialogFragment {
         builder.setView(textView);
 
         return builder.create();
-    }
-
-    public static String formatDateTime(final long millis) {
-        return DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(new Date(millis));
     }
 
 }

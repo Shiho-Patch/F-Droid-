@@ -13,6 +13,7 @@ public class BuildStatus {
     private final List<FailedBuildItem> failedBuilds = new ArrayList<>();
 
     private long endTimestamp = 0;
+    private long startTimestamp = 0;
 
     public List<SuccessBuildItem> getSuccessfulBuilds() {
         return successfulBuilds;
@@ -58,6 +59,14 @@ public class BuildStatus {
         }
         BuildItem.merge(successfulBuilds, apps);
         BuildItem.merge(failedBuilds, apps);
+    }
+
+    public long getStartTimestamp() {
+        return startTimestamp;
+    }
+
+    public void setStartTimestamp(final long startTimestamp) {
+        this.startTimestamp = startTimestamp;
     }
 
 }
