@@ -2,14 +2,10 @@
 
 Android App to show the F-Droid build status from https://f-droid.org/repo/status/build.json
 
-## Status
-
-Work in progress
-
 ## Features
 
-- Show failed and successfull builds
-- Show build errors in detail screen
+- Shows failed and successfull builds
+- Shows build error log in detail screen
 - Mark apps as favourite for sorting
 - Notify about new build status, optionally only of your favourite apps
 
