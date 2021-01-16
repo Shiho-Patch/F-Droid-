@@ -35,7 +35,7 @@ public class AppInfoFragment extends DialogFragment {
 
         builder.setIcon(R.mipmap.ic_launcher)
                 .setTitle(R.string.app_info_title)
-                .setPositiveButton(R.string.app_info_ok, null);
+                .setPositiveButton(R.string.ok, null);
 
         builder.setView(textView);
 

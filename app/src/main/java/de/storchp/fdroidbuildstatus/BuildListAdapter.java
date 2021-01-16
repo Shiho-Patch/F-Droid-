@@ -20,6 +20,7 @@ import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.BuildItem;
 import de.storchp.fdroidbuildstatus.model.BuildStatus;
 import de.storchp.fdroidbuildstatus.model.FailedBuildItem;
+import de.storchp.fdroidbuildstatus.model.NotFoundBuildItem;
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils;
 
 public class BuildListAdapter extends BaseAdapter implements Filterable {
@@ -121,6 +122,10 @@ public class BuildListAdapter extends BaseAdapter implements Filterable {
                         || (item.getId() != null && item.getId().toLowerCase().contains(searchString))) {
                         newValues.add(item);
                     }
+                }
+
+                if (newValues.isEmpty()) {
+                    newValues.add(new NotFoundBuildItem(searchString, context.getString(R.string.not_found_build_item_name)));
                 }
 
                 results.values = newValues;

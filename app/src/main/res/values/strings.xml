@@ -28,7 +28,7 @@
         ]]>
     </string>
     <string name="app_info_title">About</string>
-    <string name="app_info_ok">OK</string>
+    <string name="ok">OK</string>
     <string name="title_activity_settings">SettingsActivity</string>
 
     <!-- Preferences -->
@@ -45,5 +45,7 @@
     <string name="update_interval_24_hours">24 hours</string>
     <string name="update_interval_48_hours">48 hours</string>
     <string name="build_status">Start: %s\nEnd: %s\nSuccess: %d\nFailed: %d</string>
+    <string name="not_found_build_item_name">App not found</string>
+    <string name="add_not_found_app_as_favourite">App by id \"%s\" not found. Are you sure you want to add it as favourite?</string>
 
 </resources>

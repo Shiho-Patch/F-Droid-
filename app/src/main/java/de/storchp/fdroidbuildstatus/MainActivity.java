@@ -1,5 +1,6 @@
 package de.storchp.fdroidbuildstatus;
 
+import android.app.AlertDialog;
 import android.app.SearchManager;
 import android.content.Context;
 import android.content.Intent;
@@ -18,13 +19,13 @@ import androidx.appcompat.widget.SearchView;
 
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Date;
 import java.util.Map;
 
 import de.storchp.fdroidbuildstatus.databinding.ActivityMainBinding;
 import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.BuildItem;
 import de.storchp.fdroidbuildstatus.model.BuildStatus;
+import de.storchp.fdroidbuildstatus.model.NotFoundBuildItem;
 import de.storchp.fdroidbuildstatus.utils.FormatUtils;
 import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
 import retrofit2.Call;
@@ -56,6 +57,9 @@ public class MainActivity extends AppCompatActivity {
 
         binding.buildList.setOnItemClickListener((parent, view, position, id) -> {
             final BuildItem item = adapter.getItemForPosition(position);
+            if (item instanceof NotFoundBuildItem) {
+                return;
+            }
             final Intent detailIntent = new Intent( this, DetailActivity.class );
             detailIntent.putExtra(EXTRA_BUILD_ITEM, item);
             startActivityForResult(detailIntent, 0);
@@ -63,15 +67,29 @@ public class MainActivity extends AppCompatActivity {
 
         binding.buildList.setOnItemLongClickListener((parent, view, position, id) -> {
             final BuildItem item = adapter.getItemForPosition(position);
-            baseApplication.getDbAdapter().toggleFavourite(item.getId());
-            adapter.merge(baseApplication.getDbAdapter().getApps());
-            adapter.notifyDataSetChanged();
+            if (item instanceof NotFoundBuildItem) {
+                new AlertDialog.Builder(MainActivity.this)
+                        .setIcon(R.mipmap.ic_launcher)
+                        .setTitle(R.string.app_name)
+                        .setMessage(getApplicationContext().getString(R.string.add_not_found_app_as_favourite, item.getId()))
+                        .setNeutralButton(R.string.ok, (dialog, which) -> {
+                            addToFavourites(item);
+                        }).create().show();
+            } else {
+                addToFavourites(item);
+            }
             return true;
         });
 
         if (getIntent() != null) {
             onNewIntent(getIntent());
         }
+    }
+
+    private void addToFavourites(final BuildItem item) {
+        baseApplication.getDbAdapter().toggleFavourite(item.getId());
+        adapter.merge(baseApplication.getDbAdapter().getApps());
+        adapter.notifyDataSetChanged();
     }
 
     @Override
