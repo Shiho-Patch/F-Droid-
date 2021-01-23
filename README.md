@@ -2,6 +2,11 @@
 
 Android App to show the F-Droid build status from https://f-droid.org/repo/status/build.json
 
+<a href="https://f-droid.org/en/packages/de.storchp.fdroidbuildstatus/">
+                <img alt="Get it on F-Droid" src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" height="60" align="middle">
+</a>
+
+
 ## Features
 
 - Shows failed and successfull builds
