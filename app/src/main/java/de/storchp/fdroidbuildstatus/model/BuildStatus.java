@@ -1,6 +1,7 @@
 package de.storchp.fdroidbuildstatus.model;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
@@ -14,6 +15,7 @@ public class BuildStatus {
 
     private long endTimestamp = 0;
     private long startTimestamp = 0;
+    private Date lastModified;
 
     public List<SuccessBuildItem> getSuccessfulBuilds() {
         return successfulBuilds;
@@ -69,4 +71,11 @@ public class BuildStatus {
         this.startTimestamp = startTimestamp;
     }
 
+    public void setLastModified(final Date lastModified) {
+        this.lastModified = lastModified;
+    }
+
+    public Date getLastModified() {
+        return lastModified;
+    }
 }

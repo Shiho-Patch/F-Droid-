@@ -1,4 +1,16 @@
 <resources>
+    <string-array name="build_check_type">
+        <item>@string/build_check_type_finished</item>
+        <item>@string/build_check_type_running</item>
+        <!--item>@string/build_check_type_merged</item-->
+    </string-array>
+
+    <string-array name="build_check_type_values">
+        <item>FINISHED_BUILDS</item>
+        <item>RUNNING_BUILDS</item>
+        <!--item>MERGED_BUILDS</item-->
+    </string-array>
+
     <!-- Update interval preference -->
     <string-array name="update_interval_entries">
         <item>@string/update_interval_1_hour</item>
@@ -16,4 +28,7 @@
         <item>172800000</item>
     </string-array>
 
+    <string name="build_check_type_finished">Finished builds only (builds.json)</string>
+    <string name="build_check_type_running">Currently running builds (running.json)</string>
+    <string name="build_check_type_merged">Merge finished and running builds</string>
 </resources>

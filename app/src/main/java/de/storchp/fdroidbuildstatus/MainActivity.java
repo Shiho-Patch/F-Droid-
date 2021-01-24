@@ -23,6 +23,7 @@ import java.util.Map;
 
 import de.storchp.fdroidbuildstatus.databinding.ActivityMainBinding;
 import de.storchp.fdroidbuildstatus.model.App;
+import de.storchp.fdroidbuildstatus.model.BuildCheckType;
 import de.storchp.fdroidbuildstatus.model.BuildItem;
 import de.storchp.fdroidbuildstatus.model.BuildStatus;
 import de.storchp.fdroidbuildstatus.model.NotFoundBuildItem;
@@ -151,11 +152,12 @@ public class MainActivity extends AppCompatActivity {
             buildStatus.merge(baseApplication.getDbAdapter().getApps());
             adapter = new BuildListAdapter(MainActivity.this, buildStatus);
             binding.buildList.setAdapter(adapter);
-            binding.buildStatus.setText(getString(R.string.build_status, FormatUtils.formatShortDateTime(buildStatus.getStartTimestamp()), FormatUtils.formatShortDateTime(buildStatus.getEndTimestamp()), buildStatus.getSuccessfulBuilds().size(), buildStatus.getFailedBuilds().size()));
+            setBuildStatusText(buildStatus);
             return;
         }
 
-        final Call<BuildStatus> buildStatusCall = baseApplication.getFDroidAPI().getBuildStatus();
+        final BuildCheckType buildCheckType = PreferenceUtils.getBuildCheckType(this);
+        final Call<BuildStatus> buildStatusCall = buildCheckType.getBuildStatus(baseApplication.getFDroidAPI());
         binding.progressBar.setVisibility(View.VISIBLE);
 
         buildStatusCall.enqueue(new Callback<BuildStatus>() {
@@ -164,10 +166,11 @@ public class MainActivity extends AppCompatActivity {
                 final BuildStatus buildStatus;
                 if (response.isSuccessful()) {
                     buildStatus = response.body();
-                    binding.progressBar.setVisibility(View.GONE);
-                    binding.buildStatus.setText(getString(R.string.build_status, FormatUtils.formatShortDateTime(buildStatus.getStartTimestamp()), FormatUtils.formatShortDateTime(buildStatus.getEndTimestamp()), buildStatus.getSuccessfulBuilds().size(), buildStatus.getFailedBuilds().size()));
+                    buildStatus.setLastModified(FDroidAPI.getLastModified(response));
+                    setBuildStatusText(buildStatus);
                     baseApplication.getDbAdapter().updateApps(buildStatus.getSuccessfulBuilds());
                     PreferenceUtils.setLastUpdate(MainActivity.this, System.currentTimeMillis());
+                    binding.progressBar.setVisibility(View.GONE);
                 } else {
                     buildStatus = new BuildStatus();
                     binding.buildStatus.setText(getString(R.string.update_failed, response.message()));
@@ -193,6 +196,15 @@ public class MainActivity extends AppCompatActivity {
                 Toast.makeText(getBaseContext(), getString(R.string.update_failed, t.getMessage()), Toast.LENGTH_LONG).show();
             }
         });
+    }
+
+    private void setBuildStatusText(final BuildStatus buildStatus) {
+        binding.buildStatus.setText(getString(R.string.build_status,
+                FormatUtils.formatShortDateTime(buildStatus.getStartTimestamp()),
+                buildStatus.getEndTimestamp() > 0 ? FormatUtils.formatShortDateTime(buildStatus.getEndTimestamp()) : "",
+                buildStatus.getLastModified() != null ? FormatUtils.formatShortDateTime(buildStatus.getLastModified().getTime()) : "",
+                buildStatus.getSuccessfulBuilds().size(),
+                buildStatus.getFailedBuilds().size()));
     }
 
     @Override

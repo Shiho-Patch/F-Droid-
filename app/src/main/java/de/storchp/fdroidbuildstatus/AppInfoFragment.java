@@ -10,8 +10,8 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.DialogFragment;
 
-import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
 import de.storchp.fdroidbuildstatus.utils.FormatUtils;
+import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
 
 public class AppInfoFragment extends DialogFragment {
 

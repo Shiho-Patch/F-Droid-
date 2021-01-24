@@ -5,6 +5,7 @@ import android.os.Build;
 import com.google.gson.GsonBuilder;
 
 import java.io.IOException;
+import java.util.Date;
 
 import de.storchp.fdroidbuildstatus.model.BuildStatus;
 import de.storchp.fdroidbuildstatus.model.FailedBuildItem;
@@ -21,7 +22,14 @@ import retrofit2.http.GET;
 public interface FDroidAPI {
 
     @GET("/repo/status/build.json")
-    Call<BuildStatus> getBuildStatus();
+    Call<BuildStatus> getFinishedBuildStatus();
+
+    @GET("/repo/status/running.json")
+    Call<BuildStatus> getRunningBuildStatus();
+
+    static Date getLastModified(final retrofit2.Response<BuildStatus> response) {
+        return response.headers().getDate("Last-Modified");
+    }
 
     static FDroidAPI create() {
         final GsonBuilder gson = new GsonBuilder();

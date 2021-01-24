@@ -10,6 +10,7 @@ import androidx.preference.PreferenceManager;
 import java.util.Set;
 
 import de.storchp.fdroidbuildstatus.R;
+import de.storchp.fdroidbuildstatus.model.BuildCheckType;
 
 public class PreferenceUtils {
 
@@ -30,6 +31,10 @@ public class PreferenceUtils {
 
     public static long getUpdateInterval(final Context context) {
         return getSharedPreferences(context).getLong(context.getString(R.string.PREF_UPDATE_INVERVAL), ONE_HOUR);
+    }
+
+    public static BuildCheckType getBuildCheckType(final Context context) {
+        return BuildCheckType.valueOf(getSharedPreferences(context).getString(context.getString(R.string.PREF_BUILD_CHECK_TYPE), BuildCheckType.FINISHED_BUILDS.toString()));
     }
 
     private static void putBoolean(final Context context, final int key, final boolean value) {

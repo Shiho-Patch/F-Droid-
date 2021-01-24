@@ -15,8 +15,10 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Map;
 
 import de.storchp.fdroidbuildstatus.BaseApplication;
+import de.storchp.fdroidbuildstatus.FDroidAPI;
 import de.storchp.fdroidbuildstatus.R;
 import de.storchp.fdroidbuildstatus.model.App;
+import de.storchp.fdroidbuildstatus.model.BuildCheckType;
 import de.storchp.fdroidbuildstatus.model.BuildItem;
 import de.storchp.fdroidbuildstatus.model.BuildStatus;
 import de.storchp.fdroidbuildstatus.utils.NotificationUtils;
@@ -57,7 +59,9 @@ public class MonitorJobService extends JobService {
     @Override
     public boolean onStartJob(final JobParameters params) {
         final BaseApplication baseApplication = (BaseApplication) getApplication();
-        final Call<BuildStatus> buildStatusCall = baseApplication.getFDroidAPI().getBuildStatus();
+
+        final BuildCheckType buildCheckType = PreferenceUtils.getBuildCheckType(this);
+        final Call<BuildStatus> buildStatusCall = buildCheckType.getBuildStatus(baseApplication.getFDroidAPI());
 
         buildStatusCall.enqueue(new Callback<BuildStatus>() {
             @Override
@@ -67,6 +71,7 @@ public class MonitorJobService extends JobService {
                     final long lastEndTimestamp = PreferenceUtils.getLastEndTimestamp(MonitorJobService.this);
                     final BuildStatus oldBuildStatus = baseApplication.getBuildStatus();
                     final BuildStatus buildStatus = response.body();
+                    buildStatus.setLastModified(FDroidAPI.getLastModified(response));
                     PreferenceUtils.setLastUpdate(MonitorJobService.this, System.currentTimeMillis());
                     if (oldBuildStatus == null || oldBuildStatus.getEndTimestamp() != buildStatus.getEndTimestamp()) {
                         baseApplication.getDbAdapter().updateApps(buildStatus.getSuccessfulBuilds());
