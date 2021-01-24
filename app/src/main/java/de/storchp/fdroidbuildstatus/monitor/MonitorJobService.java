@@ -68,7 +68,7 @@ public class MonitorJobService extends JobService {
             public void onResponse(@NotNull final Call<BuildStatus> call, @NotNull final Response<BuildStatus> response) {
                 Log.e(TAG, "build status response: " + response.isSuccessful());
                 if (response.isSuccessful()) {
-                    final long lastEndTimestamp = PreferenceUtils.getLastEndTimestamp(MonitorJobService.this);
+                    final long lastModified = PreferenceUtils.getLastModified(MonitorJobService.this);
                     final BuildStatus oldBuildStatus = baseApplication.getBuildStatus();
                     final BuildStatus buildStatus = response.body();
                     buildStatus.setLastModified(FDroidAPI.getLastModified(response));
@@ -78,8 +78,8 @@ public class MonitorJobService extends JobService {
                         buildStatus.merge(baseApplication.getDbAdapter().getApps());
                         baseApplication.setBuildStatus(buildStatus);
                     }
-                    if (lastEndTimestamp != buildStatus.getEndTimestamp()) {
-                        PreferenceUtils.setLastEndTimestamp(MonitorJobService.this, buildStatus.getEndTimestamp());
+                    if (lastModified != buildStatus.getLastModified().getTime()) {
+                        PreferenceUtils.setLastModified(MonitorJobService.this, buildStatus.getLastModified().getTime());
                         final boolean favouritesOnly = PreferenceUtils.isNotifyFavouritesOnly(MonitorJobService.this);
                         if (favouritesOnly) {
                             final Map<String, App> favouriteApps = baseApplication.getDbAdapter().getFavourites();

@@ -24,7 +24,7 @@
         <br/>App development and Issues on Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</p>
         <p>&nbsp;</p>
         <p>Last checked: <b>%3s</b><br/>
-        Build end timestamp: <b>%4s</b></p>
+        Last modified: <b>%4s</b></p>
         ]]>
     </string>
     <string name="app_info_title">About</string>

@@ -28,7 +28,11 @@ public interface FDroidAPI {
     Call<BuildStatus> getRunningBuildStatus();
 
     static Date getLastModified(final retrofit2.Response<BuildStatus> response) {
-        return response.headers().getDate("Last-Modified");
+        Date date = response.headers().getDate("Last-Modified");
+        if (date == null) {
+            date = new Date(); // fallback
+        }
+        return date;
     }
 
     static FDroidAPI create() {
