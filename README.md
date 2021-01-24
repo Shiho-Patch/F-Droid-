@@ -20,3 +20,7 @@ Logo derived from F-Droid: https://gitlab.com/fdroid/artwork
 
 Acryl painting from @mondstern: https://pixelfed.social/p/mondstern/254646998685323264 (many thanks  :heart_eyes:)
 
+## Related Projects
+
+- fdroid-build-checker: https://github.com/johnjohndoe/fdroid-build-checker
+- F-Droid Monitor: https://monitor.f-droid.org/builds
