@@ -3,7 +3,7 @@
     <PreferenceCategory app:title="@string/update_background_check_category_title">
 
         <ListPreference
-            app:defaultValue="FINISHED_BUILDS"
+            app:defaultValue="FINISHED"
             app:entries="@array/build_run_type"
             app:entryValues="@array/build_run_type_values"
             app:key="PREF_BUILD_RUN_TYPE"

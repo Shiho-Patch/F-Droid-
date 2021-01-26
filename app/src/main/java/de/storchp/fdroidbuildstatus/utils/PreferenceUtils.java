@@ -15,7 +15,7 @@ import de.storchp.fdroidbuildstatus.model.BuildRunType;
 public class PreferenceUtils {
 
     private static final String TAG = PreferenceUtils.class.getSimpleName();
-    private static final long ONE_HOUR = 1000 * 60 * 60;
+    private static final long TWO_HOURS = 1000 * 60 * 60 * 2;
 
     private static SharedPreferences getSharedPreferences(final Context context) {
         return PreferenceManager.getDefaultSharedPreferences(context);
@@ -30,7 +30,11 @@ public class PreferenceUtils {
     }
 
     public static long getUpdateInterval(final Context context) {
-        return getSharedPreferences(context).getLong(context.getString(R.string.PREF_UPDATE_INTERVAL), ONE_HOUR);
+        try {
+            return Long.parseLong(getSharedPreferences(context).getString(context.getString(R.string.PREF_UPDATE_INTERVAL), String.valueOf(TWO_HOURS)));
+        } catch (final NumberFormatException ignored) {
+            return TWO_HOURS;
+        }
     }
 
     public static BuildRunType getBuildCheckType(final Context context) {
