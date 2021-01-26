@@ -6,4 +6,22 @@ public interface Constants {
         String NAME = "name";
         String FAVOURITE = "favourite";
     }
+
+    interface BUILDS {
+        String BUILD_RUN_TYPE = "buildRunType";
+        String ID = "id";
+        String VERSION = "version";
+        String VERSION_CODE = "versionCode";
+        String STATUS = "status";
+        String ERROR = "error";
+    }
+
+    interface BUILD_RUNS {
+        String BUILD_RUN_TYPE = "buildRunType";
+        String START = "start";
+        String END = "end";
+        String LAST_MODIFIED = "lastModified";
+        String LAST_UPDATED = "lastUpdated";
+    }
+
 }

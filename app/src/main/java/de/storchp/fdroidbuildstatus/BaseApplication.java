@@ -3,7 +3,7 @@ package de.storchp.fdroidbuildstatus;
 import android.app.Application;
 import android.content.Context;
 
-import de.storchp.fdroidbuildstatus.model.BuildStatus;
+import de.storchp.fdroidbuildstatus.model.BuildRun;
 import de.storchp.fdroidbuildstatus.monitor.MonitorJobService;
 import de.storchp.fdroidbuildstatus.utils.NotificationUtils;
 import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
@@ -15,7 +15,7 @@ public class BaseApplication extends Application {
 
     private FDroidAPI api;
     private DbAdapter dbAdapter;
-    private BuildStatus buildStatus;
+    private BuildRun buildRun;
 
     @Override
     protected void attachBaseContext(final Context base) {
@@ -43,17 +43,17 @@ public class BaseApplication extends Application {
         return api;
     }
 
-    public void setBuildStatus(final BuildStatus buildStatus) {
-        this.buildStatus = buildStatus;
+    public void setBuildRun(final BuildRun buildRun) {
+        this.buildRun = buildRun;
     }
 
-    public BuildStatus getBuildStatus() {
-        return buildStatus;
+    public BuildRun getBuildRun() {
+        return buildRun;
     }
 
     public boolean needsUpdate() {
         final long lastUpdate = PreferenceUtils.getLastUpdate(this);
-        return buildStatus == null || lastUpdate == 0 || System.currentTimeMillis() - lastUpdate > ONE_HOUR;
+        return buildRun == null || lastUpdate == 0 || System.currentTimeMillis() - lastUpdate > ONE_HOUR;
     }
 
 }

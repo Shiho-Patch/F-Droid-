@@ -26,11 +26,10 @@ public class AppInfoFragment extends DialogFragment {
         textView.setPadding(40, 40, 40, 40);
         textView.setMovementMethod(LinkMovementMethod.getInstance());
         final String lastUpdate = FormatUtils.formatShortDateTime(PreferenceUtils.getLastUpdate(getContext()));
-        final String lastModified = FormatUtils.formatShortDateTime(PreferenceUtils.getLastModified(getContext()));
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.N) {
-            textView.setText(Html.fromHtml(getString(R.string.app_info_text, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE, lastUpdate, lastModified),Html.FROM_HTML_MODE_COMPACT));
+            textView.setText(Html.fromHtml(getString(R.string.app_info_text, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE, lastUpdate),Html.FROM_HTML_MODE_COMPACT));
         } else {
-            textView.setText(Html.fromHtml(getString(R.string.app_info_text, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE, lastUpdate, lastModified)));
+            textView.setText(Html.fromHtml(getString(R.string.app_info_text, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE, lastUpdate)));
         }
 
         builder.setIcon(R.mipmap.ic_launcher)

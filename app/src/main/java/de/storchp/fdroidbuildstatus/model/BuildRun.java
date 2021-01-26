@@ -1,0 +1,98 @@
+package de.storchp.fdroidbuildstatus.model;
+
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+public class BuildRun {
+
+    private final Set<BuildItem> unknownBuildsOfFavourites = new HashSet<>();
+
+    private final Set<SuccessBuildItem> successfulBuilds = new HashSet<>();
+
+    private final Set<FailedBuildItem> failedBuilds = new HashSet<>();
+
+    private long endTimestamp = 0;
+    private long startTimestamp = 0;
+    private Date lastModified = new Date();
+    private BuildRunType buildRunType = BuildRunType.NONE;
+
+    public Set<SuccessBuildItem> getSuccessfulBuilds() {
+        return successfulBuilds;
+    }
+
+    public long getEndTimestamp() {
+        return endTimestamp;
+    }
+
+    public void setEndTimestamp(final long endTimestamp) {
+        this.endTimestamp = endTimestamp;
+    }
+
+    public Set<FailedBuildItem> getFailedBuilds() {
+        return failedBuilds;
+    }
+
+    public List<BuildItem> getAllBuilds(final boolean addFavouritesAsUnknown) {
+        final List<BuildItem> allBuilds = new ArrayList<>(failedBuilds);
+        allBuilds.addAll(successfulBuilds);
+        if (addFavouritesAsUnknown) {
+            allBuilds.addAll(unknownBuildsOfFavourites);
+        }
+
+        return allBuilds;
+    }
+
+    /**
+     * Merge DB info about apps with current BuildStatus
+     */
+    public void merge(final Map<String, App> apps) {
+        unknownBuildsOfFavourites.clear();
+        for (final App app : apps.values()) {
+            if (app.isFavourite()) {
+                BuildItem buildItem = BuildItem.findById(successfulBuilds, app.getId());
+                if (buildItem == null) {
+                    buildItem = BuildItem.findById(failedBuilds, app.getId());
+                }
+                if (buildItem == null) {
+                    unknownBuildsOfFavourites.add(new BuildItem(app));
+                }
+            }
+        }
+        BuildItem.merge(successfulBuilds, apps);
+        BuildItem.merge(failedBuilds, apps);
+    }
+
+    public long getStartTimestamp() {
+        return startTimestamp;
+    }
+
+    public void setStartTimestamp(final long startTimestamp) {
+        this.startTimestamp = startTimestamp;
+    }
+
+    public void setLastModified(final Date lastModified) {
+        this.lastModified = lastModified;
+    }
+
+    public Date getLastModified() {
+        return lastModified;
+    }
+
+    public void setBuildRunType(final BuildRunType buildRunType) {
+        this.buildRunType = buildRunType;
+        for (final BuildItem item : failedBuilds) {
+            item.setBuildRunType(buildRunType);
+        }
+        for (final BuildItem item : successfulBuilds) {
+            item.setBuildRunType(buildRunType);
+        }
+    }
+
+    public BuildRunType getBuildRunType() {
+        return buildRunType;
+    }
+}

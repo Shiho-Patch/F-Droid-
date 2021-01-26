@@ -18,9 +18,9 @@ import de.storchp.fdroidbuildstatus.BaseApplication;
 import de.storchp.fdroidbuildstatus.FDroidAPI;
 import de.storchp.fdroidbuildstatus.R;
 import de.storchp.fdroidbuildstatus.model.App;
-import de.storchp.fdroidbuildstatus.model.BuildCheckType;
+import de.storchp.fdroidbuildstatus.model.BuildRunType;
 import de.storchp.fdroidbuildstatus.model.BuildItem;
-import de.storchp.fdroidbuildstatus.model.BuildStatus;
+import de.storchp.fdroidbuildstatus.model.BuildRun;
 import de.storchp.fdroidbuildstatus.utils.NotificationUtils;
 import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
 import retrofit2.Call;
@@ -60,30 +60,31 @@ public class MonitorJobService extends JobService {
     public boolean onStartJob(final JobParameters params) {
         final BaseApplication baseApplication = (BaseApplication) getApplication();
 
-        final BuildCheckType buildCheckType = PreferenceUtils.getBuildCheckType(this);
-        final Call<BuildStatus> buildStatusCall = buildCheckType.getBuildStatus(baseApplication.getFDroidAPI());
+        final BuildRunType buildRunType = PreferenceUtils.getBuildCheckType(this);
+        final Call<BuildRun> buildStatusCall = buildRunType.getBuildRun(baseApplication.getFDroidAPI());
 
-        buildStatusCall.enqueue(new Callback<BuildStatus>() {
+        buildStatusCall.enqueue(new Callback<BuildRun>() {
             @Override
-            public void onResponse(@NotNull final Call<BuildStatus> call, @NotNull final Response<BuildStatus> response) {
+            public void onResponse(@NotNull final Call<BuildRun> call, @NotNull final Response<BuildRun> response) {
                 Log.e(TAG, "build status response: " + response.isSuccessful());
                 if (response.isSuccessful()) {
                     final long lastModified = PreferenceUtils.getLastModified(MonitorJobService.this);
-                    final BuildStatus oldBuildStatus = baseApplication.getBuildStatus();
-                    final BuildStatus buildStatus = response.body();
-                    buildStatus.setLastModified(FDroidAPI.getLastModified(response));
+                    final BuildRun oldBuildRun = baseApplication.getBuildRun();
+                    final BuildRun buildRun = response.body();
+                    buildRun.setLastModified(FDroidAPI.getLastModified(response));
+                    buildRun.setBuildRunType(buildRunType);
                     PreferenceUtils.setLastUpdate(MonitorJobService.this, System.currentTimeMillis());
-                    if (oldBuildStatus == null || oldBuildStatus.getEndTimestamp() != buildStatus.getEndTimestamp()) {
-                        baseApplication.getDbAdapter().updateApps(buildStatus.getSuccessfulBuilds());
-                        buildStatus.merge(baseApplication.getDbAdapter().getApps());
-                        baseApplication.setBuildStatus(buildStatus);
+                    if (oldBuildRun == null || !oldBuildRun.getLastModified().equals(buildRun.getLastModified())) {
+                        baseApplication.getDbAdapter().saveBuildRun(buildRun);
+                        buildRun.merge(baseApplication.getDbAdapter().getApps());
+                        baseApplication.setBuildRun(buildRun);
                     }
-                    if (lastModified != buildStatus.getLastModified().getTime()) {
-                        PreferenceUtils.setLastModified(MonitorJobService.this, buildStatus.getLastModified().getTime());
+                    if (lastModified != buildRun.getLastModified().getTime()) {
+                        PreferenceUtils.setLastModified(MonitorJobService.this, buildRun.getLastModified().getTime());
                         final boolean favouritesOnly = PreferenceUtils.isNotifyFavouritesOnly(MonitorJobService.this);
                         if (favouritesOnly) {
                             final Map<String, App> favouriteApps = baseApplication.getDbAdapter().getFavourites();
-                            for (final BuildItem item : buildStatus.getAllBuilds(false)) {
+                            for (final BuildItem item : buildRun.getAllBuilds(false)) {
                                 if (favouriteApps.containsKey(item.getId())) {
                                     NotificationUtils.createNewBuildNotification(MonitorJobService.this, getString(R.string.new_build_notification_fav));
                                     break; // one notification is enough
@@ -98,7 +99,7 @@ public class MonitorJobService extends JobService {
             }
 
             @Override
-            public void onFailure(@NotNull final Call<BuildStatus> call, @NotNull final Throwable t) {
+            public void onFailure(@NotNull final Call<BuildRun> call, @NotNull final Throwable t) {
                 Log.e(TAG, "Error loading build status", t);
                 jobFinished(params, false);
             }

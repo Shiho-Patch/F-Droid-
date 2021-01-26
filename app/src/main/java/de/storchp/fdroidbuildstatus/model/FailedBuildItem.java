@@ -17,27 +17,14 @@ import de.storchp.fdroidbuildstatus.R;
 @JsonAdapter(FailedBuildItem.Deserializer.class)
 public class FailedBuildItem extends BuildItem {
 
-    public static final int BUILD_FAILED_ICON = R.drawable.ic_error_outline_24px;
-
-    private String error;
-
     public FailedBuildItem() {
         super();
-        setStatusIcon(BUILD_FAILED_ICON);
+        setStatus(BuildStatus.FAILED);
     }
 
     private FailedBuildItem(final Parcel in) {
         super(in);
-        error = in.readString();
-        setStatusIcon(BUILD_FAILED_ICON);
-    }
-
-    private void setError(final String error) {
-        this.error = error;
-    }
-
-    public String getError() {
-        return error;
+        setStatus(BuildStatus.FAILED);
     }
 
     @Override

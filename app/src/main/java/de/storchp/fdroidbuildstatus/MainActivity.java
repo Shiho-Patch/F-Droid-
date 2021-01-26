@@ -23,9 +23,9 @@ import java.util.Map;
 
 import de.storchp.fdroidbuildstatus.databinding.ActivityMainBinding;
 import de.storchp.fdroidbuildstatus.model.App;
-import de.storchp.fdroidbuildstatus.model.BuildCheckType;
+import de.storchp.fdroidbuildstatus.model.BuildRunType;
 import de.storchp.fdroidbuildstatus.model.BuildItem;
-import de.storchp.fdroidbuildstatus.model.BuildStatus;
+import de.storchp.fdroidbuildstatus.model.BuildRun;
 import de.storchp.fdroidbuildstatus.model.NotFoundBuildItem;
 import de.storchp.fdroidbuildstatus.utils.FormatUtils;
 import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
@@ -147,48 +147,55 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void loadData(final boolean forceUpdate) {
+        // TODO: check and call both BuildRunType.FINISHED and BuildRunType.RUNNING
+
         if (!forceUpdate && !baseApplication.needsUpdate()) {
-            final BuildStatus buildStatus = baseApplication.getBuildStatus();
-            buildStatus.merge(baseApplication.getDbAdapter().getApps());
-            adapter = new BuildListAdapter(MainActivity.this, buildStatus);
+            final BuildRun buildRun = baseApplication.getBuildRun();
+            buildRun.merge(baseApplication.getDbAdapter().getApps());
+            adapter = new BuildListAdapter(MainActivity.this, buildRun);
             binding.buildList.setAdapter(adapter);
-            setBuildStatusText(buildStatus);
+            setBuildStatusText(buildRun);
             return;
         }
 
-        final BuildCheckType buildCheckType = PreferenceUtils.getBuildCheckType(this);
-        final Call<BuildStatus> buildStatusCall = buildCheckType.getBuildStatus(baseApplication.getFDroidAPI());
+        final BuildRunType buildRunType = PreferenceUtils.getBuildCheckType(this);
+        final Call<BuildRun> buildStatusCall = buildRunType.getBuildRun(baseApplication.getFDroidAPI());
         binding.progressBar.setVisibility(View.VISIBLE);
 
-        buildStatusCall.enqueue(new Callback<BuildStatus>() {
+        buildStatusCall.enqueue(new Callback<BuildRun>() {
             @Override
-            public void onResponse(@NotNull final Call<BuildStatus> call, @NotNull final Response<BuildStatus> response) {
-                final BuildStatus buildStatus;
+            public void onResponse(@NotNull final Call<BuildRun> call, @NotNull final Response<BuildRun> response) {
+                final BuildRun buildRun;
                 if (response.isSuccessful()) {
-                    buildStatus = response.body();
-                    buildStatus.setLastModified(FDroidAPI.getLastModified(response));
-                    setBuildStatusText(buildStatus);
-                    baseApplication.getDbAdapter().updateApps(buildStatus.getSuccessfulBuilds());
+                    buildRun = response.body();
+                    buildRun.setLastModified(FDroidAPI.getLastModified(response));
+                    buildRun.setBuildRunType(buildRunType);
+                    setBuildStatusText(buildRun);
+                    baseApplication.getDbAdapter().saveBuildRun(buildRun);
+
+                    // TODO: lastUpdate is stored in DB, remove preference, as well as lastModified
                     PreferenceUtils.setLastUpdate(MainActivity.this, System.currentTimeMillis());
                     binding.progressBar.setVisibility(View.GONE);
                 } else {
-                    buildStatus = new BuildStatus();
+                    buildRun = new BuildRun();
                     binding.buildStatus.setText(getString(R.string.update_failed, response.message()));
                 }
                 final Map<String, App> apps = baseApplication.getDbAdapter().getApps();
-                buildStatus.merge(apps);
-                adapter = new BuildListAdapter(MainActivity.this, buildStatus);
+                buildRun.merge(apps);
+                adapter = new BuildListAdapter(MainActivity.this, buildRun);
                 binding.buildList.setAdapter(adapter);
-                baseApplication.setBuildStatus(buildStatus);
+
+                // TODO: buildRun is now saved in DB, remove from baseApplication
+                baseApplication.setBuildRun(buildRun);
             }
 
             @Override
-            public void onFailure(@NotNull final Call<BuildStatus> call, @NotNull final Throwable t) {
+            public void onFailure(@NotNull final Call<BuildRun> call, @NotNull final Throwable t) {
                 final Map<String, App> apps = baseApplication.getDbAdapter().getApps();
                 binding.buildStatus.setText(getString(R.string.update_failed, t.getMessage()));
-                final BuildStatus status = new BuildStatus();
+                final BuildRun status = new BuildRun();
                 status.merge(apps);
-                baseApplication.setBuildStatus(status);
+                baseApplication.setBuildRun(status);
                 adapter = new BuildListAdapter(MainActivity.this, status);
                 binding.buildList.setAdapter(adapter);
                 binding.progressBar.setVisibility(View.GONE);
@@ -198,13 +205,13 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    private void setBuildStatusText(final BuildStatus buildStatus) {
+    private void setBuildStatusText(final BuildRun buildRun) {
         binding.buildStatus.setText(getString(R.string.build_status,
-                FormatUtils.formatShortDateTime(buildStatus.getStartTimestamp()),
-                buildStatus.getEndTimestamp() > 0 ? FormatUtils.formatShortDateTime(buildStatus.getEndTimestamp()) : "",
-                buildStatus.getLastModified() != null ? FormatUtils.formatShortDateTime(buildStatus.getLastModified().getTime()) : "",
-                buildStatus.getSuccessfulBuilds().size(),
-                buildStatus.getFailedBuilds().size()));
+                FormatUtils.formatShortDateTime(buildRun.getStartTimestamp()),
+                buildRun.getEndTimestamp() > 0 ? FormatUtils.formatShortDateTime(buildRun.getEndTimestamp()) : "",
+                buildRun.getLastModified() != null ? FormatUtils.formatShortDateTime(buildRun.getLastModified().getTime()) : "",
+                buildRun.getSuccessfulBuilds().size(),
+                buildRun.getFailedBuilds().size()));
     }
 
     @Override

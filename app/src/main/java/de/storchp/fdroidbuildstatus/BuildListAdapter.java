@@ -18,7 +18,7 @@ import java.util.Map;
 import de.storchp.fdroidbuildstatus.databinding.ItemBuildBinding;
 import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.BuildItem;
-import de.storchp.fdroidbuildstatus.model.BuildStatus;
+import de.storchp.fdroidbuildstatus.model.BuildRun;
 import de.storchp.fdroidbuildstatus.model.FailedBuildItem;
 import de.storchp.fdroidbuildstatus.model.NotFoundBuildItem;
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils;
@@ -26,11 +26,11 @@ import de.storchp.fdroidbuildstatus.utils.DrawableUtils;
 public class BuildListAdapter extends BaseAdapter implements Filterable {
     private final Activity context;
     private final Object lock = new Object();
-    private final BuildStatus status;
+    private final BuildRun status;
     private List<BuildItem> buildItems;
     private ArrayFilter filter;
 
-    public BuildListAdapter(final Activity context, final BuildStatus status) {
+    public BuildListAdapter(final Activity context, final BuildRun status) {
         super();
         this.status = status;
         this.buildItems = status.getAllBuilds(true);
@@ -76,7 +76,7 @@ public class BuildListAdapter extends BaseAdapter implements Filterable {
         binding.appName.setText(item.getAppName());
         binding.appPackage.setText(item.getId());
         binding.appVersion.setText(item.getFullVersion(context));
-        DrawableUtils.setIconWithTint(context, binding.statusIcon, item.getStatusIcon(), binding.appName.getCurrentTextColor());
+        DrawableUtils.setIconWithTint(context, binding.statusIcon, item.getStatus().getIconRes(), binding.appName.getCurrentTextColor());
         DrawableUtils.setIconWithTint(context, binding.favouriteIcon, item.getFavouriteIcon(), binding.appName.getCurrentTextColor());
 
         return rowView;

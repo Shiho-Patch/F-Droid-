@@ -57,7 +57,7 @@ public class DetailActivity extends AppCompatActivity {
                     binding.appError.setText(getString(R.string.build_error, failedBuildItem.getError()));
                     binding.appError.setMovementMethod(new ScrollingMovementMethod());
                 }
-                DrawableUtils.setIconWithTint(this, binding.statusIcon, buildItem.getStatusIcon(), binding.appName.getCurrentTextColor());
+                DrawableUtils.setIconWithTint(this, binding.statusIcon, buildItem.getStatus().getIconRes(), binding.appName.getCurrentTextColor());
                 DrawableUtils.setIconWithTint(this, binding.favouriteIcon, buildItem.getFavouriteIcon(), binding.appName.getCurrentTextColor());
             }
         }

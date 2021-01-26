@@ -4,10 +4,12 @@ import android.os.Build;
 
 import com.google.gson.GsonBuilder;
 
+import org.jetbrains.annotations.NotNull;
+
 import java.io.IOException;
 import java.util.Date;
 
-import de.storchp.fdroidbuildstatus.model.BuildStatus;
+import de.storchp.fdroidbuildstatus.model.BuildRun;
 import de.storchp.fdroidbuildstatus.model.FailedBuildItem;
 import okhttp3.Interceptor;
 import okhttp3.OkHttpClient;
@@ -22,12 +24,12 @@ import retrofit2.http.GET;
 public interface FDroidAPI {
 
     @GET("/repo/status/build.json")
-    Call<BuildStatus> getFinishedBuildStatus();
+    Call<BuildRun> getFinishedBuildRun();
 
     @GET("/repo/status/running.json")
-    Call<BuildStatus> getRunningBuildStatus();
+    Call<BuildRun> getRunningBuildRun();
 
-    static Date getLastModified(final retrofit2.Response<BuildStatus> response) {
+    static Date getLastModified(final retrofit2.Response<BuildRun> response) {
         Date date = response.headers().getDate("Last-Modified");
         if (date == null) {
             date = new Date(); // fallback
@@ -69,6 +71,7 @@ public interface FDroidAPI {
             this.userAgent = userAgent;
         }
 
+        @NotNull
         @Override
         public Response intercept(final Interceptor.Chain chain) throws IOException {
             final Request originalRequest = chain.request();

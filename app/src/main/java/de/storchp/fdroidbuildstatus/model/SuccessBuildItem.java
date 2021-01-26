@@ -7,8 +7,6 @@ import de.storchp.fdroidbuildstatus.R;
 
 public class SuccessBuildItem extends BuildItem {
 
-    public static final int BUILD_SUCCESS_ICON = R.drawable.ic_check_24px;
-
     @Override
     public int describeContents() {
         return 0;
@@ -31,12 +29,12 @@ public class SuccessBuildItem extends BuildItem {
 
     public SuccessBuildItem() {
         super();
-        setStatusIcon(BUILD_SUCCESS_ICON);
+        setStatus(BuildStatus.SUCCESS);
     }
 
     private SuccessBuildItem(final Parcel in) {
         super(in);
-        setStatusIcon(BUILD_SUCCESS_ICON);
+        setStatus(BuildStatus.SUCCESS);
     }
 
     public String getFullVersion(final Context context) {

@@ -6,22 +6,23 @@ import android.os.Parcelable;
 
 import com.google.gson.annotations.SerializedName;
 
-import java.util.List;
+import java.util.Collection;
 import java.util.Map;
+import java.util.Objects;
 
 import de.storchp.fdroidbuildstatus.R;
 
 public class BuildItem implements Parcelable {
 
-    public static final int BUILD_UNKNWON_ICON = R.drawable.ic_questionmark_outline_24px;
-
+    protected String error;
     private String id;
     @SerializedName("AutoName") private String autoName;
     @SerializedName("Name") private String name;
     @SerializedName("CurrentVersion") private String currentVersion;
     @SerializedName("CurrentVersionCode") private String currentVersionCode;
-    private int statusIcon = BUILD_UNKNWON_ICON;
+    private BuildStatus status = BuildStatus.UNKNOWN;
     private boolean favourite = false;
+    private BuildRunType buildRunType = BuildRunType.NONE;
 
     public BuildItem() {
         super();
@@ -33,6 +34,7 @@ public class BuildItem implements Parcelable {
         currentVersion = in.readString();
         currentVersionCode = in.readString();
         favourite = in.readInt() == 1;
+        error = in.readString();
     }
 
     public BuildItem(final App app) {
@@ -41,7 +43,7 @@ public class BuildItem implements Parcelable {
         favourite = app.isFavourite();
     }
 
-    public static BuildItem findById(final List<? extends BuildItem> buildItems, final String id) {
+    public static BuildItem findById(final Collection<? extends BuildItem> buildItems, final String id) {
         for (final BuildItem item : buildItems) {
             if (item.getId().equals(id)) {
                 return item;
@@ -50,7 +52,7 @@ public class BuildItem implements Parcelable {
         return null;
     }
 
-    public static void merge(final List<? extends BuildItem> buildItems, final Map<String, App> apps) {
+    public static void merge(final Collection<? extends BuildItem> buildItems, final Map<String, App> apps) {
         for (final BuildItem item : buildItems) {
             item.merge(apps);
         }
@@ -112,12 +114,40 @@ public class BuildItem implements Parcelable {
         return context.getString(R.string.unknown_build_version);
     }
 
-    public int getStatusIcon() {
-        return statusIcon;
+    public BuildStatus getStatus() {
+        return status;
     }
 
-    public void setStatusIcon(final int statusIcon) {
-        this.statusIcon = statusIcon;
+    public void setStatus(final BuildStatus status) {
+        this.status = status;
+    }
+
+    public void setError(final String error) {
+        this.error = error;
+    }
+
+    public String getError() {
+        return error;
+    }
+
+    public boolean isFavourite() {
+        return favourite;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(final String name) {
+        this.name = name;
+    }
+
+    public BuildRunType getBuildRunType() {
+        return buildRunType;
+    }
+
+    public void setBuildRunType(final BuildRunType buildRunType) {
+        this.buildRunType = buildRunType;
     }
 
     @Override
@@ -148,15 +178,18 @@ public class BuildItem implements Parcelable {
         return isFavourite() ? R.drawable.ic_star_24px : R.drawable.ic_star_border_24px;
     }
 
-    public boolean isFavourite() {
-        return favourite;
+    @Override
+    public boolean equals(final Object o) {
+        if (this == o) return true;
+        if (!(o instanceof BuildItem)) return false;
+        final BuildItem buildItem = (BuildItem) o;
+        return id.equals(buildItem.id) &&
+                currentVersionCode.equals(buildItem.currentVersionCode);
     }
 
-    public String getName() {
-        return name;
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, currentVersionCode);
     }
 
-    public void setName(final String name) {
-        this.name = name;
-    }
 }
