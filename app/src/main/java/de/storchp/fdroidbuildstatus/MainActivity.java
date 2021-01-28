@@ -19,16 +19,16 @@ import androidx.appcompat.widget.SearchView;
 
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Date;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import de.storchp.fdroidbuildstatus.databinding.ActivityMainBinding;
-import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.BuildRunType;
 import de.storchp.fdroidbuildstatus.model.BuildItem;
 import de.storchp.fdroidbuildstatus.model.BuildRun;
 import de.storchp.fdroidbuildstatus.model.NotFoundBuildItem;
 import de.storchp.fdroidbuildstatus.utils.FormatUtils;
-import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -45,6 +45,8 @@ public class MainActivity extends AppCompatActivity {
     private ActivityMainBinding binding;
     private BuildListAdapter adapter;
     private BaseApplication baseApplication;
+
+    private final AtomicInteger runningFetches = new AtomicInteger(0);
 
     @Override
     protected void onCreate(final Bundle savedInstanceState) {
@@ -147,20 +149,23 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void loadData(final boolean forceUpdate) {
-        // TODO: check and call both BuildRunType.FINISHED and BuildRunType.RUNNING
+        final Map<BuildRunType, BuildRun> buildRuns = baseApplication.getDbAdapter().loadBuildRuns(true);
 
-        if (!forceUpdate && !baseApplication.needsUpdate()) {
-            final BuildRun buildRun = baseApplication.getBuildRun();
-            buildRun.merge(baseApplication.getDbAdapter().getApps());
-            adapter = new BuildListAdapter(MainActivity.this, buildRun);
-            binding.buildList.setAdapter(adapter);
-            setBuildStatusText(buildRun);
-            return;
+        for (final BuildRunType buildRunType : BuildRunType.values()) {
+            if (buildRunType.isUpdateable()) {
+                final BuildRun buildRun = buildRuns.get(buildRunType);
+                if (forceUpdate || buildRun == null || buildRun.needsUpdate()) {
+                    fetchData(buildRunType);
+                }
+            }
         }
 
-        final BuildRunType buildRunType = PreferenceUtils.getBuildCheckType(this);
+        reloadList(buildRuns);
+    }
+
+    private void fetchData(final BuildRunType buildRunType) {
         final Call<BuildRun> buildStatusCall = buildRunType.getBuildRun(baseApplication.getFDroidAPI());
-        binding.progressBar.setVisibility(View.VISIBLE);
+        startProgress();
 
         buildStatusCall.enqueue(new Callback<BuildRun>() {
             @Override
@@ -169,49 +174,61 @@ public class MainActivity extends AppCompatActivity {
                 if (response.isSuccessful()) {
                     buildRun = response.body();
                     buildRun.setLastModified(FDroidAPI.getLastModified(response));
+                    buildRun.setLastUpdated(new Date());
                     buildRun.setBuildRunType(buildRunType);
-                    setBuildStatusText(buildRun);
                     baseApplication.getDbAdapter().saveBuildRun(buildRun);
-
-                    // TODO: lastUpdate is stored in DB, remove preference, as well as lastModified
-                    PreferenceUtils.setLastUpdate(MainActivity.this, System.currentTimeMillis());
-                    binding.progressBar.setVisibility(View.GONE);
-                } else {
-                    buildRun = new BuildRun();
-                    binding.buildStatus.setText(getString(R.string.update_failed, response.message()));
+                    reloadList(null);
+                    stopProgress();
                 }
-                final Map<String, App> apps = baseApplication.getDbAdapter().getApps();
-                buildRun.merge(apps);
-                adapter = new BuildListAdapter(MainActivity.this, buildRun);
-                binding.buildList.setAdapter(adapter);
-
-                // TODO: buildRun is now saved in DB, remove from baseApplication
-                baseApplication.setBuildRun(buildRun);
             }
 
             @Override
             public void onFailure(@NotNull final Call<BuildRun> call, @NotNull final Throwable t) {
-                final Map<String, App> apps = baseApplication.getDbAdapter().getApps();
-                binding.buildStatus.setText(getString(R.string.update_failed, t.getMessage()));
-                final BuildRun status = new BuildRun();
-                status.merge(apps);
-                baseApplication.setBuildRun(status);
-                adapter = new BuildListAdapter(MainActivity.this, status);
-                binding.buildList.setAdapter(adapter);
-                binding.progressBar.setVisibility(View.GONE);
                 Log.e(TAG, "Error loading build status", t);
+                stopProgress();
                 Toast.makeText(getBaseContext(), getString(R.string.update_failed, t.getMessage()), Toast.LENGTH_LONG).show();
             }
         });
     }
 
-    private void setBuildStatusText(final BuildRun buildRun) {
-        binding.buildStatus.setText(getString(R.string.build_status,
-                FormatUtils.formatShortDateTime(buildRun.getStartTimestamp()),
-                buildRun.getEndTimestamp() > 0 ? FormatUtils.formatShortDateTime(buildRun.getEndTimestamp()) : "",
-                buildRun.getLastModified() != null ? FormatUtils.formatShortDateTime(buildRun.getLastModified().getTime()) : "",
-                buildRun.getSuccessfulBuilds().size(),
-                buildRun.getFailedBuilds().size()));
+    private void reloadList(final Map<BuildRunType, BuildRun> cachedBuildRuns) {
+        final Map<BuildRunType, BuildRun> buildRuns = cachedBuildRuns != null ? cachedBuildRuns : baseApplication.getDbAdapter().loadBuildRuns(true);
+        final BuildRun mergedBuildRun = new BuildRun();
+        if (buildRuns.containsKey(BuildRunType.FINISHED)) {
+            mergedBuildRun.merge(buildRuns.get(BuildRunType.FINISHED));
+        }
+        if (buildRuns.containsKey(BuildRunType.RUNNING)) {
+            mergedBuildRun.merge(buildRuns.get(BuildRunType.RUNNING));
+        }
+        mergedBuildRun.merge(baseApplication.getDbAdapter().getFavourites());
+
+        setBuildStatusText(buildRuns);
+        adapter = new BuildListAdapter(MainActivity.this, mergedBuildRun);
+        binding.buildList.setAdapter(adapter);
+    }
+
+    private void startProgress() {
+        runningFetches.incrementAndGet();
+        binding.progressBar.setVisibility(View.VISIBLE);
+    }
+
+    private void stopProgress() {
+        if (runningFetches.decrementAndGet() == 0) {
+            binding.progressBar.setVisibility(View.GONE);
+        }
+    }
+
+    private void setBuildStatusText(final Map<BuildRunType, BuildRun> buildRuns) {
+        final BuildRun buildRun = buildRuns.containsKey(BuildRunType.RUNNING) ? buildRuns.get(BuildRunType.RUNNING) : buildRuns.containsKey(BuildRunType.FINISHED) ? buildRuns.get(BuildRunType.FINISHED) : null;
+        if (buildRun != null) {
+            binding.buildStatus.setText(getString(R.string.build_status,
+                    FormatUtils.formatShortDateTime(buildRun.getStartTimestamp()),
+                    buildRun.getEndTimestamp() > 0 ? FormatUtils.formatShortDateTime(buildRun.getEndTimestamp()) : "",
+                    buildRun.getLastModified() != null ? FormatUtils.formatShortDateTime(buildRun.getLastModified().getTime()) : "",
+                    buildRun.getSuccessfulBuilds().size(),
+                    buildRun.getFailedBuilds().size()));
+        }
+        // TODO: create combined status
     }
 
     @Override

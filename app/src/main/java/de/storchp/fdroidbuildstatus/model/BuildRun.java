@@ -19,6 +19,7 @@ public class BuildRun {
     private long startTimestamp = 0;
     private Date lastModified = new Date();
     private BuildRunType buildRunType = BuildRunType.NONE;
+    private Date lastUpdated = new Date();
 
     public Set<SuccessBuildItem> getSuccessfulBuilds() {
         return successfulBuilds;
@@ -95,4 +96,22 @@ public class BuildRun {
     public BuildRunType getBuildRunType() {
         return buildRunType;
     }
+
+    public void setLastUpdated(final Date lastUpdated) {
+        this.lastUpdated = lastUpdated;
+    }
+
+    public Date getLastUpdated() {
+        return lastUpdated;
+    }
+
+    public boolean needsUpdate() {
+        return buildRunType.needsUpdate(lastModified.getTime());
+    }
+
+    public void merge(final BuildRun buildRun) {
+        successfulBuilds.addAll(buildRun.successfulBuilds);
+        failedBuilds.addAll(buildRun.failedBuilds);
+    }
+
 }

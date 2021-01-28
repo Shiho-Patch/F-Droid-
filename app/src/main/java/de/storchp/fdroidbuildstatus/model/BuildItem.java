@@ -70,7 +70,7 @@ public class BuildItem implements Parcelable {
         }
     }
 
-    private void setFavourite(final boolean favourite) {
+    public void setFavourite(final boolean favourite) {
         this.favourite = favourite;
     }
 
@@ -183,8 +183,8 @@ public class BuildItem implements Parcelable {
         if (this == o) return true;
         if (!(o instanceof BuildItem)) return false;
         final BuildItem buildItem = (BuildItem) o;
-        return id.equals(buildItem.id) &&
-                currentVersionCode.equals(buildItem.currentVersionCode);
+        return id != null && buildItem.id != null && id.equals(buildItem.id) &&
+                currentVersionCode != null && buildItem.currentVersionCode != null && currentVersionCode.equals(buildItem.currentVersionCode);
     }
 
     @Override

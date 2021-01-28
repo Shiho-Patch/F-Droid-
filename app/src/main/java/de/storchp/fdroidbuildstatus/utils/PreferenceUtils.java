@@ -111,20 +111,4 @@ public class PreferenceUtils {
         return null;
     }
 
-    public static void setLastUpdate(final Context context, final long lastUpdate) {
-        putLong(context, R.string.PREF_LAST_UPDATE, lastUpdate);
-    }
-
-    public static long getLastUpdate(final Context context) {
-        return getSharedPreferences(context).getLong(context.getString(R.string.PREF_LAST_UPDATE), 0);
-    }
-
-    public static void setLastModified(final Context context, final long lastModified) {
-        putLong(context, R.string.PREF_LAST_MODIFIED, lastModified);
-    }
-
-    public static long getLastModified(final Context context) {
-        return getSharedPreferences(context).getLong(context.getString(R.string.PREF_LAST_MODIFIED), 0);
-    }
-
 }

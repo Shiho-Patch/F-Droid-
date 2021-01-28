@@ -42,7 +42,7 @@ public interface FDroidAPI {
         gson.registerTypeAdapter(FailedBuildItem.class, new FailedBuildItem.Deserializer());
 
         final HttpLoggingInterceptor loggingInterceptor = new HttpLoggingInterceptor();
-        loggingInterceptor.setLevel(HttpLoggingInterceptor.Level.BODY);
+        loggingInterceptor.setLevel(HttpLoggingInterceptor.Level.BASIC);
 
         final OkHttpClient.Builder builder = new OkHttpClient.Builder()
                 .addInterceptor(new UserAgentInterceptor(BuildConfig.APPLICATION_ID + "/" + BuildConfig.VERSION_NAME + "(" + BuildConfig.VERSION_CODE + "); Android " + Build.VERSION.RELEASE + "/" + Build.VERSION.SDK_INT));

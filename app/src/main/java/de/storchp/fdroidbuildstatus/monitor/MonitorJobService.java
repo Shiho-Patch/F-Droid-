@@ -12,6 +12,7 @@ import androidx.core.content.ContextCompat;
 
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Date;
 import java.util.Map;
 
 import de.storchp.fdroidbuildstatus.BaseApplication;
@@ -68,19 +69,15 @@ public class MonitorJobService extends JobService {
             public void onResponse(@NotNull final Call<BuildRun> call, @NotNull final Response<BuildRun> response) {
                 Log.e(TAG, "build status response: " + response.isSuccessful());
                 if (response.isSuccessful()) {
-                    final long lastModified = PreferenceUtils.getLastModified(MonitorJobService.this);
-                    final BuildRun oldBuildRun = baseApplication.getBuildRun();
+                    final BuildRun oldBuildRun = baseApplication.getDbAdapter().loadBuildRuns(false).get(buildRunType);
                     final BuildRun buildRun = response.body();
                     buildRun.setLastModified(FDroidAPI.getLastModified(response));
                     buildRun.setBuildRunType(buildRunType);
-                    PreferenceUtils.setLastUpdate(MonitorJobService.this, System.currentTimeMillis());
+                    buildRun.setLastUpdated(new Date());
                     if (oldBuildRun == null || !oldBuildRun.getLastModified().equals(buildRun.getLastModified())) {
                         baseApplication.getDbAdapter().saveBuildRun(buildRun);
                         buildRun.merge(baseApplication.getDbAdapter().getApps());
-                        baseApplication.setBuildRun(buildRun);
-                    }
-                    if (lastModified != buildRun.getLastModified().getTime()) {
-                        PreferenceUtils.setLastModified(MonitorJobService.this, buildRun.getLastModified().getTime());
+
                         final boolean favouritesOnly = PreferenceUtils.isNotifyFavouritesOnly(MonitorJobService.this);
                         if (favouritesOnly) {
                             final Map<String, App> favouriteApps = baseApplication.getDbAdapter().getFavourites();

@@ -10,8 +10,13 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.DialogFragment;
 
+import org.jetbrains.annotations.NotNull;
+
+import java.util.Map;
+
+import de.storchp.fdroidbuildstatus.model.BuildRun;
+import de.storchp.fdroidbuildstatus.model.BuildRunType;
 import de.storchp.fdroidbuildstatus.utils.FormatUtils;
-import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
 
 public class AppInfoFragment extends DialogFragment {
 
@@ -25,11 +30,14 @@ public class AppInfoFragment extends DialogFragment {
         textView.setTextSize((float) 16);
         textView.setPadding(40, 40, 40, 40);
         textView.setMovementMethod(LinkMovementMethod.getInstance());
-        final String lastUpdate = FormatUtils.formatShortDateTime(PreferenceUtils.getLastUpdate(getContext()));
+        final Map<BuildRunType, BuildRun> buildRuns = ((BaseApplication)getActivity().getApplication()).getDbAdapter().loadBuildRuns(true);
+        final String lastUpdateBuild = getLastUpdate(buildRuns, BuildRunType.FINISHED);
+        final String lastUpdateRunning = getLastUpdate(buildRuns, BuildRunType.RUNNING);
+
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.N) {
-            textView.setText(Html.fromHtml(getString(R.string.app_info_text, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE, lastUpdate),Html.FROM_HTML_MODE_COMPACT));
+            textView.setText(Html.fromHtml(getString(R.string.app_info_text, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE, lastUpdateBuild, lastUpdateRunning),Html.FROM_HTML_MODE_COMPACT));
         } else {
-            textView.setText(Html.fromHtml(getString(R.string.app_info_text, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE, lastUpdate)));
+            textView.setText(Html.fromHtml(getString(R.string.app_info_text, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE, lastUpdateBuild, lastUpdateRunning)));
         }
 
         builder.setIcon(R.mipmap.ic_launcher)
@@ -39,6 +47,11 @@ public class AppInfoFragment extends DialogFragment {
         builder.setView(textView);
 
         return builder.create();
+    }
+
+    @NotNull
+    private String getLastUpdate(final Map<BuildRunType, BuildRun> buildRuns, final BuildRunType runType) {
+        return buildRuns.containsKey(runType) ? FormatUtils.formatShortDateTime(buildRuns.get(runType).getLastUpdated().getTime()) : "";
     }
 
 }

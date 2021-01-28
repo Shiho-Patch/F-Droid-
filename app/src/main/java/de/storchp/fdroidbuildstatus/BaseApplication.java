@@ -15,7 +15,6 @@ public class BaseApplication extends Application {
 
     private FDroidAPI api;
     private DbAdapter dbAdapter;
-    private BuildRun buildRun;
 
     @Override
     protected void attachBaseContext(final Context base) {
@@ -41,19 +40,6 @@ public class BaseApplication extends Application {
             api = FDroidAPI.create();
         }
         return api;
-    }
-
-    public void setBuildRun(final BuildRun buildRun) {
-        this.buildRun = buildRun;
-    }
-
-    public BuildRun getBuildRun() {
-        return buildRun;
-    }
-
-    public boolean needsUpdate() {
-        final long lastUpdate = PreferenceUtils.getLastUpdate(this);
-        return buildRun == null || lastUpdate == 0 || System.currentTimeMillis() - lastUpdate > ONE_HOUR;
     }
 
 }
