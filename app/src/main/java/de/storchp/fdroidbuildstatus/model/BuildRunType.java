@@ -1,0 +1,64 @@
+package de.storchp.fdroidbuildstatus.model;
+
+import de.storchp.fdroidbuildstatus.FDroidAPI;
+import de.storchp.fdroidbuildstatus.R;
+import retrofit2.Call;
+
+public enum BuildRunType {
+
+    NONE(false, 0) {
+        @Override
+        public Call<BuildRun> getBuildRun(final FDroidAPI api) {
+            throw new IllegalStateException("");
+        }
+
+        @Override
+        public boolean needsUpdate(final long lastModifiedTime) {
+            return false;
+        }
+    },
+    FINISHED(true, R.drawable.ic_history_24px) {
+        @Override
+        public Call<BuildRun> getBuildRun(final FDroidAPI api) {
+            return api.getFinishedBuildRun();
+        }
+
+        @Override
+        public boolean needsUpdate(final long lastModifiedTime) {
+            return System.currentTimeMillis() - lastModifiedTime > ONE_DAY_IN_MILLIS;
+        }
+    },
+    RUNNING(true, R.drawable.ic_directions_run_24px) {
+        @Override
+        public Call<BuildRun> getBuildRun(final FDroidAPI api) {
+            return api.getRunningBuildRun();
+        }
+
+        @Override
+        public boolean needsUpdate(final long lastModifiedTime) {
+            return System.currentTimeMillis() - lastModifiedTime > ONE_HOUR;
+        }
+    };
+
+    private static final long ONE_DAY_IN_MILLIS = 1000 * 60 * 60 * 24;
+    private static final long ONE_HOUR = 1000 * 60 * 60;
+    private final boolean updateable;
+    private final int iconRes;
+
+    BuildRunType(final boolean updateable, final int iconRes) {
+        this.updateable = updateable;
+        this.iconRes = iconRes;
+    }
+
+    public abstract Call<BuildRun> getBuildRun(final FDroidAPI api);
+
+    public abstract boolean needsUpdate(final long lastModifiedTime);
+
+    public boolean isUpdateable() {
+        return updateable;
+    }
+
+    public int getIconRes() {
+        return iconRes;
+    }
+}

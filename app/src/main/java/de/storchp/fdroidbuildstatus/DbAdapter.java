@@ -5,15 +5,22 @@ import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
+import android.text.TextUtils;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
 
+import java.util.Date;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import de.storchp.fdroidbuildstatus.model.App;
+import de.storchp.fdroidbuildstatus.model.BuildItem;
+import de.storchp.fdroidbuildstatus.model.BuildRun;
+import de.storchp.fdroidbuildstatus.model.BuildRunType;
+import de.storchp.fdroidbuildstatus.model.BuildStatus;
+import de.storchp.fdroidbuildstatus.model.FailedBuildItem;
 import de.storchp.fdroidbuildstatus.model.SuccessBuildItem;
 
 public class DbAdapter {
@@ -23,12 +30,31 @@ public class DbAdapter {
     private static final String DATABASE_NAME = "fdroidbuildstatus.db";
 
     private static final String DATABASE_TABLE_APPS = "apps";
-    private static final int DATABASE_VERSION = 2;
+    private static final String DATABASE_TABLE_BUILD_RUNS = "build_runs";
+    private static final String DATABASE_TABLE_BUILDS = "builds";
+
+    private static final int DATABASE_VERSION = 3;
 
     private static final String CREATE_STATEMENT_APPS = "CREATE TABLE " + DATABASE_TABLE_APPS + " ("
             + Constants.APPS.ID + " TEXT PRIMARY KEY,"
             + Constants.APPS.NAME + " TEXT,"
             + Constants.APPS.FAVOURITE + " INTEGER)";
+
+    private static final String CREATE_STATEMENT_BUILD_RUNS = "CREATE TABLE " + DATABASE_TABLE_BUILD_RUNS + " ("
+            + Constants.BUILD_RUNS.BUILD_RUN_TYPE + " TEXT PRIMARY KEY,"
+            + Constants.BUILD_RUNS.START + " INTEGER,"
+            + "\"" + Constants.BUILD_RUNS.END + "\"" + " INTEGER,"
+            + Constants.BUILD_RUNS.LAST_MODIFIED + " INTEGER,"
+            + Constants.BUILD_RUNS.LAST_UPDATED + " INTEGER)";
+
+    private static final String CREATE_STATEMENT_BUILDS = "CREATE TABLE " + DATABASE_TABLE_BUILDS + " ("
+            + Constants.BUILDS.BUILD_RUN_TYPE + " TEXT,"
+            + Constants.BUILDS.ID + " TEXT,"
+            + Constants.BUILDS.VERSION_CODE + " TEXT,"
+            + Constants.BUILDS.VERSION + " TEXT,"
+            + Constants.BUILDS.STATUS + " TEXT,"
+            + Constants.BUILDS.ERROR + " TEXT,"
+            + "PRIMARY KEY (" + Constants.BUILDS.BUILD_RUN_TYPE + ", " + Constants.BUILDS.ID + ", " + Constants.BUILDS.VERSION_CODE + "))";
 
     private final Context context;
     private DbOpenHelper dbHelper;
@@ -64,6 +90,7 @@ public class DbAdapter {
         }
     }
 
+    @NonNull
     public Map<String, App> getApps() {
         final Map<String, App> apps = new HashMap<>();
         try (final Cursor cursor = db.rawQuery("SELECT * FROM " + DATABASE_TABLE_APPS, null)) {
@@ -76,6 +103,7 @@ public class DbAdapter {
         return apps;
     }
 
+    @NonNull
     public Map<String, App> getFavourites() {
         final Map<String, App> apps = new HashMap<>();
         try (final Cursor cursor = db.rawQuery("SELECT * FROM " + DATABASE_TABLE_APPS + " WHERE " + Constants.APPS.FAVOURITE + " = 1", null)) {
@@ -87,7 +115,16 @@ public class DbAdapter {
         return apps;
     }
 
-    public void updateApps(final List<SuccessBuildItem> successfulBuilds) {
+    @NonNull
+    private App createAppFromCursor(@NonNull final Cursor cursor) {
+        final App app = new App();
+        app.setId(cursor.getString(cursor.getColumnIndex(Constants.APPS.ID)));
+        app.setName(cursor.getString(cursor.getColumnIndex(Constants.APPS.NAME)));
+        app.setFavourite(cursor.getInt(cursor.getColumnIndex(Constants.APPS.FAVOURITE)) == 1);
+        return app;
+    }
+
+    public void updateApps(final Set<SuccessBuildItem> successfulBuilds) {
         for (final SuccessBuildItem item : successfulBuilds) {
             try (final Cursor cursor = db.query(DATABASE_TABLE_APPS, null, Constants.APPS.ID + "=?",
                     new String[]{ String.valueOf(item.getId())}, null, null, null)) {
@@ -106,6 +143,119 @@ public class DbAdapter {
 
     }
 
+    public void saveBuildRun(final BuildRun buildRun) {
+        Log.i(TAG, "Save new buildRun " + buildRun.getBuildRunType() + " " + buildRun.getLastModified());
+        db.beginTransaction();
+
+        db.delete(DATABASE_TABLE_BUILD_RUNS, Constants.BUILD_RUNS.BUILD_RUN_TYPE + "=?", new String[]{buildRun.getBuildRunType().name()});
+        final ContentValues values = new ContentValues();
+        values.put(Constants.BUILD_RUNS.BUILD_RUN_TYPE, buildRun.getBuildRunType().name());
+        values.put(Constants.BUILD_RUNS.START, buildRun.getStartTimestamp());
+        values.put(Constants.BUILD_RUNS.END, buildRun.getEndTimestamp());
+        values.put(Constants.BUILD_RUNS.LAST_MODIFIED, buildRun.getLastModified().getTime());
+        values.put(Constants.BUILD_RUNS.LAST_UPDATED, System.currentTimeMillis());
+        db.insert(DATABASE_TABLE_BUILD_RUNS, null, values);
+
+        db.delete(DATABASE_TABLE_BUILDS, Constants.BUILDS.BUILD_RUN_TYPE + "=?", new String[]{buildRun.getBuildRunType().name()});
+        for (final BuildItem item : buildRun.getAllBuilds(false)) {
+            if (item.getId() == null) {
+                continue;
+            }
+            final ContentValues values2 = new ContentValues();
+            values2.put(Constants.BUILDS.BUILD_RUN_TYPE, item.getBuildRunType().name());
+            values2.put(Constants.BUILDS.ID, item.getId());
+            values2.put(Constants.BUILDS.VERSION, item.getCurrentVersion());
+            values2.put(Constants.BUILDS.VERSION_CODE, item.getCurrentVersionCode());
+            values2.put(Constants.BUILDS.STATUS, item.getStatus().name());
+            values2.put(Constants.BUILDS.ERROR, item.getError());
+            db.insert(DATABASE_TABLE_BUILDS, null, values2);
+        }
+
+        updateApps(buildRun.getSuccessfulBuilds());
+
+        db.setTransactionSuccessful();
+        db.endTransaction();
+    }
+
+    @NonNull
+    public Map<BuildRunType, BuildRun> loadBuildRuns(final boolean includeBuilds) {
+        final Map<BuildRunType, BuildRun> buildRuns = new HashMap<>();
+
+        try (final Cursor cursor = db.rawQuery("SELECT * FROM " + DATABASE_TABLE_BUILD_RUNS, null)) {
+            while (cursor.moveToNext()) {
+                final BuildRun buildRun = createBuildRunFromCursor(cursor);
+                buildRuns.put(buildRun.getBuildRunType(), buildRun);
+
+                if (includeBuilds) {
+                    try (final Cursor cursor2 = db.rawQuery("SELECT b.*, a." +
+                             Constants.APPS.NAME + ", a." + Constants.APPS.FAVOURITE + " FROM " + DATABASE_TABLE_BUILDS + " b LEFT JOIN " + DATABASE_TABLE_APPS + " a ON b." + Constants.BUILDS.ID + " = a." + Constants.APPS.ID + " WHERE b." + Constants.BUILDS.BUILD_RUN_TYPE + " = ?", new String[]{buildRun.getBuildRunType().name()})) {
+                        while (cursor2.moveToNext()) {
+                            final BuildItem buildItem = createBuildItemFromCursor(cursor2);
+                            if (buildItem instanceof SuccessBuildItem) {
+                                buildRun.getSuccessfulBuilds().add((SuccessBuildItem) buildItem);
+                            } else if (buildItem instanceof FailedBuildItem) {
+                                buildRun.getFailedBuilds().add((FailedBuildItem) buildItem);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        return buildRuns;
+    }
+
+    @NonNull
+    private BuildItem createBuildItemFromCursor(final Cursor cursor) {
+        final BuildStatus status = BuildStatus.valueOf(cursor.getString(cursor.getColumnIndex(Constants.BUILDS.STATUS)));
+        final BuildItem buildItem;
+        switch (status) {
+            case SUCCESS:
+                buildItem = new SuccessBuildItem();
+                break;
+            case FAILED:
+                buildItem = new FailedBuildItem();
+                buildItem.setError(cursor.getString(cursor.getColumnIndex(Constants.BUILDS.ERROR)));
+                break;
+            default:
+                buildItem = new BuildItem();
+        }
+        buildItem.setBuildRunType(BuildRunType.valueOf(cursor.getString(cursor.getColumnIndex(Constants.BUILDS.BUILD_RUN_TYPE))));
+        buildItem.setId(cursor.getString(1)); // TODO: find a better way
+        buildItem.setName(cursor.getString(cursor.getColumnIndex(Constants.APPS.NAME)));
+        buildItem.setCurrentVersion(cursor.getString(cursor.getColumnIndex(Constants.BUILDS.VERSION)));
+        buildItem.setCurrentVersionCode(cursor.getString(cursor.getColumnIndex(Constants.BUILDS.VERSION_CODE)));
+        buildItem.setFavourite(cursor.getInt(cursor.getColumnIndex(Constants.APPS.FAVOURITE)) == 1);
+        return buildItem;
+    }
+
+    @NonNull
+    private BuildRun createBuildRunFromCursor(final Cursor cursor) {
+        final BuildRun buildRun = new BuildRun();
+        buildRun.setBuildRunType(BuildRunType.valueOf(cursor.getString(cursor.getColumnIndex(Constants.BUILD_RUNS.BUILD_RUN_TYPE))));
+        buildRun.setStartTimestamp(cursor.getLong(cursor.getColumnIndex(Constants.BUILD_RUNS.START)));
+        buildRun.setEndTimestamp(cursor.getLong(cursor.getColumnIndex(Constants.BUILD_RUNS.END)));
+        buildRun.setLastModified(new Date(cursor.getLong(cursor.getColumnIndex(Constants.BUILD_RUNS.LAST_MODIFIED))));
+        buildRun.setLastUpdated(new Date(cursor.getLong(cursor.getColumnIndex(Constants.BUILD_RUNS.LAST_UPDATED))));
+        return buildRun;
+    }
+
+    public BuildItem loadBuildItem(final String id, final String versionCode) {
+        BuildItem buildItem = null;
+        try (final Cursor cursor = db.rawQuery("SELECT b.*, a." +
+                Constants.APPS.NAME + ", a." + Constants.APPS.FAVOURITE + " FROM " + DATABASE_TABLE_BUILDS + " b LEFT JOIN " + DATABASE_TABLE_APPS + " a ON b." + Constants.BUILDS.ID + " = a." + Constants.APPS.ID + " WHERE b." + Constants.BUILDS.ID + " = ? AND b." + Constants.BUILDS.VERSION_CODE + " = ?", new String[]{id, versionCode})) {
+            while (cursor.moveToNext()) {
+                final BuildItem item = createBuildItemFromCursor(cursor);
+                if (buildItem == null) {
+                    buildItem = item;
+                } else if (item.getBuildRunType() == BuildRunType.RUNNING) {
+                    buildItem = item; // prefer newer running buildItem
+                }
+            }
+        }
+        return buildItem;
+    }
+
     static class DbOpenHelper extends SQLiteOpenHelper {
 
         DbOpenHelper(final Context context) {
@@ -116,6 +266,8 @@ public class DbAdapter {
         public void onCreate(final SQLiteDatabase db) {
             Log.i(TAG, "Creating database");
             db.execSQL(CREATE_STATEMENT_APPS);
+            db.execSQL(CREATE_STATEMENT_BUILD_RUNS);
+            db.execSQL(CREATE_STATEMENT_BUILDS);
             Log.i(TAG, "Database structure created.");
         }
 
@@ -127,18 +279,13 @@ public class DbAdapter {
             if (oldVersion < 2) {
                 db.execSQL("ALTER TABLE " + DATABASE_TABLE_APPS + " ADD COLUMN " + Constants.APPS.NAME + " TEXT");
             }
+            if (oldVersion < 3) {
+                db.execSQL(CREATE_STATEMENT_BUILD_RUNS);
+                db.execSQL(CREATE_STATEMENT_BUILDS);
+            }
             db.setTransactionSuccessful();
             db.endTransaction();
         }
-    }
-
-    @NonNull
-    private App createAppFromCursor(@NonNull final Cursor cursor) {
-        final App app = new App();
-        app.setId(cursor.getString(cursor.getColumnIndex(Constants.APPS.ID)));
-        app.setName(cursor.getString(cursor.getColumnIndex(Constants.APPS.NAME)));
-        app.setFavourite(cursor.getInt(cursor.getColumnIndex(Constants.APPS.FAVOURITE)) == 1);
-        return app;
     }
 
 }

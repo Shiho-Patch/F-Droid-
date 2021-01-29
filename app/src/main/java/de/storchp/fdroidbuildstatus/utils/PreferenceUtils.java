@@ -10,11 +10,12 @@ import androidx.preference.PreferenceManager;
 import java.util.Set;
 
 import de.storchp.fdroidbuildstatus.R;
+import de.storchp.fdroidbuildstatus.model.BuildRunType;
 
 public class PreferenceUtils {
 
     private static final String TAG = PreferenceUtils.class.getSimpleName();
-    private static final long ONE_HOUR = 1000 * 60 * 60;
+    private static final long TWO_HOURS = 1000 * 60 * 60 * 2;
 
     private static SharedPreferences getSharedPreferences(final Context context) {
         return PreferenceManager.getDefaultSharedPreferences(context);
@@ -29,7 +30,19 @@ public class PreferenceUtils {
     }
 
     public static long getUpdateInterval(final Context context) {
-        return getSharedPreferences(context).getLong(context.getString(R.string.PREF_UPDATE_INVERVAL), ONE_HOUR);
+        try {
+            return Long.parseLong(getSharedPreferences(context).getString(context.getString(R.string.PREF_UPDATE_INTERVAL), String.valueOf(TWO_HOURS)));
+        } catch (final NumberFormatException ignored) {
+            return TWO_HOURS;
+        }
+    }
+
+    public static BuildRunType getBuildCheckType(final Context context) {
+        try {
+            return BuildRunType.valueOf(getSharedPreferences(context).getString(context.getString(R.string.PREF_BUILD_RUN_TYPE), BuildRunType.FINISHED.toString()));
+        } catch (final Exception ignored) {
+            return BuildRunType.FINISHED;
+        }
     }
 
     private static void putBoolean(final Context context, final int key, final boolean value) {
@@ -96,22 +109,6 @@ public class PreferenceUtils {
             Log.e(TAG, "can't read Uri string " + uriString);
         }
         return null;
-    }
-
-    public static void setLastUpdate(final Context context, final long lastUpdate) {
-        putLong(context, R.string.PREF_LAST_UPDATE, lastUpdate);
-    }
-
-    public static long getLastUpdate(final Context context) {
-        return getSharedPreferences(context).getLong(context.getString(R.string.PREF_LAST_UPDATE), 0);
-    }
-
-    public static void setLastEndTimestamp(final Context context, final long lastEndTimestamp) {
-        putLong(context, R.string.PREF_LAST_END_TIMESTAMP, lastEndTimestamp);
-    }
-
-    public static long getLastEndTimestamp(final Context context) {
-        return getSharedPreferences(context).getLong(context.getString(R.string.PREF_LAST_END_TIMESTAMP), 0);
     }
 
 }

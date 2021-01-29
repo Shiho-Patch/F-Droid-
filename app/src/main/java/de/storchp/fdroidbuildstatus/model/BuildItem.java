@@ -6,33 +6,26 @@ import android.os.Parcelable;
 
 import com.google.gson.annotations.SerializedName;
 
-import java.util.List;
+import java.util.Collection;
 import java.util.Map;
+import java.util.Objects;
 
 import de.storchp.fdroidbuildstatus.R;
 
-public class BuildItem implements Parcelable {
+public class BuildItem {
 
-    public static final int BUILD_UNKNWON_ICON = R.drawable.ic_questionmark_outline_24px;
-
+    protected String error;
     private String id;
     @SerializedName("AutoName") private String autoName;
     @SerializedName("Name") private String name;
     @SerializedName("CurrentVersion") private String currentVersion;
     @SerializedName("CurrentVersionCode") private String currentVersionCode;
-    private int statusIcon = BUILD_UNKNWON_ICON;
+    private BuildStatus status = BuildStatus.UNKNOWN;
     private boolean favourite = false;
+    private BuildRunType buildRunType = BuildRunType.NONE;
 
     public BuildItem() {
         super();
-    }
-
-    protected BuildItem(final Parcel in) {
-        id = in.readString();
-        name = in.readString();
-        currentVersion = in.readString();
-        currentVersionCode = in.readString();
-        favourite = in.readInt() == 1;
     }
 
     public BuildItem(final App app) {
@@ -41,7 +34,7 @@ public class BuildItem implements Parcelable {
         favourite = app.isFavourite();
     }
 
-    public static BuildItem findById(final List<? extends BuildItem> buildItems, final String id) {
+    public static BuildItem findById(final Collection<? extends BuildItem> buildItems, final String id) {
         for (final BuildItem item : buildItems) {
             if (item.getId().equals(id)) {
                 return item;
@@ -50,7 +43,7 @@ public class BuildItem implements Parcelable {
         return null;
     }
 
-    public static void merge(final List<? extends BuildItem> buildItems, final Map<String, App> apps) {
+    public static void merge(final Collection<? extends BuildItem> buildItems, final Map<String, App> apps) {
         for (final BuildItem item : buildItems) {
             item.merge(apps);
         }
@@ -68,7 +61,7 @@ public class BuildItem implements Parcelable {
         }
     }
 
-    private void setFavourite(final boolean favourite) {
+    public void setFavourite(final boolean favourite) {
         this.favourite = favourite;
     }
 
@@ -112,40 +105,20 @@ public class BuildItem implements Parcelable {
         return context.getString(R.string.unknown_build_version);
     }
 
-    public int getStatusIcon() {
-        return statusIcon;
+    public BuildStatus getStatus() {
+        return status;
     }
 
-    public void setStatusIcon(final int statusIcon) {
-        this.statusIcon = statusIcon;
+    public void setStatus(final BuildStatus status) {
+        this.status = status;
     }
 
-    @Override
-    public int describeContents() {
-        return 0;
+    public void setError(final String error) {
+        this.error = error;
     }
 
-    public void writeToParcel(final Parcel out, final int flags) {
-        out.writeString(id);
-        out.writeString(name);
-        out.writeString(currentVersion);
-        out.writeString(currentVersionCode);
-        out.writeInt(favourite ? 1 : 0);
-    }
-
-    public static final Parcelable.Creator<BuildItem> CREATOR
-            = new Parcelable.Creator<BuildItem>() {
-        public BuildItem createFromParcel(final Parcel in) {
-            return new BuildItem(in);
-        }
-
-        public BuildItem[] newArray(final int size) {
-            return new BuildItem[size];
-        }
-    };
-
-    public int getFavouriteIcon() {
-        return isFavourite() ? R.drawable.ic_star_24px : R.drawable.ic_star_border_24px;
+    public String getError() {
+        return error;
     }
 
     public boolean isFavourite() {
@@ -159,4 +132,31 @@ public class BuildItem implements Parcelable {
     public void setName(final String name) {
         this.name = name;
     }
+
+    public BuildRunType getBuildRunType() {
+        return buildRunType;
+    }
+
+    public void setBuildRunType(final BuildRunType buildRunType) {
+        this.buildRunType = buildRunType;
+    }
+
+    public int getFavouriteIcon() {
+        return isFavourite() ? R.drawable.ic_star_24px : R.drawable.ic_star_border_24px;
+    }
+
+    @Override
+    public boolean equals(final Object o) {
+        if (this == o) return true;
+        if (!(o instanceof BuildItem)) return false;
+        final BuildItem buildItem = (BuildItem) o;
+        return id != null && buildItem.id != null && id.equals(buildItem.id) &&
+                currentVersionCode != null && buildItem.currentVersionCode != null && currentVersionCode.equals(buildItem.currentVersionCode);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, currentVersionCode);
+    }
+
 }

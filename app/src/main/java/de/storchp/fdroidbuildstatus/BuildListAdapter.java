@@ -18,7 +18,8 @@ import java.util.Map;
 import de.storchp.fdroidbuildstatus.databinding.ItemBuildBinding;
 import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.BuildItem;
-import de.storchp.fdroidbuildstatus.model.BuildStatus;
+import de.storchp.fdroidbuildstatus.model.BuildRun;
+import de.storchp.fdroidbuildstatus.model.BuildRunType;
 import de.storchp.fdroidbuildstatus.model.FailedBuildItem;
 import de.storchp.fdroidbuildstatus.model.NotFoundBuildItem;
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils;
@@ -26,14 +27,14 @@ import de.storchp.fdroidbuildstatus.utils.DrawableUtils;
 public class BuildListAdapter extends BaseAdapter implements Filterable {
     private final Activity context;
     private final Object lock = new Object();
-    private final BuildStatus status;
+    private final BuildRun buildRun;
     private List<BuildItem> buildItems;
     private ArrayFilter filter;
 
-    public BuildListAdapter(final Activity context, final BuildStatus status) {
+    public BuildListAdapter(final Activity context, final BuildRun buildRun) {
         super();
-        this.status = status;
-        this.buildItems = status.getAllBuilds(true);
+        this.buildRun = buildRun;
+        this.buildItems = buildRun.getAllBuilds(true);
         this.context = context;
         sort();
     }
@@ -76,8 +77,13 @@ public class BuildListAdapter extends BaseAdapter implements Filterable {
         binding.appName.setText(item.getAppName());
         binding.appPackage.setText(item.getId());
         binding.appVersion.setText(item.getFullVersion(context));
-        DrawableUtils.setIconWithTint(context, binding.statusIcon, item.getStatusIcon(), binding.appName.getCurrentTextColor());
+        DrawableUtils.setIconWithTint(context, binding.statusIcon, item.getStatus().getIconRes(), binding.appName.getCurrentTextColor());
         DrawableUtils.setIconWithTint(context, binding.favouriteIcon, item.getFavouriteIcon(), binding.appName.getCurrentTextColor());
+        if (item.getBuildRunType().isUpdateable()) {
+            DrawableUtils.setIconWithTint(context, binding.buildRunType, item.getBuildRunType().getIconRes(), binding.appName.getCurrentTextColor());
+        } else {
+            binding.buildRunType.setImageDrawable(null);
+        }
 
         return rowView;
     }
@@ -90,7 +96,7 @@ public class BuildListAdapter extends BaseAdapter implements Filterable {
     }
 
     public void merge(final Map<String, App> apps) {
-        status.merge(apps);
+        buildRun.merge(apps);
         getFilter().filter(lastSearch);
     }
 
@@ -106,7 +112,7 @@ public class BuildListAdapter extends BaseAdapter implements Filterable {
             lastSearch = search;
             final FilterResults results = new FilterResults();
 
-            final List<BuildItem> allBuilds = status.getAllBuilds(true);
+            final List<BuildItem> allBuilds = buildRun.getAllBuilds(true);
             if (search == null || search.length() == 0) {
                 synchronized (lock) {
                     final List<BuildItem> list = new ArrayList<>(allBuilds);
@@ -153,15 +159,26 @@ public class BuildListAdapter extends BaseAdapter implements Filterable {
         super.notifyDataSetChanged();
     }
 
+    /**
+     * Sort favourites over running build over failed build
+     */
     private void sort() {
         Collections.sort(buildItems, (o1, o2) -> {
             final boolean fav1 = o1.isFavourite();
             final boolean fav2 = o2.isFavourite();
+
             if (fav1 && !fav2) {
                 return -1;
             } else if (fav2 && !fav1) {
                 return 1;
             }
+
+            if (o1.getBuildRunType() == BuildRunType.RUNNING && o2.getBuildRunType() != BuildRunType.RUNNING) {
+                return -1;
+            } else if (o2.getBuildRunType() == BuildRunType.RUNNING && o1.getBuildRunType() != BuildRunType.RUNNING) {
+                return 1;
+            }
+
             if (o1 instanceof FailedBuildItem && !(o2 instanceof FailedBuildItem)) {
                 return -1;
             } else if (o2 instanceof FailedBuildItem && !(o1 instanceof FailedBuildItem)) {

@@ -17,49 +17,10 @@ import de.storchp.fdroidbuildstatus.R;
 @JsonAdapter(FailedBuildItem.Deserializer.class)
 public class FailedBuildItem extends BuildItem {
 
-    public static final int BUILD_FAILED_ICON = R.drawable.ic_error_outline_24px;
-
-    private String error;
-
     public FailedBuildItem() {
         super();
-        setStatusIcon(BUILD_FAILED_ICON);
+        setStatus(BuildStatus.FAILED);
     }
-
-    private FailedBuildItem(final Parcel in) {
-        super(in);
-        error = in.readString();
-        setStatusIcon(BUILD_FAILED_ICON);
-    }
-
-    private void setError(final String error) {
-        this.error = error;
-    }
-
-    public String getError() {
-        return error;
-    }
-
-    @Override
-    public int describeContents() {
-        return 0;
-    }
-
-    public void writeToParcel(final Parcel out, final int flags) {
-        super.writeToParcel(out, flags);
-        out.writeString(error);
-    }
-
-    public static final Parcelable.Creator<FailedBuildItem> CREATOR
-            = new Parcelable.Creator<FailedBuildItem>() {
-        public FailedBuildItem createFromParcel(final Parcel in) {
-            return new FailedBuildItem(in);
-        }
-
-        public FailedBuildItem[] newArray(final int size) {
-            return new FailedBuildItem[size];
-        }
-    };
 
     public String getFullVersion(final Context context) {
         return context.getString(R.string.failed_build_version) + getCurrentVersionCode();

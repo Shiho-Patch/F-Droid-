@@ -19,15 +19,16 @@ import androidx.appcompat.widget.SearchView;
 
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Date;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import de.storchp.fdroidbuildstatus.databinding.ActivityMainBinding;
-import de.storchp.fdroidbuildstatus.model.App;
+import de.storchp.fdroidbuildstatus.model.BuildRunType;
 import de.storchp.fdroidbuildstatus.model.BuildItem;
-import de.storchp.fdroidbuildstatus.model.BuildStatus;
+import de.storchp.fdroidbuildstatus.model.BuildRun;
 import de.storchp.fdroidbuildstatus.model.NotFoundBuildItem;
 import de.storchp.fdroidbuildstatus.utils.FormatUtils;
-import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -36,7 +37,8 @@ import static de.storchp.fdroidbuildstatus.utils.DrawableUtils.setMenuIconTint;
 
 public class MainActivity extends AppCompatActivity {
 
-    public static final String EXTRA_BUILD_ITEM = "EXTRA_BUILD_ITEM";
+    public static final String EXTRA_BUILD_ITEM_ID = "EXTRA_BUILD_ITEM_ID";
+    public static final String EXTRA_BUILD_ITEM_VERSION_CODE = "EXTRA_BUILD_ITEM_VERSION_CODE";
     private static final String DIALOG_TAG = "APP_INFO";
     private static final String TAG = MainActivity.class.getSimpleName();
     private static final String F_DROID_ORG_PACKAGES = "://f-droid.org/packages/";
@@ -44,6 +46,8 @@ public class MainActivity extends AppCompatActivity {
     private ActivityMainBinding binding;
     private BuildListAdapter adapter;
     private BaseApplication baseApplication;
+
+    private final AtomicInteger runningFetches = new AtomicInteger(0);
 
     @Override
     protected void onCreate(final Bundle savedInstanceState) {
@@ -61,7 +65,8 @@ public class MainActivity extends AppCompatActivity {
                 return;
             }
             final Intent detailIntent = new Intent( this, DetailActivity.class );
-            detailIntent.putExtra(EXTRA_BUILD_ITEM, item);
+            detailIntent.putExtra(EXTRA_BUILD_ITEM_ID, item.getId());
+            detailIntent.putExtra(EXTRA_BUILD_ITEM_VERSION_CODE, item.getCurrentVersionCode());
             startActivityForResult(detailIntent, 0);
         });
 
@@ -72,9 +77,7 @@ public class MainActivity extends AppCompatActivity {
                         .setIcon(R.mipmap.ic_launcher)
                         .setTitle(R.string.app_name)
                         .setMessage(getApplicationContext().getString(R.string.add_not_found_app_as_favourite, item.getId()))
-                        .setNeutralButton(R.string.ok, (dialog, which) -> {
-                            addToFavourites(item);
-                        }).create().show();
+                        .setNeutralButton(R.string.ok, (dialog, which) -> addToFavourites(item)).create().show();
             } else {
                 addToFavourites(item);
             }
@@ -98,14 +101,14 @@ public class MainActivity extends AppCompatActivity {
 
         if (Intent.ACTION_SEARCH.equals(intent.getAction())) {
             final String query = intent.getStringExtra(SearchManager.QUERY);
-            updateList(query);
+            searchList(query);
         } else if (Intent.ACTION_SEND.equals(intent.getAction())) {
             final String text = intent.getStringExtra(Intent.EXTRA_TEXT);
             if (text != null) {
                 final int pos = text.indexOf(F_DROID_ORG_PACKAGES);
                 if (pos > 0) {
                     final String packageName = text.substring(pos + F_DROID_ORG_PACKAGES.length());
-                    updateList(packageName);
+                    searchList(packageName);
                 }
             }
         } else if (intent.getData() != null && Intent.ACTION_VIEW.equals(intent.getAction())) {
@@ -140,59 +143,98 @@ public class MainActivity extends AppCompatActivity {
 
             if (!TextUtils.isEmpty(packageName)) {
                 Log.d(TAG, "FDroid launched via app link for '" + packageName + "'");
-                updateList(packageName);
+                searchList(packageName);
             }
         }
     }
 
     private void loadData(final boolean forceUpdate) {
-        if (!forceUpdate && !baseApplication.needsUpdate()) {
-            final BuildStatus buildStatus = baseApplication.getBuildStatus();
-            buildStatus.merge(baseApplication.getDbAdapter().getApps());
-            adapter = new BuildListAdapter(MainActivity.this, buildStatus);
-            binding.buildList.setAdapter(adapter);
-            binding.buildStatus.setText(getString(R.string.build_status, FormatUtils.formatShortDateTime(buildStatus.getStartTimestamp()), FormatUtils.formatShortDateTime(buildStatus.getEndTimestamp()), buildStatus.getSuccessfulBuilds().size(), buildStatus.getFailedBuilds().size()));
-            return;
+        final Map<BuildRunType, BuildRun> buildRuns = baseApplication.getDbAdapter().loadBuildRuns(true);
+
+        for (final BuildRunType buildRunType : BuildRunType.values()) {
+            if (buildRunType.isUpdateable()) {
+                final BuildRun buildRun = buildRuns.get(buildRunType);
+                if (forceUpdate || buildRun == null || buildRun.needsUpdate()) {
+                    fetchData(buildRunType);
+                }
+            }
         }
 
-        final Call<BuildStatus> buildStatusCall = baseApplication.getFDroidAPI().getBuildStatus();
-        binding.progressBar.setVisibility(View.VISIBLE);
+        reloadList(buildRuns);
+    }
 
-        buildStatusCall.enqueue(new Callback<BuildStatus>() {
+    private void fetchData(final BuildRunType buildRunType) {
+        final Call<BuildRun> buildStatusCall = buildRunType.getBuildRun(baseApplication.getFDroidAPI());
+        startProgress();
+
+        buildStatusCall.enqueue(new Callback<BuildRun>() {
             @Override
-            public void onResponse(@NotNull final Call<BuildStatus> call, @NotNull final Response<BuildStatus> response) {
-                final BuildStatus buildStatus;
+            public void onResponse(@NotNull final Call<BuildRun> call, @NotNull final Response<BuildRun> response) {
+                final BuildRun buildRun;
                 if (response.isSuccessful()) {
-                    buildStatus = response.body();
-                    binding.progressBar.setVisibility(View.GONE);
-                    binding.buildStatus.setText(getString(R.string.build_status, FormatUtils.formatShortDateTime(buildStatus.getStartTimestamp()), FormatUtils.formatShortDateTime(buildStatus.getEndTimestamp()), buildStatus.getSuccessfulBuilds().size(), buildStatus.getFailedBuilds().size()));
-                    baseApplication.getDbAdapter().updateApps(buildStatus.getSuccessfulBuilds());
-                    PreferenceUtils.setLastUpdate(MainActivity.this, System.currentTimeMillis());
-                } else {
-                    buildStatus = new BuildStatus();
-                    binding.buildStatus.setText(getString(R.string.update_failed, response.message()));
+                    buildRun = response.body();
+                    buildRun.setLastModified(FDroidAPI.getLastModified(response));
+                    buildRun.setLastUpdated(new Date());
+                    buildRun.setBuildRunType(buildRunType);
+                    baseApplication.getDbAdapter().saveBuildRun(buildRun);
+                    reloadList(null);
+                    stopProgress();
                 }
-                final Map<String, App> apps = baseApplication.getDbAdapter().getApps();
-                buildStatus.merge(apps);
-                adapter = new BuildListAdapter(MainActivity.this, buildStatus);
-                binding.buildList.setAdapter(adapter);
-                baseApplication.setBuildStatus(buildStatus);
             }
 
             @Override
-            public void onFailure(@NotNull final Call<BuildStatus> call, @NotNull final Throwable t) {
-                final Map<String, App> apps = baseApplication.getDbAdapter().getApps();
-                binding.buildStatus.setText(getString(R.string.update_failed, t.getMessage()));
-                final BuildStatus status = new BuildStatus();
-                status.merge(apps);
-                baseApplication.setBuildStatus(status);
-                adapter = new BuildListAdapter(MainActivity.this, status);
-                binding.buildList.setAdapter(adapter);
-                binding.progressBar.setVisibility(View.GONE);
+            public void onFailure(@NotNull final Call<BuildRun> call, @NotNull final Throwable t) {
                 Log.e(TAG, "Error loading build status", t);
+                stopProgress();
                 Toast.makeText(getBaseContext(), getString(R.string.update_failed, t.getMessage()), Toast.LENGTH_LONG).show();
             }
         });
+    }
+
+    private void reloadList(final Map<BuildRunType, BuildRun> cachedBuildRuns) {
+        final Map<BuildRunType, BuildRun> buildRuns = cachedBuildRuns != null ? cachedBuildRuns : baseApplication.getDbAdapter().loadBuildRuns(true);
+        final BuildRun mergedBuildRun = new BuildRun();
+        if (buildRuns.containsKey(BuildRunType.FINISHED)) {
+            mergedBuildRun.merge(buildRuns.get(BuildRunType.FINISHED));
+        }
+        if (buildRuns.containsKey(BuildRunType.RUNNING)) {
+            mergedBuildRun.merge(buildRuns.get(BuildRunType.RUNNING));
+        }
+        mergedBuildRun.merge(baseApplication.getDbAdapter().getFavourites());
+
+        setBuildStatusText(buildRuns);
+        adapter = new BuildListAdapter(MainActivity.this, mergedBuildRun);
+        binding.buildList.setAdapter(adapter);
+    }
+
+    private void startProgress() {
+        runningFetches.incrementAndGet();
+        binding.progressBar.setVisibility(View.VISIBLE);
+    }
+
+    private void stopProgress() {
+        if (runningFetches.decrementAndGet() == 0) {
+            binding.progressBar.setVisibility(View.GONE);
+        }
+    }
+
+    private void setBuildStatusText(final Map<BuildRunType, BuildRun> buildRuns) {
+        final BuildRun buildRunRunning = buildRuns.get(BuildRunType.RUNNING);
+        if (buildRunRunning != null) {
+            binding.buildStatusStartRunning.setText(FormatUtils.formatShortDateTime(buildRunRunning.getStartTimestamp()));
+            binding.buildStatusEndRunning.setText(buildRunRunning.getEndTimestamp() > 0 ? FormatUtils.formatShortDateTime(buildRunRunning.getEndTimestamp()) : "");
+            binding.buildStatusLastModifiedRunning.setText(FormatUtils.formatShortDateTime(buildRunRunning.getLastModified().getTime()));
+            binding.buildStatusSuccessfulRunning.setText(String.valueOf(buildRunRunning.getSuccessfulBuilds().size()));
+            binding.buildStatusFailedRunning.setText(String.valueOf(buildRunRunning.getFailedBuilds().size()));
+        }
+        final BuildRun buildRunFinished = buildRuns.get(BuildRunType.FINISHED);
+        if (buildRunFinished != null) {
+            binding.buildStatusStartFinished.setText(FormatUtils.formatShortDateTime(buildRunFinished.getStartTimestamp()));
+            binding.buildStatusEndFinished.setText(FormatUtils.formatShortDateTime(buildRunFinished.getEndTimestamp()));
+            binding.buildStatusLastModifiedFinished.setText(FormatUtils.formatShortDateTime(buildRunFinished.getLastModified().getTime()));
+            binding.buildStatusSuccessfulFinished.setText(String.valueOf(buildRunFinished.getSuccessfulBuilds().size()));
+            binding.buildStatusFailedFinished.setText(String.valueOf(buildRunFinished.getFailedBuilds().size()));
+        }
     }
 
     @Override
@@ -211,14 +253,14 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public boolean onQueryTextSubmit(final String s) {
                 Log.d(TAG, "onQueryTextSubmit: " + s);
-                updateList(s);
+                searchList(s);
                 return false;
             }
 
             @Override
             public boolean onQueryTextChange(final String s) {
                 Log.d(TAG, "onQueryTextChange: " + s);
-                updateList(s);
+                searchList(s);
                 return false;
             }
 
@@ -227,7 +269,7 @@ public class MainActivity extends AppCompatActivity {
         return true;
     }
 
-    private void updateList(final String search) {
+    private void searchList(final String search) {
         adapter.getFilter().filter(search);
     }
 

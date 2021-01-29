@@ -1,13 +1,21 @@
 <PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <PreferenceCategory app:title="@string/update_check_category_title">
+    <PreferenceCategory app:title="@string/update_background_check_category_title">
+
+        <ListPreference
+            app:defaultValue="FINISHED"
+            app:entries="@array/build_run_type"
+            app:entryValues="@array/build_run_type_values"
+            app:key="PREF_BUILD_RUN_TYPE"
+            app:title="@string/build_check_type"
+            app:useSimpleSummaryProvider="true" />
 
         <SwitchPreferenceCompat
             app:key="PREF_UPDATE_CHECK"
             app:title="@string/update_check_title" />
 
         <ListPreference
-            app:defaultValue="3600000"
+            app:defaultValue="7200000"
             app:entries="@array/update_interval_entries"
             app:entryValues="@array/update_interval_values"
             app:dependency="PREF_UPDATE_CHECK"

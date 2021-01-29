@@ -4,9 +4,12 @@ import android.os.Build;
 
 import com.google.gson.GsonBuilder;
 
-import java.io.IOException;
+import org.jetbrains.annotations.NotNull;
 
-import de.storchp.fdroidbuildstatus.model.BuildStatus;
+import java.io.IOException;
+import java.util.Date;
+
+import de.storchp.fdroidbuildstatus.model.BuildRun;
 import de.storchp.fdroidbuildstatus.model.FailedBuildItem;
 import okhttp3.Interceptor;
 import okhttp3.OkHttpClient;
@@ -21,14 +24,25 @@ import retrofit2.http.GET;
 public interface FDroidAPI {
 
     @GET("/repo/status/build.json")
-    Call<BuildStatus> getBuildStatus();
+    Call<BuildRun> getFinishedBuildRun();
+
+    @GET("/repo/status/running.json")
+    Call<BuildRun> getRunningBuildRun();
+
+    static Date getLastModified(final retrofit2.Response<BuildRun> response) {
+        Date date = response.headers().getDate("Last-Modified");
+        if (date == null) {
+            date = new Date(); // fallback
+        }
+        return date;
+    }
 
     static FDroidAPI create() {
         final GsonBuilder gson = new GsonBuilder();
         gson.registerTypeAdapter(FailedBuildItem.class, new FailedBuildItem.Deserializer());
 
         final HttpLoggingInterceptor loggingInterceptor = new HttpLoggingInterceptor();
-        loggingInterceptor.setLevel(HttpLoggingInterceptor.Level.BODY);
+        loggingInterceptor.setLevel(HttpLoggingInterceptor.Level.BASIC);
 
         final OkHttpClient.Builder builder = new OkHttpClient.Builder()
                 .addInterceptor(new UserAgentInterceptor(BuildConfig.APPLICATION_ID + "/" + BuildConfig.VERSION_NAME + "(" + BuildConfig.VERSION_CODE + "); Android " + Build.VERSION.RELEASE + "/" + Build.VERSION.SDK_INT));
@@ -57,6 +71,7 @@ public interface FDroidAPI {
             this.userAgent = userAgent;
         }
 
+        @NotNull
         @Override
         public Response intercept(final Interceptor.Chain chain) throws IOException {
             final Request originalRequest = chain.request();
