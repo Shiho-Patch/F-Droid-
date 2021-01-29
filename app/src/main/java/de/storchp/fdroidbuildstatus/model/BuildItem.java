@@ -12,7 +12,7 @@ import java.util.Objects;
 
 import de.storchp.fdroidbuildstatus.R;
 
-public class BuildItem implements Parcelable {
+public class BuildItem {
 
     protected String error;
     private String id;
@@ -26,15 +26,6 @@ public class BuildItem implements Parcelable {
 
     public BuildItem() {
         super();
-    }
-
-    protected BuildItem(final Parcel in) {
-        id = in.readString();
-        name = in.readString();
-        currentVersion = in.readString();
-        currentVersionCode = in.readString();
-        favourite = in.readInt() == 1;
-        error = in.readString();
     }
 
     public BuildItem(final App app) {
@@ -149,30 +140,6 @@ public class BuildItem implements Parcelable {
     public void setBuildRunType(final BuildRunType buildRunType) {
         this.buildRunType = buildRunType;
     }
-
-    @Override
-    public int describeContents() {
-        return 0;
-    }
-
-    public void writeToParcel(final Parcel out, final int flags) {
-        out.writeString(id);
-        out.writeString(name);
-        out.writeString(currentVersion);
-        out.writeString(currentVersionCode);
-        out.writeInt(favourite ? 1 : 0);
-    }
-
-    public static final Parcelable.Creator<BuildItem> CREATOR
-            = new Parcelable.Creator<BuildItem>() {
-        public BuildItem createFromParcel(final Parcel in) {
-            return new BuildItem(in);
-        }
-
-        public BuildItem[] newArray(final int size) {
-            return new BuildItem[size];
-        }
-    };
 
     public int getFavouriteIcon() {
         return isFavourite() ? R.drawable.ic_star_24px : R.drawable.ic_star_border_24px;

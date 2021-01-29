@@ -22,32 +22,6 @@ public class FailedBuildItem extends BuildItem {
         setStatus(BuildStatus.FAILED);
     }
 
-    private FailedBuildItem(final Parcel in) {
-        super(in);
-        setStatus(BuildStatus.FAILED);
-    }
-
-    @Override
-    public int describeContents() {
-        return 0;
-    }
-
-    public void writeToParcel(final Parcel out, final int flags) {
-        super.writeToParcel(out, flags);
-        out.writeString(error);
-    }
-
-    public static final Parcelable.Creator<FailedBuildItem> CREATOR
-            = new Parcelable.Creator<FailedBuildItem>() {
-        public FailedBuildItem createFromParcel(final Parcel in) {
-            return new FailedBuildItem(in);
-        }
-
-        public FailedBuildItem[] newArray(final int size) {
-            return new FailedBuildItem[size];
-        }
-    };
-
     public String getFullVersion(final Context context) {
         return context.getString(R.string.failed_build_version) + getCurrentVersionCode();
     }

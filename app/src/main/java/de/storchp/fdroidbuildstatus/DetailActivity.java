@@ -44,11 +44,11 @@ public class DetailActivity extends AppCompatActivity {
         super.onNewIntent(intent);
 
         if (intent != null) {
-            buildItem = intent.getParcelableExtra(MainActivity.EXTRA_BUILD_ITEM);
+            final String id = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_ID);
+            final String versionCode = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_VERSION_CODE);
+            buildItem = baseApplication.getDbAdapter().loadBuildItem(id, versionCode);
 
             if (buildItem != null) {
-                final Map<String, App> apps = baseApplication.getDbAdapter().getApps();
-                buildItem.merge(apps);
                 binding.appName.setText(buildItem.getAppName());
                 binding.appPackage.setText(buildItem.getId());
                 binding.appVersion.setText(buildItem.getFullVersion(this));
@@ -59,6 +59,7 @@ public class DetailActivity extends AppCompatActivity {
                 }
                 DrawableUtils.setIconWithTint(this, binding.statusIcon, buildItem.getStatus().getIconRes(), binding.appName.getCurrentTextColor());
                 DrawableUtils.setIconWithTint(this, binding.favouriteIcon, buildItem.getFavouriteIcon(), binding.appName.getCurrentTextColor());
+                DrawableUtils.setIconWithTint(this, binding.buildRunType, buildItem.getBuildRunType().getIconRes(), binding.appName.getCurrentTextColor());
             }
         }
     }

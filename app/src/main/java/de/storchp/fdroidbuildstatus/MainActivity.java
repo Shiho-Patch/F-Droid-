@@ -37,7 +37,8 @@ import static de.storchp.fdroidbuildstatus.utils.DrawableUtils.setMenuIconTint;
 
 public class MainActivity extends AppCompatActivity {
 
-    public static final String EXTRA_BUILD_ITEM = "EXTRA_BUILD_ITEM";
+    public static final String EXTRA_BUILD_ITEM_ID = "EXTRA_BUILD_ITEM_ID";
+    public static final String EXTRA_BUILD_ITEM_VERSION_CODE = "EXTRA_BUILD_ITEM_VERSION_CODE";
     private static final String DIALOG_TAG = "APP_INFO";
     private static final String TAG = MainActivity.class.getSimpleName();
     private static final String F_DROID_ORG_PACKAGES = "://f-droid.org/packages/";
@@ -64,7 +65,8 @@ public class MainActivity extends AppCompatActivity {
                 return;
             }
             final Intent detailIntent = new Intent( this, DetailActivity.class );
-            detailIntent.putExtra(EXTRA_BUILD_ITEM, item);
+            detailIntent.putExtra(EXTRA_BUILD_ITEM_ID, item.getId());
+            detailIntent.putExtra(EXTRA_BUILD_ITEM_VERSION_CODE, item.getCurrentVersionCode());
             startActivityForResult(detailIntent, 0);
         });
 
@@ -75,9 +77,7 @@ public class MainActivity extends AppCompatActivity {
                         .setIcon(R.mipmap.ic_launcher)
                         .setTitle(R.string.app_name)
                         .setMessage(getApplicationContext().getString(R.string.add_not_found_app_as_favourite, item.getId()))
-                        .setNeutralButton(R.string.ok, (dialog, which) -> {
-                            addToFavourites(item);
-                        }).create().show();
+                        .setNeutralButton(R.string.ok, (dialog, which) -> addToFavourites(item)).create().show();
             } else {
                 addToFavourites(item);
             }
@@ -101,14 +101,14 @@ public class MainActivity extends AppCompatActivity {
 
         if (Intent.ACTION_SEARCH.equals(intent.getAction())) {
             final String query = intent.getStringExtra(SearchManager.QUERY);
-            updateList(query);
+            searchList(query);
         } else if (Intent.ACTION_SEND.equals(intent.getAction())) {
             final String text = intent.getStringExtra(Intent.EXTRA_TEXT);
             if (text != null) {
                 final int pos = text.indexOf(F_DROID_ORG_PACKAGES);
                 if (pos > 0) {
                     final String packageName = text.substring(pos + F_DROID_ORG_PACKAGES.length());
-                    updateList(packageName);
+                    searchList(packageName);
                 }
             }
         } else if (intent.getData() != null && Intent.ACTION_VIEW.equals(intent.getAction())) {
@@ -143,7 +143,7 @@ public class MainActivity extends AppCompatActivity {
 
             if (!TextUtils.isEmpty(packageName)) {
                 Log.d(TAG, "FDroid launched via app link for '" + packageName + "'");
-                updateList(packageName);
+                searchList(packageName);
             }
         }
     }
@@ -219,16 +219,22 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void setBuildStatusText(final Map<BuildRunType, BuildRun> buildRuns) {
-        final BuildRun buildRun = buildRuns.containsKey(BuildRunType.RUNNING) ? buildRuns.get(BuildRunType.RUNNING) : buildRuns.containsKey(BuildRunType.FINISHED) ? buildRuns.get(BuildRunType.FINISHED) : null;
-        if (buildRun != null) {
-            binding.buildStatus.setText(getString(R.string.build_status,
-                    FormatUtils.formatShortDateTime(buildRun.getStartTimestamp()),
-                    buildRun.getEndTimestamp() > 0 ? FormatUtils.formatShortDateTime(buildRun.getEndTimestamp()) : "",
-                    buildRun.getLastModified() != null ? FormatUtils.formatShortDateTime(buildRun.getLastModified().getTime()) : "",
-                    buildRun.getSuccessfulBuilds().size(),
-                    buildRun.getFailedBuilds().size()));
+        final BuildRun buildRunRunning = buildRuns.get(BuildRunType.RUNNING);
+        if (buildRunRunning != null) {
+            binding.buildStatusStartRunning.setText(FormatUtils.formatShortDateTime(buildRunRunning.getStartTimestamp()));
+            binding.buildStatusEndRunning.setText(buildRunRunning.getEndTimestamp() > 0 ? FormatUtils.formatShortDateTime(buildRunRunning.getEndTimestamp()) : "");
+            binding.buildStatusLastModifiedRunning.setText(FormatUtils.formatShortDateTime(buildRunRunning.getLastModified().getTime()));
+            binding.buildStatusSuccessfulRunning.setText(String.valueOf(buildRunRunning.getSuccessfulBuilds().size()));
+            binding.buildStatusFailedRunning.setText(String.valueOf(buildRunRunning.getFailedBuilds().size()));
         }
-        // TODO: create combined status
+        final BuildRun buildRunFinished = buildRuns.get(BuildRunType.FINISHED);
+        if (buildRunFinished != null) {
+            binding.buildStatusStartFinished.setText(FormatUtils.formatShortDateTime(buildRunFinished.getStartTimestamp()));
+            binding.buildStatusEndFinished.setText(FormatUtils.formatShortDateTime(buildRunFinished.getEndTimestamp()));
+            binding.buildStatusLastModifiedFinished.setText(FormatUtils.formatShortDateTime(buildRunFinished.getLastModified().getTime()));
+            binding.buildStatusSuccessfulFinished.setText(String.valueOf(buildRunFinished.getSuccessfulBuilds().size()));
+            binding.buildStatusFailedFinished.setText(String.valueOf(buildRunFinished.getFailedBuilds().size()));
+        }
     }
 
     @Override
@@ -247,14 +253,14 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public boolean onQueryTextSubmit(final String s) {
                 Log.d(TAG, "onQueryTextSubmit: " + s);
-                updateList(s);
+                searchList(s);
                 return false;
             }
 
             @Override
             public boolean onQueryTextChange(final String s) {
                 Log.d(TAG, "onQueryTextChange: " + s);
-                updateList(s);
+                searchList(s);
                 return false;
             }
 
@@ -263,7 +269,7 @@ public class MainActivity extends AppCompatActivity {
         return true;
     }
 
-    private void updateList(final String search) {
+    private void searchList(final String search) {
         adapter.getFilter().filter(search);
     }
 
