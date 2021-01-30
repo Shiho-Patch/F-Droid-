@@ -197,7 +197,10 @@ public class MainActivity extends AppCompatActivity {
     private void reloadList(final Map<BuildRunType, BuildRun> cachedBuildRuns) {
         final Map<BuildRunType, BuildRun> buildRuns = cachedBuildRuns != null ? cachedBuildRuns : baseApplication.getDbAdapter().loadBuildRuns(true);
         final BuildRun mergedBuildRun = new BuildRun();
-        if (buildRuns.containsKey(BuildRunType.FINISHED)) {
+        if (buildRuns.containsKey(BuildRunType.RUNNING)) {
+            mergedBuildRun.merge(buildRuns.get(BuildRunType.RUNNING));
+        }
+        if (buildRuns.containsKey(BuildRunType.FINISHED)) { // add finished builds if not yet in the mergedBuildRun
             mergedBuildRun.merge(buildRuns.get(BuildRunType.FINISHED));
         }
         mergedBuildRun.merge(baseApplication.getDbAdapter().getFavourites());
