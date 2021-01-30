@@ -28,6 +28,7 @@ import de.storchp.fdroidbuildstatus.model.BuildRunType;
 import de.storchp.fdroidbuildstatus.model.BuildItem;
 import de.storchp.fdroidbuildstatus.model.BuildRun;
 import de.storchp.fdroidbuildstatus.model.NotFoundBuildItem;
+import de.storchp.fdroidbuildstatus.monitor.MonitorJobService;
 import de.storchp.fdroidbuildstatus.utils.FormatUtils;
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -42,6 +43,8 @@ public class MainActivity extends AppCompatActivity {
     private static final String DIALOG_TAG = "APP_INFO";
     private static final String TAG = MainActivity.class.getSimpleName();
     private static final String F_DROID_ORG_PACKAGES = "://f-droid.org/packages/";
+    public static final int REQUEST_CODE_DETAILS = 0;
+    public static final int REQUEST_CODE_SETTINGS = 1;
 
     private ActivityMainBinding binding;
     private BuildListAdapter adapter;
@@ -67,7 +70,7 @@ public class MainActivity extends AppCompatActivity {
             final Intent detailIntent = new Intent( this, DetailActivity.class );
             detailIntent.putExtra(EXTRA_BUILD_ITEM_ID, item.getId());
             detailIntent.putExtra(EXTRA_BUILD_ITEM_VERSION_CODE, item.getCurrentVersionCode());
-            startActivityForResult(detailIntent, 0);
+            startActivityForResult(detailIntent, REQUEST_CODE_DETAILS);
         });
 
         binding.buildList.setOnItemLongClickListener((parent, view, position, id) -> {
@@ -197,9 +200,6 @@ public class MainActivity extends AppCompatActivity {
         if (buildRuns.containsKey(BuildRunType.FINISHED)) {
             mergedBuildRun.merge(buildRuns.get(BuildRunType.FINISHED));
         }
-        if (buildRuns.containsKey(BuildRunType.RUNNING)) {
-            mergedBuildRun.merge(buildRuns.get(BuildRunType.RUNNING));
-        }
         mergedBuildRun.merge(baseApplication.getDbAdapter().getFavourites());
 
         setBuildStatusText(buildRuns);
@@ -279,7 +279,7 @@ public class MainActivity extends AppCompatActivity {
 
         //noinspection SimplifiableIfStatement
         if (id == R.id.action_settings) {
-            startActivity(new Intent(this, SettingsActivity.class));
+            startActivityForResult(new Intent(this, SettingsActivity.class), REQUEST_CODE_DETAILS);
             return true;
         } else if (id == R.id.action_refresh) {
             loadData(true);
@@ -295,9 +295,14 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onActivityResult(final int requestCode, final int resultCode, @Nullable final Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (adapter != null) {
-            adapter.merge(baseApplication.getDbAdapter().getApps());
-            adapter.notifyDataSetChanged();
+        if (requestCode == REQUEST_CODE_DETAILS) {
+            if (adapter != null) {
+                adapter.merge(baseApplication.getDbAdapter().getApps());
+                adapter.notifyDataSetChanged();
+            }
+        } else if (requestCode == REQUEST_CODE_SETTINGS) {
+            // update monitoring service after setting changes
+            MonitorJobService.schedule(this);
         }
     }
 

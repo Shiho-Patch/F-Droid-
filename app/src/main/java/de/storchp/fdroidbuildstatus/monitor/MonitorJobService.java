@@ -44,21 +44,25 @@ public class MonitorJobService extends JobService {
         jobScheduler.cancel(JOB_ID); // cancel previous scheduled job
 
         if (!updateCheckEnabled) {
-            return; // job disabled
+            Log.i(TAG, "MonitorService disabled");
+            return;
         }
 
         final ComponentName serviceComponent = new ComponentName(context, MonitorJobService.class);
         final JobInfo.Builder builder = new JobInfo.Builder(JOB_ID, serviceComponent);
-        builder.setPeriodic(PreferenceUtils.getUpdateInterval(context))
+        final long updateInterval = PreferenceUtils.getUpdateInterval(context);
+        builder.setPeriodic(updateInterval)
                .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY);
         if (VERSION.SDK_INT >= VERSION_CODES.O) {
             builder.setRequiresBatteryNotLow(true);
         }
         jobScheduler.schedule(builder.build());
+        Log.i(TAG, "MonitorService scheduled for " + updateInterval + " millis interval");
     }
 
     @Override
     public boolean onStartJob(final JobParameters params) {
+        Log.i(TAG, "MonitorService job started");
         final BaseApplication baseApplication = (BaseApplication) getApplication();
 
         final BuildRunType buildRunType = PreferenceUtils.getBuildCheckType(this);
@@ -67,7 +71,7 @@ public class MonitorJobService extends JobService {
         buildStatusCall.enqueue(new Callback<BuildRun>() {
             @Override
             public void onResponse(@NotNull final Call<BuildRun> call, @NotNull final Response<BuildRun> response) {
-                Log.e(TAG, "build status response: " + response.isSuccessful());
+                Log.d(TAG, "build status response: " + response.isSuccessful());
                 if (response.isSuccessful()) {
                     final BuildRun oldBuildRun = baseApplication.getDbAdapter().loadBuildRuns(false).get(buildRunType);
                     final BuildRun buildRun = response.body();
@@ -75,6 +79,7 @@ public class MonitorJobService extends JobService {
                     buildRun.setBuildRunType(buildRunType);
                     buildRun.setLastUpdated(new Date());
                     if (oldBuildRun == null || !oldBuildRun.getLastModified().equals(buildRun.getLastModified())) {
+                        Log.d(TAG, "New build detected " + buildRun.getLastModified());
                         baseApplication.getDbAdapter().saveBuildRun(buildRun);
                         buildRun.merge(baseApplication.getDbAdapter().getApps());
 
@@ -91,13 +96,15 @@ public class MonitorJobService extends JobService {
                             NotificationUtils.createNewBuildNotification(MonitorJobService.this, getString(R.string.new_build_notification));
                         }
                     }
+                } else {
+                    Log.e(TAG, "MonitorService failed with " + response.errorBody());
                 }
                 jobFinished(params, false);
             }
 
             @Override
             public void onFailure(@NotNull final Call<BuildRun> call, @NotNull final Throwable t) {
-                Log.e(TAG, "Error loading build status", t);
+                Log.e(TAG, "MonitorService failed", t);
                 jobFinished(params, false);
             }
         });
