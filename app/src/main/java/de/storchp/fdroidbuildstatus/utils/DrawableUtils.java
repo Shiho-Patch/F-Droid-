@@ -4,6 +4,7 @@ import android.content.Context;
 import android.graphics.drawable.Drawable;
 import android.view.Menu;
 import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.drawable.DrawableCompat;
@@ -22,6 +23,13 @@ public class DrawableUtils {
         final Drawable wrappedDrawable = DrawableCompat.wrap(unwrappedDrawable);
         DrawableCompat.setTint(wrappedDrawable, color);
         imageView.setImageDrawable(wrappedDrawable);
+    }
+
+    public static void setCompoundDrawablesLeft(final Context context, final TextView textView, final int imageId, final int color) {
+        final Drawable unwrappedDrawable = ContextCompat.getDrawable(context, imageId);
+        final Drawable wrappedDrawable = DrawableCompat.wrap(unwrappedDrawable);
+        DrawableCompat.setTint(wrappedDrawable, color);
+        textView.setCompoundDrawablesWithIntrinsicBounds(wrappedDrawable, null, null, null);
     }
 
 }

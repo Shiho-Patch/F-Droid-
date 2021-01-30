@@ -25,6 +25,16 @@
         <p>&nbsp;</p>
         <p>Last update build.json: <b>%3s</b></p>
         <p>Last update running.json: <b>%4s</b></p>
+        <p>&nbsp;</p>
+        <p>Legend:<br/>
+        - <img src="ic_check_24px"/> successful build<br/>
+        - <img src="ic_error_outline_24px"/> failed build<br/>
+        - <img src="ic_questionmark_outline_24px"/> unknown build<br/>
+        - <img src="ic_directions_run_24px"/> currently running build<br/>
+        - <img src="ic_history_24px"/> last finished build<br/>
+        - <img src="ic_star_24px"/> favorite app<br/>
+        - <img src="ic_star_border_24px"/> no favorite app<br/>
+        </p>
         ]]>
     </string>
     <string name="app_info_title">About</string>

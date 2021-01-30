@@ -29,6 +29,7 @@ import de.storchp.fdroidbuildstatus.model.BuildItem;
 import de.storchp.fdroidbuildstatus.model.BuildRun;
 import de.storchp.fdroidbuildstatus.model.NotFoundBuildItem;
 import de.storchp.fdroidbuildstatus.monitor.MonitorJobService;
+import de.storchp.fdroidbuildstatus.utils.DrawableUtils;
 import de.storchp.fdroidbuildstatus.utils.FormatUtils;
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -86,6 +87,9 @@ public class MainActivity extends AppCompatActivity {
             }
             return true;
         });
+
+        DrawableUtils.setCompoundDrawablesLeft(this, binding.buildStatusHeadFinished, R.drawable.ic_history_24px, binding.buildStatusHeadBuild.getCurrentTextColor());
+        DrawableUtils.setCompoundDrawablesLeft(this, binding.buildStatusHeadRunning, R.drawable.ic_directions_run_24px, binding.buildStatusHeadBuild.getCurrentTextColor());
 
         if (getIntent() != null) {
             onNewIntent(getIntent());
