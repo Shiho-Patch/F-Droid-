@@ -8,6 +8,7 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 
+import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.Map;
@@ -35,6 +36,10 @@ public class DetailActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
 
         baseApplication = (BaseApplication) getApplication();
+        final ActionBar actionBar = getSupportActionBar();
+        if (actionBar != null) {
+            actionBar.setDisplayHomeAsUpEnabled(true);
+        }
 
         onNewIntent(getIntent());
     }
