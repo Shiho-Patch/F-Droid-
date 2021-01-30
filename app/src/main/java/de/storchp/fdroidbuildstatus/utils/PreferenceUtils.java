@@ -26,7 +26,7 @@ public class PreferenceUtils {
     }
 
     public static boolean isNotifyFavouritesOnly(final Context context) {
-        return getSharedPreferences(context).getBoolean(context.getString(R.string.PREF_NOTIFY_FAVOURITES_ONLY), true);
+        return getSharedPreferences(context).getBoolean(context.getString(R.string.PREF_NOTIFY_FAVOURITES_ONLY), false);
     }
 
     public static long getUpdateInterval(final Context context) {

@@ -1,0 +1,1 @@
+- corrected preferences default settings, monitoring enabled, only favourites = false

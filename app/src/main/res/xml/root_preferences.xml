@@ -12,6 +12,7 @@
 
         <SwitchPreferenceCompat
             app:key="PREF_UPDATE_CHECK"
+            app:defaultValue="true"
             app:title="@string/update_check_title" />
 
         <ListPreference
@@ -26,6 +27,7 @@
         <SwitchPreferenceCompat
             app:dependency="PREF_UPDATE_CHECK"
             app:key="PREF_NOTIFY_FAVOURITES_ONLY"
+            app:defaultValue="false"
             app:summaryOff="@string/notify_favourites_summary_off"
             app:summaryOn="@string/notify_favourites_summary_on"
             app:title="@string/notify_favourites_title" />
