@@ -1,6 +1,7 @@
 package de.storchp.fdroidbuildstatus;
 
 import android.app.Dialog;
+import android.content.Context;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.text.Html;
@@ -9,15 +10,16 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
-import androidx.core.content.ContextCompat;
 import androidx.fragment.app.DialogFragment;
 
 import org.jetbrains.annotations.NotNull;
 
+import java.lang.ref.WeakReference;
 import java.util.Map;
 
 import de.storchp.fdroidbuildstatus.model.BuildRun;
 import de.storchp.fdroidbuildstatus.model.BuildRunType;
+import de.storchp.fdroidbuildstatus.utils.DrawableUtils;
 import de.storchp.fdroidbuildstatus.utils.FormatUtils;
 
 public class AppInfoFragment extends DialogFragment {
@@ -37,9 +39,9 @@ public class AppInfoFragment extends DialogFragment {
         final String lastUpdateRunning = getLastUpdate(buildRuns, BuildRunType.RUNNING);
 
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.N) {
-            textView.setText(Html.fromHtml(getString(R.string.app_info_text, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE, lastUpdateBuild, lastUpdateRunning), Html.FROM_HTML_MODE_COMPACT, new ImageGetter(), null));
+            textView.setText(Html.fromHtml(getString(R.string.app_info_text, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE, lastUpdateBuild, lastUpdateRunning), Html.FROM_HTML_MODE_COMPACT, new ImageGetter(getContext(), textView.getCurrentTextColor()), null));
         } else {
-            textView.setText(Html.fromHtml(getString(R.string.app_info_text, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE, lastUpdateBuild, lastUpdateRunning), new ImageGetter(), null));
+            textView.setText(Html.fromHtml(getString(R.string.app_info_text, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE, lastUpdateBuild, lastUpdateRunning), new ImageGetter(getContext(), textView.getCurrentTextColor()), null));
         }
 
         builder.setIcon(R.mipmap.ic_launcher)
@@ -58,12 +60,24 @@ public class AppInfoFragment extends DialogFragment {
 
     private class ImageGetter implements Html.ImageGetter {
 
+        private final int textColor;
+        private final WeakReference<Context> contextRef;
+
+        public ImageGetter(final Context context, final int textColor) {
+            this.contextRef = new WeakReference<>(context);
+            this.textColor = textColor;
+        }
+
         public Drawable getDrawable(String source) {
+            final Context context = (Context) contextRef.get();
+            if (context == null) {
+                return null;
+            }
             if (source.endsWith("/")) {
                 source = source.substring(0, source.length() -1);
             }
 
-            int id = getResources().getIdentifier(source, "drawable", AppInfoFragment.this.getContext().getPackageName());
+            int id = getResources().getIdentifier(source, "drawable", context.getPackageName());
 
             if (id == 0) {
                 // the drawable resource wasn't found in our package, maybe it is a stock android drawable?
@@ -75,8 +89,10 @@ public class AppInfoFragment extends DialogFragment {
                 return null;
             }
             else {
-                final Drawable d = ContextCompat.getDrawable(AppInfoFragment.this.getContext(), id);
-                d.setBounds(0,0,d.getIntrinsicWidth(),d.getIntrinsicHeight());
+                final Drawable d = DrawableUtils.getTintedDrawable(AppInfoFragment.this.getContext(), id, textColor);
+                if (d != null) {
+                    d.setBounds(0,0,d.getIntrinsicWidth(),d.getIntrinsicHeight());
+                }
                 return d;
             }
         }
