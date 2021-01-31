@@ -19,17 +19,25 @@ public class DrawableUtils {
     }
 
     public static void setIconWithTint(final Context context, final ImageView imageView, final int imageId, final int color) {
-        final Drawable unwrappedDrawable = ContextCompat.getDrawable(context, imageId);
-        final Drawable wrappedDrawable = DrawableCompat.wrap(unwrappedDrawable);
-        DrawableCompat.setTint(wrappedDrawable, color);
-        imageView.setImageDrawable(wrappedDrawable);
+        if (imageId > 0) {
+            final Drawable unwrappedDrawable = ContextCompat.getDrawable(context, imageId);
+            final Drawable wrappedDrawable = DrawableCompat.wrap(unwrappedDrawable);
+            DrawableCompat.setTint(wrappedDrawable, color);
+            imageView.setImageDrawable(wrappedDrawable);
+        } else {
+            imageView.setImageDrawable(null);
+        }
     }
 
     public static void setCompoundDrawablesLeft(final Context context, final TextView textView, final int imageId, final int color) {
-        final Drawable unwrappedDrawable = ContextCompat.getDrawable(context, imageId);
-        final Drawable wrappedDrawable = DrawableCompat.wrap(unwrappedDrawable);
-        DrawableCompat.setTint(wrappedDrawable, color);
-        textView.setCompoundDrawablesWithIntrinsicBounds(wrappedDrawable, null, null, null);
+        if (imageId > 0) {
+            final Drawable unwrappedDrawable = ContextCompat.getDrawable(context, imageId);
+            final Drawable wrappedDrawable = DrawableCompat.wrap(unwrappedDrawable);
+            DrawableCompat.setTint(wrappedDrawable, color);
+            textView.setCompoundDrawablesWithIntrinsicBounds(wrappedDrawable, null, null, null);
+        } else {
+            textView.setCompoundDrawablesWithIntrinsicBounds(null, null, null, null);
+        }
     }
 
 }

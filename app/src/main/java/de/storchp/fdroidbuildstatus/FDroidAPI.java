@@ -50,6 +50,7 @@ public interface FDroidAPI {
         if (BuildConfig.DEBUG) {
             builder.addInterceptor(loggingInterceptor);
         }
+        builder.cache(null);
 
         final OkHttpClient okHttp = builder.build();
 

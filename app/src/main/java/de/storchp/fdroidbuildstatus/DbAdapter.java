@@ -245,6 +245,18 @@ public class DbAdapter {
 
     public BuildItem loadBuildItem(final String id, final String versionCode) {
         BuildItem buildItem = null;
+        if (id == null) {
+            return buildItem;
+        }
+        if (versionCode == null) {
+            try (final Cursor cursor = db.rawQuery("SELECT * FROM " + DATABASE_TABLE_APPS + " WHERE " + Constants.APPS.ID + " = ?", new String[]{id})) {
+                if (cursor.moveToFirst()) {
+                    final App app = createAppFromCursor(cursor);
+                    buildItem = new BuildItem(app);
+                }
+            }
+            return buildItem;
+        }
         try (final Cursor cursor = db.rawQuery("SELECT b.*, a." +
                 Constants.APPS.NAME + ", a." + Constants.APPS.FAVOURITE + " FROM " + DATABASE_TABLE_BUILDS + " b LEFT JOIN " + DATABASE_TABLE_APPS + " a ON b." + Constants.BUILDS.ID + " = a." + Constants.APPS.ID + " WHERE b." + Constants.BUILDS.ID + " = ? AND b." + Constants.BUILDS.VERSION_CODE + " = ?", new String[]{id, versionCode})) {
             while (cursor.moveToNext()) {
