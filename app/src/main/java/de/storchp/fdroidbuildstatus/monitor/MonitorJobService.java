@@ -78,6 +78,7 @@ public class MonitorJobService extends JobService {
                     buildRun.setLastModified(FDroidAPI.getLastModified(response));
                     buildRun.setBuildRunType(buildRunType);
                     buildRun.setLastUpdated(new Date());
+                    Log.d(TAG, "oldBuild Last-Modified: " + (oldBuildRun != null ? oldBuildRun.getLastModified() : "") + ", newBuildRun Last-Modified: " + buildRun.getLastModified());
                     if (oldBuildRun == null || !oldBuildRun.getLastModified().equals(buildRun.getLastModified())) {
                         Log.d(TAG, "New build detected " + buildRun.getLastModified());
                         baseApplication.getDbAdapter().saveBuildRun(buildRun);

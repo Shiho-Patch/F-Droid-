@@ -7,6 +7,7 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
+import android.util.Log;
 
 import androidx.core.app.NotificationCompat;
 
@@ -18,8 +19,11 @@ import static android.content.Context.NOTIFICATION_SERVICE;
 public class NotificationUtils {
 
     private static final String CHANNEL_ID = "general";
+    private static final String TAG = NotificationUtils.class.getSimpleName();
 
     public static void createNewBuildNotification(final Context context, final String text) {
+        Log.d(TAG, "new notification: " + text);
+
         final Intent intent = new Intent(context, MainActivity.class);
         final PendingIntent pIntent = PendingIntent.getActivity(context, (int) System.currentTimeMillis(), intent, 0);
 
