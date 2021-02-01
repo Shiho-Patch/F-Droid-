@@ -20,12 +20,15 @@ import retrofit2.Call;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 import retrofit2.http.GET;
+import retrofit2.http.Headers;
 
 public interface FDroidAPI {
 
+    @Headers("Cache-Control: no-cache")
     @GET("/repo/status/build.json")
     Call<BuildRun> getFinishedBuildRun();
 
+    @Headers("Cache-Control: no-cache")
     @GET("/repo/status/running.json")
     Call<BuildRun> getRunningBuildRun();
 
@@ -50,7 +53,6 @@ public interface FDroidAPI {
         if (BuildConfig.DEBUG) {
             builder.addInterceptor(loggingInterceptor);
         }
-        builder.cache(null);
 
         final OkHttpClient okHttp = builder.build();
 

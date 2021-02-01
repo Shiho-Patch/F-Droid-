@@ -1,2 +1,3 @@
 - Fix: deduplication error
 - Layout: more vertical space between the icons
+- Fix: no http caching to get most recent data
