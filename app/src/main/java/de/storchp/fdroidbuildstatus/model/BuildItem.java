@@ -150,13 +150,12 @@ public class BuildItem {
         if (this == o) return true;
         if (!(o instanceof BuildItem)) return false;
         final BuildItem buildItem = (BuildItem) o;
-        return id != null && buildItem.id != null && id.equals(buildItem.id) &&
-                currentVersionCode != null && buildItem.currentVersionCode != null && currentVersionCode.equals(buildItem.currentVersionCode);
+        return Objects.equals(id, buildItem.id) &&
+                Objects.equals(currentVersionCode, buildItem.currentVersionCode);
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(id, currentVersionCode);
     }
-
 }
