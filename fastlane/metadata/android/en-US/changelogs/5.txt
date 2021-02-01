@@ -1,1 +1,2 @@
 - Fix: deduplication error
+- Layout: more vertical space between the icons

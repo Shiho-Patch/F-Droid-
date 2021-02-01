@@ -24,6 +24,7 @@
             android:layout_height="24dp"
             android:id="@+id/favouriteIcon"
             android:src="@drawable/ic_star_border_24px"
+            android:layout_marginTop="4dp"
             android:layout_alignParentEnd="true"
             android:layout_below="@+id/statusIcon"
             android:onClick="toggleFavourite"
@@ -33,6 +34,7 @@
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:id="@+id/buildRunType"
+            android:layout_marginTop="4dp"
             android:layout_alignParentEnd="true"
             android:layout_below="@+id/favouriteIcon"
             android:contentDescription="@string/buildRunTypeIcon" />
