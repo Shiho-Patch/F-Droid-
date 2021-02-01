@@ -24,19 +24,19 @@ Android App to show the F-Droid build status from https://f-droid.org/repo/statu
 
 ## Legend
 
-<img width="24px" src="artwork/directions_run-24px.svg"> currently running build cycle (running.json)
+![currently running build cycle](artwork/directions_run-24px.png) currently running build cycle (running.json)
 
-<img width="24px" src="artwork/history-24px.svg"> last finished build cycle (build.json)
+![last finished build cycle](artwork/history-24px.png) last finished build cycle (build.json)
 
-<img width="24px" src="artwork/check-24px.svg"> successful build
+![successful build](artwork/check-24px.png) successful build
 
-<img width="24px" src="artwork/error_outline-24px.svg"> failed build
+![failed build](artwork/error_outline-24px.png) failed build
 
-<img width="24px" src="artwork/help_outline-24px.svg"> unknown build
+![unknown build](artwork/help_outline-24px.png) unknown build
 
-<img width="24px" src="artwork/star_border-24px.svg"> non-favourite app
+![non-favourite app](artwork/star_border-24px.png) non-favourite app
 
-<img width="24px" src="artwork/star-24px.svg"> favourite app
+![favourite app](artwork/star-24px.png) favourite app
 
 
 ## Artwork
