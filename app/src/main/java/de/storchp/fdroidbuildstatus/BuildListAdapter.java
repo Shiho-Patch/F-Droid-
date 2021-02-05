@@ -95,8 +95,8 @@ public class BuildListAdapter extends BaseAdapter implements Filterable {
         return filter;
     }
 
-    public void merge(final Map<String, App> apps) {
-        buildRun.merge(apps);
+    public void merge(final Map<String, App> apps, final boolean showFavouritesWithoutBuildStatus) {
+        buildRun.merge(apps, showFavouritesWithoutBuildStatus);
         getFilter().filter(lastSearch);
     }
 

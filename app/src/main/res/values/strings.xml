@@ -45,7 +45,8 @@
     <string name="not_found_build_item_name">App not found</string>
     <string name="add_not_found_app_as_favourite">App by id \"%s\" not found. Are you sure you want to add it as favourite?</string>
     <string name="title_activity_details">Build Details</string>
-    <string name="build_check_type">Type of buildRun to check</string>
+    <string name="build_check_type">Type of buildRun to check in background</string>
+    <string name="load_build_type">Type of buildRun to load on main view</string>
 
     <!-- Preferences -->
     <string name="general_settings_category_title">General settings</string>
@@ -72,5 +73,6 @@
     <string name="build_status_failed">Failed:</string>
     <string name="build_status_head_build">Build cycle:</string>
     <string name="buildRunTypeIcon">Build run type</string>
+    <string name="show_unknown_favourite_builds">Show favourites without build status</string>
 
 </resources>

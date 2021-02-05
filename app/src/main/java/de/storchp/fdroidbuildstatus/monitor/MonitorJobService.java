@@ -82,7 +82,7 @@ public class MonitorJobService extends JobService {
                     if (oldBuildRun == null || !oldBuildRun.getLastModified().equals(buildRun.getLastModified())) {
                         Log.d(TAG, "New build detected " + buildRun.getLastModified());
                         baseApplication.getDbAdapter().saveBuildRun(buildRun);
-                        buildRun.merge(baseApplication.getDbAdapter().getApps());
+                        buildRun.merge(baseApplication.getDbAdapter().getApps(), false);
 
                         final boolean favouritesOnly = PreferenceUtils.isNotifyFavouritesOnly(MonitorJobService.this);
                         if (favouritesOnly) {

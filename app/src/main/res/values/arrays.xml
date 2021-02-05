@@ -1,10 +1,22 @@
 <resources>
-    <string-array name="build_run_type">
+    <string-array name="load_build_run_type">
+        <item>@string/build_run_type_finished</item>
+        <item>@string/build_run_type_running</item>
+        <item>@string/build_run_type_merged</item>
+    </string-array>
+
+    <string-array name="load_build_run_type_values">
+        <item>FINISHED</item>
+        <item>RUNNING</item>
+        <item>MERGED</item>
+    </string-array>
+
+    <string-array name="notify_build_run_type">
         <item>@string/build_run_type_finished</item>
         <item>@string/build_run_type_running</item>
     </string-array>
 
-    <string-array name="build_run_type_values">
+    <string-array name="notify_build_run_type_values">
         <item>FINISHED</item>
         <item>RUNNING</item>
     </string-array>
@@ -30,5 +42,6 @@
 
     <string name="build_run_type_finished">Finished builds (build.json)</string>
     <string name="build_run_type_running">Running builds (running.json)</string>
+    <string name="build_run_type_merged">Merge both (build and running.json)</string>
 
 </resources>

@@ -31,6 +31,7 @@ import de.storchp.fdroidbuildstatus.model.NotFoundBuildItem;
 import de.storchp.fdroidbuildstatus.monitor.MonitorJobService;
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils;
 import de.storchp.fdroidbuildstatus.utils.FormatUtils;
+import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -100,7 +101,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void addToFavourites(final BuildItem item) {
         baseApplication.getDbAdapter().toggleFavourite(item.getId());
-        adapter.merge(baseApplication.getDbAdapter().getApps());
+        adapter.merge(baseApplication.getDbAdapter().getApps(), PreferenceUtils.isShowFavouritesWithoutBuildStatus(this));
         adapter.notifyDataSetChanged();
     }
 
@@ -209,7 +210,7 @@ public class MainActivity extends AppCompatActivity {
         if (buildRuns.containsKey(BuildRunType.FINISHED)) { // add finished builds if not yet in the mergedBuildRun
             mergedBuildRun.merge(buildRuns.get(BuildRunType.FINISHED));
         }
-        mergedBuildRun.merge(baseApplication.getDbAdapter().getFavourites());
+        mergedBuildRun.merge(baseApplication.getDbAdapter().getFavourites(), PreferenceUtils.isShowFavouritesWithoutBuildStatus(this));
 
         setBuildStatusText(buildRuns);
         adapter = new BuildListAdapter(MainActivity.this, mergedBuildRun);
@@ -312,7 +313,7 @@ public class MainActivity extends AppCompatActivity {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == REQUEST_CODE_DETAILS) {
             if (adapter != null) {
-                adapter.merge(baseApplication.getDbAdapter().getApps());
+                adapter.merge(baseApplication.getDbAdapter().getApps(), PreferenceUtils.isShowFavouritesWithoutBuildStatus(this));
                 adapter.notifyDataSetChanged();
             }
         } else if (requestCode == REQUEST_CODE_SETTINGS) {

@@ -29,6 +29,11 @@ public class PreferenceUtils {
         return getSharedPreferences(context).getBoolean(context.getString(R.string.PREF_NOTIFY_FAVOURITES_ONLY), false);
     }
 
+    public static boolean isShowFavouritesWithoutBuildStatus(final Context context) {
+        return getSharedPreferences(context).getBoolean(context.getString(R.string.PREF_SHOW_UNKNWON_FAVOURITE_BUILDS), true);
+    }
+
+
     public static long getUpdateInterval(final Context context) {
         try {
             return Long.parseLong(getSharedPreferences(context).getString(context.getString(R.string.PREF_UPDATE_INTERVAL), String.valueOf(TWO_HOURS)));

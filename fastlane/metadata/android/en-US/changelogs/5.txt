@@ -3,3 +3,5 @@
 - Fix: no http caching to get most recent data
 - New: indicate incomplete build cycle (maxBuildTimeReached)
 - Fix: scrolling in details view
+- New: favourites without build status can be hidden
+- New: dummy setting to select buildType for main view (preparation for #10)

@@ -51,7 +51,7 @@ public class BuildRun {
     /**
      * Merge DB info about apps with current BuildStatus
      */
-    public void merge(final Map<String, App> apps) {
+    public void merge(final Map<String, App> apps, final boolean showFavouritesWithoutBuildStatus) {
         unknownBuildsOfFavourites.clear();
         for (final App app : apps.values()) {
             if (app.isFavourite()) {
@@ -59,7 +59,7 @@ public class BuildRun {
                 if (buildItem == null) {
                     buildItem = BuildItem.findById(failedBuilds, app.getId());
                 }
-                if (buildItem == null) {
+                if (buildItem == null && showFavouritesWithoutBuildStatus) {
                     unknownBuildsOfFavourites.add(new BuildItem(app));
                 }
             }
