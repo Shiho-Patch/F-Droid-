@@ -1,5 +1,7 @@
 package de.storchp.fdroidbuildstatus.model;
 
+import java.util.Date;
+
 import de.storchp.fdroidbuildstatus.FDroidAPI;
 import de.storchp.fdroidbuildstatus.R;
 import retrofit2.Call;
@@ -13,7 +15,7 @@ public enum BuildRunType {
         }
 
         @Override
-        public boolean needsUpdate(final long lastModifiedTime) {
+        public boolean needsUpdate(final long lastModifiedTime, final Date lastUpdated) {
             return false;
         }
     },
@@ -24,8 +26,9 @@ public enum BuildRunType {
         }
 
         @Override
-        public boolean needsUpdate(final long lastModifiedTime) {
-            return System.currentTimeMillis() - lastModifiedTime > ONE_DAY_IN_MILLIS;
+        public boolean needsUpdate(final long lastModifiedTime, final Date lastUpdated) {
+            return System.currentTimeMillis() - lastModifiedTime > ONE_DAY_IN_MILLIS
+                    && lastUpdateExpired(lastUpdated);
         }
     },
     RUNNING(true, R.drawable.ic_directions_run_24px) {
@@ -35,9 +38,11 @@ public enum BuildRunType {
         }
 
         @Override
-        public boolean needsUpdate(final long lastModifiedTime) {
-            return System.currentTimeMillis() - lastModifiedTime > ONE_HOUR;
+        public boolean needsUpdate(final long lastModifiedTime, final Date lastUpdated) {
+            return System.currentTimeMillis() - lastModifiedTime > ONE_HOUR
+                    && lastUpdateExpired(lastUpdated);
         }
+
     };
 
     private static final long ONE_DAY_IN_MILLIS = 1000 * 60 * 60 * 24;
@@ -52,7 +57,11 @@ public enum BuildRunType {
 
     public abstract Call<BuildRun> getBuildRun(final FDroidAPI api);
 
-    public abstract boolean needsUpdate(final long lastModifiedTime);
+    public abstract boolean needsUpdate(final long lastModifiedTime, final Date lastUpdated);
+
+    private static boolean lastUpdateExpired(final Date lastUpdated) {
+        return lastUpdated == null || System.currentTimeMillis() - lastUpdated.getTime() > ONE_HOUR;
+    }
 
     public boolean isUpdateable() {
         return updateable;

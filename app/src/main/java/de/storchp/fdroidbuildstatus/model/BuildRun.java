@@ -107,7 +107,7 @@ public class BuildRun {
     }
 
     public boolean needsUpdate() {
-        return buildRunType.needsUpdate(lastModified.getTime());
+        return buildRunType.needsUpdate(lastModified.getTime(), lastUpdated);
     }
 
     public void merge(final BuildRun buildRun) {
