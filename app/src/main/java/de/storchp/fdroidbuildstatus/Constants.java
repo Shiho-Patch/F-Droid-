@@ -22,6 +22,7 @@ public interface Constants {
         String END = "end";
         String LAST_MODIFIED = "lastModified";
         String LAST_UPDATED = "lastUpdated";
+        String MAX_BUILD_TIME_REACHED = "maxBuildTimeReached";
     }
 
 }

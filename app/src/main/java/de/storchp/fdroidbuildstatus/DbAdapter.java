@@ -34,7 +34,7 @@ public class DbAdapter {
     private static final String DATABASE_TABLE_BUILD_RUNS = "build_runs";
     private static final String DATABASE_TABLE_BUILDS = "builds";
 
-    private static final int DATABASE_VERSION = 3;
+    private static final int DATABASE_VERSION = 4;
 
     private static final String CREATE_STATEMENT_APPS = "CREATE TABLE " + DATABASE_TABLE_APPS + " ("
             + Constants.APPS.ID + " TEXT PRIMARY KEY,"
@@ -46,7 +46,8 @@ public class DbAdapter {
             + Constants.BUILD_RUNS.START + " INTEGER,"
             + "\"" + Constants.BUILD_RUNS.END + "\"" + " INTEGER,"
             + Constants.BUILD_RUNS.LAST_MODIFIED + " INTEGER,"
-            + Constants.BUILD_RUNS.LAST_UPDATED + " INTEGER)";
+            + Constants.BUILD_RUNS.LAST_UPDATED + " INTEGER,"
+            + Constants.BUILD_RUNS.MAX_BUILD_TIME_REACHED + " INTEGER)";
 
     private static final String CREATE_STATEMENT_BUILDS = "CREATE TABLE " + DATABASE_TABLE_BUILDS + " ("
             + Constants.BUILDS.BUILD_RUN_TYPE + " TEXT,"
@@ -155,6 +156,7 @@ public class DbAdapter {
         values.put(Constants.BUILD_RUNS.END, buildRun.getEndTimestamp());
         values.put(Constants.BUILD_RUNS.LAST_MODIFIED, buildRun.getLastModified().getTime());
         values.put(Constants.BUILD_RUNS.LAST_UPDATED, System.currentTimeMillis());
+        values.put(Constants.BUILD_RUNS.MAX_BUILD_TIME_REACHED, buildRun.isMaxBuildTimeReached() ? 1 : 0);
         db.insert(DATABASE_TABLE_BUILD_RUNS, null, values);
 
         db.delete(DATABASE_TABLE_BUILDS, Constants.BUILDS.BUILD_RUN_TYPE + "=?", new String[]{buildRun.getBuildRunType().name()});
@@ -240,6 +242,7 @@ public class DbAdapter {
         buildRun.setEndTimestamp(cursor.getLong(cursor.getColumnIndex(Constants.BUILD_RUNS.END)));
         buildRun.setLastModified(new Date(cursor.getLong(cursor.getColumnIndex(Constants.BUILD_RUNS.LAST_MODIFIED))));
         buildRun.setLastUpdated(new Date(cursor.getLong(cursor.getColumnIndex(Constants.BUILD_RUNS.LAST_UPDATED))));
+        buildRun.setMaxBuildTimeReached(cursor.getInt(cursor.getColumnIndex(Constants.BUILD_RUNS.MAX_BUILD_TIME_REACHED)) == 1);
         return buildRun;
     }
 
@@ -297,6 +300,9 @@ public class DbAdapter {
             if (oldVersion < 3) {
                 db.execSQL(CREATE_STATEMENT_BUILD_RUNS);
                 db.execSQL(CREATE_STATEMENT_BUILDS);
+            }
+            if (oldVersion == 3) {
+                db.execSQL("ALTER TABLE " + DATABASE_TABLE_BUILD_RUNS + " ADD COLUMN " + Constants.BUILD_RUNS.MAX_BUILD_TIME_REACHED + " INTEGER");
             }
             db.setTransactionSuccessful();
             db.endTransaction();

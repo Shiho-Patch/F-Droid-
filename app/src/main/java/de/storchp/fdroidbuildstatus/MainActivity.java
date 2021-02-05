@@ -90,6 +90,8 @@ public class MainActivity extends AppCompatActivity {
 
         DrawableUtils.setCompoundDrawablesLeft(this, binding.buildStatusHeadFinished, R.drawable.ic_history_24px, binding.buildStatusHeadBuild.getCurrentTextColor());
         DrawableUtils.setCompoundDrawablesLeft(this, binding.buildStatusHeadRunning, R.drawable.ic_directions_run_24px, binding.buildStatusHeadBuild.getCurrentTextColor());
+        binding.buildStatusHeadFinished.setCompoundDrawablePadding(5);
+        binding.buildStatusHeadRunning.setCompoundDrawablePadding(5);
 
         if (getIntent() != null) {
             onNewIntent(getIntent());
@@ -241,6 +243,12 @@ public class MainActivity extends AppCompatActivity {
             binding.buildStatusLastModifiedFinished.setText(FormatUtils.formatShortDateTime(buildRunFinished.getLastModified().getTime()));
             binding.buildStatusSuccessfulFinished.setText(String.valueOf(buildRunFinished.getSuccessfulBuilds().size()));
             binding.buildStatusFailedFinished.setText(String.valueOf(buildRunFinished.getFailedBuilds().size()));
+            if (buildRunFinished.isMaxBuildTimeReached()) {
+                DrawableUtils.setCompoundDrawablesRight(this, binding.buildStatusEndFinished, R.drawable.ic_error_outline_24px, binding.buildStatusHeadBuild.getCurrentTextColor());
+                binding.buildStatusEndFinished.setCompoundDrawablePadding(5);
+            } else {
+                binding.buildStatusEndFinished.setCompoundDrawables(null, null, null, null);
+            }
         }
     }
 

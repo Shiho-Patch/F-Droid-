@@ -30,7 +30,7 @@ Android App to show the F-Droid build status from https://f-droid.org/repo/statu
 
 ![successful build](artwork/check-24px.png) successful build
 
-![failed build](artwork/error_outline-24px.png) failed build
+![failed build](artwork/error_outline-24px.png) failed build, incomplete build cycle (maxBuildTimeReached)
 
 ![unknown build](artwork/help_outline-24px.png) unknown build
 

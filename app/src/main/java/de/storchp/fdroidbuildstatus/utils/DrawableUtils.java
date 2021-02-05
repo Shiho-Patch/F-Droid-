@@ -26,6 +26,10 @@ public class DrawableUtils {
         textView.setCompoundDrawablesWithIntrinsicBounds(getTintedDrawable(context, imageId, color), null, null, null);
     }
 
+    public static void setCompoundDrawablesRight(final Context context, final TextView textView, final int imageId, final int color) {
+        textView.setCompoundDrawablesWithIntrinsicBounds(null, null, getTintedDrawable(context, imageId, color), null);
+    }
+
     public static Drawable getTintedDrawable(final Context context, final int imageId, final int color) {
         if (imageId > 0) {
             final Drawable unwrappedDrawable = ContextCompat.getDrawable(context, imageId);

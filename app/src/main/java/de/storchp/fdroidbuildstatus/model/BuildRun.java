@@ -20,6 +20,7 @@ public class BuildRun {
     private Date lastModified = new Date();
     private BuildRunType buildRunType = BuildRunType.NONE;
     private Date lastUpdated = new Date();
+    private boolean maxBuildTimeReached = false;
 
     public Set<SuccessBuildItem> getSuccessfulBuilds() {
         return successfulBuilds;
@@ -114,4 +115,11 @@ public class BuildRun {
         failedBuilds.addAll(buildRun.failedBuilds);
     }
 
+    public boolean isMaxBuildTimeReached() {
+        return maxBuildTimeReached;
+    }
+
+    public void setMaxBuildTimeReached(final boolean maxBuildTimeReached) {
+        this.maxBuildTimeReached = maxBuildTimeReached;
+    }
 }

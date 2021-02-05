@@ -1,12 +1,13 @@
 package de.storchp.fdroidbuildstatus.utils;
 
-import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Locale;
 
 public class FormatUtils {
 
     public static String formatShortDateTime(final long millis) {
-        return DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(new Date(millis));
+        return new SimpleDateFormat("dd/MM hh:mm", Locale.getDefault()).format(new Date(millis));
     }
 
 }
