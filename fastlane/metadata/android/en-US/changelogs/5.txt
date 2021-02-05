@@ -2,3 +2,4 @@
 - Layout: more vertical space between the icons
 - Fix: no http caching to get most recent data
 - New: indicate incomplete build cycle (maxBuildTimeReached)
+- Fix: scrolling in details view
