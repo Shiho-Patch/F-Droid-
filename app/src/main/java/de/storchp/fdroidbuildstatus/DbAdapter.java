@@ -5,7 +5,6 @@ import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
-import android.text.TextUtils;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
@@ -55,7 +54,7 @@ public class DbAdapter {
             + Constants.BUILDS.VERSION_CODE + " TEXT,"
             + Constants.BUILDS.VERSION + " TEXT,"
             + Constants.BUILDS.STATUS + " TEXT,"
-            + Constants.BUILDS.ERROR + " TEXT,"
+            + Constants.BUILDS.LOG + " TEXT,"
             + "PRIMARY KEY (" + Constants.BUILDS.BUILD_RUN_TYPE + ", " + Constants.BUILDS.ID + ", " + Constants.BUILDS.VERSION_CODE + "))";
 
     private final Context context;
@@ -172,7 +171,7 @@ public class DbAdapter {
             values2.put(Constants.BUILDS.VERSION, item.getCurrentVersion());
             values2.put(Constants.BUILDS.VERSION_CODE, item.getCurrentVersionCode());
             values2.put(Constants.BUILDS.STATUS, item.getStatus().name());
-            values2.put(Constants.BUILDS.ERROR, item.getError());
+            values2.put(Constants.BUILDS.LOG, item.getLog());
             db.insert(DATABASE_TABLE_BUILDS, null, values2);
         }
 
@@ -220,7 +219,7 @@ public class DbAdapter {
                 break;
             case FAILED:
                 buildItem = new FailedBuildItem();
-                buildItem.setError(cursor.getString(cursor.getColumnIndex(Constants.BUILDS.ERROR)));
+                buildItem.setLog(cursor.getString(cursor.getColumnIndex(Constants.BUILDS.LOG)));
                 break;
             default:
                 buildItem = new BuildItem();
@@ -272,6 +271,12 @@ public class DbAdapter {
             }
         }
         return buildItem;
+    }
+
+    public void updateBuildLog(final String id, final String versionCode, final String log) {
+        final ContentValues values = new ContentValues();
+        values.put(Constants.BUILDS.LOG, log);
+        db.update(DATABASE_TABLE_BUILDS, values, Constants.BUILDS.ID + " = ? AND " + Constants.BUILDS.VERSION_CODE + " = ?", new String[]{id, versionCode});
     }
 
     static class DbOpenHelper extends SQLiteOpenHelper {

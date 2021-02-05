@@ -15,12 +15,14 @@ import okhttp3.Interceptor;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
+import okhttp3.ResponseBody;
 import okhttp3.logging.HttpLoggingInterceptor;
 import retrofit2.Call;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 import retrofit2.http.GET;
 import retrofit2.http.Headers;
+import retrofit2.http.Path;
 
 public interface FDroidAPI {
 
@@ -31,6 +33,9 @@ public interface FDroidAPI {
     @Headers("Cache-Control: no-cache")
     @GET("/repo/status/running.json")
     Call<BuildRun> getRunningBuildRun();
+
+    @GET("/repo/{id}_{versionCode}.log.gz")
+    Call<ResponseBody> getBuildLog(@Path("id") final String id, @Path("versionCode") final String versionCode);
 
     static Date getLastModified(final retrofit2.Response<BuildRun> response) {
         Date date = response.headers().getDate("Last-Modified");

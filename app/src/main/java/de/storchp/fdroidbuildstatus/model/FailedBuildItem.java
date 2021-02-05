@@ -1,8 +1,6 @@
 package de.storchp.fdroidbuildstatus.model;
 
 import android.content.Context;
-import android.os.Parcel;
-import android.os.Parcelable;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonDeserializationContext;
@@ -36,7 +34,7 @@ public class FailedBuildItem extends BuildItem {
                     final JsonArray elements = json.getAsJsonArray();
                     item.setId(elements.get(0).getAsString());
                     item.setCurrentVersionCode(elements.get(1).getAsString());
-                    item.setError(elements.get(2).getAsString());
+                    item.setLog(elements.get(2).getAsString());
                 }
                 return item;
             } catch (final Exception e) {

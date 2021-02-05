@@ -6,3 +6,4 @@
 - New: favourites without build status can be hidden
 - New: dummy setting to select buildType for main view (preparation for #10)
 - Fix: caching on main view, don't reload if last update was within the last hour
+- New: show successful build logs in detail view

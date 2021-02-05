@@ -1,8 +1,6 @@
 package de.storchp.fdroidbuildstatus.model;
 
 import android.content.Context;
-import android.os.Parcel;
-import android.os.Parcelable;
 
 import com.google.gson.annotations.SerializedName;
 
@@ -14,7 +12,7 @@ import de.storchp.fdroidbuildstatus.R;
 
 public class BuildItem {
 
-    protected String error;
+    protected String log;
     private String id;
     @SerializedName("AutoName") private String autoName;
     @SerializedName("Name") private String name;
@@ -113,12 +111,12 @@ public class BuildItem {
         this.status = status;
     }
 
-    public void setError(final String error) {
-        this.error = error;
+    public void setLog(final String log) {
+        this.log = log;
     }
 
-    public String getError() {
-        return error;
+    public String getLog() {
+        return log;
     }
 
     public boolean isFavourite() {

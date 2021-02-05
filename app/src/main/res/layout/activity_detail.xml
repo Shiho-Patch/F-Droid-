@@ -77,7 +77,7 @@
             android:layout_height="wrap_content"
             android:layout_below="@id/app_version">
                 <TextView
-                    android:id="@+id/app_error"
+                    android:id="@+id/build_log"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textIsSelectable="true"

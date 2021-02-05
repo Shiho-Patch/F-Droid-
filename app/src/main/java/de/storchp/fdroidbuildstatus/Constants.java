@@ -13,7 +13,7 @@ public interface Constants {
         String VERSION = "version";
         String VERSION_CODE = "versionCode";
         String STATUS = "status";
-        String ERROR = "error";
+        String LOG = "error"; // was previous only error log
     }
 
     interface BUILD_RUNS {
