@@ -33,39 +33,46 @@
                 <TextView
                     android:id="@+id/build_status_head_build"
                     android:text="@string/build_status_head_build"
-                    android:layout_gravity="start|top"
+                    android:layout_gravity="start|center_vertical"
                     android:layout_column="0"
                     android:layout_row="0"/>
-                <TextView
+                <ToggleButton
                     android:id="@+id/build_status_head_finished"
-                    android:text="@string/build_status_head_finished"
-                    android:layout_gravity="start|top"
+                    android:textOn="@string/build_status_head_finished"
+                    android:textOff="@string/build_status_head_finished"
+                    android:drawablePadding="5dp"
+                    android:layout_gravity="start|center_vertical"
                     android:layout_marginStart="8dp"
                     android:layout_column="1"
-                    android:layout_row="0"/>
-                <TextView
+                    android:layout_row="0"
+                    android:theme="@style/ToggleButtonTheme" />
+                <ToggleButton
                     android:id="@+id/build_status_head_running"
-                    android:text="@string/build_status_running_finished"
-                    android:layout_gravity="start|top"
+                    android:textOn="@string/build_status_running_finished"
+                    android:textOff="@string/build_status_running_finished"
+                    android:drawablePadding="5dp"
+                    android:layout_gravity="start|center_vertical"
                     android:layout_marginStart="8dp"
                     android:layout_column="2"
-                    android:layout_row="0"/>
+                    android:layout_row="0"
+                    android:theme="@style/ToggleButtonTheme" />
 
                 <TextView
                     android:id="@+id/build_status_start"
                     android:text="@string/build_status_start"
-                    android:layout_gravity="start|top"
+                    android:layout_marginTop="5dp"
+                    android:layout_gravity="start|center_vertical"
                     android:layout_column="0"
                     android:layout_row="1"/>
                 <TextView
                     android:id="@+id/build_status_start_finished"
-                    android:layout_gravity="start|top"
+                    android:layout_gravity="start|center_vertical"
                     android:layout_marginStart="8dp"
                     android:layout_column="1"
                     android:layout_row="1"/>
                 <TextView
                     android:id="@+id/build_status_start_running"
-                    android:layout_gravity="start|top"
+                    android:layout_gravity="start|center_vertical"
                     android:layout_marginStart="8dp"
                     android:layout_column="2"
                     android:layout_row="1"/>
@@ -73,18 +80,19 @@
                 <TextView
                     android:id="@+id/build_status_end"
                     android:text="@string/build_status_end"
-                    android:layout_gravity="start|top"
+                    android:layout_marginTop="5dp"
+                    android:layout_gravity="start|center_vertical"
                     android:layout_column="0"
                     android:layout_row="2"/>
                 <TextView
                     android:id="@+id/build_status_end_finished"
-                    android:layout_gravity="start|top"
+                    android:layout_gravity="start|center_vertical"
                     android:layout_marginStart="8dp"
                     android:layout_column="1"
                     android:layout_row="2"/>
                 <TextView
                     android:id="@+id/build_status_end_running"
-                    android:layout_gravity="start|top"
+                    android:layout_gravity="start|center_vertical"
                     android:layout_marginStart="8dp"
                     android:layout_column="2"
                     android:layout_row="2"/>
@@ -92,18 +100,19 @@
                 <TextView
                     android:id="@+id/build_status_last_modified"
                     android:text="@string/build_status_last_modified"
-                    android:layout_gravity="start|top"
+                    android:layout_marginTop="5dp"
+                    android:layout_gravity="start|center_vertical"
                     android:layout_column="0"
                     android:layout_row="3"/>
                 <TextView
                     android:id="@+id/build_status_last_modified_finished"
-                    android:layout_gravity="start|top"
+                    android:layout_gravity="start|center_vertical"
                     android:layout_marginStart="8dp"
                     android:layout_column="1"
                     android:layout_row="3"/>
                 <TextView
                     android:id="@+id/build_status_last_modified_running"
-                    android:layout_gravity="start|top"
+                    android:layout_gravity="start|center_vertical"
                     android:layout_marginStart="8dp"
                     android:layout_column="2"
                     android:layout_row="3"/>
@@ -111,12 +120,13 @@
                 <TextView
                     android:id="@+id/build_status_successful"
                     android:text="@string/build_status_successful"
-                    android:layout_gravity="start|top"
+                    android:layout_marginTop="5dp"
+                    android:layout_gravity="start|center_vertical"
                     android:layout_column="0"
                     android:layout_row="4"/>
                 <TextView
                     android:id="@+id/build_status_successful_finished"
-                    android:layout_gravity="start|top"
+                    android:layout_gravity="start|center_vertical"
                     android:layout_marginStart="8dp"
                     android:layout_column="1"
                     android:layout_row="4"/>
@@ -130,18 +140,19 @@
                 <TextView
                     android:id="@+id/build_status_failed"
                     android:text="@string/build_status_failed"
-                    android:layout_gravity="start|top"
+                    android:layout_marginTop="5dp"
+                    android:layout_gravity="start|center_vertical"
                     android:layout_column="0"
                     android:layout_row="5"/>
                 <TextView
                     android:id="@+id/build_status_failed_finished"
-                    android:layout_gravity="start|top"
+                    android:layout_gravity="start|center_vertical"
                     android:layout_marginStart="8dp"
                     android:layout_column="1"
                     android:layout_row="5"/>
                 <TextView
                     android:id="@+id/build_status_failed_running"
-                    android:layout_gravity="start|top"
+                    android:layout_gravity="start|center_vertical"
                     android:layout_marginStart="8dp"
                     android:layout_column="2"
                     android:layout_row="5"/>

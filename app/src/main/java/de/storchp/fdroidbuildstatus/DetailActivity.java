@@ -18,7 +18,6 @@ import java.util.Map;
 import de.storchp.fdroidbuildstatus.databinding.ActivityDetailBinding;
 import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.BuildItem;
-import de.storchp.fdroidbuildstatus.model.FailedBuildItem;
 import de.storchp.fdroidbuildstatus.model.SuccessBuildItem;
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils;
 import okhttp3.ResponseBody;

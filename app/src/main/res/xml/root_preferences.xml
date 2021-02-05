@@ -8,7 +8,6 @@
         app:entryValues="@array/load_build_run_type_values"
         app:key="PREF_LOAD_BUILD_RUN_TYPE"
         app:title="@string/load_build_type"
-        app:enabled="false"
         app:useSimpleSummaryProvider="true" />
 
     <SwitchPreferenceCompat

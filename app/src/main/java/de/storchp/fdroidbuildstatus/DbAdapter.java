@@ -182,15 +182,15 @@ public class DbAdapter {
     }
 
     @NonNull
-    public Map<BuildRunType, BuildRun> loadBuildRuns(final boolean includeBuilds) {
+    public Map<BuildRunType, BuildRun> loadBuildRuns(final Set<BuildRunType> buildRunTypes, final boolean joinBuilds) {
         final Map<BuildRunType, BuildRun> buildRuns = new HashMap<>();
 
-        try (final Cursor cursor = db.rawQuery("SELECT * FROM " + DATABASE_TABLE_BUILD_RUNS, null)) {
+        try (final Cursor cursor = db.rawQuery("SELECT * FROM " + DATABASE_TABLE_BUILD_RUNS + " WHERE " + Constants.BUILD_RUNS.BUILD_RUN_TYPE + " IN (" + makePlaceholders(buildRunTypes.size()) + ")", toArray(buildRunTypes))) {
             while (cursor.moveToNext()) {
                 final BuildRun buildRun = createBuildRunFromCursor(cursor);
                 buildRuns.put(buildRun.getBuildRunType(), buildRun);
 
-                if (includeBuilds) {
+                if (joinBuilds) {
                     try (final Cursor cursor2 = db.rawQuery("SELECT b.*, a." +
                              Constants.APPS.NAME + ", a." + Constants.APPS.FAVOURITE + " FROM " + DATABASE_TABLE_BUILDS + " b LEFT JOIN " + DATABASE_TABLE_APPS + " a ON b." + Constants.BUILDS.ID + " = a." + Constants.APPS.ID + " WHERE b." + Constants.BUILDS.BUILD_RUN_TYPE + " = ?", new String[]{buildRun.getBuildRunType().name()})) {
                         while (cursor2.moveToNext()) {
@@ -207,6 +207,30 @@ public class DbAdapter {
         }
 
         return buildRuns;
+    }
+
+    private String[] toArray(final Set<BuildRunType> buildRunTypes) {
+        final String[] array = new String[buildRunTypes.size()];
+        int i = 0;
+        for (BuildRunType buildRunType : buildRunTypes) {
+            array[i] = buildRunType.name();
+            i++;
+        }
+        return array;
+    }
+
+    private String makePlaceholders(final int len) {
+        if (len < 1) {
+            // It will lead to an invalid query anyway ..
+            throw new RuntimeException("No placeholders");
+        } else {
+            final StringBuilder sb = new StringBuilder(len * 2 - 1);
+            sb.append("?");
+            for (int i = 1; i < len; i++) {
+                sb.append(",?");
+            }
+            return sb.toString();
+        }
     }
 
     @NonNull

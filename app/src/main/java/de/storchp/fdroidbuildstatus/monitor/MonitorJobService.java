@@ -12,6 +12,7 @@ import androidx.core.content.ContextCompat;
 
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Collections;
 import java.util.Date;
 import java.util.Map;
 
@@ -19,9 +20,9 @@ import de.storchp.fdroidbuildstatus.BaseApplication;
 import de.storchp.fdroidbuildstatus.FDroidAPI;
 import de.storchp.fdroidbuildstatus.R;
 import de.storchp.fdroidbuildstatus.model.App;
-import de.storchp.fdroidbuildstatus.model.BuildRunType;
 import de.storchp.fdroidbuildstatus.model.BuildItem;
 import de.storchp.fdroidbuildstatus.model.BuildRun;
+import de.storchp.fdroidbuildstatus.model.BuildRunType;
 import de.storchp.fdroidbuildstatus.utils.NotificationUtils;
 import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
 import retrofit2.Call;
@@ -73,7 +74,7 @@ public class MonitorJobService extends JobService {
             public void onResponse(@NotNull final Call<BuildRun> call, @NotNull final Response<BuildRun> response) {
                 Log.d(TAG, "build status response: " + response.isSuccessful());
                 if (response.isSuccessful()) {
-                    final BuildRun oldBuildRun = baseApplication.getDbAdapter().loadBuildRuns(false).get(buildRunType);
+                    final BuildRun oldBuildRun = baseApplication.getDbAdapter().loadBuildRuns(Collections.singleton(buildRunType), false).get(buildRunType);
                     final BuildRun buildRun = response.body();
                     buildRun.setLastModified(FDroidAPI.getLastModified(response));
                     buildRun.setBuildRunType(buildRunType);

@@ -1,7 +1,6 @@
 package de.storchp.fdroidbuildstatus.model;
 
 import android.content.Context;
-import android.os.Parcel;
 
 import de.storchp.fdroidbuildstatus.R;
 

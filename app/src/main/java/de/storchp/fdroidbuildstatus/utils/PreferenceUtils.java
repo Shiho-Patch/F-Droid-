@@ -10,6 +10,7 @@ import androidx.preference.PreferenceManager;
 import java.util.Set;
 
 import de.storchp.fdroidbuildstatus.R;
+import de.storchp.fdroidbuildstatus.model.BuildLoadType;
 import de.storchp.fdroidbuildstatus.model.BuildRunType;
 
 public class PreferenceUtils {
@@ -33,6 +34,17 @@ public class PreferenceUtils {
         return getSharedPreferences(context).getBoolean(context.getString(R.string.PREF_SHOW_UNKNWON_FAVOURITE_BUILDS), true);
     }
 
+    public static BuildLoadType getBuildLoadType(final Context context) {
+        try {
+            return BuildLoadType.valueOf(getSharedPreferences(context).getString(context.getString(R.string.PREF_LOAD_BUILD_RUN_TYPE), BuildLoadType.MERGED.toString()));
+        } catch (final Exception ignored) {
+            return BuildLoadType.FINISHED;
+        }
+    }
+
+    public static void setBuildLoadType(final Context context, final BuildLoadType buildLoadType) {
+        putString(context, R.string.PREF_LOAD_BUILD_RUN_TYPE, buildLoadType.name());
+    }
 
     public static long getUpdateInterval(final Context context) {
         try {

@@ -21,12 +21,14 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Date;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import de.storchp.fdroidbuildstatus.databinding.ActivityMainBinding;
-import de.storchp.fdroidbuildstatus.model.BuildRunType;
 import de.storchp.fdroidbuildstatus.model.BuildItem;
+import de.storchp.fdroidbuildstatus.model.BuildLoadType;
 import de.storchp.fdroidbuildstatus.model.BuildRun;
+import de.storchp.fdroidbuildstatus.model.BuildRunType;
 import de.storchp.fdroidbuildstatus.model.NotFoundBuildItem;
 import de.storchp.fdroidbuildstatus.monitor.MonitorJobService;
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils;
@@ -62,7 +64,6 @@ public class MainActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
 
         baseApplication = (BaseApplication) getApplication();
-        loadData(false);
 
         binding.buildList.setOnItemClickListener((parent, view, position, id) -> {
             final BuildItem item = adapter.getItemForPosition(position);
@@ -89,14 +90,50 @@ public class MainActivity extends AppCompatActivity {
             return true;
         });
 
-        DrawableUtils.setCompoundDrawablesLeft(this, binding.buildStatusHeadFinished, R.drawable.ic_history_24px, binding.buildStatusHeadBuild.getCurrentTextColor());
-        DrawableUtils.setCompoundDrawablesLeft(this, binding.buildStatusHeadRunning, R.drawable.ic_directions_run_24px, binding.buildStatusHeadBuild.getCurrentTextColor());
-        binding.buildStatusHeadFinished.setCompoundDrawablePadding(5);
-        binding.buildStatusHeadRunning.setCompoundDrawablePadding(5);
+        DrawableUtils.setCompoundDrawablesLeft(this, binding.buildStatusHeadFinished, R.drawable.ic_history_24px, binding.buildStatusHeadFinished.getCurrentTextColor());
+        DrawableUtils.setCompoundDrawablesLeft(this, binding.buildStatusHeadRunning, R.drawable.ic_directions_run_24px, binding.buildStatusHeadRunning.getCurrentTextColor());
+
+        final BuildLoadType buildLoadType = PreferenceUtils.getBuildLoadType(this);
+        loadData( buildLoadType, false);
+        initBuildLoadTypeButtons(buildLoadType);
+
+        binding.buildStatusHeadFinished.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (isChecked) {
+                changeBuildLoadType(BuildLoadType.MERGED);
+            } else if (PreferenceUtils.getBuildLoadType(this).getBuildRunTypes().contains(BuildRunType.RUNNING)) {
+                changeBuildLoadType(BuildLoadType.RUNNING);
+            } else {
+                Toast.makeText(MainActivity.this, R.string.at_list_one_build_load_type, Toast.LENGTH_LONG).show();
+                binding.buildStatusHeadFinished.setChecked(true); // re-check
+            }
+        });
+
+        binding.buildStatusHeadRunning.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (isChecked) {
+                changeBuildLoadType(BuildLoadType.MERGED);
+            } else if (PreferenceUtils.getBuildLoadType(this).getBuildRunTypes().contains(BuildRunType.FINISHED)) {
+                changeBuildLoadType(BuildLoadType.FINISHED);
+            } else {
+                Toast.makeText(MainActivity.this, R.string.at_list_one_build_load_type, Toast.LENGTH_LONG).show();
+                binding.buildStatusHeadRunning.setChecked(true); // re-check
+            }
+        });
 
         if (getIntent() != null) {
             onNewIntent(getIntent());
         }
+    }
+
+    private void changeBuildLoadType(final BuildLoadType buildLoadType) {
+        PreferenceUtils.setBuildLoadType(this, buildLoadType);
+        initBuildLoadTypeButtons(buildLoadType);
+        loadData(buildLoadType, false);
+    }
+
+    private void initBuildLoadTypeButtons(final BuildLoadType buildLoadType) {
+        final Set<BuildRunType> buildRunTypes = buildLoadType.getBuildRunTypes();
+        binding.buildStatusHeadFinished.setChecked(buildRunTypes.contains(BuildRunType.FINISHED));
+        binding.buildStatusHeadRunning.setChecked(buildRunTypes.contains(BuildRunType.RUNNING));
     }
 
     private void addToFavourites(final BuildItem item) {
@@ -152,16 +189,17 @@ public class MainActivity extends AppCompatActivity {
             }
 
             if (!TextUtils.isEmpty(packageName)) {
-                Log.d(TAG, "FDroid launched via app link for '" + packageName + "'");
+                Log.d(TAG, "launched via app link for '" + packageName + "'");
                 searchList(packageName);
             }
         }
     }
 
-    private void loadData(final boolean forceUpdate) {
-        final Map<BuildRunType, BuildRun> buildRuns = baseApplication.getDbAdapter().loadBuildRuns(true);
+    private void loadData(final BuildLoadType buildLoadType, final boolean forceUpdate) {
+        final Map<BuildRunType, BuildRun> buildRuns = baseApplication.getDbAdapter().loadBuildRuns( buildLoadType.getBuildRunTypes(), true);
+        reloadList(buildLoadType, buildRuns);
 
-        for (final BuildRunType buildRunType : BuildRunType.values()) {
+        for (final BuildRunType buildRunType : buildLoadType.getBuildRunTypes()) {
             if (buildRunType.isUpdateable()) {
                 final BuildRun buildRun = buildRuns.get(buildRunType);
                 if (forceUpdate || buildRun == null || buildRun.needsUpdate()) {
@@ -169,8 +207,6 @@ public class MainActivity extends AppCompatActivity {
                 }
             }
         }
-
-        reloadList(buildRuns);
     }
 
     private void fetchData(final BuildRunType buildRunType) {
@@ -187,7 +223,7 @@ public class MainActivity extends AppCompatActivity {
                     buildRun.setLastUpdated(new Date());
                     buildRun.setBuildRunType(buildRunType);
                     baseApplication.getDbAdapter().saveBuildRun(buildRun);
-                    reloadList(null);
+                    reloadList( PreferenceUtils.getBuildLoadType(MainActivity.this), null);
                     stopProgress();
                 }
             }
@@ -201,8 +237,8 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    private void reloadList(final Map<BuildRunType, BuildRun> cachedBuildRuns) {
-        final Map<BuildRunType, BuildRun> buildRuns = cachedBuildRuns != null ? cachedBuildRuns : baseApplication.getDbAdapter().loadBuildRuns(true);
+    private void reloadList(final BuildLoadType buildLoadType, final Map<BuildRunType, BuildRun> cachedBuildRuns) {
+        final Map<BuildRunType, BuildRun> buildRuns = cachedBuildRuns != null ? cachedBuildRuns : baseApplication.getDbAdapter().loadBuildRuns( buildLoadType.getBuildRunTypes(), true);
         final BuildRun mergedBuildRun = new BuildRun();
         if (buildRuns.containsKey(BuildRunType.RUNNING)) {
             mergedBuildRun.merge(buildRuns.get(BuildRunType.RUNNING));
@@ -236,6 +272,12 @@ public class MainActivity extends AppCompatActivity {
             binding.buildStatusLastModifiedRunning.setText(FormatUtils.formatShortDateTime(buildRunRunning.getLastModified().getTime()));
             binding.buildStatusSuccessfulRunning.setText(String.valueOf(buildRunRunning.getSuccessfulBuilds().size()));
             binding.buildStatusFailedRunning.setText(String.valueOf(buildRunRunning.getFailedBuilds().size()));
+        } else {
+            binding.buildStatusStartRunning.setText("");
+            binding.buildStatusEndRunning.setText("");
+            binding.buildStatusLastModifiedRunning.setText("");
+            binding.buildStatusSuccessfulRunning.setText("");
+            binding.buildStatusFailedRunning.setText("");
         }
         final BuildRun buildRunFinished = buildRuns.get(BuildRunType.FINISHED);
         if (buildRunFinished != null) {
@@ -250,6 +292,13 @@ public class MainActivity extends AppCompatActivity {
             } else {
                 binding.buildStatusEndFinished.setCompoundDrawables(null, null, null, null);
             }
+        } else {
+            binding.buildStatusStartFinished.setText("");
+            binding.buildStatusEndFinished.setText("");
+            binding.buildStatusEndFinished.setCompoundDrawables(null, null, null, null);
+            binding.buildStatusLastModifiedFinished.setText("");
+            binding.buildStatusSuccessfulFinished.setText("");
+            binding.buildStatusFailedFinished.setText("");
         }
     }
 
@@ -295,10 +344,10 @@ public class MainActivity extends AppCompatActivity {
 
         //noinspection SimplifiableIfStatement
         if (id == R.id.action_settings) {
-            startActivityForResult(new Intent(this, SettingsActivity.class), REQUEST_CODE_DETAILS);
+            startActivityForResult(new Intent(this, SettingsActivity.class), REQUEST_CODE_SETTINGS);
             return true;
         } else if (id == R.id.action_refresh) {
-            loadData(true);
+            loadData( PreferenceUtils.getBuildLoadType(this), true);
             return true;
         } else if (id == R.id.action_about) {
             final AppInfoFragment appInfoFragment = new AppInfoFragment();
@@ -317,6 +366,9 @@ public class MainActivity extends AppCompatActivity {
                 adapter.notifyDataSetChanged();
             }
         } else if (requestCode == REQUEST_CODE_SETTINGS) {
+            final BuildLoadType buildLoadType = PreferenceUtils.getBuildLoadType(this);
+            initBuildLoadTypeButtons(buildLoadType);
+            loadData(buildLoadType, false);
             // update monitoring service after setting changes
             MonitorJobService.schedule(this);
         }

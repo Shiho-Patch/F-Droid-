@@ -17,6 +17,7 @@ import org.jetbrains.annotations.NotNull;
 import java.lang.ref.WeakReference;
 import java.util.Map;
 
+import de.storchp.fdroidbuildstatus.model.BuildLoadType;
 import de.storchp.fdroidbuildstatus.model.BuildRun;
 import de.storchp.fdroidbuildstatus.model.BuildRunType;
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils;
@@ -34,7 +35,7 @@ public class AppInfoFragment extends DialogFragment {
         textView.setTextSize((float) 16);
         textView.setPadding(40, 40, 40, 40);
         textView.setMovementMethod(LinkMovementMethod.getInstance());
-        final Map<BuildRunType, BuildRun> buildRuns = ((BaseApplication)getActivity().getApplication()).getDbAdapter().loadBuildRuns(true);
+        final Map<BuildRunType, BuildRun> buildRuns = ((BaseApplication)getActivity().getApplication()).getDbAdapter().loadBuildRuns(BuildLoadType.MERGED.getBuildRunTypes(), true);
         final String lastUpdateBuild = getLastUpdate(buildRuns, BuildRunType.FINISHED);
         final String lastUpdateRunning = getLastUpdate(buildRuns, BuildRunType.RUNNING);
 

@@ -3,10 +3,8 @@ package de.storchp.fdroidbuildstatus;
 import android.app.Application;
 import android.content.Context;
 
-import de.storchp.fdroidbuildstatus.model.BuildRun;
 import de.storchp.fdroidbuildstatus.monitor.MonitorJobService;
 import de.storchp.fdroidbuildstatus.utils.NotificationUtils;
-import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
 
 public class BaseApplication extends Application {
 
