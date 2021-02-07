@@ -90,32 +90,32 @@ public class MainActivity extends AppCompatActivity {
             return true;
         });
 
-        DrawableUtils.setCompoundDrawablesLeft(this, binding.buildStatusHeadFinished, R.drawable.ic_history_24px, binding.buildStatusHeadFinished.getCurrentTextColor());
-        DrawableUtils.setCompoundDrawablesLeft(this, binding.buildStatusHeadRunning, R.drawable.ic_directions_run_24px, binding.buildStatusHeadRunning.getCurrentTextColor());
-
         final BuildLoadType buildLoadType = PreferenceUtils.getBuildLoadType(this);
         loadData( buildLoadType, false);
         initBuildLoadTypeButtons(buildLoadType);
 
-        binding.buildStatusHeadFinished.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            if (isChecked) {
+        binding.buildStatusHeadFinished.setOnClickListener((buttonView) -> {
+            final Set<BuildRunType> buildRunTypes = PreferenceUtils.getBuildLoadType(this).getBuildRunTypes();
+
+            if (!buildRunTypes.contains(BuildRunType.FINISHED)) {
                 changeBuildLoadType(BuildLoadType.MERGED);
-            } else if (PreferenceUtils.getBuildLoadType(this).getBuildRunTypes().contains(BuildRunType.RUNNING)) {
-                changeBuildLoadType(BuildLoadType.RUNNING);
             } else {
-                Toast.makeText(MainActivity.this, R.string.at_list_one_build_load_type, Toast.LENGTH_LONG).show();
-                binding.buildStatusHeadFinished.setChecked(true); // re-check
+                if (buildRunTypes.contains(BuildRunType.RUNNING)) {
+                    changeBuildLoadType(BuildLoadType.RUNNING);
+                } else {
+                    Toast.makeText(MainActivity.this, R.string.at_list_one_build_load_type, Toast.LENGTH_LONG).show();
+                }
             }
         });
 
-        binding.buildStatusHeadRunning.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            if (isChecked) {
+        binding.buildStatusHeadRunning.setOnClickListener((buttonView) -> {
+            final Set<BuildRunType> buildRunTypes = PreferenceUtils.getBuildLoadType(this).getBuildRunTypes();
+            if (!buildRunTypes.contains(BuildRunType.RUNNING)) {
                 changeBuildLoadType(BuildLoadType.MERGED);
-            } else if (PreferenceUtils.getBuildLoadType(this).getBuildRunTypes().contains(BuildRunType.FINISHED)) {
+            } else if (buildRunTypes.contains(BuildRunType.FINISHED)) {
                 changeBuildLoadType(BuildLoadType.FINISHED);
             } else {
                 Toast.makeText(MainActivity.this, R.string.at_list_one_build_load_type, Toast.LENGTH_LONG).show();
-                binding.buildStatusHeadRunning.setChecked(true); // re-check
             }
         });
 
@@ -132,8 +132,8 @@ public class MainActivity extends AppCompatActivity {
 
     private void initBuildLoadTypeButtons(final BuildLoadType buildLoadType) {
         final Set<BuildRunType> buildRunTypes = buildLoadType.getBuildRunTypes();
-        binding.buildStatusHeadFinished.setChecked(buildRunTypes.contains(BuildRunType.FINISHED));
-        binding.buildStatusHeadRunning.setChecked(buildRunTypes.contains(BuildRunType.RUNNING));
+        binding.buildStatusHeadFinished.setBackgroundColor(buildRunTypes.contains(BuildRunType.FINISHED) ? getResources().getColor(R.color.colorPrimary) : getResources().getColor(R.color.disabled));
+        binding.buildStatusHeadRunning.setBackgroundColor(buildRunTypes.contains(BuildRunType.RUNNING) ? getResources().getColor(R.color.colorPrimary) : getResources().getColor(R.color.disabled));
     }
 
     private void addToFavourites(final BuildItem item) {
@@ -287,7 +287,7 @@ public class MainActivity extends AppCompatActivity {
             binding.buildStatusSuccessfulFinished.setText(String.valueOf(buildRunFinished.getSuccessfulBuilds().size()));
             binding.buildStatusFailedFinished.setText(String.valueOf(buildRunFinished.getFailedBuilds().size()));
             if (buildRunFinished.isMaxBuildTimeReached()) {
-                DrawableUtils.setCompoundDrawablesRight(this, binding.buildStatusEndFinished, R.drawable.ic_error_outline_24px, binding.buildStatusHeadBuild.getCurrentTextColor());
+                DrawableUtils.setCompoundDrawablesRight(this, binding.buildStatusEndFinished, R.drawable.ic_error_outline_24px, binding.buildStatusEnd.getCurrentTextColor());
                 binding.buildStatusEndFinished.setCompoundDrawablePadding(5);
             } else {
                 binding.buildStatusEndFinished.setCompoundDrawables(null, null, null, null);
