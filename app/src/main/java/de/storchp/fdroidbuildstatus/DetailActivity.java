@@ -29,8 +29,6 @@ import static de.storchp.fdroidbuildstatus.utils.DrawableUtils.setMenuIconTint;
 
 public class DetailActivity extends AppCompatActivity {
 
-    private static final int BUFFER_SIZE = 4096;
-
     private static final String TAG = DetailActivity.class.getSimpleName();
 
     private ActivityDetailBinding binding;
