@@ -8,6 +8,7 @@ import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.Toast;
 
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
@@ -100,16 +101,19 @@ public class DetailActivity extends AppCompatActivity {
                                     .append(")");
                         }
                         binding.publishedVersions.setText(versions);
-                        binding.publishedVersions.setVisibility(View.VISIBLE);
                     }
+                } else if (response.code() == 404) {
+                    binding.publishedVersions.setText(R.string.published_versions_none);
                 } else {
                     Log.d(TAG, "server contact failed");
+                    Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_published_versions_failed, response), Toast.LENGTH_LONG).show();
                 }
             }
 
             @Override
             public void onFailure(@NotNull final Call<PublishedVersions> call, @NotNull final Throwable t) {
                 Log.e(TAG, "error", t);
+                Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_published_versions_failed, t.getMessage()), Toast.LENGTH_LONG).show();
             }
         });
     }
@@ -134,12 +138,14 @@ public class DetailActivity extends AppCompatActivity {
                     }
                 } else {
                     Log.d(TAG, "server contact failed");
+                    Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_build_log_failed, response), Toast.LENGTH_LONG).show();
                 }
             }
 
             @Override
             public void onFailure(@NotNull final Call<ResponseBody> call, @NotNull final Throwable t) {
                 Log.e(TAG, "error", t);
+                Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_build_log_failed, t.getMessage()), Toast.LENGTH_LONG).show();
             }
         });
     }

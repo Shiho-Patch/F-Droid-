@@ -80,7 +80,7 @@
             android:textAppearance="?android:attr/textAppearanceMedium"
             android:layout_below="@id/app_version"
             android:layout_alignParentStart="true"
-            android:visibility="gone"
+            android:text="@string/published_versions_unknown"
             android:layout_toStartOf="@+id/statusIcon"
             />
 
