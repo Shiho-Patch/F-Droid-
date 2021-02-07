@@ -11,6 +11,7 @@ import java.util.Date;
 
 import de.storchp.fdroidbuildstatus.model.BuildRun;
 import de.storchp.fdroidbuildstatus.model.FailedBuildItem;
+import de.storchp.fdroidbuildstatus.model.PublishedVersions;
 import okhttp3.Interceptor;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
@@ -36,6 +37,9 @@ public interface FDroidAPI {
 
     @GET("/repo/{id}_{versionCode}.log.gz")
     Call<ResponseBody> getBuildLog(@Path("id") final String id, @Path("versionCode") final String versionCode);
+
+    @GET("/api/v1/packages/{id}")
+    Call<PublishedVersions> getPublishedVersions(@Path("id") final String id);
 
     static Date getLastModified(final retrofit2.Response<BuildRun> response) {
         Date date = response.headers().getDate("Last-Modified");

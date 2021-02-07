@@ -72,10 +72,22 @@
             android:layout_toStartOf="@+id/statusIcon"
             />
 
+        <TextView
+            android:id="@+id/published_versions"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textIsSelectable="true"
+            android:textAppearance="?android:attr/textAppearanceMedium"
+            android:layout_below="@id/app_version"
+            android:layout_alignParentStart="true"
+            android:visibility="gone"
+            android:layout_toStartOf="@+id/statusIcon"
+            />
+
         <ScrollView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_below="@id/app_version"
+            android:layout_below="@id/published_versions"
             android:layout_marginTop="8dp"
             >
                 <TextView

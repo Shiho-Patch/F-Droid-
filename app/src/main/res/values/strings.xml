@@ -77,5 +77,6 @@
     <string name="load_running_build_cycle">Load running build cycle</string>
     <string name="load_finished_build_cycle">Load finished build cycle</string>
     <string name="at_list_one_build_load_type">At least one build cycle type to load must be enabled</string>
+    <string name="published_versions">Published versions:</string>
 
 </resources>
