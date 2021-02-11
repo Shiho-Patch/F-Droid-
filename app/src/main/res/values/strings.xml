@@ -79,7 +79,7 @@
     <string name="at_list_one_build_load_type">At least one build cycle type to load must be enabled</string>
     <string name="published_versions">Published versions:</string>
     <string name="published_versions_unknown">Published versions: ?</string>
-    <string name="published_versions_none">Published versions: not yet published</string>
+    <string name="published_versions_none">Published versions: not found</string>
     <string name="loading_published_versions_failed">Couldn\'t load published versions from F-Droid: %s</string>
     <string name="loading_build_log_failed">Loading build log failed: %s</string>
 

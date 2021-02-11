@@ -21,6 +21,7 @@ import java.util.Map;
 import de.storchp.fdroidbuildstatus.databinding.ActivityDetailBinding;
 import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.BuildItem;
+import de.storchp.fdroidbuildstatus.model.NotFoundBuildItem;
 import de.storchp.fdroidbuildstatus.model.PublishedVersions;
 import de.storchp.fdroidbuildstatus.model.SuccessBuildItem;
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils;
@@ -63,6 +64,10 @@ public class DetailActivity extends AppCompatActivity {
             final String id = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_ID);
             final String versionCode = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_VERSION_CODE);
             buildItem = baseApplication.getDbAdapter().loadBuildItem(id, versionCode);
+
+            if (buildItem == null) {
+                buildItem = new NotFoundBuildItem(id, getString(R.string.not_found_build_item_name));
+            }
 
             if (buildItem != null) {
                 binding.appName.setText(buildItem.getAppName());
