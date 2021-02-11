@@ -1,11 +1,13 @@
-Shows and monitors the F-Droid build status from https://f-droid.org/repo/status/build.json
+Shows and monitors the F-Droid build status from https://f-droid.org/repo/status/build.json and/or
+https://f-droid.org/repo/status/running.json
 
 Features
 
-- Shows failed and successfull builds
-- Shows build error logs in detail screen
+- Shows failed and successful builds
+- Shows build logs in detail screen
 - Mark apps as favourite for sorting
 - Notify about new build status, optionally only of your favourite apps
+- Show published versions
 
 Artwork
 
