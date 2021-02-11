@@ -56,6 +56,9 @@ public class MainActivity extends AppCompatActivity {
 
     private final AtomicInteger runningFetches = new AtomicInteger(0);
 
+    private SearchView searchView;
+    private String lastSearch;
+
     @Override
     protected void onCreate(final Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -67,9 +70,6 @@ public class MainActivity extends AppCompatActivity {
 
         binding.buildList.setOnItemClickListener((parent, view, position, id) -> {
             final BuildItem item = adapter.getItemForPosition(position);
-            if (item instanceof NotFoundBuildItem) {
-                return;
-            }
             final Intent detailIntent = new Intent( this, DetailActivity.class );
             detailIntent.putExtra(EXTRA_BUILD_ITEM_ID, item.getId());
             detailIntent.putExtra(EXTRA_BUILD_ITEM_VERSION_CODE, item.getCurrentVersionCode());
@@ -89,10 +89,6 @@ public class MainActivity extends AppCompatActivity {
             }
             return true;
         });
-
-        final BuildLoadType buildLoadType = PreferenceUtils.getBuildLoadType(this);
-        loadData( buildLoadType, false);
-        initBuildLoadTypeButtons(buildLoadType);
 
         binding.buildStatusHeadFinished.setOnClickListener((buttonView) -> {
             final Set<BuildRunType> buildRunTypes = PreferenceUtils.getBuildLoadType(this).getBuildRunTypes();
@@ -124,6 +120,15 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        final BuildLoadType buildLoadType = PreferenceUtils.getBuildLoadType(this);
+        loadData( buildLoadType, false);
+        initBuildLoadTypeButtons(buildLoadType);
+    }
+
     private void changeBuildLoadType(final BuildLoadType buildLoadType) {
         PreferenceUtils.setBuildLoadType(this, buildLoadType);
         initBuildLoadTypeButtons(buildLoadType);
@@ -147,15 +152,13 @@ public class MainActivity extends AppCompatActivity {
         super.onNewIntent(intent);
 
         if (Intent.ACTION_SEARCH.equals(intent.getAction())) {
-            final String query = intent.getStringExtra(SearchManager.QUERY);
-            searchList(query);
+            lastSearch = intent.getStringExtra(SearchManager.QUERY);
         } else if (Intent.ACTION_SEND.equals(intent.getAction())) {
             final String text = intent.getStringExtra(Intent.EXTRA_TEXT);
             if (text != null) {
                 final int pos = text.indexOf(F_DROID_ORG_PACKAGES);
                 if (pos > 0) {
-                    final String packageName = text.substring(pos + F_DROID_ORG_PACKAGES.length());
-                    searchList(packageName);
+                    lastSearch = text.substring(pos + F_DROID_ORG_PACKAGES.length());
                 }
             }
         } else if (intent.getData() != null && Intent.ACTION_VIEW.equals(intent.getAction())) {
@@ -190,7 +193,7 @@ public class MainActivity extends AppCompatActivity {
 
             if (!TextUtils.isEmpty(packageName)) {
                 Log.d(TAG, "launched via app link for '" + packageName + "'");
-                searchList(packageName);
+                lastSearch = packageName;
             }
         }
     }
@@ -251,6 +254,10 @@ public class MainActivity extends AppCompatActivity {
         setBuildStatusText(buildRuns);
         adapter = new BuildListAdapter(MainActivity.this, mergedBuildRun);
         binding.buildList.setAdapter(adapter);
+
+        if (!TextUtils.isEmpty(lastSearch)) {
+            searchList(lastSearch);
+        }
     }
 
     private void startProgress() {
@@ -311,9 +318,9 @@ public class MainActivity extends AppCompatActivity {
 
         final SearchManager manager = (SearchManager) getSystemService(Context.SEARCH_SERVICE);
         final MenuItem searchMenu = menu.findItem(R.id.action_search);
-        final SearchView search = (SearchView) searchMenu.getActionView();
-        search.setSearchableInfo(manager.getSearchableInfo(getComponentName()));
-        search.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+        searchView = (SearchView) searchMenu.getActionView();
+        searchView.setSearchableInfo(manager.getSearchableInfo(getComponentName()));
+        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
 
             @Override
             public boolean onQueryTextSubmit(final String s) {
@@ -335,6 +342,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void searchList(final String search) {
+        this.lastSearch = search;
         adapter.getFilter().filter(search);
     }
 

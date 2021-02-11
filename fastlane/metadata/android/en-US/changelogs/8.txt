@@ -1,3 +1,4 @@
 - Improve error handling on details view
 - Show "not yet published" if published versions call returns a 404
 - Fix (try): drawable tint on build cycle buttons
+- Fix: remember search when reloaded

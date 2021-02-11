@@ -9,6 +9,7 @@
         android:icon="@drawable/ic_search_24px"
         app:showAsAction="collapseActionView|ifRoom"
         app:actionViewClass="androidx.appcompat.widget.SearchView"
+        android:iconifiedByDefault="true"
         />
     <item
         android:id="@+id/action_refresh"
