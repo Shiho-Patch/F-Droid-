@@ -22,6 +22,7 @@ public class BuildRun {
     private Date lastUpdated = new Date();
     private boolean maxBuildTimeReached = false;
     private String subcommand;
+    private final FdroidData fdroiddata = new FdroidData();
 
     public Set<SuccessBuildItem> getSuccessfulBuilds() {
         return successfulBuilds;
@@ -130,5 +131,9 @@ public class BuildRun {
 
     public void setSubcommand(final String subcommand) {
         this.subcommand = subcommand;
+    }
+
+    public FdroidData getFdroiddata() {
+        return fdroiddata;
     }
 }

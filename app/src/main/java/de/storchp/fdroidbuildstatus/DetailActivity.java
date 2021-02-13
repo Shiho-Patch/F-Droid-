@@ -157,9 +157,9 @@ public class DetailActivity extends AppCompatActivity {
 
     @Override
     public boolean onCreateOptionsMenu(final Menu menu) {
-        // Inflate the menu; this adds items to the action bar if it is present.
         getMenuInflater().inflate(R.menu.menu_detail, menu);
         setMenuIconTint(this, menu, R.id.action_open, R.color.design_default_color_on_primary);
+        setMenuIconTint(this, menu, R.id.action_metadata, R.color.design_default_color_on_primary);
         return true;
     }
 
@@ -169,8 +169,12 @@ public class DetailActivity extends AppCompatActivity {
 
         //noinspection SimplifiableIfStatement
         if (id == R.id.action_open) {
-            final Intent detailIntent = new Intent( Intent.ACTION_VIEW, Uri.parse("https://f-droid.org/packages/" + buildItem.getId()));
-            startActivity(detailIntent);
+            final Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(buildItem.getFdroidUri()));
+            startActivity(intent);
+            return true;
+        } else if (id == R.id.action_metadata) {
+            final Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(buildItem.getMetadataUri()));
+            startActivity(intent);
             return true;
         }
         return super.onOptionsItemSelected(item);

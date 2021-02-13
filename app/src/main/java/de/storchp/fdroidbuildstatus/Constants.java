@@ -14,6 +14,7 @@ public interface Constants {
         String VERSION_CODE = "versionCode";
         String STATUS = "status";
         String LOG = "error"; // was previous only error log
+        String METADATAPATH = "metadatapath";
     }
 
     interface BUILD_RUNS {
@@ -24,6 +25,7 @@ public interface Constants {
         String LAST_UPDATED = "lastUpdated";
         String MAX_BUILD_TIME_REACHED = "maxBuildTimeReached";
         String SUBCOMMAND = "subcommand";
+        String DATA_COMMIT_ID = "commitId";
     }
 
 }

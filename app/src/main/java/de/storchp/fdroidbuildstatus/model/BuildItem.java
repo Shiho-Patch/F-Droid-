@@ -12,6 +12,9 @@ import de.storchp.fdroidbuildstatus.R;
 
 public class BuildItem {
 
+    public static final String FDROIDDATA_BLOB_URI = "https://gitlab.com/fdroid/fdroiddata/-/blob/";
+    public static final String FDROID_PACKAGES_URI = "https://f-droid.org/packages/";
+
     protected String log;
     private String id;
     @SerializedName("AutoName") private String autoName;
@@ -21,6 +24,8 @@ public class BuildItem {
     private BuildStatus status = BuildStatus.UNKNOWN;
     private boolean favourite = false;
     private BuildRunType buildRunType = BuildRunType.NONE;
+    private String metadatapath;
+    private String dataCommitId;
 
     public BuildItem() {
         super();
@@ -156,4 +161,36 @@ public class BuildItem {
     public int hashCode() {
         return Objects.hash(id, currentVersionCode);
     }
+
+    public void setDataCommitId(final String dataCommitId) {
+        this.dataCommitId = dataCommitId;
+    }
+
+    public String getMetadatapath() {
+        return metadatapath;
+    }
+
+    public void setMetadatapath(final String metadatapath) {
+        this.metadatapath = metadatapath;
+    }
+
+    public String getMetadataUri() {
+        String metadataUri = FDROIDDATA_BLOB_URI;
+        if (dataCommitId == null) {
+            metadataUri += "master";
+        } else {
+            metadataUri += dataCommitId;
+        }
+        if (metadatapath == null) {
+            metadataUri += "/metadata/" + getId() + ".yml";
+        } else {
+            metadataUri += metadatapath;
+        }
+        return metadataUri;
+    }
+
+    public String getFdroidUri() {
+        return FDROID_PACKAGES_URI + id;
+    }
+
 }

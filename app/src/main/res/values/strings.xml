@@ -32,6 +32,8 @@
         - <img src="ic_history_24px"/> last finished build cycle<br/>
         - <img src="ic_star_24px"/> favorite app<br/>
         - <img src="ic_star_border_24px"/> no favorite app<br/>
+        - <img src="ic_open_with_24px"/> open app in F-Droid<br/>
+        - <img src="ic_source_24px"/> open build metadata<br/>
         <br/>
         Last update build.json: <b>%3s</b><br/>
         Last update running.json: <b>%4s</b>
@@ -84,5 +86,6 @@
     <string name="loading_published_versions_failed">Couldn\'t load published versions from F-Droid: %s</string>
     <string name="loading_build_log_failed">Loading build log failed: %s</string>
     <string name="version_code_none">None</string>
+    <string name="action_metadata">Metadata</string>
 
 </resources>
