@@ -82,5 +82,6 @@
     <string name="published_versions_none">Published versions: not found</string>
     <string name="loading_published_versions_failed">Couldn\'t load published versions from F-Droid: %s</string>
     <string name="loading_build_log_failed">Loading build log failed: %s</string>
+    <string name="version_code_none">None</string>
 
 </resources>

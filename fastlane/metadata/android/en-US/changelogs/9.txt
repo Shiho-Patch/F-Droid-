@@ -1,0 +1,1 @@
+- Fix: show "None" when currentVersionCode is null
