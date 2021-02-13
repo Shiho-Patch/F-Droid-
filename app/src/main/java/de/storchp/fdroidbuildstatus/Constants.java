@@ -23,6 +23,7 @@ public interface Constants {
         String LAST_MODIFIED = "lastModified";
         String LAST_UPDATED = "lastUpdated";
         String MAX_BUILD_TIME_REACHED = "maxBuildTimeReached";
+        String SUBCOMMAND = "subcommand";
     }
 
 }

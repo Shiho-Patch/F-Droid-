@@ -65,7 +65,8 @@
     <string name="update_interval_24_hours">24 hours</string>
     <string name="update_interval_48_hours">48 hours</string>
     <string name="build_status_head_finished">finished</string>
-    <string name="build_status_running_finished">running</string>
+    <string name="build_status_head_running">running</string>
+    <string name="build_status_head_running_with_subcommand">running (%s)</string>
     <string name="build_status_start">Start:</string>
     <string name="build_status_end">End:</string>
     <string name="build_status_last_modified">Modified:</string>

@@ -1,1 +1,2 @@
 - Fix: show "None" when currentVersionCode is null
+- New: show running subcommand if other then "build"

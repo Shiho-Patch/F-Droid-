@@ -274,12 +274,18 @@ public class MainActivity extends AppCompatActivity {
     private void setBuildStatusText(final Map<BuildRunType, BuildRun> buildRuns) {
         final BuildRun buildRunRunning = buildRuns.get(BuildRunType.RUNNING);
         if (buildRunRunning != null) {
+            if (!"build".equals(buildRunRunning.getSubcommand())) {
+                binding.buildStatusHeadRunning.setText(getString(R.string.build_status_head_running_with_subcommand, buildRunRunning.getSubcommand()));
+            } else {
+                binding.buildStatusHeadRunning.setText(R.string.build_status_head_running);
+            }
             binding.buildStatusStartRunning.setText(FormatUtils.formatShortDateTime(buildRunRunning.getStartTimestamp()));
             binding.buildStatusEndRunning.setText(buildRunRunning.getEndTimestamp() > 0 ? FormatUtils.formatShortDateTime(buildRunRunning.getEndTimestamp()) : "");
             binding.buildStatusLastModifiedRunning.setText(FormatUtils.formatShortDateTime(buildRunRunning.getLastModified().getTime()));
             binding.buildStatusSuccessfulRunning.setText(String.valueOf(buildRunRunning.getSuccessfulBuilds().size()));
             binding.buildStatusFailedRunning.setText(String.valueOf(buildRunRunning.getFailedBuilds().size()));
         } else {
+            binding.buildStatusHeadRunning.setText(R.string.build_status_head_running);
             binding.buildStatusStartRunning.setText("");
             binding.buildStatusEndRunning.setText("");
             binding.buildStatusLastModifiedRunning.setText("");

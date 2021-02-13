@@ -33,7 +33,9 @@
             tools:context=".GridXMLActivity" >
                 <Button
                     android:id="@+id/build_status_head_running"
-                    android:text="@string/build_status_running_finished"
+                    android:text="@string/build_status_head_running"
+                    android:paddingStart="5dp"
+                    android:paddingEnd="5dp"
                     android:drawablePadding="5dp"
                     android:drawableBottom="@drawable/ic_directions_run_24px"
                     android:layout_gravity="start|center_vertical"
@@ -45,6 +47,8 @@
                 <Button
                     android:id="@+id/build_status_head_finished"
                     android:text="@string/build_status_head_finished"
+                    android:paddingStart="5dp"
+                    android:paddingEnd="5dp"
                     android:drawablePadding="5dp"
                     android:drawableBottom="@drawable/ic_history_24px"
                     android:layout_gravity="start|center_vertical"

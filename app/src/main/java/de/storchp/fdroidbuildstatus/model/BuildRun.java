@@ -21,6 +21,7 @@ public class BuildRun {
     private BuildRunType buildRunType = BuildRunType.NONE;
     private Date lastUpdated = new Date();
     private boolean maxBuildTimeReached = false;
+    private String subcommand;
 
     public Set<SuccessBuildItem> getSuccessfulBuilds() {
         return successfulBuilds;
@@ -121,5 +122,13 @@ public class BuildRun {
 
     public void setMaxBuildTimeReached(final boolean maxBuildTimeReached) {
         this.maxBuildTimeReached = maxBuildTimeReached;
+    }
+
+    public String getSubcommand() {
+        return subcommand;
+    }
+
+    public void setSubcommand(final String subcommand) {
+        this.subcommand = subcommand;
     }
 }
