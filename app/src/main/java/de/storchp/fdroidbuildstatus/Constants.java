@@ -14,7 +14,8 @@ public interface Constants {
         String VERSION_CODE = "versionCode";
         String STATUS = "status";
         String LOG = "error"; // was previous only error log
-        String METADATAPATH = "metadatapath";
+        String METADATA_PATH = "metadatapath";
+        String SOURCE_CODE = "sourceCode";
     }
 
     interface BUILD_RUNS {

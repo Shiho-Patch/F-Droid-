@@ -14,4 +14,10 @@
         android:title="@string/action_metadata"
         android:icon="@drawable/ic_source_24px"
         app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/action_source"
+        android:orderInCategory="100"
+        android:title="@string/action_source"
+        android:icon="@drawable/ic_code_24px"
+        app:showAsAction="ifRoom" />
 </menu>

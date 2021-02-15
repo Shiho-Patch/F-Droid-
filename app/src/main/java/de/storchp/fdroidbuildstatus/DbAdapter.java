@@ -33,7 +33,7 @@ public class DbAdapter {
     private static final String DATABASE_TABLE_BUILD_RUNS = "build_runs";
     private static final String DATABASE_TABLE_BUILDS = "builds";
 
-    private static final int DATABASE_VERSION = 6;
+    private static final int DATABASE_VERSION = 7;
 
     private static final String CREATE_STATEMENT_APPS = "CREATE TABLE " + DATABASE_TABLE_APPS + " ("
             + Constants.APPS.ID + " TEXT PRIMARY KEY,"
@@ -57,7 +57,8 @@ public class DbAdapter {
             + Constants.BUILDS.VERSION + " TEXT,"
             + Constants.BUILDS.STATUS + " TEXT,"
             + Constants.BUILDS.LOG + " TEXT,"
-            + Constants.BUILDS.METADATAPATH + " TEXT,"
+            + Constants.BUILDS.METADATA_PATH + " TEXT,"
+            + Constants.BUILDS.SOURCE_CODE + " TEXT,"
             + "PRIMARY KEY (" + Constants.BUILDS.BUILD_RUN_TYPE + ", " + Constants.BUILDS.ID + ", " + Constants.BUILDS.VERSION_CODE + "))";
 
     private final Context context;
@@ -177,7 +178,8 @@ public class DbAdapter {
             valuesBuild.put(Constants.BUILDS.VERSION_CODE, item.getCurrentVersionCode());
             valuesBuild.put(Constants.BUILDS.STATUS, item.getStatus().name());
             valuesBuild.put(Constants.BUILDS.LOG, item.getLog());
-            valuesBuild.put(Constants.BUILDS.METADATAPATH, item.getMetadatapath());
+            valuesBuild.put(Constants.BUILDS.METADATA_PATH, item.getMetadatapath());
+            valuesBuild.put(Constants.BUILDS.SOURCE_CODE, item.getSourceCode());
             db.insert(DATABASE_TABLE_BUILDS, null, valuesBuild);
         }
 
@@ -263,8 +265,9 @@ public class DbAdapter {
         buildItem.setCurrentVersion(cursor.getString(cursor.getColumnIndex(Constants.BUILDS.VERSION)));
         buildItem.setCurrentVersionCode(cursor.getString(cursor.getColumnIndex(Constants.BUILDS.VERSION_CODE)));
         buildItem.setFavourite(cursor.getInt(cursor.getColumnIndex(Constants.APPS.FAVOURITE)) == 1);
-        buildItem.setMetadatapath(cursor.getString(cursor.getColumnIndex(Constants.BUILDS.METADATAPATH)));
+        buildItem.setMetadatapath(cursor.getString(cursor.getColumnIndex(Constants.BUILDS.METADATA_PATH)));
         buildItem.setDataCommitId(cursor.getString(cursor.getColumnIndex(Constants.BUILD_RUNS.DATA_COMMIT_ID)));
+        buildItem.setSourceCode(cursor.getString(cursor.getColumnIndex(Constants.BUILDS.SOURCE_CODE)));
         return buildItem;
     }
 
@@ -354,7 +357,10 @@ public class DbAdapter {
             }
             if (oldVersion >= 3 && oldVersion < 6) {
                 db.execSQL("ALTER TABLE " + DATABASE_TABLE_BUILD_RUNS + " ADD COLUMN " + Constants.BUILD_RUNS.DATA_COMMIT_ID + " TEXT");
-                db.execSQL("ALTER TABLE " + DATABASE_TABLE_BUILDS + " ADD COLUMN " + Constants.BUILDS.METADATAPATH + " TEXT");
+                db.execSQL("ALTER TABLE " + DATABASE_TABLE_BUILDS + " ADD COLUMN " + Constants.BUILDS.METADATA_PATH + " TEXT");
+            }
+            if (oldVersion >= 3 && oldVersion < 7) {
+                db.execSQL("ALTER TABLE " + DATABASE_TABLE_BUILDS + " ADD COLUMN " + Constants.BUILDS.SOURCE_CODE + " TEXT");
             }
             db.setTransactionSuccessful();
             db.endTransaction();

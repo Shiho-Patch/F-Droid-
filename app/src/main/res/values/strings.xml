@@ -34,6 +34,7 @@
         - <img src="ic_star_border_24px"/> no favorite app<br/>
         - <img src="ic_open_with_24px"/> open app in F-Droid<br/>
         - <img src="ic_source_24px"/> open build metadata<br/>
+        - <img src="ic_code_24px"/> open source repo<br/>
         <br/>
         Last update build.json: <b>%3s</b><br/>
         Last update running.json: <b>%4s</b>
@@ -87,5 +88,6 @@
     <string name="loading_build_log_failed">Loading build log failed: %s</string>
     <string name="version_code_none">None</string>
     <string name="action_metadata">Metadata</string>
+    <string name="action_source">Sourcecode</string>
 
 </resources>

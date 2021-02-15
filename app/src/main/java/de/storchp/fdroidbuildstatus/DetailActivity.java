@@ -160,6 +160,7 @@ public class DetailActivity extends AppCompatActivity {
         getMenuInflater().inflate(R.menu.menu_detail, menu);
         setMenuIconTint(this, menu, R.id.action_open, R.color.design_default_color_on_primary);
         setMenuIconTint(this, menu, R.id.action_metadata, R.color.design_default_color_on_primary);
+        setMenuIconTint(this, menu, R.id.action_source, R.color.design_default_color_on_primary);
         return true;
     }
 
@@ -176,6 +177,14 @@ public class DetailActivity extends AppCompatActivity {
             final Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(buildItem.getMetadataUri()));
             startActivity(intent);
             return true;
+        } else if (id == R.id.action_source) {
+            try {
+                final Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(buildItem.getSourceCode()));
+                startActivity(intent);
+                return true;
+            } catch (final Exception e) {
+                Log.e(TAG, "Failed to start activity for SourceCode: " + buildItem.getSourceCode());
+            }
         }
         return super.onOptionsItemSelected(item);
     }

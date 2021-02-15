@@ -1,6 +1,8 @@
 package de.storchp.fdroidbuildstatus.model;
 
 import android.content.Context;
+import android.net.Uri;
+import android.text.TextUtils;
 
 import com.google.gson.annotations.SerializedName;
 
@@ -26,6 +28,7 @@ public class BuildItem {
     private BuildRunType buildRunType = BuildRunType.NONE;
     private String metadatapath;
     private String dataCommitId;
+    @SerializedName("SourceCode") private String sourceCode;
 
     public BuildItem() {
         super();
@@ -77,7 +80,25 @@ public class BuildItem {
     }
 
     public String getAppName() {
-        return name != null ? name : autoName != null ? autoName : "";
+        if (!TextUtils.isEmpty(name)) {
+            return name;
+        }
+        if (!TextUtils.isEmpty(autoName) && !autoName.equals("${appName}")) {
+            return autoName;
+        }
+        final String nameFromSource = getNameFromSource();
+        if (!TextUtils.isEmpty(nameFromSource)) {
+            return nameFromSource;
+        }
+        return "";
+    }
+
+    private String getNameFromSource() {
+        try {
+            return Uri.parse(getSourceCode()).getLastPathSegment();
+        } catch (final Exception ignored) {
+        }
+        return null;
     }
 
     public String getId() {
@@ -193,4 +214,11 @@ public class BuildItem {
         return FDROID_PACKAGES_URI + id;
     }
 
+    public String getSourceCode() {
+        return sourceCode;
+    }
+
+    public void setSourceCode(final String sourceCode) {
+        this.sourceCode = sourceCode;
+    }
 }
