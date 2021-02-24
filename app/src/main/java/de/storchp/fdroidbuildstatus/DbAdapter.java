@@ -199,7 +199,16 @@ public class DbAdapter {
                 buildRuns.put(buildRun.getBuildRunType(), buildRun);
 
                 if (joinBuilds) {
-                    try (final Cursor cursorBuilds = db.rawQuery("SELECT b.*, a." + Constants.APPS.NAME + ", a." + Constants.APPS.FAVOURITE + ", r." + Constants.BUILD_RUNS.DATA_COMMIT_ID
+                    try (final Cursor cursorBuilds = db.rawQuery("SELECT b." + Constants.BUILDS.BUILD_RUN_TYPE
+                            + ", b." + Constants.BUILDS.ID
+                            + ", b." + Constants.BUILDS.STATUS
+                            + ", b." + Constants.BUILDS.VERSION
+                            + ", b." + Constants.BUILDS.VERSION_CODE
+                            + ", b." + Constants.BUILDS.METADATA_PATH
+                            + ", b." + Constants.BUILDS.SOURCE_CODE
+                            + ", a." + Constants.APPS.NAME
+                            + ", a." + Constants.APPS.FAVOURITE
+                            + ", r." + Constants.BUILD_RUNS.DATA_COMMIT_ID
                             + " FROM " + DATABASE_TABLE_BUILDS + " b "
                             + " LEFT JOIN " + DATABASE_TABLE_APPS + " a ON b." + Constants.BUILDS.ID + " = a." + Constants.APPS.ID
                             + " LEFT JOIN " + DATABASE_TABLE_BUILD_RUNS + " r ON r." + Constants.BUILD_RUNS.BUILD_RUN_TYPE + " = b." + Constants.BUILD_RUNS.BUILD_RUN_TYPE
@@ -254,13 +263,16 @@ public class DbAdapter {
                 break;
             case FAILED:
                 buildItem = new FailedBuildItem();
-                buildItem.setLog(cursor.getString(cursor.getColumnIndex(Constants.BUILDS.LOG)));
                 break;
             default:
                 buildItem = new BuildItem();
         }
+        final int logIndex = cursor.getColumnIndex(Constants.BUILDS.LOG);
+        if (logIndex >= 0) {
+            buildItem.setLog(cursor.getString(logIndex));
+        }
         buildItem.setBuildRunType(BuildRunType.valueOf(cursor.getString(cursor.getColumnIndex(Constants.BUILDS.BUILD_RUN_TYPE))));
-        buildItem.setId(cursor.getString(1)); // TODO: find a better way
+        buildItem.setId(cursor.getString(cursor.getColumnIndex(Constants.BUILDS.ID)));
         buildItem.setName(cursor.getString(cursor.getColumnIndex(Constants.APPS.NAME)));
         buildItem.setCurrentVersion(cursor.getString(cursor.getColumnIndex(Constants.BUILDS.VERSION)));
         buildItem.setCurrentVersionCode(cursor.getString(cursor.getColumnIndex(Constants.BUILDS.VERSION_CODE)));
@@ -299,7 +311,17 @@ public class DbAdapter {
             }
             return buildItem;
         }
-        try (final Cursor cursor = db.rawQuery("SELECT b.*, a." + Constants.APPS.NAME + ", a." + Constants.APPS.FAVOURITE + ", r." + Constants.BUILD_RUNS.DATA_COMMIT_ID
+        try (final Cursor cursor = db.rawQuery("SELECT b." + Constants.BUILDS.BUILD_RUN_TYPE
+                                            + ", b." + Constants.BUILDS.ID
+                                            + ", b." + Constants.BUILDS.STATUS
+                                            + ", b." + Constants.BUILDS.VERSION
+                                            + ", b." + Constants.BUILDS.VERSION_CODE
+                                            + ", b." + Constants.BUILDS.METADATA_PATH
+                                            + ", b." + Constants.BUILDS.SOURCE_CODE
+                                            + ", b." + Constants.BUILDS.LOG
+                                            + ", a." + Constants.APPS.NAME
+                                            + ", a." + Constants.APPS.FAVOURITE
+                                            + ", r." + Constants.BUILD_RUNS.DATA_COMMIT_ID
                 + " FROM " + DATABASE_TABLE_BUILDS + " b "
                 + " LEFT JOIN " + DATABASE_TABLE_APPS + " a ON b." + Constants.BUILDS.ID + " = a." + Constants.APPS.ID
                 + " LEFT JOIN " + DATABASE_TABLE_BUILD_RUNS + " r ON r." + Constants.BUILD_RUNS.BUILD_RUN_TYPE + " = b." + Constants.BUILD_RUNS.BUILD_RUN_TYPE
