@@ -324,6 +324,20 @@ public class MainActivity extends AppCompatActivity {
 
         final SearchManager manager = (SearchManager) getSystemService(Context.SEARCH_SERVICE);
         final MenuItem searchMenu = menu.findItem(R.id.action_search);
+        searchMenu.setOnActionExpandListener(new MenuItem.OnActionExpandListener() {
+            @Override
+            public boolean onMenuItemActionExpand(final MenuItem arg0) {
+                return true;
+            }
+
+            @Override
+            public boolean onMenuItemActionCollapse(final MenuItem arg0) {
+                // fix #17
+                invalidateOptionsMenu();
+                return true;
+            }
+        });
+
         searchView = (SearchView) searchMenu.getActionView();
         searchView.setSearchableInfo(manager.getSearchableInfo(getComponentName()));
         searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
