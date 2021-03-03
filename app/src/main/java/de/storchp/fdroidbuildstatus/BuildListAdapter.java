@@ -131,7 +131,7 @@ public class BuildListAdapter extends BaseAdapter implements Filterable {
                 }
 
                 if (newValues.isEmpty()) {
-                    newValues.add(new NotFoundBuildItem(searchString, context.getString(R.string.not_found_build_item_name)));
+                    newValues.add(new NotFoundBuildItem(search.toString(), context.getString(R.string.not_found_build_item_name)));
                 }
 
                 results.values = newValues;

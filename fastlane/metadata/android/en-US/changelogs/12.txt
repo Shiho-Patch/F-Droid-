@@ -1,0 +1,1 @@
+- Fix #29 search results in "unknown build" item with lowercase search string
