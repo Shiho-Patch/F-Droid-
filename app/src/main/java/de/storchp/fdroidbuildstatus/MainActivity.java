@@ -33,6 +33,7 @@ import de.storchp.fdroidbuildstatus.model.NotFoundBuildItem;
 import de.storchp.fdroidbuildstatus.monitor.MonitorJobService;
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils;
 import de.storchp.fdroidbuildstatus.utils.FormatUtils;
+import de.storchp.fdroidbuildstatus.utils.NotificationUtils;
 import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -114,6 +115,8 @@ public class MainActivity extends AppCompatActivity {
                 Toast.makeText(MainActivity.this, R.string.at_list_one_build_load_type, Toast.LENGTH_LONG).show();
             }
         });
+
+        NotificationUtils.cancelNotification(this);
 
         if (getIntent() != null) {
             onNewIntent(getIntent());

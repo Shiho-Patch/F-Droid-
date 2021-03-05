@@ -39,6 +39,11 @@ public class NotificationUtils {
         notificationManager.notify(0, notification);
     }
 
+    public static void cancelNotification(final Context context) {
+        final NotificationManager notificationManager = getNotificationManager(context);
+        notificationManager.cancel(0);
+    }
+
     private static NotificationManager getNotificationManager(final Context context) {
         return (NotificationManager) context.getSystemService(NOTIFICATION_SERVICE);
     }
