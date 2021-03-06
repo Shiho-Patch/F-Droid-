@@ -1,1 +1,2 @@
 - Fix: clear notification when started via launcher
+- New: russian translation, thanks to Tri-fan
