@@ -39,6 +39,13 @@ Android App to show the F-Droid build status from https://f-droid.org/repo/statu
 
 ![favourite app](artwork/star-24px.png) favourite app
 
+## Translations
+
+This app is translated at: <a href="https://weblate.bubu1.eu/projects/f-droid_build_status/">Weblate.bubu1.eu</a>.
+
+<a href="https://weblate.bubu1.eu/engage/f-droid_build_status/">
+    <img src="https://weblate.bubu1.eu/widgets/f-droid_build_status/-/strings-xml/svg-badge.svg" alt="Translation state">
+</a>
 
 ## Artwork
 
