@@ -6,7 +6,7 @@
     <string name="status_icon">Status icon</string>
     <string name="action_open">Open App Details</string>
     <string name="action_search">Search App</string>
-    <string name="build_error">Build error:\n%1s</string>
+    <string name="build_error">Build error: %1s</string>
     <string name="favourite_icon">Favourite indicator</string>
     <string name="action_refresh">Refresh</string>
     <string name="success_build_version">"Success: "</string>
@@ -48,8 +48,8 @@
     <string name="not_found_build_item_name">App not found</string>
     <string name="add_not_found_app_as_favourite">App by id \"%s\" not found. Are you sure you want to add it as favourite?</string>
     <string name="title_activity_details">Build Details</string>
-    <string name="build_check_type">Build cycle to check in background</string>
-    <string name="load_build_type">Build cycle to load on main view</string>
+    <string name="build_check_type">Build cycle type to check in background</string>
+    <string name="load_build_type">Build cycle type to load on main view</string>
 
     <!-- Preferences -->
     <string name="general_settings_category_title">General settings</string>
