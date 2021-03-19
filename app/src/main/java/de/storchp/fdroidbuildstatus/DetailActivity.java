@@ -8,6 +8,7 @@ import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.Toast;
 
 import androidx.appcompat.app.ActionBar;
@@ -51,7 +52,6 @@ public class DetailActivity extends AppCompatActivity {
         if (actionBar != null) {
             actionBar.setDisplayHomeAsUpEnabled(true);
         }
-        binding.buildLog.setMovementMethod(new ScrollingMovementMethod());
 
         onNewIntent(getIntent());
     }
@@ -73,8 +73,7 @@ public class DetailActivity extends AppCompatActivity {
             binding.appPackage.setText(buildItem.getId());
             binding.appVersion.setText(buildItem.getFullVersion(this));
             if (buildItem.getLog() != null) {
-                Log.d(TAG, "Log.size: " + buildItem.getLog().length());
-                binding.buildLog.setText(buildItem.getLog());
+                setBuildLog(buildItem.getLog());
             } else if (buildItem instanceof SuccessBuildItem) {
                 fetchBuildLog(buildItem.getId(), buildItem.getCurrentVersionCode());
             }
@@ -134,8 +133,7 @@ public class DetailActivity extends AppCompatActivity {
                         final ResponseBody body = response.body();
                         if (body != null) {
                             final String log = body.string();
-                            Log.d(TAG, "Log.size: " + log.length());
-                            binding.buildLog.setText(log);
+                            setBuildLog(log);
                             baseApplication.getDbAdapter().updateBuildLog(id, versionCode, log);
                         }
                     } catch (final IOException e) {
@@ -153,6 +151,12 @@ public class DetailActivity extends AppCompatActivity {
                 Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_build_log_failed, t.getMessage()), Toast.LENGTH_LONG).show();
             }
         });
+    }
+
+    private void setBuildLog(final String log) {
+        Log.d(TAG, "Log.size: " + log.length());
+        final String[] lines = log.split("\n");
+        binding.buildLog.setAdapter(new ArrayAdapter<String>(this, R.layout.item_logline, lines));
     }
 
     @Override

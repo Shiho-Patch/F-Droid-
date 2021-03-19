@@ -84,20 +84,15 @@
             android:layout_toStartOf="@+id/statusIcon"
             />
 
-        <ScrollView
+        <ListView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_below="@id/published_versions"
+            android:id="@+id/build_log"
             android:layout_marginTop="8dp"
-            >
-                <TextView
-                    android:id="@+id/build_log"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textIsSelectable="true"
-                    android:autoLink="web"
-                    android:linksClickable="true"/>
-        </ScrollView>
+            android:divider="@null"
+            android:dividerHeight="0dp"
+            android:layout_below="@+id/published_versions"
+            />
 
 </RelativeLayout>
 
