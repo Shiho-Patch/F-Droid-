@@ -57,8 +57,9 @@ public class MainActivity extends AppCompatActivity {
 
     private final AtomicInteger runningFetches = new AtomicInteger(0);
 
-    private SearchView searchView;
     private String lastSearch;
+    private int listPositionIndex;
+    private int listPositionTop;
 
     @Override
     protected void onCreate(final Bundle savedInstanceState) {
@@ -70,6 +71,7 @@ public class MainActivity extends AppCompatActivity {
         baseApplication = (BaseApplication) getApplication();
 
         binding.buildList.setOnItemClickListener((parent, view, position, id) -> {
+            saveListPosition();
             final BuildItem item = adapter.getItemForPosition(position);
             final Intent detailIntent = new Intent( this, DetailActivity.class );
             detailIntent.putExtra(EXTRA_BUILD_ITEM_ID, item.getId());
@@ -129,6 +131,7 @@ public class MainActivity extends AppCompatActivity {
 
         final BuildLoadType buildLoadType = PreferenceUtils.getBuildLoadType(this);
         loadData( buildLoadType, false);
+        restoreListPosition();
         initBuildLoadTypeButtons(buildLoadType);
     }
 
@@ -341,7 +344,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        searchView = (SearchView) searchMenu.getActionView();
+        final SearchView searchView = (SearchView) searchMenu.getActionView();
         searchView.setSearchableInfo(manager.getSearchableInfo(getComponentName()));
         searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
 
@@ -375,6 +378,7 @@ public class MainActivity extends AppCompatActivity {
 
         //noinspection SimplifiableIfStatement
         if (id == R.id.action_settings) {
+            saveListPosition();
             startActivityForResult(new Intent(this, SettingsActivity.class), REQUEST_CODE_SETTINGS);
             return true;
         } else if (id == R.id.action_refresh) {
@@ -386,6 +390,18 @@ public class MainActivity extends AppCompatActivity {
             return true;
         }
         return super.onOptionsItemSelected(item);
+    }
+
+    private void saveListPosition() {
+        listPositionIndex = binding.buildList.getFirstVisiblePosition();
+        final View v = binding.buildList.getChildAt(0);
+        listPositionTop = (v == null) ? 0 : (v.getTop() - binding.buildList.getPaddingTop());
+    }
+
+    private void restoreListPosition() {
+        if (listPositionIndex > 0) {
+            binding.buildList.setSelectionFromTop(listPositionIndex, listPositionTop);
+        }
     }
 
     @Override
