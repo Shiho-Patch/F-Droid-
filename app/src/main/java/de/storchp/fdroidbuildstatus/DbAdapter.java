@@ -166,8 +166,8 @@ public class DbAdapter {
 
         db.delete(DATABASE_TABLE_BUILDS, Constants.BUILDS.BUILD_RUN_TYPE + "=?", new String[]{buildRun.getBuildRunType().name()});
         final Set<BuildItem> mergedBuildItems = new HashSet<>(buildRun.getFailedBuilds());
-        mergedBuildItems.addAll(buildRun.getSuccessfulBuilds()); // add successful builds if not already contained with same versionCode
-        for (final BuildItem item : mergedBuildItems) {
+        mergedBuildItems.addAll(buildRun.getSuccessfulBuildIds()); // add successful builds if not already contained with same versionCode
+        for (BuildItem item : mergedBuildItems) {
             if (item.getId() == null) {
                 continue;
             }
@@ -175,9 +175,18 @@ public class DbAdapter {
             valuesBuild.put(Constants.BUILDS.BUILD_RUN_TYPE, item.getBuildRunType().name());
             valuesBuild.put(Constants.BUILDS.ID, item.getId());
             valuesBuild.put(Constants.BUILDS.VERSION, item.getCurrentVersion());
-            valuesBuild.put(Constants.BUILDS.VERSION_CODE, item.getCurrentVersionCode());
             valuesBuild.put(Constants.BUILDS.STATUS, item.getStatus().name());
             valuesBuild.put(Constants.BUILDS.LOG, item.getLog());
+
+
+            if (item.getStatus() == BuildStatus.SUCCESS) {
+                for (final BuildItem successItem : buildRun.getSuccessfulBuilds()) {
+                    if (successItem.equals(item)) {
+                        item = successItem; // overwrite item with details from SuccessfulBuilds
+                    }
+                }
+            }
+            valuesBuild.put(Constants.BUILDS.VERSION_CODE, item.getCurrentVersionCode());
             valuesBuild.put(Constants.BUILDS.METADATA_PATH, item.getMetadatapath());
             valuesBuild.put(Constants.BUILDS.SOURCE_CODE, item.getSourceCode());
             db.insert(DATABASE_TABLE_BUILDS, null, valuesBuild);

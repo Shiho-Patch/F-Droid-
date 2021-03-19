@@ -126,7 +126,9 @@ public class BuildItem {
     }
 
     public String getFullVersion(final Context context) {
-        return context.getString(R.string.unknown_build_version);
+        return context.getString(status.getVersionPrefixResId())
+                + (TextUtils.isEmpty(getCurrentVersionCode()) ? "" : getCurrentVersionCode())
+                + (TextUtils.isEmpty(getCurrentVersion()) ? "" : " - " + getCurrentVersion());
     }
 
     public BuildStatus getStatus() {

@@ -1,7 +1,5 @@
 package de.storchp.fdroidbuildstatus.model;
 
-import android.content.Context;
-
 import com.google.gson.JsonArray;
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
@@ -10,18 +8,12 @@ import com.google.gson.annotations.JsonAdapter;
 
 import java.lang.reflect.Type;
 
-import de.storchp.fdroidbuildstatus.R;
-
 @JsonAdapter(FailedBuildItem.Deserializer.class)
 public class FailedBuildItem extends BuildItem {
 
     public FailedBuildItem() {
         super();
         setStatus(BuildStatus.FAILED);
-    }
-
-    public String getFullVersion(final Context context) {
-        return context.getString(R.string.failed_build_version) + getCurrentVersionCode();
     }
 
     public static class Deserializer implements JsonDeserializer<FailedBuildItem> {

@@ -15,6 +15,8 @@ public class BuildRun {
 
     private final Set<FailedBuildItem> failedBuilds = new HashSet<>();
 
+    private final Set<SuccessBuildIdItem> successfulBuildIds = new HashSet<>();
+
     private long endTimestamp = 0;
     private long startTimestamp = 0;
     private Date lastModified = new Date();
@@ -91,7 +93,7 @@ public class BuildRun {
         for (final BuildItem item : failedBuilds) {
             item.setBuildRunType(buildRunType);
         }
-        for (final BuildItem item : successfulBuilds) {
+        for (final BuildItem item : successfulBuildIds) {
             item.setBuildRunType(buildRunType);
         }
     }
@@ -135,5 +137,9 @@ public class BuildRun {
 
     public FdroidData getFdroiddata() {
         return fdroiddata;
+    }
+
+    public Set<SuccessBuildIdItem> getSuccessfulBuildIds() {
+        return successfulBuildIds;
     }
 }

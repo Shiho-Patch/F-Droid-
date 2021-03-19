@@ -69,21 +69,20 @@ public class DetailActivity extends AppCompatActivity {
                 buildItem = new NotFoundBuildItem(id, getString(R.string.not_found_build_item_name));
             }
 
-            if (buildItem != null) {
-                binding.appName.setText(buildItem.getAppName());
-                binding.appPackage.setText(buildItem.getId());
-                binding.appVersion.setText(buildItem.getFullVersion(this));
-                if (buildItem.getLog() != null) {
-                    binding.buildLog.setText(buildItem.getLog());
-                } else if (buildItem instanceof SuccessBuildItem) {
-                    fetchBuildLog(buildItem.getId(), buildItem.getCurrentVersionCode());
-                }
-                DrawableUtils.setIconWithTint(this, binding.statusIcon, buildItem.getStatus().getIconRes(), binding.appName.getCurrentTextColor());
-                DrawableUtils.setIconWithTint(this, binding.favouriteIcon, buildItem.getFavouriteIcon(), binding.appName.getCurrentTextColor());
-                DrawableUtils.setIconWithTint(this, binding.buildRunType, buildItem.getBuildRunType().getIconRes(), binding.appName.getCurrentTextColor());
-
-                fetchPublishedVersions(buildItem.getId());
+            binding.appName.setText(buildItem.getAppName());
+            binding.appPackage.setText(buildItem.getId());
+            binding.appVersion.setText(buildItem.getFullVersion(this));
+            if (buildItem.getLog() != null) {
+                Log.d(TAG, "Log.size: " + buildItem.getLog().length());
+                binding.buildLog.setText(buildItem.getLog());
+            } else if (buildItem instanceof SuccessBuildItem) {
+                fetchBuildLog(buildItem.getId(), buildItem.getCurrentVersionCode());
             }
+            DrawableUtils.setIconWithTint(this, binding.statusIcon, buildItem.getStatus().getIconRes(), binding.appName.getCurrentTextColor());
+            DrawableUtils.setIconWithTint(this, binding.favouriteIcon, buildItem.getFavouriteIcon(), binding.appName.getCurrentTextColor());
+            DrawableUtils.setIconWithTint(this, binding.buildRunType, buildItem.getBuildRunType().getIconRes(), binding.appName.getCurrentTextColor());
+
+            fetchPublishedVersions(buildItem.getId());
         }
     }
 
@@ -135,6 +134,7 @@ public class DetailActivity extends AppCompatActivity {
                         final ResponseBody body = response.body();
                         if (body != null) {
                             final String log = body.string();
+                            Log.d(TAG, "Log.size: " + log.length());
                             binding.buildLog.setText(log);
                             baseApplication.getDbAdapter().updateBuildLog(id, versionCode, log);
                         }
