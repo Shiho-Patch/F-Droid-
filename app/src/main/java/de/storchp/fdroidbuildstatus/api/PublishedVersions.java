@@ -1,4 +1,4 @@
-package de.storchp.fdroidbuildstatus.model;
+package de.storchp.fdroidbuildstatus.api;
 
 import java.util.ArrayList;
 import java.util.List;

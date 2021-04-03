@@ -1,4 +1,4 @@
-package de.storchp.fdroidbuildstatus.model;
+package de.storchp.fdroidbuildstatus.api;
 
 import android.content.Context;
 
@@ -11,6 +11,7 @@ import com.google.gson.annotations.JsonAdapter;
 import java.lang.reflect.Type;
 
 import de.storchp.fdroidbuildstatus.R;
+import de.storchp.fdroidbuildstatus.model.BuildStatus;
 
 @JsonAdapter(SuccessBuildIdItem.Deserializer.class)
 public class SuccessBuildIdItem extends BuildItem {

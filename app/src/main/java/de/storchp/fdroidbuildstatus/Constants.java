@@ -2,10 +2,21 @@ package de.storchp.fdroidbuildstatus;
 
 public interface Constants {
 
+    String FDROIDDATA_BLOB_URI = "https://gitlab.com/fdroid/fdroiddata/-/blob/";
+    String FDROID_PACKAGES_URI = "https://f-droid.org/packages/";
+    String COUNTER = "COUNTER";
+
+    interface TIME {
+        long TWO_HOURS = 1000 * 60 * 60 * 2;
+        long ONE_DAY = 1000 * 60 * 60 * 24;
+    }
+
     interface APPS {
         String ID = "id";
         String NAME = "name";
         String FAVOURITE = "favourite";
+        String DISABLED = "disabled";
+        String NEEDS_UPDATE = "needs_update";
     }
 
     interface BUILDS {

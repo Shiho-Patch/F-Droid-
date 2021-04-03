@@ -1,21 +1,16 @@
-package de.storchp.fdroidbuildstatus.model;
+package de.storchp.fdroidbuildstatus.api;
 
-import android.content.Context;
 import android.net.Uri;
 import android.text.TextUtils;
 
 import com.google.gson.annotations.SerializedName;
 
-import java.util.Collection;
-import java.util.Map;
 import java.util.Objects;
 
-import de.storchp.fdroidbuildstatus.R;
+import de.storchp.fdroidbuildstatus.model.BuildRunType;
+import de.storchp.fdroidbuildstatus.model.BuildStatus;
 
 public class BuildItem {
-
-    public static final String FDROIDDATA_BLOB_URI = "https://gitlab.com/fdroid/fdroiddata/-/blob/";
-    public static final String FDROID_PACKAGES_URI = "https://f-droid.org/packages/";
 
     protected String log;
     private String id;
@@ -24,68 +19,20 @@ public class BuildItem {
     @SerializedName("CurrentVersion") private String currentVersion;
     @SerializedName("CurrentVersionCode") private String currentVersionCode;
     private BuildStatus status = BuildStatus.UNKNOWN;
-    private boolean favourite = false;
     private BuildRunType buildRunType = BuildRunType.NONE;
     private String metadatapath;
     private String dataCommitId;
     @SerializedName("SourceCode") private String sourceCode;
-    private boolean disabled = false;
-    private boolean needsUpdate = false;
 
     public BuildItem() {
         super();
-    }
-
-    public BuildItem(final App app) {
-        id = app.getId();
-        name = app.getName();
-        favourite = app.isFavourite();
-    }
-
-    public static BuildItem findById(final Collection<? extends BuildItem> buildItems, final String id) {
-        for (final BuildItem item : buildItems) {
-            if (item.getId().equals(id)) {
-                return item;
-            }
-        }
-        return null;
-    }
-
-    public static void merge(final Collection<? extends BuildItem> buildItems, final Map<String, App> apps) {
-        for (final BuildItem item : buildItems) {
-            item.merge(apps);
-        }
-    }
-
-    public void merge(final Map<String, App> apps) {
-        final App app = apps.get(getId());
-        if (app != null) {
-            setFavourite(app.isFavourite());
-
-            // failed build items don't have a name
-            if (getAppName().equals("")) {
-                setName(app.getName());
-            }
-        }
-    }
-
-    public void setFavourite(final boolean favourite) {
-        this.favourite = favourite;
-    }
-
-    public String getAutoName() {
-        return autoName;
-    }
-
-    public void setAutoName(final String autoName) {
-        this.autoName = autoName;
     }
 
     public String getAppName() {
         if (!TextUtils.isEmpty(name)) {
             return name;
         }
-        if (!TextUtils.isEmpty(autoName) && !autoName.equals("${appName}")) {
+        if (!TextUtils.isEmpty(autoName) && !autoName.startsWith("${")) {
             return autoName;
         }
         final String nameFromSource = getNameFromSource();
@@ -127,12 +74,6 @@ public class BuildItem {
         return currentVersionCode;
     }
 
-    public String getFullVersion(final Context context) {
-        return context.getString(status.getVersionPrefixResId())
-                + (TextUtils.isEmpty(getCurrentVersionCode()) ? "" : getCurrentVersionCode())
-                + (TextUtils.isEmpty(getCurrentVersion()) ? "" : " - " + getCurrentVersion());
-    }
-
     public BuildStatus getStatus() {
         return status;
     }
@@ -149,10 +90,6 @@ public class BuildItem {
         return log;
     }
 
-    public boolean isFavourite() {
-        return favourite;
-    }
-
     public String getName() {
         return name;
     }
@@ -167,10 +104,6 @@ public class BuildItem {
 
     public void setBuildRunType(final BuildRunType buildRunType) {
         this.buildRunType = buildRunType;
-    }
-
-    public int getFavouriteIcon() {
-        return isFavourite() ? R.drawable.ic_star_24px : R.drawable.ic_star_border_24px;
     }
 
     @Override
@@ -199,25 +132,6 @@ public class BuildItem {
         this.metadatapath = metadatapath;
     }
 
-    public String getMetadataUri() {
-        String metadataUri = FDROIDDATA_BLOB_URI;
-        if (dataCommitId == null) {
-            metadataUri += "master";
-        } else {
-            metadataUri += dataCommitId;
-        }
-        if (metadatapath == null) {
-            metadataUri += "/metadata/" + getId() + ".yml";
-        } else {
-            metadataUri += metadatapath;
-        }
-        return metadataUri;
-    }
-
-    public String getFdroidUri() {
-        return FDROID_PACKAGES_URI + id;
-    }
-
     public String getSourceCode() {
         return sourceCode;
     }
@@ -226,19 +140,4 @@ public class BuildItem {
         this.sourceCode = sourceCode;
     }
 
-    public void setDisabled(final boolean disabled) {
-        this.disabled = disabled;
-    }
-
-    public boolean isDisabled() {
-        return disabled;
-    }
-
-    public void setNeedsUpdate(final boolean needsUpdate) {
-        this.needsUpdate = needsUpdate;
-    }
-
-    public boolean isNeedsUpdate() {
-        return needsUpdate;
-    }
 }

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="de.storchp.fdroidbuildstatus.MainActivity">
+
+    <ImageView
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:id="@+id/statusIcon"
+        android:src="@drawable/ic_error_outline_24px"
+        android:layout_alignParentEnd="true"
+        android:contentDescription="@string/status_icon" />
+
+    <ImageView
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:id="@+id/buildRunType"
+        android:layout_toStartOf="@+id/statusIcon"
+        android:contentDescription="@string/buildRunTypeIcon" />
+
+    <TextView
+        android:id="@+id/version"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textStyle="bold"
+        android:layout_alignParentStart="true"
+        android:layout_toStartOf="@+id/buildRunType"/>
+
+</RelativeLayout>
+
+

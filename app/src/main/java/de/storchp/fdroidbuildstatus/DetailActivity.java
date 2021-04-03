@@ -16,15 +16,15 @@ import androidx.appcompat.app.AppCompatActivity;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
-import java.util.Map;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import de.storchp.fdroidbuildstatus.databinding.ActivityDetailBinding;
 import de.storchp.fdroidbuildstatus.model.App;
-import de.storchp.fdroidbuildstatus.model.BuildItem;
-import de.storchp.fdroidbuildstatus.model.NotFoundBuildItem;
-import de.storchp.fdroidbuildstatus.model.PublishedVersions;
-import de.storchp.fdroidbuildstatus.model.SuccessBuildItem;
+import de.storchp.fdroidbuildstatus.model.AppBuild;
+import de.storchp.fdroidbuildstatus.model.BuildRunType;
+import de.storchp.fdroidbuildstatus.api.PublishedVersions;
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils;
+import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
 import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -37,8 +37,9 @@ public class DetailActivity extends AppCompatActivity {
     private static final String TAG = DetailActivity.class.getSimpleName();
 
     private ActivityDetailBinding binding;
-    private BuildItem buildItem;
+    private App app;
     private BaseApplication baseApplication;
+    private final AtomicInteger runningFetches = new AtomicInteger(0);
 
     @Override
     protected void onCreate(final Bundle savedInstanceState) {
@@ -62,36 +63,58 @@ public class DetailActivity extends AppCompatActivity {
         if (intent != null) {
             final String id = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_ID);
             final String versionCode = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_VERSION_CODE);
-            buildItem = baseApplication.getDbAdapter().loadBuildItem(id, versionCode);
+            final String buildRunType = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_RUN_TYPE);
+            app = baseApplication.getDbAdapter().loadAppBuilds(id, PreferenceUtils.getBuildLoadType(this).getBuildRunTypes());
 
-            if (buildItem == null) {
-                buildItem = new NotFoundBuildItem(id, getString(R.string.not_found_build_item_name));
-                buildItem.setDisabled(baseApplication.getDbAdapter().isDisabled(id));
-                buildItem.setNeedsUpdate(baseApplication.getDbAdapter().isNeedsUpdate(id));
+            if (app == null) {
+                app = baseApplication.getDbAdapter().loadApp(id);
+                if (app == null) {
+                    app = new App(id, getString(R.string.not_found_build_item_name));
+                }
+                app.getAppBuilds().add(new AppBuild());
             }
 
-            binding.appName.setText(buildItem.getAppName());
-            binding.appPackage.setText(buildItem.getId());
-            binding.appVersion.setText(buildItem.getFullVersion(this));
-            if (buildItem.getLog() != null) {
-                setBuildLog(buildItem.getLog(), buildItem.getId(), buildItem.getCurrentVersionCode());
-            } else if (buildItem instanceof SuccessBuildItem) {
-                fetchBuildLog(buildItem.getId(), buildItem.getCurrentVersionCode());
-            }
-            DrawableUtils.setIconWithTint(this, binding.statusIcon, buildItem.getStatus().getIconRes(), binding.appName.getCurrentTextColor());
+            binding.appName.setText(app.getName());
+            binding.appId.setText(app.getId());
+
             DrawableUtils.setIconWithTint(this, binding.disabledIcon, R.drawable.ic_disabled_by_default_black_24dp, binding.appName.getCurrentTextColor());
             DrawableUtils.setIconWithTint(this, binding.needsUpdateIcon, R.drawable.ic_upgrade_black_24dp, binding.appName.getCurrentTextColor());
-            DrawableUtils.setIconWithTint(this, binding.favouriteIcon, buildItem.getFavouriteIcon(), binding.appName.getCurrentTextColor());
-            DrawableUtils.setIconWithTint(this, binding.buildRunType, buildItem.getBuildRunType().getIconRes(), binding.appName.getCurrentTextColor());
+            DrawableUtils.setIconWithTint(this, binding.favouriteIcon, app.getFavouriteIcon(), binding.appName.getCurrentTextColor());
 
-            binding.disabledIcon.setVisibility(buildItem.isDisabled() ? View.VISIBLE : View.GONE);
-            binding.needsUpdateIcon.setVisibility(buildItem.isNeedsUpdate() ? View.VISIBLE : View.GONE);
+            binding.disabledIcon.setVisibility(app.isDisabled() ? View.VISIBLE : View.GONE);
+            binding.needsUpdateIcon.setVisibility(app.isNeedsUpdate() ? View.VISIBLE : View.GONE);
 
-            fetchPublishedVersions(buildItem.getId());
+            final DetailAppBuildListAdapter detailAppBuildListAdapter = new DetailAppBuildListAdapter(this, app.getAppBuilds());
+            binding.builds.setAdapter(detailAppBuildListAdapter);
+            int selectedPos = 0;
+            if (versionCode != null) {
+                selectedPos = detailAppBuildListAdapter.findPosBy(versionCode, BuildRunType.valueOf(buildRunType));
+            }
+            binding.builds.setItemChecked(selectedPos, true);
+            loadAndSetBuildLog(detailAppBuildListAdapter.getItemForPosition(selectedPos));
+
+            binding.builds.setOnItemClickListener((parent, view, position, itemId) -> {
+                final AppBuild appBuild = detailAppBuildListAdapter.getItemForPosition(position);
+                loadAndSetBuildLog(appBuild);
+            });
+
+            fetchPublishedVersions(app.getId());
+        }
+    }
+
+    private void loadAndSetBuildLog(final AppBuild appBuild) {
+        if (appBuild.getBuildRunType().isUpdateable()) {
+            final String log = baseApplication.getDbAdapter().getBuildLog(app.getId(), appBuild.getVersionCode(), appBuild.getBuildRunType());
+            if (log != null) {
+                setBuildLog(log, app.getId(), appBuild.getVersionCode(), appBuild.getBuildRunType());
+            } else {
+                fetchBuildLog(app.getId(), appBuild.getVersionCode(), appBuild.getBuildRunType());
+            }
         }
     }
 
     private void fetchPublishedVersions(final String id) {
+        startProgress();
         final Call<PublishedVersions> call = baseApplication.getFDroidAPI().getPublishedVersions(id);
 
         call.enqueue(new Callback<PublishedVersions>() {
@@ -117,17 +140,20 @@ public class DetailActivity extends AppCompatActivity {
                     Log.d(TAG, "server contact failed");
                     Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_published_versions_failed, response), Toast.LENGTH_LONG).show();
                 }
+                stopProgress();
             }
 
             @Override
             public void onFailure(@NotNull final Call<PublishedVersions> call, @NotNull final Throwable t) {
                 Log.e(TAG, "error", t);
                 Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_published_versions_failed, t.getMessage()), Toast.LENGTH_LONG).show();
+                stopProgress();
             }
         });
     }
 
-    private void fetchBuildLog(final String id, final String versionCode) {
+    private void fetchBuildLog(final String id, final String versionCode, final BuildRunType buildRunType) {
+        startProgress();
         final Call<ResponseBody> call = baseApplication.getFDroidAPI().getBuildLog(id, versionCode);
 
         call.enqueue(new Callback<ResponseBody>() {
@@ -139,8 +165,8 @@ public class DetailActivity extends AppCompatActivity {
                         final ResponseBody body = response.body();
                         if (body != null) {
                             final String log = body.string();
-                            setBuildLog(log, null, null);
-                            baseApplication.getDbAdapter().updateBuildLog(id, versionCode, log);
+                            setBuildLog(log, null, null, buildRunType);
+                            baseApplication.getDbAdapter().updateBuildLog(id, versionCode, buildRunType, log);
                         }
                     } catch (final IOException e) {
                         Log.d(TAG, "get response body failed", e);
@@ -149,23 +175,25 @@ public class DetailActivity extends AppCompatActivity {
                     Log.d(TAG, "server contact failed");
                     Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_build_log_failed, response), Toast.LENGTH_LONG).show();
                 }
+                stopProgress();
             }
 
             @Override
             public void onFailure(@NotNull final Call<ResponseBody> call, @NotNull final Throwable t) {
                 Log.e(TAG, "error", t);
                 Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_build_log_failed, t.getMessage()), Toast.LENGTH_LONG).show();
+                stopProgress();
             }
         });
     }
 
-    private void setBuildLog(final String log, final String id, final String versionCode) {
+    private void setBuildLog(final String log, final String id, final String versionCode, final BuildRunType buildRunType) {
         Log.d(TAG, "Log.size: " + log.length());
         final String[] lines = log.split("\n");
         binding.buildLog.setAdapter(new ArrayAdapter<>(this, R.layout.item_logline, lines));
         if (lines.length == 1 && id != null && versionCode != null) {
             // we might have an incomplete build log with only 1 line, fetch again
-            fetchBuildLog(id, versionCode);
+            fetchBuildLog(id, versionCode, buildRunType);
         }
     }
 
@@ -184,30 +212,45 @@ public class DetailActivity extends AppCompatActivity {
 
         //noinspection SimplifiableIfStatement
         if (id == R.id.action_open) {
-            final Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(buildItem.getFdroidUri()));
+            final Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(app.getFdroidUri()));
             startActivity(intent);
             return true;
         } else if (id == R.id.action_metadata) {
-            final Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(buildItem.getMetadataUri()));
+            final AppBuild appBuild = (AppBuild) binding.builds.getSelectedItem();
+            String metadataUri = app.getMetadataUri();
+            if (appBuild != null) {
+                metadataUri = appBuild.getMetadataUri(app.getId());
+            }
+            final Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(metadataUri));
             startActivity(intent);
             return true;
         } else if (id == R.id.action_source) {
             try {
-                final Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(buildItem.getSourceCode()));
+                final Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(app.getSourceCode()));
                 startActivity(intent);
                 return true;
             } catch (final Exception e) {
-                Log.e(TAG, "Failed to start activity for SourceCode: " + buildItem.getSourceCode());
+                Log.e(TAG, "Failed to start activity for SourceCode: " + app.getSourceCode());
             }
         }
         return super.onOptionsItemSelected(item);
     }
 
     public void toggleFavourite(final View view) {
-        baseApplication.getDbAdapter().toggleFavourite(buildItem.getId());
-        final Map<String, App> apps = baseApplication.getDbAdapter().getApps();
-        buildItem.merge(apps);
-        DrawableUtils.setIconWithTint(this, binding.favouriteIcon, buildItem.getFavouriteIcon(), binding.appName.getCurrentTextColor());
+        app.setFavourite(!app.isFavourite());
+        baseApplication.getDbAdapter().toggleFavourite(app.getId());
+        DrawableUtils.setIconWithTint(this, binding.favouriteIcon, app.getFavouriteIcon(), binding.appName.getCurrentTextColor());
+    }
+
+    private void startProgress() {
+        runningFetches.incrementAndGet();
+        binding.progressBar.setVisibility(View.VISIBLE);
+    }
+
+    private void stopProgress() {
+        if (runningFetches.decrementAndGet() == 0) {
+            binding.progressBar.setVisibility(View.GONE);
+        }
     }
 
 }
