@@ -66,6 +66,8 @@ public class DetailActivity extends AppCompatActivity {
 
             if (buildItem == null) {
                 buildItem = new NotFoundBuildItem(id, getString(R.string.not_found_build_item_name));
+                buildItem.setDisabled(baseApplication.getDbAdapter().isDisabled(id));
+                buildItem.setNeedsUpdate(baseApplication.getDbAdapter().isNeedsUpdate(id));
             }
 
             binding.appName.setText(buildItem.getAppName());
@@ -77,8 +79,13 @@ public class DetailActivity extends AppCompatActivity {
                 fetchBuildLog(buildItem.getId(), buildItem.getCurrentVersionCode());
             }
             DrawableUtils.setIconWithTint(this, binding.statusIcon, buildItem.getStatus().getIconRes(), binding.appName.getCurrentTextColor());
+            DrawableUtils.setIconWithTint(this, binding.disabledIcon, R.drawable.ic_disabled_by_default_black_24dp, binding.appName.getCurrentTextColor());
+            DrawableUtils.setIconWithTint(this, binding.needsUpdateIcon, R.drawable.ic_upgrade_black_24dp, binding.appName.getCurrentTextColor());
             DrawableUtils.setIconWithTint(this, binding.favouriteIcon, buildItem.getFavouriteIcon(), binding.appName.getCurrentTextColor());
             DrawableUtils.setIconWithTint(this, binding.buildRunType, buildItem.getBuildRunType().getIconRes(), binding.appName.getCurrentTextColor());
+
+            binding.disabledIcon.setVisibility(buildItem.isDisabled() ? View.VISIBLE : View.GONE);
+            binding.needsUpdateIcon.setVisibility(buildItem.isNeedsUpdate() ? View.VISIBLE : View.GONE);
 
             fetchPublishedVersions(buildItem.getId());
         }
@@ -155,7 +162,7 @@ public class DetailActivity extends AppCompatActivity {
     private void setBuildLog(final String log) {
         Log.d(TAG, "Log.size: " + log.length());
         final String[] lines = log.split("\n");
-        binding.buildLog.setAdapter(new ArrayAdapter<String>(this, R.layout.item_logline, lines));
+        binding.buildLog.setAdapter(new ArrayAdapter<>(this, R.layout.item_logline, lines));
     }
 
     @Override

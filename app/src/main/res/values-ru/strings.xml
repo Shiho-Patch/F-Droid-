@@ -32,6 +32,8 @@
     - <img src="ic_open_with_24px"/> открыть приложение в F-Droid<br/>
     - <img src="ic_source_24px"/> открыть метаданные приложения<br/>
     - <img src="ic_code_24px"/> открытый исходный репозиторий<br/>
+    - <img src="ic_disabled_by_default_black_24dp"/> disabled app<br/>
+    - <img src="ic_upgrade_black_24dp"/> app needs update<br/>
     <br/>
     Последнее обновление build.json: <b>%3s</b><br/>
     Последнее обновление running.json: <b>%4s</b>]]></string>
@@ -88,4 +90,7 @@
     <string name="build_run_type_merged">Соединить оба (собраные и running.json)</string>
     <string name="app_name">F-Droid Build Status</string>
     <string name="ok">OK</string>
+    <string name="load_update_failed">Failed to load update.json: %s</string>
+    <string name="disabled_icon">App is disabled</string>
+    <string name="needs_update_icon">App needs update</string>
 </resources>

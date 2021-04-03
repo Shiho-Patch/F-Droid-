@@ -30,6 +30,7 @@ import de.storchp.fdroidbuildstatus.model.BuildLoadType;
 import de.storchp.fdroidbuildstatus.model.BuildRun;
 import de.storchp.fdroidbuildstatus.model.BuildRunType;
 import de.storchp.fdroidbuildstatus.model.NotFoundBuildItem;
+import de.storchp.fdroidbuildstatus.model.Update;
 import de.storchp.fdroidbuildstatus.monitor.MonitorJobService;
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils;
 import de.storchp.fdroidbuildstatus.utils.FormatUtils;
@@ -45,11 +46,13 @@ public class MainActivity extends AppCompatActivity {
 
     public static final String EXTRA_BUILD_ITEM_ID = "EXTRA_BUILD_ITEM_ID";
     public static final String EXTRA_BUILD_ITEM_VERSION_CODE = "EXTRA_BUILD_ITEM_VERSION_CODE";
+    public static final int REQUEST_CODE_DETAILS = 0;
+    public static final int REQUEST_CODE_SETTINGS = 1;
+
     private static final String DIALOG_TAG = "APP_INFO";
     private static final String TAG = MainActivity.class.getSimpleName();
     private static final String F_DROID_ORG_PACKAGES = "://f-droid.org/packages/";
-    public static final int REQUEST_CODE_DETAILS = 0;
-    public static final int REQUEST_CODE_SETTINGS = 1;
+    private static final long ONE_DAY = 1000 * 60 * 60 * 24;
 
     private ActivityMainBinding binding;
     private BuildListAdapter adapter;
@@ -123,6 +126,37 @@ public class MainActivity extends AppCompatActivity {
         if (getIntent() != null) {
             onNewIntent(getIntent());
         }
+
+        loadUpdate();
+    }
+
+    private void loadUpdate() {
+        final long lastUpdate = PreferenceUtils.getLastUpdateLoaded(this);
+        if (System.currentTimeMillis() - lastUpdate < ONE_DAY) {
+            return; // use cached data
+        }
+
+        startProgress();
+        final Call<Update> updateCall = baseApplication.getFDroidAPI().getUpdate();
+        updateCall.enqueue(new Callback<Update>() {
+            @Override
+            public void onResponse(@NotNull final Call<Update> call, @NotNull final Response<Update> response) {
+                if (response.isSuccessful()) {
+                    final Update update = response.body();
+                    baseApplication.getDbAdapter().saveUpdate(update);
+                    PreferenceUtils.setLastUpdateLoaded(MainActivity.this, System.currentTimeMillis());
+                    reloadList( PreferenceUtils.getBuildLoadType(MainActivity.this), null);
+                    stopProgress();
+                }
+            }
+
+            @Override
+            public void onFailure(@NotNull final Call<Update> call, @NotNull final Throwable t) {
+                Log.e(TAG, "Error loading update", t);
+                stopProgress();
+                Toast.makeText(getBaseContext(), getString(R.string.load_update_failed, t.getMessage()), Toast.LENGTH_LONG).show();
+            }
+        });
     }
 
     @Override

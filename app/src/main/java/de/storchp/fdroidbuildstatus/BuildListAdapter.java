@@ -78,12 +78,16 @@ public class BuildListAdapter extends BaseAdapter implements Filterable {
         binding.appPackage.setText(item.getId());
         binding.appVersion.setText(item.getFullVersion(context));
         DrawableUtils.setIconWithTint(context, binding.statusIcon, item.getStatus().getIconRes(), binding.appName.getCurrentTextColor());
+        DrawableUtils.setIconWithTint(context, binding.disabledIcon, R.drawable.ic_disabled_by_default_black_24dp, binding.appName.getCurrentTextColor());
+        DrawableUtils.setIconWithTint(context, binding.needsUpdateIcon, R.drawable.ic_upgrade_black_24dp, binding.appName.getCurrentTextColor());
         DrawableUtils.setIconWithTint(context, binding.favouriteIcon, item.getFavouriteIcon(), binding.appName.getCurrentTextColor());
         if (item.getBuildRunType().isUpdateable()) {
             DrawableUtils.setIconWithTint(context, binding.buildRunType, item.getBuildRunType().getIconRes(), binding.appName.getCurrentTextColor());
         } else {
             binding.buildRunType.setImageDrawable(null);
         }
+        binding.disabledIcon.setVisibility(item.isDisabled() ? View.VISIBLE : View.GONE);
+        binding.needsUpdateIcon.setVisibility(item.isNeedsUpdate() ? View.VISIBLE : View.GONE);
 
         return rowView;
     }

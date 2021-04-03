@@ -1,6 +1,7 @@
 package de.storchp.fdroidbuildstatus;
 
 public interface Constants {
+
     interface APPS {
         String ID = "id";
         String NAME = "name";
@@ -27,6 +28,14 @@ public interface Constants {
         String MAX_BUILD_TIME_REACHED = "maxBuildTimeReached";
         String SUBCOMMAND = "subcommand";
         String DATA_COMMIT_ID = "commitId";
+    }
+
+    interface DISABLED {
+        String ID = "id";
+    }
+
+    interface NEEDS_UPDATE {
+        String ID = "id";
     }
 
 }

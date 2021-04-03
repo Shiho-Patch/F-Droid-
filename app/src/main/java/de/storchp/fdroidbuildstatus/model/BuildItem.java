@@ -29,6 +29,8 @@ public class BuildItem {
     private String metadatapath;
     private String dataCommitId;
     @SerializedName("SourceCode") private String sourceCode;
+    private boolean disabled = false;
+    private boolean needsUpdate = false;
 
     public BuildItem() {
         super();
@@ -222,5 +224,21 @@ public class BuildItem {
 
     public void setSourceCode(final String sourceCode) {
         this.sourceCode = sourceCode;
+    }
+
+    public void setDisabled(final boolean disabled) {
+        this.disabled = disabled;
+    }
+
+    public boolean isDisabled() {
+        return disabled;
+    }
+
+    public void setNeedsUpdate(final boolean needsUpdate) {
+        this.needsUpdate = needsUpdate;
+    }
+
+    public boolean isNeedsUpdate() {
+        return needsUpdate;
     }
 }

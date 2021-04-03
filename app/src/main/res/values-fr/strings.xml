@@ -86,7 +86,12 @@
      - <img src="ic_open_with_24px"/> open app in F-Droid<br/>
      - <img src="ic_source_24px"/> open build metadata<br/>
      - <img src="ic_code_24px"/> open source repo<br/>
+     - <img src="ic_disabled_by_default_black_24dp"/> disabled app<br/>
+     - <img src="ic_upgrade_black_24dp"/> app needs update<br/>
      <br/>
      Last update build.json: <b>%3s</b><br/>
      Dernière actualisation running.json: <b>%4s</b>]]></string>
+    <string name="load_update_failed">Failed to load update.json: %s</string>
+    <string name="disabled_icon">App is disabled</string>
+    <string name="needs_update_icon">App needs update</string>
 </resources>

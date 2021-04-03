@@ -39,6 +39,11 @@ Android App to show the F-Droid build status from https://f-droid.org/repo/statu
 
 ![favourite app](artwork/star-24px.png) favourite app
 
+![disabled app](artwork/disabled_by_default_24dp.png) disabled app
+
+![app needs update](artwork/upgrade_24dp.png) app needs update
+
+
 ## Translations
 
 This app is translated at: <a href="https://weblate.bubu1.eu/projects/f-droid_build_status/">Weblate.bubu1.eu</a>.

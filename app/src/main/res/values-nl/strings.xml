@@ -79,6 +79,8 @@
     - <img src="ic_open_with_24px"/> open app in F-Droid <br/>
     - <img src="ic_source_24px"/> open build metadata <br/>
     - <img src="ic_code_24px"/> open source repo <br/>
+    - <img src="ic_disabled_by_default_black_24dp"/> disabled app<br/>
+    - <img src="ic_upgrade_black_24dp"/> app needs update<br/>
     <br/>
     Laatste update build.json: <b>%3s </b> <br/>
     Laatste update running.json: <b>%4s </b>]]></string>
@@ -88,4 +90,7 @@
     <string name="loading_published_versions_failed">Kon gepubliceerde versies van F-Droid niet laden: %s</string>
     <string name="not_found_build_item_name">App niet gevonden</string>
     <string name="add_not_found_app_as_favourite">App op id \'%s \' niet gevonden. Weet u zeker dat u het als favoriet wilt toevoegen\?</string>
+    <string name="load_update_failed">Failed to load update.json: %s</string>
+    <string name="disabled_icon">App is disabled</string>
+    <string name="needs_update_icon">App needs update</string>
 </resources>

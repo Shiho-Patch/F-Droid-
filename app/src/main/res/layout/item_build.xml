@@ -20,6 +20,24 @@
     <ImageView
         android:layout_width="24dp"
         android:layout_height="24dp"
+        android:id="@+id/disabledIcon"
+        android:src="@drawable/ic_disabled_by_default_black_24dp"
+        android:visibility="gone"
+        android:layout_toStartOf="@id/statusIcon"
+        android:contentDescription="@string/disabled_icon" />
+
+    <ImageView
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:id="@+id/needsUpdateIcon"
+        android:src="@drawable/ic_upgrade_black_24dp"
+        android:visibility="gone"
+        android:layout_toStartOf="@id/disabledIcon"
+        android:contentDescription="@string/needs_update_icon" />
+
+    <ImageView
+        android:layout_width="24dp"
+        android:layout_height="24dp"
         android:id="@+id/favouriteIcon"
         android:src="@drawable/ic_star_border_24px"
         android:layout_marginTop="4dp"

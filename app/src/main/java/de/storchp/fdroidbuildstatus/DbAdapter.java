@@ -22,18 +22,24 @@ import de.storchp.fdroidbuildstatus.model.BuildRunType;
 import de.storchp.fdroidbuildstatus.model.BuildStatus;
 import de.storchp.fdroidbuildstatus.model.FailedBuildItem;
 import de.storchp.fdroidbuildstatus.model.SuccessBuildItem;
+import de.storchp.fdroidbuildstatus.model.Update;
 
 public class DbAdapter {
 
     private static final String TAG = de.storchp.fdroidbuildstatus.DbAdapter.class.getSimpleName();
+
+    private static final String DISABLED = "disabled";
+    private static final String NEEDS_UPDATE = "needs_update";
 
     private static final String DATABASE_NAME = "fdroidbuildstatus.db";
 
     private static final String DATABASE_TABLE_APPS = "apps";
     private static final String DATABASE_TABLE_BUILD_RUNS = "build_runs";
     private static final String DATABASE_TABLE_BUILDS = "builds";
+    private static final String DATABASE_TABLE_DISABLED = "disabled";
+    private static final String DATABASE_TABLE_NEEDS_UPDATE = "needs_update";
 
-    private static final int DATABASE_VERSION = 7;
+    private static final int DATABASE_VERSION = 8;
 
     private static final String CREATE_STATEMENT_APPS = "CREATE TABLE " + DATABASE_TABLE_APPS + " ("
             + Constants.APPS.ID + " TEXT PRIMARY KEY,"
@@ -60,6 +66,12 @@ public class DbAdapter {
             + Constants.BUILDS.METADATA_PATH + " TEXT,"
             + Constants.BUILDS.SOURCE_CODE + " TEXT,"
             + "PRIMARY KEY (" + Constants.BUILDS.BUILD_RUN_TYPE + ", " + Constants.BUILDS.ID + ", " + Constants.BUILDS.VERSION_CODE + "))";
+
+    private static final String CREATE_STATEMENT_DISABLED = "CREATE TABLE " + DATABASE_TABLE_DISABLED + " ("
+            + Constants.APPS.ID + " TEXT PRIMARY KEY)";
+
+    private static final String CREATE_STATEMENT_NEEDS_UPDATE = "CREATE TABLE " + DATABASE_TABLE_NEEDS_UPDATE + " ("
+            + Constants.APPS.ID + " TEXT PRIMARY KEY)";
 
     private final Context context;
     private DbOpenHelper dbHelper;
@@ -218,9 +230,13 @@ public class DbAdapter {
                             + ", a." + Constants.APPS.NAME
                             + ", a." + Constants.APPS.FAVOURITE
                             + ", r." + Constants.BUILD_RUNS.DATA_COMMIT_ID
+                            + ", d." + Constants.DISABLED.ID + " AS " + DISABLED
+                            + ", n." + Constants.NEEDS_UPDATE.ID + " AS " + NEEDS_UPDATE
                             + " FROM " + DATABASE_TABLE_BUILDS + " b "
                             + " LEFT JOIN " + DATABASE_TABLE_APPS + " a ON b." + Constants.BUILDS.ID + " = a." + Constants.APPS.ID
                             + " LEFT JOIN " + DATABASE_TABLE_BUILD_RUNS + " r ON r." + Constants.BUILD_RUNS.BUILD_RUN_TYPE + " = b." + Constants.BUILD_RUNS.BUILD_RUN_TYPE
+                            + " LEFT JOIN " + DATABASE_TABLE_DISABLED + " d ON d." + Constants.DISABLED.ID + " = b." + Constants.BUILDS.ID
+                            + " LEFT JOIN " + DATABASE_TABLE_NEEDS_UPDATE + " n ON n." + Constants.NEEDS_UPDATE.ID + " = b." + Constants.BUILDS.ID
                             + " WHERE b." + Constants.BUILDS.BUILD_RUN_TYPE + " = ?", new String[]{buildRun.getBuildRunType().name()})) {
                         while (cursorBuilds.moveToNext()) {
                             final BuildItem buildItem = createBuildItemFromCursor(cursorBuilds);
@@ -289,6 +305,8 @@ public class DbAdapter {
         buildItem.setMetadatapath(cursor.getString(cursor.getColumnIndex(Constants.BUILDS.METADATA_PATH)));
         buildItem.setDataCommitId(cursor.getString(cursor.getColumnIndex(Constants.BUILD_RUNS.DATA_COMMIT_ID)));
         buildItem.setSourceCode(cursor.getString(cursor.getColumnIndex(Constants.BUILDS.SOURCE_CODE)));
+        buildItem.setDisabled(!cursor.isNull(cursor.getColumnIndex(DISABLED)));
+        buildItem.setNeedsUpdate(!cursor.isNull(cursor.getColumnIndex(NEEDS_UPDATE)));
         return buildItem;
     }
 
@@ -331,9 +349,13 @@ public class DbAdapter {
                                             + ", a." + Constants.APPS.NAME
                                             + ", a." + Constants.APPS.FAVOURITE
                                             + ", r." + Constants.BUILD_RUNS.DATA_COMMIT_ID
+                                            + ", d." + Constants.DISABLED.ID + " AS " + DISABLED
+                                            + ", n." + Constants.NEEDS_UPDATE.ID + " AS " + NEEDS_UPDATE
                 + " FROM " + DATABASE_TABLE_BUILDS + " b "
                 + " LEFT JOIN " + DATABASE_TABLE_APPS + " a ON b." + Constants.BUILDS.ID + " = a." + Constants.APPS.ID
                 + " LEFT JOIN " + DATABASE_TABLE_BUILD_RUNS + " r ON r." + Constants.BUILD_RUNS.BUILD_RUN_TYPE + " = b." + Constants.BUILD_RUNS.BUILD_RUN_TYPE
+                + " LEFT JOIN " + DATABASE_TABLE_DISABLED + " d ON d." + Constants.DISABLED.ID + " = b." + Constants.BUILDS.ID
+                + " LEFT JOIN " + DATABASE_TABLE_NEEDS_UPDATE + " n ON n." + Constants.NEEDS_UPDATE.ID + " = b." + Constants.BUILDS.ID
                 + " WHERE b." + Constants.BUILDS.ID + " = ? AND b." + Constants.BUILDS.VERSION_CODE + " = ?", new String[]{id, versionCode})) {
             while (cursor.moveToNext()) {
                 final BuildItem item = createBuildItemFromCursor(cursor);
@@ -351,6 +373,40 @@ public class DbAdapter {
         final ContentValues values = new ContentValues();
         values.put(Constants.BUILDS.LOG, log);
         db.update(DATABASE_TABLE_BUILDS, values, Constants.BUILDS.ID + " = ? AND " + Constants.BUILDS.VERSION_CODE + " = ?", new String[]{id, versionCode});
+    }
+
+    public void saveUpdate(final Update update) {
+        Log.i(TAG, "Save new update disabled = " + update.getDisabled().size() + ", needs update = " + update.getNeedsUpdate().size());
+        db.beginTransaction();
+
+        db.delete(DATABASE_TABLE_DISABLED, null, null);
+        for (final String disabledId : update.getDisabled()) {
+            final ContentValues values = new ContentValues();
+            values.put(Constants.DISABLED.ID, disabledId);
+            db.insert(DATABASE_TABLE_DISABLED, null, values);
+        }
+
+        db.delete(DATABASE_TABLE_NEEDS_UPDATE, null, null);
+        for (final String disabledId : update.getNeedsUpdate()) {
+            final ContentValues values = new ContentValues();
+            values.put(Constants.NEEDS_UPDATE.ID, disabledId);
+            db.insert(DATABASE_TABLE_NEEDS_UPDATE, null, values);
+        }
+
+        db.setTransactionSuccessful();
+        db.endTransaction();
+    }
+
+    public boolean isDisabled(final String id) {
+        try (final Cursor cursor = db.rawQuery("SELECT * FROM " + DATABASE_TABLE_DISABLED + " WHERE " + Constants.DISABLED.ID + " = ?", new String[]{id})) {
+            return cursor.moveToFirst();
+        }
+    }
+
+    public boolean isNeedsUpdate(final String id) {
+        try (final Cursor cursor = db.rawQuery("SELECT * FROM " + DATABASE_TABLE_NEEDS_UPDATE + " WHERE " + Constants.NEEDS_UPDATE.ID + " = ?", new String[]{id})) {
+            return cursor.moveToFirst();
+        }
     }
 
     static class DbOpenHelper extends SQLiteOpenHelper {
@@ -392,6 +448,10 @@ public class DbAdapter {
             }
             if (oldVersion >= 3 && oldVersion < 7) {
                 db.execSQL("ALTER TABLE " + DATABASE_TABLE_BUILDS + " ADD COLUMN " + Constants.BUILDS.SOURCE_CODE + " TEXT");
+            }
+            if (oldVersion < 8) {
+                db.execSQL(CREATE_STATEMENT_DISABLED);
+                db.execSQL(CREATE_STATEMENT_NEEDS_UPDATE);
             }
             db.setTransactionSuccessful();
             db.endTransaction();

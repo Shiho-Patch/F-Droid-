@@ -128,4 +128,12 @@ public class PreferenceUtils {
         return null;
     }
 
+    public static long getLastUpdateLoaded(final Context context) {
+        return getSharedPreferences(context).getLong(context.getString(R.string.PREF_LAST_UPDATE_LOADED), 0L);
+    }
+
+    public static void setLastUpdateLoaded(final Context context, final long lastUpdateLoaded) {
+        putLong(context, R.string.PREF_LAST_UPDATE_LOADED, lastUpdateLoaded);
+    }
+
 }

@@ -35,6 +35,8 @@
     - <img src="ic_open_with_24px"/> öffne App in F-Droid<br/>
     - <img src="ic_source_24px"/> öffne Buildmetadaten<br/>
     - <img src="ic_code_24px"/> öffne Quelltext<br/>
+    - <img src="ic_disabled_by_default_black_24dp"/> deaktivierte App<br/>
+    - <img src="ic_upgrade_black_24dp"/> App benötigt Update<br/>
     <br/>
     Letzte Aktualisierung build.json: <b>%3s</b><br/>
     Letzte Aktualisierung running.json: <b>%4s</b>
@@ -87,4 +89,7 @@
     <string name="build_run_type_finished">Abgeschlossene Builds (build.json)</string>
     <string name="build_run_type_running">Laufende Builds (running.json)</string>
     <string name="build_run_type_merged">Kombiniere beide (build und running.json)</string>
+    <string name="load_update_failed">Laden der update.json fehlgeschlagen: %s</string>
+    <string name="disabled_icon">App ist deaktiviert</string>
+    <string name="needs_update_icon">App benötigt Update</string>
 </resources>
