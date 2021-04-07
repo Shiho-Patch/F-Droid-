@@ -90,7 +90,7 @@
     <string name="loading_published_versions_failed">Kon gepubliceerde versies van F-Droid niet laden: %s</string>
     <string name="not_found_build_item_name">App niet gevonden</string>
     <string name="add_not_found_app_as_favourite">App op id \'%s \' niet gevonden. Weet u zeker dat u het als favoriet wilt toevoegen\?</string>
-    <string name="load_update_failed">Failed to load update.json: %s</string>
-    <string name="disabled_icon">App is disabled</string>
-    <string name="needs_update_icon">App needs update</string>
+    <string name="load_update_failed">Kan update.json niet laden: %s</string>
+    <string name="disabled_icon">App is uitgeschakeld</string>
+    <string name="needs_update_icon">App heeft update nodig</string>
 </resources>
