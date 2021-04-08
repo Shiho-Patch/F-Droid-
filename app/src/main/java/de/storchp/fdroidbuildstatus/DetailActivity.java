@@ -74,7 +74,7 @@ public class DetailActivity extends AppCompatActivity {
             binding.appPackage.setText(buildItem.getId());
             binding.appVersion.setText(buildItem.getFullVersion(this));
             if (buildItem.getLog() != null) {
-                setBuildLog(buildItem.getLog());
+                setBuildLog(buildItem.getLog(), buildItem.getId(), buildItem.getCurrentVersionCode());
             } else if (buildItem instanceof SuccessBuildItem) {
                 fetchBuildLog(buildItem.getId(), buildItem.getCurrentVersionCode());
             }
@@ -139,7 +139,7 @@ public class DetailActivity extends AppCompatActivity {
                         final ResponseBody body = response.body();
                         if (body != null) {
                             final String log = body.string();
-                            setBuildLog(log);
+                            setBuildLog(log, null, null);
                             baseApplication.getDbAdapter().updateBuildLog(id, versionCode, log);
                         }
                     } catch (final IOException e) {
@@ -159,10 +159,14 @@ public class DetailActivity extends AppCompatActivity {
         });
     }
 
-    private void setBuildLog(final String log) {
+    private void setBuildLog(final String log, final String id, final String versionCode) {
         Log.d(TAG, "Log.size: " + log.length());
         final String[] lines = log.split("\n");
         binding.buildLog.setAdapter(new ArrayAdapter<>(this, R.layout.item_logline, lines));
+        if (lines.length == 1 && id != null && versionCode != null) {
+            // we might have an incomplete build log with only 1 line, fetch again
+            fetchBuildLog(id, versionCode);
+        }
     }
 
     @Override
