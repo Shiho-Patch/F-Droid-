@@ -39,7 +39,7 @@ public class DbAdapter {
     private static final String DATABASE_TABLE_DISABLED = "disabled";
     private static final String DATABASE_TABLE_NEEDS_UPDATE = "needs_update";
 
-    private static final int DATABASE_VERSION = 8;
+    private static final int DATABASE_VERSION = 9;
 
     private static final String CREATE_STATEMENT_APPS = "CREATE TABLE " + DATABASE_TABLE_APPS + " ("
             + Constants.APPS.ID + " TEXT PRIMARY KEY,"
@@ -421,6 +421,8 @@ public class DbAdapter {
             db.execSQL(CREATE_STATEMENT_APPS);
             db.execSQL(CREATE_STATEMENT_BUILD_RUNS);
             db.execSQL(CREATE_STATEMENT_BUILDS);
+            db.execSQL(CREATE_STATEMENT_DISABLED);
+            db.execSQL(CREATE_STATEMENT_NEEDS_UPDATE);
             Log.i(TAG, "Database structure created.");
         }
 
@@ -449,13 +451,27 @@ public class DbAdapter {
             if (oldVersion >= 3 && oldVersion < 7) {
                 db.execSQL("ALTER TABLE " + DATABASE_TABLE_BUILDS + " ADD COLUMN " + Constants.BUILDS.SOURCE_CODE + " TEXT");
             }
-            if (oldVersion < 8) {
-                db.execSQL(CREATE_STATEMENT_DISABLED);
-                db.execSQL(CREATE_STATEMENT_NEEDS_UPDATE);
+            if (oldVersion < 9) {
+                if (!isTableExists(db, DATABASE_TABLE_DISABLED)) {
+                    db.execSQL(CREATE_STATEMENT_DISABLED);
+                }
+                if (!isTableExists(db, DATABASE_TABLE_NEEDS_UPDATE)) {
+                    db.execSQL(CREATE_STATEMENT_NEEDS_UPDATE);
+                }
             }
             db.setTransactionSuccessful();
             db.endTransaction();
         }
+
+        public boolean isTableExists(final SQLiteDatabase db, final String tableName) {
+            try (final Cursor cursor = db.rawQuery("SELECT DISTINCT tbl_name FROM sqlite_master WHERE tbl_name = ?", new String[]{tableName})) {
+                if(cursor!=null) {
+                    return cursor.getCount() > 0;
+                }
+                return false;
+            }
+        }
+
     }
 
 }

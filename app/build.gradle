@@ -10,8 +10,8 @@ android {
         applicationId "de.storchp.fdroidbuildstatus"
         minSdkVersion 21
         targetSdkVersion 30
-        versionCode 16
-        versionName "1.13"
+        versionCode 17
+        versionName "1.13.1"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
