@@ -1,5 +1,6 @@
 package de.storchp.fdroidbuildstatus;
 
+import android.app.Notification;
 import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
@@ -22,6 +23,7 @@ import de.storchp.fdroidbuildstatus.api.FDroidBuildRun;
 import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.AppBuild;
 import de.storchp.fdroidbuildstatus.api.BuildItem;
+import de.storchp.fdroidbuildstatus.model.AppNotification;
 import de.storchp.fdroidbuildstatus.model.BuildRun;
 import de.storchp.fdroidbuildstatus.model.BuildRunType;
 import de.storchp.fdroidbuildstatus.model.BuildStatus;
@@ -39,8 +41,9 @@ public class DbAdapter {
     private static final String DATABASE_TABLE_BUILDS = "builds";
     private static final String DATABASE_TABLE_DISABLED = "disabled";
     private static final String DATABASE_TABLE_NEEDS_UPDATE = "needs_update";
+    private static final String DATABASE_TABLE_NOTIFICATIONS = "notifications";
 
-    private static final int DATABASE_VERSION = 10;
+    private static final int DATABASE_VERSION = 11;
 
     private static final String CREATE_STATEMENT_APPS = "CREATE TABLE " + DATABASE_TABLE_APPS + " ("
             + Constants.APPS.ID + " TEXT PRIMARY KEY,"
@@ -75,6 +78,13 @@ public class DbAdapter {
 
     private static final String CREATE_STATEMENT_NEEDS_UPDATE = "CREATE TABLE " + DATABASE_TABLE_NEEDS_UPDATE + " ("
             + Constants.APPS.ID + " TEXT PRIMARY KEY)";
+
+    private static final String CREATE_STATEMENT_NOTIFICATIONS = "CREATE TABLE " + DATABASE_TABLE_NOTIFICATIONS + " ("
+            + Constants.NOTIFICATIONS.BUILD_RUN_TYPE + " TEXT,"
+            + Constants.NOTIFICATIONS.START + " INTEGER,"
+            + Constants.NOTIFICATIONS.ID + " TEXT,"
+            + Constants.NOTIFICATIONS.VERSION_CODE + " TEXT,"
+            + "PRIMARY KEY (" + Constants.NOTIFICATIONS.BUILD_RUN_TYPE + ", " + Constants.NOTIFICATIONS.START + ", " + Constants.NOTIFICATIONS.ID + ", " + Constants.NOTIFICATIONS.VERSION_CODE + "))";
 
     private final Context context;
     private DbOpenHelper dbHelper;
@@ -432,6 +442,36 @@ public class DbAdapter {
         return null;
     }
 
+    public Set<AppNotification> getNotificationsFor(final BuildRunType buildRunType, final long startTimestamp) {
+        final Set<AppNotification> notifiedApps = new HashSet<>();
+        try (final Cursor cursor = db.query(DATABASE_TABLE_NOTIFICATIONS, new String[]{Constants.NOTIFICATIONS.ID, Constants.NOTIFICATIONS.VERSION_CODE},
+                Constants.NOTIFICATIONS.BUILD_RUN_TYPE + " = ? AND " + Constants.NOTIFICATIONS.START + " = ?",
+                new String[]{buildRunType.name(), String.valueOf(startTimestamp)}, null, null, null)) {
+            while (cursor.moveToNext()) {
+                notifiedApps.add(new AppNotification(cursor.getString(cursor.getColumnIndex(Constants.NOTIFICATIONS.ID)), cursor.getString(cursor.getColumnIndex(Constants.NOTIFICATIONS.VERSION_CODE))));
+            }
+        }
+
+        return notifiedApps;
+    }
+
+    public void saveNotifications(final BuildRunType buildRunType, final long startTimestamp, final Set<AppNotification> notifiedApps) {
+        db.beginTransaction();
+
+        db.delete(DATABASE_TABLE_NOTIFICATIONS, Constants.NOTIFICATIONS.BUILD_RUN_TYPE + " = ?", new String[]{buildRunType.name()});
+        for (final AppNotification appNotification: notifiedApps) {
+            final ContentValues values = new ContentValues();
+            values.put(Constants.NOTIFICATIONS.BUILD_RUN_TYPE, buildRunType.name());
+            values.put(Constants.NOTIFICATIONS.START, startTimestamp);
+            values.put(Constants.NOTIFICATIONS.ID, appNotification.getId());
+            values.put(Constants.NOTIFICATIONS.VERSION_CODE, appNotification.getVersionCode());
+            db.insert(DATABASE_TABLE_NOTIFICATIONS, null, values);
+        }
+
+        db.setTransactionSuccessful();
+        db.endTransaction();
+    }
+
     static class DbOpenHelper extends SQLiteOpenHelper {
 
         DbOpenHelper(final Context context) {
@@ -444,6 +484,7 @@ public class DbAdapter {
             db.execSQL(CREATE_STATEMENT_APPS);
             db.execSQL(CREATE_STATEMENT_BUILD_RUNS);
             db.execSQL(CREATE_STATEMENT_BUILDS);
+            db.execSQL(CREATE_STATEMENT_NOTIFICATIONS);
             Log.i(TAG, "Database structure created.");
         }
 
@@ -491,6 +532,9 @@ public class DbAdapter {
                 if (isTableExists(db, DATABASE_TABLE_NEEDS_UPDATE)) {
                     db.execSQL("DROP TABLE " + DATABASE_TABLE_NEEDS_UPDATE);
                 }
+            }
+            if (oldVersion < 11) {
+                db.execSQL(CREATE_STATEMENT_NOTIFICATIONS);
             }
             db.setTransactionSuccessful();
             db.endTransaction();

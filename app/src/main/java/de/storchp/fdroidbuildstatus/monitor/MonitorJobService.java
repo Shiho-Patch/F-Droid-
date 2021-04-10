@@ -15,6 +15,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Collections;
 import java.util.Date;
 import java.util.Map;
+import java.util.Set;
 
 import de.storchp.fdroidbuildstatus.BaseApplication;
 import de.storchp.fdroidbuildstatus.api.FDroidAPI;
@@ -22,6 +23,7 @@ import de.storchp.fdroidbuildstatus.R;
 import de.storchp.fdroidbuildstatus.api.FDroidBuildRun;
 import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.api.BuildItem;
+import de.storchp.fdroidbuildstatus.model.AppNotification;
 import de.storchp.fdroidbuildstatus.model.BuildRun;
 import de.storchp.fdroidbuildstatus.model.BuildRunType;
 import de.storchp.fdroidbuildstatus.utils.NotificationUtils;
@@ -85,16 +87,21 @@ public class MonitorJobService extends JobService {
                         Log.d(TAG, "New build detected " + buildRun.getLastModified());
                         baseApplication.getDbAdapter().saveBuildRun(buildRun);
                         final Map<String, App> favourites = baseApplication.getDbAdapter().getFavourites();
-
+                        final Set<AppNotification> notifiedApps = baseApplication.getDbAdapter().getNotificationsFor(buildRunType, buildRun.getStartTimestamp());
                         final boolean favouritesOnly = PreferenceUtils.isNotifyFavouritesOnly(MonitorJobService.this);
                         if (favouritesOnly) {
+                            boolean notified = false;
                             for (final BuildItem item : buildRun.getAllBuilds()) {
-                                // TODO: check if this favorite for this build was already notified
-                                if (favourites.containsKey(item.getId())) {
-                                    NotificationUtils.createNewBuildNotification(MonitorJobService.this, getString(R.string.new_build_notification_fav));
-                                    break; // one notification is enough
+                                final AppNotification appNotification = new AppNotification(item.getId(), item.getCurrentVersionCode());
+                                if (favourites.containsKey(item.getId()) && !notifiedApps.contains(appNotification)) {
+                                    if (!notified) {
+                                        NotificationUtils.createNewBuildNotification(MonitorJobService.this, getString(R.string.new_build_notification_fav));
+                                        notified = true; // one notification is enough
+                                    }
+                                    notifiedApps.add(appNotification);
                                 }
                             }
+                            baseApplication.getDbAdapter().saveNotifications(buildRunType, buildRun.getStartTimestamp(), notifiedApps);
                         } else {
                             NotificationUtils.createNewBuildNotification(MonitorJobService.this, getString(R.string.new_build_notification));
                         }

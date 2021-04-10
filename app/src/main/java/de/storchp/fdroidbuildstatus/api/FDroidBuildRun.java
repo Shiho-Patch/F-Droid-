@@ -28,7 +28,7 @@ public class FDroidBuildRun extends BuildRun {
 
     public List<BuildItem> getAllBuilds() {
         final List<BuildItem> allBuilds = new ArrayList<>(failedBuilds);
-        allBuilds.addAll(successfulBuilds);
+        allBuilds.addAll(successfulBuildIds);
         return allBuilds;
     }
 

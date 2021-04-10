@@ -49,4 +49,11 @@ public interface Constants {
         String ID = "id";
     }
 
+    interface NOTIFICATIONS {
+        String BUILD_RUN_TYPE = "buildRunType";
+        String START = "start";
+        String ID = "id";
+        String VERSION_CODE = "versionCode";
+    }
+
 }
