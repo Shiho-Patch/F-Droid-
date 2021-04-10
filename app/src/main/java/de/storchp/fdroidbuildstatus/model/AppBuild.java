@@ -6,6 +6,7 @@ import android.text.TextUtils;
 import java.util.Objects;
 
 import de.storchp.fdroidbuildstatus.Constants;
+import de.storchp.fdroidbuildstatus.utils.FormatUtils;
 
 public class AppBuild implements Comparable<AppBuild> {
 
@@ -22,8 +23,7 @@ public class AppBuild implements Comparable<AppBuild> {
 
     public String getFullVersion(final Context context) {
         return context.getString(status.getVersionPrefixResId())
-                + (TextUtils.isEmpty(versionCode) ? "" : versionCode)
-                + (TextUtils.isEmpty(version) ? "" : " - " + version);
+                + FormatUtils.formatVersion(versionCode, version);
     }
 
     public BuildStatus getStatus() {

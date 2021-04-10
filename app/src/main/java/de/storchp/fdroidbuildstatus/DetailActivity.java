@@ -24,6 +24,7 @@ import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.AppBuild;
 import de.storchp.fdroidbuildstatus.model.BuildRunType;
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils;
+import de.storchp.fdroidbuildstatus.utils.FormatUtils;
 import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
 import okhttp3.ResponseBody;
 import retrofit2.Call;
@@ -126,11 +127,8 @@ public class DetailActivity extends AppCompatActivity {
                     if (publishedVersions != null) {
                         final StringBuilder versions = new StringBuilder(getResources().getString(R.string.published_versions));
                         for (final PublishedVersions.PublishedPackage version : publishedVersions.getPackages()) {
-                            versions.append("\n- ")
-                                    .append(version.getVersionName())
-                                    .append(" (")
-                                    .append(version.getVersionCode())
-                                    .append(")");
+                            versions.append("\n\u00B7 ")
+                                    .append(FormatUtils.formatVersion(version.getVersionCode(), version.getVersionName()));
                         }
                         binding.publishedVersions.setText(versions);
                     }

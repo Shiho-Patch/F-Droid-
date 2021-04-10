@@ -5,7 +5,9 @@ import android.text.TextUtils;
 
 import com.google.gson.annotations.SerializedName;
 
+import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
 
 import de.storchp.fdroidbuildstatus.model.BuildRunType;
 import de.storchp.fdroidbuildstatus.model.BuildStatus;
@@ -21,8 +23,8 @@ public class BuildItem {
     private BuildStatus status = BuildStatus.UNKNOWN;
     private BuildRunType buildRunType = BuildRunType.NONE;
     private String metadatapath;
-    private String dataCommitId;
     @SerializedName("SourceCode") private String sourceCode;
+    @SerializedName("Builds") private final Set<Build> builds = new HashSet<>();
 
     public BuildItem() {
         super();
@@ -120,10 +122,6 @@ public class BuildItem {
         return Objects.hash(id, currentVersionCode);
     }
 
-    public void setDataCommitId(final String dataCommitId) {
-        this.dataCommitId = dataCommitId;
-    }
-
     public String getMetadatapath() {
         return metadatapath;
     }
@@ -138,6 +136,10 @@ public class BuildItem {
 
     public void setSourceCode(final String sourceCode) {
         this.sourceCode = sourceCode;
+    }
+
+    public Set<Build> getBuilds() {
+        return builds;
     }
 
 }

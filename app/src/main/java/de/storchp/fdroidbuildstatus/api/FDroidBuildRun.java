@@ -79,4 +79,17 @@ public class FDroidBuildRun extends BuildRun {
         this.fdroiddata.setCommitId(commitId);
     }
 
+    public String findVersionFor(final String id, final String versionCode) {
+        for (final BuildItem item : successfulBuilds) {
+            if (item.getId().equals(id)) {
+                for (final Build build: item.getBuilds()) {
+                    if (build.getVersionCode().equals(versionCode)) {
+                        return build.getVersionName();
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
 }

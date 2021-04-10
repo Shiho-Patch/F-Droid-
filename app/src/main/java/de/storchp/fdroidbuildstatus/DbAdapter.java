@@ -1,6 +1,5 @@
 package de.storchp.fdroidbuildstatus;
 
-import android.app.Notification;
 import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
@@ -19,16 +18,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import de.storchp.fdroidbuildstatus.api.BuildItem;
 import de.storchp.fdroidbuildstatus.api.FDroidBuildRun;
+import de.storchp.fdroidbuildstatus.api.SuccessBuildItem;
+import de.storchp.fdroidbuildstatus.api.Update;
 import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.AppBuild;
-import de.storchp.fdroidbuildstatus.api.BuildItem;
 import de.storchp.fdroidbuildstatus.model.AppNotification;
 import de.storchp.fdroidbuildstatus.model.BuildRun;
 import de.storchp.fdroidbuildstatus.model.BuildRunType;
 import de.storchp.fdroidbuildstatus.model.BuildStatus;
-import de.storchp.fdroidbuildstatus.api.SuccessBuildItem;
-import de.storchp.fdroidbuildstatus.api.Update;
 
 public class DbAdapter {
 
@@ -188,6 +187,9 @@ public class DbAdapter {
             valuesBuild.put(Constants.BUILDS.BUILD_RUN_TYPE, item.getBuildRunType().name());
             valuesBuild.put(Constants.BUILDS.ID, item.getId());
             valuesBuild.put(Constants.BUILDS.VERSION, item.getCurrentVersion());
+            if (item.getCurrentVersion() == null) {
+                valuesBuild.put(Constants.BUILDS.VERSION, buildRun.findVersionFor(item.getId(), item.getCurrentVersionCode()));
+            }
             valuesBuild.put(Constants.BUILDS.STATUS, item.getStatus().name());
             valuesBuild.put(Constants.BUILDS.LOG, item.getLog());
 
