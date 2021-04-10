@@ -18,11 +18,11 @@ import org.jetbrains.annotations.NotNull;
 import java.io.IOException;
 import java.util.concurrent.atomic.AtomicInteger;
 
+import de.storchp.fdroidbuildstatus.api.PublishedVersions;
 import de.storchp.fdroidbuildstatus.databinding.ActivityDetailBinding;
 import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.AppBuild;
 import de.storchp.fdroidbuildstatus.model.BuildRunType;
-import de.storchp.fdroidbuildstatus.api.PublishedVersions;
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils;
 import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
 import okhttp3.ResponseBody;

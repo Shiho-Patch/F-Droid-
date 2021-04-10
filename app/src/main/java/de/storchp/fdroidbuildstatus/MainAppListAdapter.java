@@ -84,7 +84,9 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
         binding.needsUpdateIcon.setVisibility(item.isNeedsUpdate() ? View.VISIBLE : View.GONE);
 
         binding.appBuilds.removeAllViews();
-        for (final AppBuild build : item.getAppBuilds()) {
+        final ArrayList<AppBuild> appBuilds = new ArrayList<>(item.getAppBuilds());
+        Collections.sort(appBuilds);
+        for (final AppBuild build : appBuilds) {
             @NonNull final ItemMainAppbuildBinding bindingBuild = ItemMainAppbuildBinding.inflate(inflater, parent, false);
             bindingBuild.version.setText(build.getFullVersion(context));
             if (build.getBuildRunType().isUpdateable()) {

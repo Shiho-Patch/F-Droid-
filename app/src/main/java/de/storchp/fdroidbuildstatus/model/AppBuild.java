@@ -7,7 +7,7 @@ import java.util.Objects;
 
 import de.storchp.fdroidbuildstatus.Constants;
 
-public class AppBuild {
+public class AppBuild implements Comparable<AppBuild> {
 
     private String version;
     private String versionCode;
@@ -97,6 +97,16 @@ public class AppBuild {
     @Override
     public int hashCode() {
         return Objects.hash(versionCode, buildRunType);
+    }
+
+    @Override
+    public int compareTo(final AppBuild o) {
+        final int buildRunTypeCompare = buildRunType.compareTo(o.getBuildRunType());
+        if (buildRunTypeCompare != 0) {
+            return buildRunTypeCompare;
+        }
+
+        return -Integer.compare(Integer.parseInt(versionCode), Integer.parseInt(o.getVersionCode()));
     }
 
 }

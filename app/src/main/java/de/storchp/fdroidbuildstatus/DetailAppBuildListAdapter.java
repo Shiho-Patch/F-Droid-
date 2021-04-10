@@ -9,6 +9,7 @@ import android.widget.BaseAdapter;
 import androidx.annotation.NonNull;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 
@@ -19,11 +20,12 @@ import de.storchp.fdroidbuildstatus.utils.DrawableUtils;
 
 public class DetailAppBuildListAdapter extends BaseAdapter {
     private final Activity context;
-    private List<AppBuild> appBuilds;
+    private final List<AppBuild> appBuilds;
 
     public DetailAppBuildListAdapter(final Activity context, final Set<AppBuild> appBuilds) {
         super();
         this.appBuilds = new ArrayList<>(appBuilds);
+        Collections.sort(this.appBuilds);
         this.context = context;
     }
 

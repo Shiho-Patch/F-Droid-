@@ -1,1 +1,2 @@
  - Refactored UI to keep builds of one app together
+ - Notify new builds of favorite app only once per build
