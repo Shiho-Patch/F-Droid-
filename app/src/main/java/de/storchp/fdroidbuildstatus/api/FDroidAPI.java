@@ -1,4 +1,4 @@
-package de.storchp.fdroidbuildstatus;
+package de.storchp.fdroidbuildstatus.api;
 
 import android.os.Build;
 
@@ -9,10 +9,7 @@ import org.jetbrains.annotations.NotNull;
 import java.io.IOException;
 import java.util.Date;
 
-import de.storchp.fdroidbuildstatus.model.BuildRun;
-import de.storchp.fdroidbuildstatus.model.FailedBuildItem;
-import de.storchp.fdroidbuildstatus.model.PublishedVersions;
-import de.storchp.fdroidbuildstatus.model.Update;
+import de.storchp.fdroidbuildstatus.BuildConfig;
 import okhttp3.Interceptor;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
@@ -30,11 +27,11 @@ public interface FDroidAPI {
 
     @Headers("Cache-Control: no-cache")
     @GET("/repo/status/build.json")
-    Call<BuildRun> getFinishedBuildRun();
+    Call<FDroidBuildRun> getFinishedBuildRun();
 
     @Headers("Cache-Control: no-cache")
     @GET("/repo/status/running.json")
-    Call<BuildRun> getRunningBuildRun();
+    Call<FDroidBuildRun> getRunningBuildRun();
 
     @GET("/repo/status/update.json")
     Call<Update> getUpdate();
@@ -45,7 +42,7 @@ public interface FDroidAPI {
     @GET("/api/v1/packages/{id}")
     Call<PublishedVersions> getPublishedVersions(@Path("id") final String id);
 
-    static Date getLastModified(final retrofit2.Response<BuildRun> response) {
+    static Date getLastModified(final retrofit2.Response<FDroidBuildRun> response) {
         Date date = response.headers().getDate("Last-Modified");
         if (date == null) {
             date = new Date(); // fallback

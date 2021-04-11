@@ -24,13 +24,14 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 
+import de.storchp.fdroidbuildstatus.api.FDroidAPI;
+import de.storchp.fdroidbuildstatus.api.FDroidBuildRun;
 import de.storchp.fdroidbuildstatus.databinding.ActivityMainBinding;
-import de.storchp.fdroidbuildstatus.model.BuildItem;
+import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.BuildLoadType;
 import de.storchp.fdroidbuildstatus.model.BuildRun;
 import de.storchp.fdroidbuildstatus.model.BuildRunType;
-import de.storchp.fdroidbuildstatus.model.NotFoundBuildItem;
-import de.storchp.fdroidbuildstatus.model.Update;
+import de.storchp.fdroidbuildstatus.api.Update;
 import de.storchp.fdroidbuildstatus.monitor.MonitorJobService;
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils;
 import de.storchp.fdroidbuildstatus.utils.FormatUtils;
@@ -46,16 +47,16 @@ public class MainActivity extends AppCompatActivity {
 
     public static final String EXTRA_BUILD_ITEM_ID = "EXTRA_BUILD_ITEM_ID";
     public static final String EXTRA_BUILD_ITEM_VERSION_CODE = "EXTRA_BUILD_ITEM_VERSION_CODE";
+    public static final String EXTRA_BUILD_ITEM_RUN_TYPE = "EXTRA_BUILD_ITEM_RUN_TYPE";
     public static final int REQUEST_CODE_DETAILS = 0;
     public static final int REQUEST_CODE_SETTINGS = 1;
 
     private static final String DIALOG_TAG = "APP_INFO";
     private static final String TAG = MainActivity.class.getSimpleName();
     private static final String F_DROID_ORG_PACKAGES = "://f-droid.org/packages/";
-    private static final long ONE_DAY = 1000 * 60 * 60 * 24;
 
     private ActivityMainBinding binding;
-    private BuildListAdapter adapter;
+    private MainAppListAdapter adapter;
     private BaseApplication baseApplication;
 
     private final AtomicInteger runningFetches = new AtomicInteger(0);
@@ -75,23 +76,22 @@ public class MainActivity extends AppCompatActivity {
 
         binding.buildList.setOnItemClickListener((parent, view, position, id) -> {
             saveListPosition();
-            final BuildItem item = adapter.getItemForPosition(position);
+            final App item = adapter.getItemForPosition(position);
             final Intent detailIntent = new Intent( this, DetailActivity.class );
             detailIntent.putExtra(EXTRA_BUILD_ITEM_ID, item.getId());
-            detailIntent.putExtra(EXTRA_BUILD_ITEM_VERSION_CODE, item.getCurrentVersionCode());
             startActivityForResult(detailIntent, REQUEST_CODE_DETAILS);
         });
 
         binding.buildList.setOnItemLongClickListener((parent, view, position, id) -> {
-            final BuildItem item = adapter.getItemForPosition(position);
-            if (item instanceof NotFoundBuildItem) {
+            final App item = adapter.getItemForPosition(position);
+            if (getString(R.string.not_found_build_item_name).equals(item.getName())) {
                 new AlertDialog.Builder(MainActivity.this)
                         .setIcon(R.mipmap.ic_launcher)
                         .setTitle(R.string.app_name)
                         .setMessage(getApplicationContext().getString(R.string.add_not_found_app_as_favourite, item.getId()))
-                        .setNeutralButton(R.string.ok, (dialog, which) -> addToFavourites(item)).create().show();
+                        .setNeutralButton(R.string.ok, (dialog, which) -> toggleFavourite(item)).create().show();
             } else {
-                addToFavourites(item);
+                toggleFavourite(item);
             }
             return true;
         });
@@ -132,7 +132,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void loadUpdate() {
         final long lastUpdate = PreferenceUtils.getLastUpdateLoaded(this);
-        if (System.currentTimeMillis() - lastUpdate < ONE_DAY) {
+        if (System.currentTimeMillis() - lastUpdate < Constants.TIME.ONE_DAY) {
             return; // use cached data
         }
 
@@ -181,9 +181,9 @@ public class MainActivity extends AppCompatActivity {
         binding.buildStatusHeadRunning.setBackgroundColor(buildRunTypes.contains(BuildRunType.RUNNING) ? getResources().getColor(R.color.colorPrimary) : getResources().getColor(R.color.disabled));
     }
 
-    private void addToFavourites(final BuildItem item) {
+    private void toggleFavourite(final App item) {
+        item.setFavourite(!item.isFavourite());
         baseApplication.getDbAdapter().toggleFavourite(item.getId());
-        adapter.merge(baseApplication.getDbAdapter().getApps(), PreferenceUtils.isShowFavouritesWithoutBuildStatus(this));
         adapter.notifyDataSetChanged();
     }
 
@@ -239,7 +239,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void loadData(final BuildLoadType buildLoadType, final boolean forceUpdate) {
-        final Map<BuildRunType, BuildRun> buildRuns = baseApplication.getDbAdapter().loadBuildRuns( buildLoadType.getBuildRunTypes(), true);
+        final Map<BuildRunType, BuildRun> buildRuns = baseApplication.getDbAdapter().loadBuildRuns( buildLoadType.getBuildRunTypes());
         reloadList(buildLoadType, buildRuns);
 
         for (final BuildRunType buildRunType : buildLoadType.getBuildRunTypes()) {
@@ -253,13 +253,13 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void fetchData(final BuildRunType buildRunType) {
-        final Call<BuildRun> buildStatusCall = buildRunType.getBuildRun(baseApplication.getFDroidAPI());
+        final Call<FDroidBuildRun> buildStatusCall = buildRunType.getBuildRun(baseApplication.getFDroidAPI());
         startProgress();
 
-        buildStatusCall.enqueue(new Callback<BuildRun>() {
+        buildStatusCall.enqueue(new Callback<FDroidBuildRun>() {
             @Override
-            public void onResponse(@NotNull final Call<BuildRun> call, @NotNull final Response<BuildRun> response) {
-                final BuildRun buildRun;
+            public void onResponse(@NotNull final Call<FDroidBuildRun> call, @NotNull final Response<FDroidBuildRun> response) {
+                final FDroidBuildRun buildRun;
                 if (response.isSuccessful()) {
                     buildRun = response.body();
                     buildRun.setLastModified(FDroidAPI.getLastModified(response));
@@ -272,7 +272,7 @@ public class MainActivity extends AppCompatActivity {
             }
 
             @Override
-            public void onFailure(@NotNull final Call<BuildRun> call, @NotNull final Throwable t) {
+            public void onFailure(@NotNull final Call<FDroidBuildRun> call, @NotNull final Throwable t) {
                 Log.e(TAG, "Error loading build status", t);
                 stopProgress();
                 Toast.makeText(getBaseContext(), getString(R.string.update_failed, t.getMessage()), Toast.LENGTH_LONG).show();
@@ -281,18 +281,9 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void reloadList(final BuildLoadType buildLoadType, final Map<BuildRunType, BuildRun> cachedBuildRuns) {
-        final Map<BuildRunType, BuildRun> buildRuns = cachedBuildRuns != null ? cachedBuildRuns : baseApplication.getDbAdapter().loadBuildRuns( buildLoadType.getBuildRunTypes(), true);
-        final BuildRun mergedBuildRun = new BuildRun();
-        if (buildRuns.containsKey(BuildRunType.RUNNING)) {
-            mergedBuildRun.merge(buildRuns.get(BuildRunType.RUNNING));
-        }
-        if (buildRuns.containsKey(BuildRunType.FINISHED)) { // add finished builds if not yet in the mergedBuildRun
-            mergedBuildRun.merge(buildRuns.get(BuildRunType.FINISHED));
-        }
-        mergedBuildRun.merge(baseApplication.getDbAdapter().getFavourites(), PreferenceUtils.isShowFavouritesWithoutBuildStatus(this));
+        setBuildStatusText(cachedBuildRuns != null ? cachedBuildRuns : baseApplication.getDbAdapter().loadBuildRuns(buildLoadType.getBuildRunTypes()));
 
-        setBuildStatusText(buildRuns);
-        adapter = new BuildListAdapter(MainActivity.this, mergedBuildRun);
+        adapter = new MainAppListAdapter(MainActivity.this, baseApplication.getDbAdapter(), buildLoadType.getBuildRunTypes());
         binding.buildList.setAdapter(adapter);
 
         if (!TextUtils.isEmpty(lastSearch)) {
@@ -322,8 +313,8 @@ public class MainActivity extends AppCompatActivity {
             binding.buildStatusStartRunning.setText(FormatUtils.formatShortDateTime(buildRunRunning.getStartTimestamp()));
             binding.buildStatusEndRunning.setText(buildRunRunning.getEndTimestamp() > 0 ? FormatUtils.formatShortDateTime(buildRunRunning.getEndTimestamp()) : "");
             binding.buildStatusLastModifiedRunning.setText(FormatUtils.formatShortDateTime(buildRunRunning.getLastModified().getTime()));
-            binding.buildStatusSuccessfulRunning.setText(String.valueOf(buildRunRunning.getSuccessfulBuilds().size()));
-            binding.buildStatusFailedRunning.setText(String.valueOf(buildRunRunning.getFailedBuilds().size()));
+            binding.buildStatusSuccessfulRunning.setText(String.valueOf(buildRunRunning.getSuccessCount()));
+            binding.buildStatusFailedRunning.setText(String.valueOf(buildRunRunning.getFailedCount()));
         } else {
             binding.buildStatusHeadRunning.setText(R.string.build_status_head_running);
             binding.buildStatusStartRunning.setText("");
@@ -337,8 +328,8 @@ public class MainActivity extends AppCompatActivity {
             binding.buildStatusStartFinished.setText(FormatUtils.formatShortDateTime(buildRunFinished.getStartTimestamp()));
             binding.buildStatusEndFinished.setText(FormatUtils.formatShortDateTime(buildRunFinished.getEndTimestamp()));
             binding.buildStatusLastModifiedFinished.setText(FormatUtils.formatShortDateTime(buildRunFinished.getLastModified().getTime()));
-            binding.buildStatusSuccessfulFinished.setText(String.valueOf(buildRunFinished.getSuccessfulBuilds().size()));
-            binding.buildStatusFailedFinished.setText(String.valueOf(buildRunFinished.getFailedBuilds().size()));
+            binding.buildStatusSuccessfulFinished.setText(String.valueOf(buildRunFinished.getSuccessCount()));
+            binding.buildStatusFailedFinished.setText(String.valueOf(buildRunFinished.getFailedCount()));
             if (buildRunFinished.isMaxBuildTimeReached()) {
                 DrawableUtils.setCompoundDrawablesRight(this, binding.buildStatusEndFinished, R.drawable.ic_error_outline_24px, binding.buildStatusEnd.getCurrentTextColor());
                 binding.buildStatusEndFinished.setCompoundDrawablePadding(5);
@@ -443,7 +434,6 @@ public class MainActivity extends AppCompatActivity {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == REQUEST_CODE_DETAILS) {
             if (adapter != null) {
-                adapter.merge(baseApplication.getDbAdapter().getApps(), PreferenceUtils.isShowFavouritesWithoutBuildStatus(this));
                 adapter.notifyDataSetChanged();
             }
         } else if (requestCode == REQUEST_CODE_SETTINGS) {

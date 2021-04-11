@@ -1,9 +1,6 @@
-package de.storchp.fdroidbuildstatus.model;
+package de.storchp.fdroidbuildstatus.api;
 
-import android.content.Context;
-import android.text.TextUtils;
-
-import de.storchp.fdroidbuildstatus.R;
+import de.storchp.fdroidbuildstatus.model.BuildStatus;
 
 public class SuccessBuildItem extends BuildItem {
 

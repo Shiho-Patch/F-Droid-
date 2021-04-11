@@ -12,31 +12,15 @@
     tools:context="de.storchp.fdroidbuildstatus.DetailActivity"
     tools:showIn="@layout/activity_detail">
 
-        <ImageView
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:id="@+id/statusIcon"
-            android:src="@drawable/ic_error_outline_24px"
-            android:layout_alignParentEnd="true"
-            android:contentDescription="@string/status_icon" />
-
-        <ImageView
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:id="@+id/disabledIcon"
-            android:src="@drawable/ic_disabled_by_default_black_24dp"
+        <ProgressBar
+            android:id="@+id/progressBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:indeterminate="true"
             android:visibility="gone"
-            android:layout_toStartOf="@id/statusIcon"
-            android:contentDescription="@string/disabled_icon" />
-
-        <ImageView
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:id="@+id/needsUpdateIcon"
-            android:src="@drawable/ic_upgrade_black_24dp"
-            android:visibility="gone"
-            android:layout_toStartOf="@id/disabledIcon"
-            android:contentDescription="@string/needs_update_icon" />
+            />
 
         <ImageView
             android:layout_width="24dp"
@@ -45,18 +29,31 @@
             android:src="@drawable/ic_star_border_24px"
             android:layout_marginTop="4dp"
             android:layout_alignParentEnd="true"
-            android:layout_below="@+id/statusIcon"
+            android:layout_below="@+id/progressBar"
             android:onClick="toggleFavourite"
             android:contentDescription="@string/favourite_icon" />
 
         <ImageView
             android:layout_width="24dp"
             android:layout_height="24dp"
-            android:id="@+id/buildRunType"
             android:layout_marginTop="4dp"
-            android:layout_alignParentEnd="true"
-            android:layout_below="@+id/favouriteIcon"
-            android:contentDescription="@string/buildRunTypeIcon" />
+            android:id="@+id/disabledIcon"
+            android:src="@drawable/ic_disabled_by_default_black_24dp"
+            android:visibility="gone"
+            android:layout_toStartOf="@id/favouriteIcon"
+            android:layout_below="@+id/progressBar"
+            android:contentDescription="@string/disabled_icon" />
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginTop="4dp"
+            android:id="@+id/needsUpdateIcon"
+            android:src="@drawable/ic_upgrade_black_24dp"
+            android:visibility="gone"
+            android:layout_below="@+id/progressBar"
+            android:layout_toStartOf="@id/disabledIcon"
+            android:contentDescription="@string/needs_update_icon" />
 
         <TextView
             android:id="@+id/app_name"
@@ -65,29 +62,19 @@
             android:textStyle="bold"
             android:textIsSelectable="true"
             android:layout_alignParentStart="true"
-            android:layout_toStartOf="@+id/statusIcon"
+            android:layout_toStartOf="@+id/needsUpdateIcon"
+            android:layout_below="@+id/progressBar"
             android:textAppearance="?android:attr/textAppearanceMedium"/>
 
         <TextView
-            android:id="@+id/app_package"
+            android:id="@+id/app_id"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textIsSelectable="true"
             android:textAppearance="?android:attr/textAppearanceMedium"
             android:layout_below="@id/app_name"
             android:layout_alignParentStart="true"
-            android:layout_toStartOf="@+id/statusIcon"
-            />
-
-        <TextView
-            android:id="@+id/app_version"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textIsSelectable="true"
-            android:textAppearance="?android:attr/textAppearanceMedium"
-            android:layout_below="@id/app_package"
-            android:layout_alignParentStart="true"
-            android:layout_toStartOf="@+id/statusIcon"
+            android:layout_toStartOf="@+id/favouriteIcon"
             />
 
         <TextView
@@ -96,10 +83,41 @@
             android:layout_height="wrap_content"
             android:textIsSelectable="true"
             android:textAppearance="?android:attr/textAppearanceMedium"
-            android:layout_below="@id/app_version"
+            android:layout_below="@id/app_id"
             android:layout_alignParentStart="true"
             android:text="@string/published_versions_unknown"
-            android:layout_toStartOf="@+id/statusIcon"
+            />
+
+        <TextView
+            android:id="@+id/builds_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textIsSelectable="true"
+            android:textAppearance="?android:attr/textAppearanceMedium"
+            android:layout_below="@id/published_versions"
+            android:layout_alignParentStart="true"
+            android:text="@string/builds_label"
+            />
+
+        <ListView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/builds"
+            android:choiceMode="singleChoice"
+            android:layout_marginTop="8dp"
+            android:layout_alignParentStart="true"
+            android:layout_below="@+id/builds_label"
+            />
+
+        <TextView
+            android:id="@+id/log_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_marginTop="8dp"
+            android:layout_below="@id/builds"
+            android:textAppearance="?android:attr/textAppearanceMedium"
+            android:text="@string/build_log"
             />
 
         <ListView
@@ -109,7 +127,8 @@
             android:layout_marginTop="8dp"
             android:divider="@null"
             android:dividerHeight="0dp"
-            android:layout_below="@+id/published_versions"
+            android:layout_alignParentStart="true"
+            android:layout_below="@+id/log_label"
             />
 
 </RelativeLayout>

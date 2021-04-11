@@ -1,4 +1,4 @@
-package de.storchp.fdroidbuildstatus.model;
+package de.storchp.fdroidbuildstatus.api;
 
 public class FdroidData {
 

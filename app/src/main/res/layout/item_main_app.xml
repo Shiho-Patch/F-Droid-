@@ -12,10 +12,10 @@
     <ImageView
         android:layout_width="24dp"
         android:layout_height="24dp"
-        android:id="@+id/statusIcon"
-        android:src="@drawable/ic_error_outline_24px"
+        android:id="@+id/favouriteIcon"
+        android:src="@drawable/ic_star_border_24px"
         android:layout_alignParentEnd="true"
-        android:contentDescription="@string/status_icon" />
+        android:contentDescription="@string/favourite_icon" />
 
     <ImageView
         android:layout_width="24dp"
@@ -23,7 +23,7 @@
         android:id="@+id/disabledIcon"
         android:src="@drawable/ic_disabled_by_default_black_24dp"
         android:visibility="gone"
-        android:layout_toStartOf="@id/statusIcon"
+        android:layout_toStartOf="@id/favouriteIcon"
         android:contentDescription="@string/disabled_icon" />
 
     <ImageView
@@ -35,36 +35,17 @@
         android:layout_toStartOf="@id/disabledIcon"
         android:contentDescription="@string/needs_update_icon" />
 
-    <ImageView
-        android:layout_width="24dp"
-        android:layout_height="24dp"
-        android:id="@+id/favouriteIcon"
-        android:src="@drawable/ic_star_border_24px"
-        android:layout_marginTop="4dp"
-        android:layout_alignParentEnd="true"
-        android:layout_below="@+id/statusIcon"
-        android:contentDescription="@string/favourite_icon" />
-
-    <ImageView
-        android:layout_width="24dp"
-        android:layout_height="24dp"
-        android:id="@+id/buildRunType"
-        android:layout_marginTop="4dp"
-        android:layout_alignParentEnd="true"
-        android:layout_below="@+id/favouriteIcon"
-        android:contentDescription="@string/buildRunTypeIcon" />
-
     <TextView
         android:id="@+id/app_name"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textStyle="bold"
         android:layout_alignParentStart="true"
-        android:layout_toStartOf="@+id/statusIcon"
+        android:layout_toStartOf="@+id/needsUpdateIcon"
         android:textAppearance="?android:attr/textAppearanceMedium"/>
 
     <TextView
-        android:id="@+id/app_package"
+        android:id="@+id/app_id"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textAppearance="?android:attr/textAppearanceMedium"
@@ -73,15 +54,13 @@
         android:layout_toStartOf="@+id/favouriteIcon"
         />
 
-    <TextView
-        android:id="@+id/app_version"
+    <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textAppearance="?android:attr/textAppearanceMedium"
-        android:layout_below="@id/app_package"
+        android:id="@+id/app_builds"
         android:layout_alignParentStart="true"
-        android:layout_toStartOf="@+id/buildRunType"
-        />
+        android:layout_below="@+id/app_id"
+        android:orientation="vertical" />
 
 </RelativeLayout>
 

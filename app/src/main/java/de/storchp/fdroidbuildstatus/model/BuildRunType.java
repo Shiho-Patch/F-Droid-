@@ -2,15 +2,42 @@ package de.storchp.fdroidbuildstatus.model;
 
 import java.util.Date;
 
-import de.storchp.fdroidbuildstatus.FDroidAPI;
+import de.storchp.fdroidbuildstatus.Constants;
+import de.storchp.fdroidbuildstatus.api.FDroidAPI;
 import de.storchp.fdroidbuildstatus.R;
+import de.storchp.fdroidbuildstatus.api.FDroidBuildRun;
 import retrofit2.Call;
 
 public enum BuildRunType {
 
+    RUNNING(true, R.drawable.ic_directions_run_24px) {
+        @Override
+        public Call<FDroidBuildRun> getBuildRun(final FDroidAPI api) {
+            return api.getRunningBuildRun();
+        }
+
+        @Override
+        public boolean needsUpdate(final long lastModifiedTime, final Date lastUpdated) {
+            return System.currentTimeMillis() - lastModifiedTime > Constants.TIME.ONE_HOUR
+                    && lastUpdateExpired(lastUpdated);
+        }
+
+    },
+    FINISHED(true, R.drawable.ic_history_24px) {
+        @Override
+        public Call<FDroidBuildRun> getBuildRun(final FDroidAPI api) {
+            return api.getFinishedBuildRun();
+        }
+
+        @Override
+        public boolean needsUpdate(final long lastModifiedTime, final Date lastUpdated) {
+            return System.currentTimeMillis() - lastModifiedTime > Constants.TIME.ONE_DAY
+                    && lastUpdateExpired(lastUpdated);
+        }
+    },
     NONE(false, 0) {
         @Override
-        public Call<BuildRun> getBuildRun(final FDroidAPI api) {
+        public Call<FDroidBuildRun> getBuildRun(final FDroidAPI api) {
             throw new IllegalStateException("");
         }
 
@@ -18,35 +45,8 @@ public enum BuildRunType {
         public boolean needsUpdate(final long lastModifiedTime, final Date lastUpdated) {
             return false;
         }
-    },
-    FINISHED(true, R.drawable.ic_history_24px) {
-        @Override
-        public Call<BuildRun> getBuildRun(final FDroidAPI api) {
-            return api.getFinishedBuildRun();
-        }
-
-        @Override
-        public boolean needsUpdate(final long lastModifiedTime, final Date lastUpdated) {
-            return System.currentTimeMillis() - lastModifiedTime > ONE_DAY_IN_MILLIS
-                    && lastUpdateExpired(lastUpdated);
-        }
-    },
-    RUNNING(true, R.drawable.ic_directions_run_24px) {
-        @Override
-        public Call<BuildRun> getBuildRun(final FDroidAPI api) {
-            return api.getRunningBuildRun();
-        }
-
-        @Override
-        public boolean needsUpdate(final long lastModifiedTime, final Date lastUpdated) {
-            return System.currentTimeMillis() - lastModifiedTime > ONE_HOUR
-                    && lastUpdateExpired(lastUpdated);
-        }
-
     };
 
-    private static final long ONE_DAY_IN_MILLIS = 1000 * 60 * 60 * 24;
-    private static final long ONE_HOUR = 1000 * 60 * 60;
     private final boolean updateable;
     private final int iconRes;
 
@@ -55,12 +55,12 @@ public enum BuildRunType {
         this.iconRes = iconRes;
     }
 
-    public abstract Call<BuildRun> getBuildRun(final FDroidAPI api);
+    public abstract Call<FDroidBuildRun> getBuildRun(final FDroidAPI api);
 
     public abstract boolean needsUpdate(final long lastModifiedTime, final Date lastUpdated);
 
     private static boolean lastUpdateExpired(final Date lastUpdated) {
-        return lastUpdated == null || System.currentTimeMillis() - lastUpdated.getTime() > ONE_HOUR;
+        return lastUpdated == null || System.currentTimeMillis() - lastUpdated.getTime() > Constants.TIME.ONE_HOUR;
     }
 
     public boolean isUpdateable() {

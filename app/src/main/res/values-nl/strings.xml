@@ -93,4 +93,6 @@
     <string name="load_update_failed">Kan update.json niet laden: %s</string>
     <string name="disabled_icon">App is uitgeschakeld</string>
     <string name="needs_update_icon">App heeft update nodig</string>
+    <string name="build_log">Buildlog:</string>
+    <string name="builds_label">Builds:</string>
 </resources>

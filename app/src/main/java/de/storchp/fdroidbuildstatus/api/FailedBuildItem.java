@@ -1,4 +1,4 @@
-package de.storchp.fdroidbuildstatus.model;
+package de.storchp.fdroidbuildstatus.api;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonDeserializationContext;
@@ -7,6 +7,8 @@ import com.google.gson.JsonElement;
 import com.google.gson.annotations.JsonAdapter;
 
 import java.lang.reflect.Type;
+
+import de.storchp.fdroidbuildstatus.model.BuildStatus;
 
 @JsonAdapter(FailedBuildItem.Deserializer.class)
 public class FailedBuildItem extends BuildItem {

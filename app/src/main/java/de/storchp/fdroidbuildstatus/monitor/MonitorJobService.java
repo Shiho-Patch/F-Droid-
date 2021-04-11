@@ -15,12 +15,15 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Collections;
 import java.util.Date;
 import java.util.Map;
+import java.util.Set;
 
 import de.storchp.fdroidbuildstatus.BaseApplication;
-import de.storchp.fdroidbuildstatus.FDroidAPI;
+import de.storchp.fdroidbuildstatus.api.FDroidAPI;
 import de.storchp.fdroidbuildstatus.R;
+import de.storchp.fdroidbuildstatus.api.FDroidBuildRun;
 import de.storchp.fdroidbuildstatus.model.App;
-import de.storchp.fdroidbuildstatus.model.BuildItem;
+import de.storchp.fdroidbuildstatus.api.BuildItem;
+import de.storchp.fdroidbuildstatus.model.AppNotification;
 import de.storchp.fdroidbuildstatus.model.BuildRun;
 import de.storchp.fdroidbuildstatus.model.BuildRunType;
 import de.storchp.fdroidbuildstatus.utils.NotificationUtils;
@@ -67,15 +70,15 @@ public class MonitorJobService extends JobService {
         final BaseApplication baseApplication = (BaseApplication) getApplication();
 
         final BuildRunType buildRunType = PreferenceUtils.getBuildCheckType(this);
-        final Call<BuildRun> buildStatusCall = buildRunType.getBuildRun(baseApplication.getFDroidAPI());
+        final Call<FDroidBuildRun> buildStatusCall = buildRunType.getBuildRun(baseApplication.getFDroidAPI());
 
-        buildStatusCall.enqueue(new Callback<BuildRun>() {
+        buildStatusCall.enqueue(new Callback<FDroidBuildRun>() {
             @Override
-            public void onResponse(@NotNull final Call<BuildRun> call, @NotNull final Response<BuildRun> response) {
+            public void onResponse(@NotNull final Call<FDroidBuildRun> call, @NotNull final Response<FDroidBuildRun> response) {
                 Log.d(TAG, "build status response: " + response.isSuccessful());
                 if (response.isSuccessful()) {
-                    final BuildRun oldBuildRun = baseApplication.getDbAdapter().loadBuildRuns(Collections.singleton(buildRunType), false).get(buildRunType);
-                    final BuildRun buildRun = response.body();
+                    final BuildRun oldBuildRun = baseApplication.getDbAdapter().loadBuildRuns(Collections.singleton(buildRunType)).get(buildRunType);
+                    final FDroidBuildRun buildRun = response.body();
                     buildRun.setLastModified(FDroidAPI.getLastModified(response));
                     buildRun.setBuildRunType(buildRunType);
                     buildRun.setLastUpdated(new Date());
@@ -83,17 +86,22 @@ public class MonitorJobService extends JobService {
                     if (oldBuildRun == null || !oldBuildRun.getLastModified().equals(buildRun.getLastModified())) {
                         Log.d(TAG, "New build detected " + buildRun.getLastModified());
                         baseApplication.getDbAdapter().saveBuildRun(buildRun);
-                        buildRun.merge(baseApplication.getDbAdapter().getApps(), false);
-
+                        final Map<String, App> favourites = baseApplication.getDbAdapter().getFavourites();
+                        final Set<AppNotification> notifiedApps = baseApplication.getDbAdapter().getNotificationsFor(buildRunType, buildRun.getStartTimestamp());
                         final boolean favouritesOnly = PreferenceUtils.isNotifyFavouritesOnly(MonitorJobService.this);
                         if (favouritesOnly) {
-                            final Map<String, App> favouriteApps = baseApplication.getDbAdapter().getFavourites();
-                            for (final BuildItem item : buildRun.getAllBuilds(false)) {
-                                if (favouriteApps.containsKey(item.getId())) {
-                                    NotificationUtils.createNewBuildNotification(MonitorJobService.this, getString(R.string.new_build_notification_fav));
-                                    break; // one notification is enough
+                            boolean notified = false;
+                            for (final BuildItem item : buildRun.getAllBuilds()) {
+                                final AppNotification appNotification = new AppNotification(item.getId(), item.getCurrentVersionCode());
+                                if (favourites.containsKey(item.getId()) && !notifiedApps.contains(appNotification)) {
+                                    if (!notified) {
+                                        NotificationUtils.createNewBuildNotification(MonitorJobService.this, getString(R.string.new_build_notification_fav));
+                                        notified = true; // one notification is enough
+                                    }
+                                    notifiedApps.add(appNotification);
                                 }
                             }
+                            baseApplication.getDbAdapter().saveNotifications(buildRunType, buildRun.getStartTimestamp(), notifiedApps);
                         } else {
                             NotificationUtils.createNewBuildNotification(MonitorJobService.this, getString(R.string.new_build_notification));
                         }
@@ -105,7 +113,7 @@ public class MonitorJobService extends JobService {
             }
 
             @Override
-            public void onFailure(@NotNull final Call<BuildRun> call, @NotNull final Throwable t) {
+            public void onFailure(@NotNull final Call<FDroidBuildRun> call, @NotNull final Throwable t) {
                 Log.e(TAG, "MonitorService failed", t);
                 jobFinished(params, false);
             }

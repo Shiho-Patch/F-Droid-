@@ -35,7 +35,7 @@ public class AppInfoFragment extends DialogFragment {
         textView.setTextSize((float) 16);
         textView.setPadding(40, 40, 40, 40);
         textView.setMovementMethod(LinkMovementMethod.getInstance());
-        final Map<BuildRunType, BuildRun> buildRuns = ((BaseApplication)getActivity().getApplication()).getDbAdapter().loadBuildRuns(BuildLoadType.MERGED.getBuildRunTypes(), true);
+        final Map<BuildRunType, BuildRun> buildRuns = ((BaseApplication)getActivity().getApplication()).getDbAdapter().loadBuildRuns(BuildLoadType.MERGED.getBuildRunTypes());
         final String lastUpdateBuild = getLastUpdate(buildRuns, BuildRunType.FINISHED);
         final String lastUpdateRunning = getLastUpdate(buildRuns, BuildRunType.RUNNING);
 

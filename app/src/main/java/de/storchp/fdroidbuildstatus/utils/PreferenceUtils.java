@@ -9,6 +9,7 @@ import androidx.preference.PreferenceManager;
 
 import java.util.Set;
 
+import de.storchp.fdroidbuildstatus.Constants;
 import de.storchp.fdroidbuildstatus.R;
 import de.storchp.fdroidbuildstatus.model.BuildLoadType;
 import de.storchp.fdroidbuildstatus.model.BuildRunType;
@@ -16,7 +17,6 @@ import de.storchp.fdroidbuildstatus.model.BuildRunType;
 public class PreferenceUtils {
 
     private static final String TAG = PreferenceUtils.class.getSimpleName();
-    private static final long TWO_HOURS = 1000 * 60 * 60 * 2;
 
     private static SharedPreferences getSharedPreferences(final Context context) {
         return PreferenceManager.getDefaultSharedPreferences(context);
@@ -48,9 +48,9 @@ public class PreferenceUtils {
 
     public static long getUpdateInterval(final Context context) {
         try {
-            return Long.parseLong(getSharedPreferences(context).getString(context.getString(R.string.PREF_UPDATE_INTERVAL), String.valueOf(TWO_HOURS)));
+            return Long.parseLong(getSharedPreferences(context).getString(context.getString(R.string.PREF_UPDATE_INTERVAL), String.valueOf(Constants.TIME.TWO_HOURS)));
         } catch (final NumberFormatException ignored) {
-            return TWO_HOURS;
+            return Constants.TIME.TWO_HOURS;
         }
     }
 
