@@ -91,7 +91,7 @@
     <br/>
     Sidste opdatering build.json: <b>%3s </b> <br/>
     Sidste opdatering running.json: <b>%4s </b>]]></string>
-    <string name="load_update_failed">Failed to load update.json: %s</string>
-    <string name="disabled_icon">App is disabled</string>
-    <string name="needs_update_icon">App needs update</string>
+    <string name="load_update_failed">Det lykkedes ikke at indlæse update.json: %s</string>
+    <string name="disabled_icon">Appen er deaktiveret</string>
+    <string name="needs_update_icon">App skal opdateres</string>
 </resources>

@@ -88,7 +88,7 @@
     <string name="unknown_build_version">Nieznana wersja</string>
     <string name="success_build_version">"Sukces: "</string>
     <string name="build_error">Błąd kompilacji: %1s</string>
-    <string name="load_update_failed">Failed to load update.json: %s</string>
-    <string name="disabled_icon">App is disabled</string>
-    <string name="needs_update_icon">App needs update</string>
+    <string name="load_update_failed">Nie udało się załadować pliku update.json: %s</string>
+    <string name="disabled_icon">Aplikacja jest wyłączona</string>
+    <string name="needs_update_icon">Aplikacja wymaga aktualizacji</string>
 </resources>

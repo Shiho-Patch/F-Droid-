@@ -90,7 +90,7 @@
     <string name="build_run_type_merged">Соединить оба (собраные и running.json)</string>
     <string name="app_name">F-Droid Build Status</string>
     <string name="ok">OK</string>
-    <string name="load_update_failed">Failed to load update.json: %s</string>
-    <string name="disabled_icon">App is disabled</string>
-    <string name="needs_update_icon">App needs update</string>
+    <string name="load_update_failed">Не загрузил update.json: %s</string>
+    <string name="disabled_icon">App отключен</string>
+    <string name="needs_update_icon">Обновление приложения</string>
 </resources>
