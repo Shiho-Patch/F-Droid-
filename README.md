@@ -1,6 +1,6 @@
 # <img src="app/src/main/ic_launcher-playstore.png" alt="F-Droid Build Status" height="40"></img> F-Droid Build Status
 
-Android App to show the F-Droid build status from https://f-droid.org/repo/status/build.json and https://f-droid.org/repo/status/running.json
+Android App for the F-Droid build status API.
 
 <a href="https://f-droid.org/en/packages/de.storchp.fdroidbuildstatus/">
                 <img alt="Get it on F-Droid" src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" height="60" align="middle">
@@ -10,9 +10,21 @@ Android App to show the F-Droid build status from https://f-droid.org/repo/statu
 ## Features
 
 - Shows failed and successfull builds
-- Shows build error log in detail screen
+- Shows build log in detail screen
+- Shows published versions of an app
+- Shows if an app needs an update or is disabled
 - Mark apps as favourite for sorting
 - Notify about new build status, optionally only of your favourite apps
+
+## F-Droid API
+
+The App uses the following F-Droid API endpoints:
+
+- **running.json**: the current running F-Droid buildserver process, https://f-droid.org/repo/status/running.json
+- **build.json**: the last completed F-Droid buildserver build cycle, https://f-droid.org/repo/status/build.json
+- **update.json**: the last update check of the F-Droid buildserver, https://f-droid.org/repo/status/update.json
+- **build.log**: `https://f-droid.org/repo/{id}_{versionCode}.log.gz`
+- **published package info**: `https://f-droid.org/api/v1/packages/{id}`, example https://f-droid.org/api/v1/packages/org.fdroid.fdroid
 
 ## Screenshots
 
