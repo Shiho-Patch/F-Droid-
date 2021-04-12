@@ -1,2 +1,78 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+<resources>
+    <string name="action_settings">Cài đặt</string>
+    <string name="status_icon">Biểu tượng trạng thái</string>
+    <string name="action_open">Mở chi tiết ứng dụng</string>
+    <string name="action_search">Tìm kiếm ứng dụng</string>
+    <string name="build_error">Lỗi xây dựng: %1s</string>
+    <string name="action_refresh">Làm mới</string>
+    <string name="success_build_version">"Thành công: "</string>
+    <string name="failed_build_version">"Thất bại: "</string>
+    <string name="unknown_build_version">Phiên bản bản dựng không xác định</string>
+    <string name="search_hint">Tìm kiếm ứng dụng</string>
+    <string name="new_build_notification_fav">Bản dựng F-Droid mới của một ứng dụng yêu thích</string>
+    <string name="channel_name">Chung</string>
+    <string name="channel_description">Kênh thông báo trạng thái xây dựng của F-Droid</string>
+    <string name="action_about">Giới thiệu</string>
+    <string name="app_info_title">Giới thiệu</string>
+    <string name="ok">OK</string>
+    <string name="title_activity_settings">Cài đặt</string>
+    <string name="not_found_build_item_name">Không tìm thấy ứng dụng</string>
+    <string name="title_activity_details">Chi tiết xây dựng</string>
+    <string name="build_check_type">Loại chu kỳ xây dựng để kiểm tra trong nền</string>
+    <string name="load_build_type">Loại chu kỳ xây dựng để tải ở mục hiển thị chính</string>
+    <string name="general_settings_category_title">Cài đặt chung</string>
+    <string name="update_background_check_category_title">Kiểm tra trong nền</string>
+    <string name="update_check_title">Kiểm tra trạng thái xây dựng định kỳ</string>
+    <string name="update_interval_title">Khoảng thời gian giữa mỗi lần cập nhật</string>
+    <string name="notify_favourites_summary_off">Thông báo về tất cả cập nhật trạng thái xây dựng</string>
+    <string name="update_interval_1_hour">1 tiếng</string>
+    <string name="update_interval_2_hours">2 tiếng</string>
+    <string name="update_interval_5_hours">5 tiếng</string>
+    <string name="update_interval_12_hours">12 tiếng</string>
+    <string name="update_interval_24_hours">24 tiếng</string>
+    <string name="update_interval_48_hours">48 tiếng</string>
+    <string name="build_status_head_finished">đã hoàn thành</string>
+    <string name="build_status_head_running">đang chạy</string>
+    <string name="build_status_head_running_with_subcommand">đang chạy (%s)</string>
+    <string name="build_status_start">Bắt đầu:</string>
+    <string name="build_status_end">Kết thúc:</string>
+    <string name="build_status_last_modified">Đã sửa đổi:</string>
+    <string name="build_status_successful">Thành công:</string>
+    <string name="build_status_failed">Thất bại:</string>
+    <string name="build_status_head_build">Chu kỳ xây dựng:</string>
+    <string name="buildRunTypeIcon">Loại chạy xây dựng</string>
+    <string name="show_unknown_favourite_builds">Hiện mục yêu thích không có trạng thái xây dựng</string>
+    <string name="load_running_build_cycle">Tải chu kỳ xây dựng đang chạy</string>
+    <string name="load_finished_build_cycle">Tải chu kỳ xây dựng đã hoàn thành</string>
+    <string name="at_list_one_build_load_type">Ít nhất một loại chu kỳ xây dựng để tải phải được bật</string>
+    <string name="published_versions">Phiên bản đã xuất bản:</string>
+    <string name="published_versions_unknown">Phiên bản đã xuất bản: \?</string>
+    <string name="published_versions_none">Phiên bản đã xuất bản: không tìm thấy</string>
+    <string name="loading_published_versions_failed">Không thể tải các phiên bản đã xuất bản từ F-Droid: %s</string>
+    <string name="loading_build_log_failed">Tải nhật ký xây dựng thất bại: %s</string>
+    <string name="version_code_none">Không có</string>
+    <string name="action_metadata">Dữ liệu meta</string>
+    <string name="action_source">Mã nguồn</string>
+    <string name="build_run_type_finished">Bản dựng đã hoàn thành (build.json)</string>
+    <string name="build_run_type_running">Bản dựng đang chạy (running.json)</string>
+    <string name="build_run_type_merged">Hợp nhất cả hai (build và running.json)</string>
+    <string name="load_update_failed">Tải update.json thất bại: %s</string>
+    <string name="disabled_icon">Ứng dụng đã bị tắt</string>
+    <string name="needs_update_icon">Ứng dụng cần cập nhật</string>
+    <string name="build_log">Buildlog:</string>
+    <string name="builds_label">Builds:</string>
+    <string name="app_name">F-Droid Build Status</string>
+    <string name="update_failed">Cập nhật trạng thái xây dựng thất bại: %1s</string>
+    <string name="favourite_icon">Dấu hiệu yêu thích</string>
+    <string name="add_not_found_app_as_favourite">Không tìm thấy ứng dụng có id \"%s\". Bạn có chắc bạn muốn thêm nó làm yêu thích không\?</string>
+    <string name="new_build_notification">Có bản dựng F-Droid mới</string>
+    <string name="notify_favourites_title">Chỉ thông báo về các mục yêu thích</string>
+    <string name="build_status">Bắt đầu: %s
+\nKết thúc: %s
+\nLần sửa đổi cuối: %s
+\nThành công: %d
+\nThất bại: %d</string>
+    <string name="notify_favourites_summary_on">Chỉ thông báo về cập nhật trạng thái xây dựng của các ứng dụng yêu thích</string>
+    <string name="app_info_text">Phiên bản: &lt;b&gt;%1s (%2d)&lt;/b&gt;&lt;br/&gt; &lt;br/&gt; Ứng dụng này đọc trạng thái xây dựng của &lt;b&gt;&lt;a href=https://f-droid.org&gt;F-Droid&lt;/a&gt;&lt;/b&gt; từ các chu kỳ &lt;b&gt;&lt;a href=https://f-droid.org/repo/status/build.json&gt;Đã hoàn thành&lt;/a&gt;&lt;/b&gt; và/hoặc &lt;b&gt;&lt;a href=https://f-droid.org/repo/status/running.json&gt;Đang chạy&lt;/a&gt;&lt;/b&gt;.&lt;br/&gt; Nó được cấp phép dưới giấy phepa &lt;b&gt;&lt;a href=http://choosealicense.com/licenses/mit/&gt;MIT-License&lt;/a&gt;&lt;/b&gt;.&lt;br/&gt; Sự phát triển ứng dụng và Vấn đề trên Codeberg: &lt;b&gt;&lt;a href=https://codeberg.org/pstorch/F-Droid_Build_Status&gt;pstorch/F-Droid_Build_Status&lt;/a&gt;&lt;/b&gt;.&lt;br/&gt; &lt;br/&gt; Chú giải:&lt;br/&gt; - &lt;img src=ic_check_24px/&gt; xây dụng thành công&lt;br/&gt; - &lt;img src=ic_error_outline_24px/&gt; xây dựng thất bại, chu kỳ xây dựng không hoàn thiện&lt;br/&gt; - &lt;img src=ic_questionmark_outline_24px/&gt; bản dựng không xác định&lt;br/&gt; - &lt;img src=ic_directions_run_24px/&gt; chu kỳ xây dựng hiện tại đang chạy&lt;br/&gt; - &lt;img src=ic_history_24px/&gt; chu kỳ xây dựng cuối đã hoàn thành&lt;br/&gt; - &lt;img src=ic_star_24px/&gt; ứng dụng yêu thích&lt;br/&gt; - &lt;img src=ic_star_border_24px/&gt; không có ứng dụng yêu thích&lt;br/&gt; - &lt;img src=ic_share_black_24dp/&gt; mở ứng dụng trong F-Droid&lt;br/&gt; - &lt;img src=ic_source_24px/&gt; mở dữ liệu meta xây dựng&lt;br/&gt; - &lt;img src=ic_code_24px/&gt; mở kho mã nguồn&lt;br/&gt; - &lt;img src=ic_disabled_by_default_black_24dp/&gt; ứng dụng bị tắt&lt;br/&gt; - &lt;img src=ic_upgrade_black_24dp/&gt; ứng dụng cần cập nhật&lt;br/&gt; &lt;br/&gt; Lần cập nhật cuối build.json: &lt;b&gt;%3s&lt;/b&gt;&lt;br/&gt; Lần cập nhật cuối running.json: &lt;b&gt;%4s&lt;/b&gt;</string>
+</resources>
