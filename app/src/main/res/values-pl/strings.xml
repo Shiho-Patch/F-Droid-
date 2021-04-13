@@ -91,6 +91,6 @@
     <string name="load_update_failed">Nie udało się załadować pliku update.json: %s</string>
     <string name="disabled_icon">Aplikacja jest wyłączona</string>
     <string name="needs_update_icon">Aplikacja wymaga aktualizacji</string>
-    <string name="build_log">Buildlog:</string>
-    <string name="builds_label">Builds:</string>
+    <string name="build_log">Buildlogu:</string>
+    <string name="builds_label">Budynki:</string>
 </resources>
