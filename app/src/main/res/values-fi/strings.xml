@@ -1,2 +1,78 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+<resources>
+    <string name="action_about">Tietoja</string>
+    <string name="channel_description">F-Droid in rakentamisen tilan ilmoituskanava</string>
+    <string name="channel_name">Yleistä</string>
+    <string name="new_build_notification_fav">Uusi F-Droid-rakennus suosikkisovelluksesta</string>
+    <string name="new_build_notification">Uusi F-Droid-rakennus saatavilla</string>
+    <string name="search_hint">Etsi sovelluksia</string>
+    <string name="unknown_build_version">Tuntematon versio</string>
+    <string name="failed_build_version">"Epäonnistui: "</string>
+    <string name="success_build_version">"Menestys: "</string>
+    <string name="action_refresh">Päivitä</string>
+    <string name="favourite_icon">Suosikki indikaattori</string>
+    <string name="build_error">Rakennusvirhe: %1s</string>
+    <string name="action_search">Etsi sovellus</string>
+    <string name="action_open">Avaa sovelluksen tiedot</string>
+    <string name="status_icon">Tilan kuvake</string>
+    <string name="update_failed">Rakennuksen tilan päivitys epäonnistui: %1s</string>
+    <string name="action_settings">Asetukset</string>
+    <string name="app_name">F-Droid Build Status</string>
+    <string name="update_interval_1_hour">1 tunti</string>
+    <string name="update_interval_2_hours">2 tuntia</string>
+    <string name="update_interval_5_hours">5 tuntia</string>
+    <string name="update_interval_12_hours">12 tuntia</string>
+    <string name="update_interval_24_hours">24 tuntia</string>
+    <string name="update_interval_48_hours">48 tuntia</string>
+    <string name="ok">OK</string>
+    <string name="title_activity_settings">Asetukset</string>
+    <string name="build_status">Aloitus: %s
+\nLoppu: %s
+\nViimeksi muokattu: %s
+\nSuccess: %d
+\nEpäonnistui: %d</string>
+    <string name="not_found_build_item_name">Sovellusta ei löydy</string>
+    <string name="add_not_found_app_as_favourite">Sovellusta tunnuksella \"%s\" ei löydy. Haluatko varmasti lisätä sen suosikiksi\?</string>
+    <string name="title_activity_details">Rakenna tiedot</string>
+    <string name="build_check_type">Rakennussyklin tyyppi, joka tarkistetaan taustalla</string>
+    <string name="load_build_type">Rakennussyklin tyyppi, joka ladataan päänäkymään</string>
+    <string name="general_settings_category_title">Yleiset asetukset</string>
+    <string name="update_background_check_category_title">Taustan tarkistus</string>
+    <string name="update_check_title">Tarkista rakentamisen tila säännöllisesti</string>
+    <string name="update_interval_title">Päivitysväli</string>
+    <string name="notify_favourites_title">Ilmoita vain suosikeista</string>
+    <string name="notify_favourites_summary_off">Ilmoita kaikista rakentamisen tilapäivityksistä</string>
+    <string name="notify_favourites_summary_on">Ilmoita vain suosikkisovellusten tilapäivityksistä</string>
+    <string name="app_info_title">Tietoja</string>
+    <string name="build_status_head_finished">valmiina</string>
+    <string name="build_status_head_running">käynnissä</string>
+    <string name="build_status_head_running_with_subcommand">käynnissä (%s)</string>
+    <string name="build_status_start">Aloita:</string>
+    <string name="build_status_end">Loppu:</string>
+    <string name="build_status_last_modified">Muutettu:</string>
+    <string name="build_status_successful">Onnistunut:</string>
+    <string name="build_status_failed">Epäonnistui:</string>
+    <string name="build_status_head_build">Rakennussykli:</string>
+    <string name="buildRunTypeIcon">Rakennusajon tyyppi</string>
+    <string name="load_running_build_cycle">Lataa käynnissä oleva rakennussykli</string>
+    <string name="load_finished_build_cycle">Lataa valmis rakennussykli</string>
+    <string name="published_versions">Julkaistut versiot:</string>
+    <string name="published_versions_unknown">Julkaistut versiot: \?</string>
+    <string name="build_run_type_running">Käynnissä olevat rakennukset (running.json)</string>
+    <string name="build_run_type_finished">Valmiit rakennukset (build.json)</string>
+    <string name="action_source">Lähdekoodi</string>
+    <string name="action_metadata">Metatiedot</string>
+    <string name="version_code_none">Ei ole</string>
+    <string name="loading_build_log_failed">Rakennuslokin lataaminen epäonnistui: %s</string>
+    <string name="loading_published_versions_failed">F-Droid in julkaistuja versioita ei voitu ladata: %s</string>
+    <string name="published_versions_none">Julkaistut versiot: ei löydy</string>
+    <string name="builds_label">Rakentaa:</string>
+    <string name="build_log">Rakennusloki:</string>
+    <string name="needs_update_icon">App tarvitsee päivitystä</string>
+    <string name="disabled_icon">Sovellus on pois käytöstä</string>
+    <string name="build_run_type_merged">Yhdistä molemmat (build ja running.json)</string>
+    <string name="load_update_failed">update.json in lataaminen epäonnistui: %s</string>
+    <string name="app_info_text">Versio: &lt;b&gt;%1s (%2d)&lt;/b&gt;&lt;br/&gt; &lt;br/&gt; Tämä sovellus lukee &lt;b&gt;&lt;a href=https://f-droid.org&gt;F-Droid&lt;/a&gt;&lt;/b&gt; build-statuksen &lt;b&gt;&lt;a href=https://f-droid.org/repo/status/build.json&gt;Finished&lt;/a&gt;&lt;/b&gt; ja/tai &lt;b&gt;&lt;a href=https://f-droid. org/repo/status/running.json&gt;Running&lt;/a&gt;&lt;/b&gt; build cycles.&lt;br/&gt; Se on lisensoitu &lt;b&gt;&lt;a href=http://choosealicense.com/licenses/mit/&gt;MIT-License&lt;/a&gt;&lt;/b&gt;:n alaisuudessa.&lt;br/&gt; Sovelluksen kehitys ja ongelmat Codebergissä: &lt;b&gt;&lt;a href=https://codeberg.org/pstorch/F-Droid_Build_Status&gt;pstorch/F-Droid_Build_Status&lt;/a&gt;&lt;/b&gt;. &lt;br/&gt; &lt;br/&gt; Legenda: &lt;br/&gt; - &lt;img src=ic_check_24px/&gt; onnistunut build&lt;br/&gt; - &lt;img src=ic_error_outline_24px/&gt; epäonnistunut build, epätäydellinen rakennussykli&lt;br/&gt; - &lt;img src=ic_questionmark_outline_24px/&gt; tuntematon rakennussykli&lt;br/&gt; - &lt;img src=ic_directions_run_24px/&gt; parhaillaan käynnissä oleva rakennussykli&lt;br/&gt; - &lt;img src=ic_history_24px/&gt; viimeksi päättynyt rakennussykli&lt;br/&gt; - &lt;img src=ic_star_24px/&gt; suosikkisovellus&lt;br/&gt; - &lt;img src=ic_star_border_24px/&gt; ei suosikkisovellusta&lt;br/&gt; - &lt;img src=ic_share_black_24dp/&gt; avoin sovellus F-Droidissa&lt;br/&gt; - &lt;img src=ic_source_24px/&gt; avoimet rakennuksen metatiedot&lt;br/&gt; - &lt;img src=ic_code_24px/&gt; avoin lähdekoodirepo&lt;br/&gt; - &lt;img src=ic_disabled_by_default_black_24dp/&gt; disabled app&lt;br/&gt; - &lt;img src=ic_upgrade_black_24dp/&gt; app needs update&lt;br/&gt; &lt;br/&gt; Last update build. json: &lt;b&gt;%3s&lt;/b&gt;&lt;br/&gt; Viimeisin päivitys running.json: &lt;b&gt;%4s&lt;/b&gt;</string>
+    <string name="show_unknown_favourite_builds">Näytä suosikit ilman rakennustilaa</string>
+    <string name="at_list_one_build_load_type">Ainakin yhden ladattavan rakennussyklin tyypin on oltava käytössä</string>
+</resources>
