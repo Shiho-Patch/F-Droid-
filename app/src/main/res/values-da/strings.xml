@@ -94,6 +94,6 @@
     <string name="load_update_failed">Det lykkedes ikke at indlæse update.json: %s</string>
     <string name="disabled_icon">Appen er deaktiveret</string>
     <string name="needs_update_icon">App skal opdateres</string>
-    <string name="build_log">Buildlog:</string>
-    <string name="builds_label">Builds:</string>
+    <string name="build_log">Opbygningslog:</string>
+    <string name="builds_label">Bygger:</string>
 </resources>
