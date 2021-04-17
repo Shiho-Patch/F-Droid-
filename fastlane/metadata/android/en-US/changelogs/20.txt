@@ -1,0 +1,2 @@
+- New translations: Vietnamese, Italian, Finnish, Swedish and Basque
+- Updated translations
