@@ -21,7 +21,8 @@
     <br/>
     Это приложение для чтения <b><a href="https://f-droid.org">F-Droid</a></b> статуса сборки из<b><a href="https://f-droid.org/repo/status/build.json">Готовых</a></b> и/или <b><a href="https://f-droid.org/repo/status/running.json">Запущенных</a></b> сборочных целей.<br/> Она под лицензией <b><a href="http://choosealicense.com/licenses/mit/">MIT</a></b>.<br/>
     Разработка приложения и вопросы на Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.<br/>
-    <br/> Легенда:<br/>
+    <br/>
+    Легенда:<br/>
     - <img src="ic_check_24px"/> успешная сборка <br/>
     - <img src="ic_error_outline_24px"/> неудачная сборка, незавершённая сборочная цель<br/>
     - <img src="ic_questionmark_outline_24px"/> unknown build<br/>

@@ -74,5 +74,26 @@
 \nThành công: %d
 \nThất bại: %d</string>
     <string name="notify_favourites_summary_on">Chỉ thông báo về cập nhật trạng thái xây dựng của các ứng dụng yêu thích</string>
-    <string name="app_info_text">Phiên bản: &lt;b&gt;%1s (%2d)&lt;/b&gt;&lt;br/&gt; &lt;br/&gt; Ứng dụng này đọc trạng thái xây dựng của &lt;b&gt;&lt;a href=https://f-droid.org&gt;F-Droid&lt;/a&gt;&lt;/b&gt; từ các chu kỳ &lt;b&gt;&lt;a href=https://f-droid.org/repo/status/build.json&gt;Đã hoàn thành&lt;/a&gt;&lt;/b&gt; và/hoặc &lt;b&gt;&lt;a href=https://f-droid.org/repo/status/running.json&gt;Đang chạy&lt;/a&gt;&lt;/b&gt;.&lt;br/&gt; Nó được cấp phép dưới giấy phepa &lt;b&gt;&lt;a href=http://choosealicense.com/licenses/mit/&gt;MIT-License&lt;/a&gt;&lt;/b&gt;.&lt;br/&gt; Sự phát triển ứng dụng và Vấn đề trên Codeberg: &lt;b&gt;&lt;a href=https://codeberg.org/pstorch/F-Droid_Build_Status&gt;pstorch/F-Droid_Build_Status&lt;/a&gt;&lt;/b&gt;.&lt;br/&gt; &lt;br/&gt; Chú giải:&lt;br/&gt; - &lt;img src=ic_check_24px/&gt; xây dụng thành công&lt;br/&gt; - &lt;img src=ic_error_outline_24px/&gt; xây dựng thất bại, chu kỳ xây dựng không hoàn thiện&lt;br/&gt; - &lt;img src=ic_questionmark_outline_24px/&gt; bản dựng không xác định&lt;br/&gt; - &lt;img src=ic_directions_run_24px/&gt; chu kỳ xây dựng hiện tại đang chạy&lt;br/&gt; - &lt;img src=ic_history_24px/&gt; chu kỳ xây dựng cuối đã hoàn thành&lt;br/&gt; - &lt;img src=ic_star_24px/&gt; ứng dụng yêu thích&lt;br/&gt; - &lt;img src=ic_star_border_24px/&gt; không có ứng dụng yêu thích&lt;br/&gt; - &lt;img src=ic_share_black_24dp/&gt; mở ứng dụng trong F-Droid&lt;br/&gt; - &lt;img src=ic_source_24px/&gt; mở dữ liệu meta xây dựng&lt;br/&gt; - &lt;img src=ic_code_24px/&gt; mở kho mã nguồn&lt;br/&gt; - &lt;img src=ic_disabled_by_default_black_24dp/&gt; ứng dụng bị tắt&lt;br/&gt; - &lt;img src=ic_upgrade_black_24dp/&gt; ứng dụng cần cập nhật&lt;br/&gt; &lt;br/&gt; Lần cập nhật cuối build.json: &lt;b&gt;%3s&lt;/b&gt;&lt;br/&gt; Lần cập nhật cuối running.json: &lt;b&gt;%4s&lt;/b&gt;</string>
+    <string name="app_info_text"><![CDATA[Phiên bản: <b>%1s (%2d)</b><br/>
+    <br/>
+    Ứng dụng này đọc trạng thái xây dựng của <b><a href="https://f-droid.org">F-Droid</a></b> từ các chu kỳ <b><a href="https://f-droid.org/repo/status/build.json">Đã hoàn thành</a></b> và/hoặc <b><a href="https://f-droid.org/repo/status/running.json">Đang chạy</a></b>.<br/>
+    Nó được cấp phép dưới giấy phepa <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/>
+    Sự phát triển ứng dụng và Vấn đề trên Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.<br/>
+    <br/>
+    Chú giải:<br/>
+    - <img src=ic_check_24px/> xây dụng thành công<br/>
+    - <img src=ic_error_outline_24px/> xây dựng thất bại, chu kỳ xây dựng không hoàn thiện<br/>
+    - <img src=ic_questionmark_outline_24px/> bản dựng không xác định<br/>
+    - <img src=ic_directions_run_24px/> chu kỳ xây dựng hiện tại đang chạy<br/>
+    - <img src=ic_history_24px/> chu kỳ xây dựng cuối đã hoàn thành<br/>
+    - <img src=ic_star_24px/> ứng dụng yêu thích<br/>
+    - <img src=ic_star_border_24px/> không có ứng dụng yêu thích<br/>
+    - <img src=ic_share_black_24dp/> mở ứng dụng trong F-Droid<br/>
+    - <img src=ic_source_24px/> mở dữ liệu meta xây dựng<br/>
+    - <img src=ic_code_24px/> mở kho mã nguồn<br/>
+    - <img src=ic_disabled_by_default_black_24dp/> ứng dụng bị tắt<br/>
+    - <img src=ic_upgrade_black_24dp/> ứng dụng cần cập nhật<br/>
+    <br/>
+    Lần cập nhật cuối build.json: <b>%3s</b><br/>
+    Lần cập nhật cuối running.json: <b>%4s</b>]]></string>
 </resources>

@@ -72,7 +72,29 @@
     <string name="disabled_icon">Sovellus on pois käytöstä</string>
     <string name="build_run_type_merged">Yhdistä molemmat (build ja running.json)</string>
     <string name="load_update_failed">update.json in lataaminen epäonnistui: %s</string>
-    <string name="app_info_text">Versio: &lt;b&gt;%1s (%2d)&lt;/b&gt;&lt;br/&gt; &lt;br/&gt; Tämä sovellus lukee &lt;b&gt;&lt;a href=https://f-droid.org&gt;F-Droid&lt;/a&gt;&lt;/b&gt; build-statuksen &lt;b&gt;&lt;a href=https://f-droid.org/repo/status/build.json&gt;Finished&lt;/a&gt;&lt;/b&gt; ja/tai &lt;b&gt;&lt;a href=https://f-droid. org/repo/status/running.json&gt;Running&lt;/a&gt;&lt;/b&gt; build cycles.&lt;br/&gt; Se on lisensoitu &lt;b&gt;&lt;a href=http://choosealicense.com/licenses/mit/&gt;MIT-License&lt;/a&gt;&lt;/b&gt;:n alaisuudessa.&lt;br/&gt; Sovelluksen kehitys ja ongelmat Codebergissä: &lt;b&gt;&lt;a href=https://codeberg.org/pstorch/F-Droid_Build_Status&gt;pstorch/F-Droid_Build_Status&lt;/a&gt;&lt;/b&gt;. &lt;br/&gt; &lt;br/&gt; Legenda: &lt;br/&gt; - &lt;img src=ic_check_24px/&gt; onnistunut build&lt;br/&gt; - &lt;img src=ic_error_outline_24px/&gt; epäonnistunut build, epätäydellinen rakennussykli&lt;br/&gt; - &lt;img src=ic_questionmark_outline_24px/&gt; tuntematon rakennussykli&lt;br/&gt; - &lt;img src=ic_directions_run_24px/&gt; parhaillaan käynnissä oleva rakennussykli&lt;br/&gt; - &lt;img src=ic_history_24px/&gt; viimeksi päättynyt rakennussykli&lt;br/&gt; - &lt;img src=ic_star_24px/&gt; suosikkisovellus&lt;br/&gt; - &lt;img src=ic_star_border_24px/&gt; ei suosikkisovellusta&lt;br/&gt; - &lt;img src=ic_share_black_24dp/&gt; avoin sovellus F-Droidissa&lt;br/&gt; - &lt;img src=ic_source_24px/&gt; avoimet rakennuksen metatiedot&lt;br/&gt; - &lt;img src=ic_code_24px/&gt; avoin lähdekoodirepo&lt;br/&gt; - &lt;img src=ic_disabled_by_default_black_24dp/&gt; disabled app&lt;br/&gt; - &lt;img src=ic_upgrade_black_24dp/&gt; app needs update&lt;br/&gt; &lt;br/&gt; Last update build. json: &lt;b&gt;%3s&lt;/b&gt;&lt;br/&gt; Viimeisin päivitys running.json: &lt;b&gt;%4s&lt;/b&gt;</string>
+    <string name="app_info_text"><![CDATA[Versio: <b>%1s (%2d)</b><br/>
+    <br/>
+    Tämä sovellus lukee <b><a href="https://f-droid.org">F-Droid</a></b> build-statuksen <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> ja/tai <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> build cycles.<br/>
+    Se on lisensoitu <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>:n alaisuudessa.<br/>
+    Sovelluksen kehitys ja ongelmat Codebergissä: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. <br/>
+    <br/>
+    Legenda: <br/>
+    - <img src=ic_check_24px/> onnistunut build<br/>
+    - <img src=ic_error_outline_24px/> epäonnistunut build, epätäydellinen rakennussykli<br/>
+    - <img src=ic_questionmark_outline_24px/> tuntematon rakennussykli<br/>
+    - <img src=ic_directions_run_24px/> parhaillaan käynnissä oleva rakennussykli<br/>
+    - <img src=ic_history_24px/> viimeksi päättynyt rakennussykli<br/>
+    - <img src=ic_star_24px/> suosikkisovellus<br/>
+    - <img src=ic_star_border_24px/> ei suosikkisovellusta<br/>
+    - <img src=ic_share_black_24dp/> avoin sovellus F-Droidissa<br/>
+    - <img src=ic_source_24px/> avoimet rakennuksen metatiedot<br/>
+    - <img src=ic_code_24px/> avoin lähdekoodirepo<br/>
+    - <img src=ic_disabled_by_default_black_24dp/> disabled app<br/>
+    - <img src=ic_upgrade_black_24dp/> app needs update<br/>
+    <br/>
+    Last update build. json: <b>%3s</b><br/>
+    Viimeisin päivitys running.json: <b>%4s</b>
+    ]]></string>
     <string name="show_unknown_favourite_builds">Näytä suosikit ilman rakennustilaa</string>
     <string name="at_list_one_build_load_type">Ainakin yhden ladattavan rakennussyklin tyypin on oltava käytössä</string>
 </resources>
