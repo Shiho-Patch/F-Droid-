@@ -69,7 +69,28 @@
     <string name="notify_favourites_summary_on">Notifier uniquement des mises à jour du build des apps favorites</string>
     <string name="update_background_check_category_title">Vérifier en arrière-plan</string>
     <string name="app_name">F-Droid Build Status</string>
-    <string name="app_info_text">Version : &lt;b&gt;%1s (%2d)&lt;/b&gt;&lt;br/&gt; &lt;br/&gt;Cette App lit le &lt;b&gt;&lt;a href=https://f-droid.org&gt;F-Droid&lt;/a&gt;&lt;/b&gt; statut de construction à partir du &lt;b&gt;&lt;a href=https://f-droid.org/repo/status/build.json&gt;Finished&lt;/a&gt;&lt;/b&gt; et/ou &lt;b&gt;&lt;a href=https://f-droid. org/repo/status/running.json&gt;Running&lt;/a&gt;&lt;/b&gt; cycles de construction.&lt;br/&gt;Il est sous licence &lt;b&gt;&lt;a href=http://choosealicense.com/licenses/mit/&gt;MIT-License&lt;/a&gt;&lt;/b&gt;.&lt;br/&gt;Développement d\'applications et problèmes sur Codeberg : &lt;b&gt;&lt;a href=https://codeberg.org/pstorch/F-Droid_Build_Status&gt;pstorch/F-Droid_Build_Status&lt;/a&gt;&lt;/b&gt;. &lt;br/&gt; &lt;br/&gt;Légende : &lt;br/&gt; - &lt;img src=ic_check_24px/&gt; construction réussie&lt;br/&gt; - &lt;img src=ic_error_outline_24px/&gt; construction échouée, cycle de construction incomplet&lt;br/&gt; - &lt;img src=ic_questionmark_outline_24px/&gt; construction inconnue&lt;br/&gt; - &lt;img src=ic_directions_run_24px/&gt; cycle de construction en cours&lt;br/&gt; - &lt;img src=ic_history_24px/&gt; dernier cycle de construction terminé&lt;br/&gt; - &lt;img src=ic_star_24px/&gt; application favorite&lt;br/&gt; - &lt;img src=ic_star_border_24px/&gt; pas d\'application favorite&lt;br/&gt; - &lt;img src=ic_share_black_24dp/&gt; ouvrir l\'application dans F-Droid&lt;br/&gt; - &lt;img src=ic_source_24px/&gt; ouvrir les métadonnées de construction&lt;br/&gt; - &lt;img src=ic_code_24px/&gt; ouvrir le repo source&lt;br/&gt; - &lt;img src=ic_disabled_by_default_black_24dp/&gt; app désactivée&lt;br/&gt; - &lt;img src=ic_upgrade_black_24dp/&gt; app needs update&lt;br/&gt; &lt;br/&gt;Dernière mise à jour du build. json : &lt;b&gt;%3s&lt;/b&gt;&lt;br/&gt;Dernière actualisation running.json : &lt;b&gt;%4s&lt;/b&gt;</string>
+    <string name="app_info_text"><![CDATA[Version : <b>%1s (%2d)</b><br/>
+     <br/>
+     Cette App lit le <b><a href="https://f-droid.org">F-Droid</a></b> statut de construction à partir du <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> et/ou <b><a href="https://f-droid. org/repo/status/running.json">Running</a></b> cycles de construction.<br/>
+     Il est sous licence <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/>
+     Développement d\'applications et problèmes sur Codeberg : <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. <br/>
+     <br/>
+     Légende : <br/>
+     - <img src=ic_check_24px/> construction réussie<br/>
+     - <img src=ic_error_outline_24px/> construction échouée, cycle de construction incomplet<br/>
+     - <img src=ic_questionmark_outline_24px/> construction inconnue<br/>
+     - <img src=ic_directions_run_24px/> cycle de construction en cours<br/>
+     - <img src=ic_history_24px/> dernier cycle de construction terminé<br/>
+     - <img src=ic_star_24px/> application favorite<br/>
+     - <img src=ic_star_border_24px/> pas d\'application favorite<br/>
+     - <img src=ic_share_black_24dp/> ouvrir l\'application dans F-Droid<br/>
+     - <img src=ic_source_24px/> ouvrir les métadonnées de construction<br/>
+     - <img src=ic_code_24px/> ouvrir le repo source<br/>
+     - <img src=ic_disabled_by_default_black_24dp/> app désactivée<br/>
+     - <img src=ic_upgrade_black_24dp/> app needs update<br/>
+     <br/>
+     Dernière mise à jour du build. json : <b>%3s</b><br/>
+     Dernière actualisation running.json : <b>%4s</b>]]></string>
     <string name="load_update_failed">Impossible de charger update.json : %s</string>
     <string name="disabled_icon">Application désactivée</string>
     <string name="needs_update_icon">L\'application doit être actualisée</string>

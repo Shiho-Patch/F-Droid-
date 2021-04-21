@@ -1,2 +1,2 @@
-- New translations: Vietnamese, Italian, Finnish, Swedish and Basque
+- New translations: Vietnamese, Italian, Finnish, Swedish, French and Basque
 - Updated translations
