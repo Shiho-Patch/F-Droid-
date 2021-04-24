@@ -11,6 +11,7 @@ import androidx.annotation.NonNull;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -239,7 +240,8 @@ public class DbAdapter {
         return buildRuns;
     }
 
-    public List<App> loadAppBuilds(final Set<BuildRunType> buildRunTypes) {
+    public List<App> loadAppBuilds(final Set<BuildRunType> buildRunTypes, final boolean includeFavoritesWithoutBuilds) {
+        final Map<String, App> favourites = includeFavoritesWithoutBuilds ? getFavourites() : Collections.emptyMap();
         final List<App> apps = new ArrayList<>();
         App app = null;
         try (final Cursor cursor = db.rawQuery("SELECT b." + Constants.BUILDS.BUILD_RUN_TYPE
@@ -267,6 +269,7 @@ public class DbAdapter {
                     app.setDisabled(cursor.getInt(cursor.getColumnIndex(Constants.APPS.DISABLED)) == 1);
                     app.setNeedsUpdate(cursor.getInt(cursor.getColumnIndex(Constants.APPS.NEEDS_UPDATE)) == 1);
                     apps.add(app);
+                    favourites.remove(id);
                 }
                 final String sourceCode = cursor.getString(cursor.getColumnIndex(Constants.BUILDS.SOURCE_CODE));
                 if (sourceCode != null) {
@@ -275,6 +278,8 @@ public class DbAdapter {
                 app.getAppBuilds().add(createAppBuildFromCursor(cursor));
             }
         }
+
+        apps.addAll(favourites.values());
 
         return apps;
     }

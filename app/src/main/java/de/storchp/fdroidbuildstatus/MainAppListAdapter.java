@@ -21,6 +21,7 @@ import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.AppBuild;
 import de.storchp.fdroidbuildstatus.model.BuildRunType;
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils;
+import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
 
 public class MainAppListAdapter extends BaseAdapter implements Filterable {
     private final Activity context;
@@ -32,8 +33,7 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
 
     public MainAppListAdapter(final MainActivity context, final DbAdapter dbAdapter, final Set<BuildRunType> buildRunTypes) {
         super();
-        // TODO: load favorites if configured
-        this.allAppList = dbAdapter.loadAppBuilds(buildRunTypes);
+        this.allAppList = dbAdapter.loadAppBuilds(buildRunTypes, PreferenceUtils.isShowFavouritesWithoutBuildStatus(context));
         this.appList = new ArrayList<>(allAppList);
         this.context = context;
         this.dbAdapter = dbAdapter;
