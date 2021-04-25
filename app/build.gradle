@@ -10,8 +10,8 @@ android {
         applicationId "de.storchp.fdroidbuildstatus"
         minSdkVersion 21
         targetSdkVersion 30
-        versionCode 20
-        versionName "2.1"
+        versionCode 21
+        versionName "2.2"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -48,7 +48,7 @@ dependencies {
     implementation "com.squareup.retrofit2:converter-gson:$retrofitVersion"
 
     //Logging Network Calls
-    implementation "com.squareup.okhttp3:logging-interceptor:4.9.0"
+    implementation "com.squareup.okhttp3:logging-interceptor:4.9.1"
 
     implementation 'androidx.appcompat:appcompat:1.2.0'
     implementation 'androidx.preference:preference:1.1.1'

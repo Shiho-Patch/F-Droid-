@@ -135,11 +135,12 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
                 }
 
                 if (newValues.isEmpty()) {
-                    App app = dbAdapter.loadApp(search.toString());
-                    if (app == null) {
-                        app = new App(search.toString(), context.getString(R.string.not_found_build_item_name));
+                    final List<App> apps = dbAdapter.findApps(search.toString());
+                    if (apps.isEmpty()) {
+                        newValues.add(new App(search.toString(), context.getString(R.string.not_found_build_item_name)));
+                    } else {
+                        newValues.addAll(apps);
                     }
-                    newValues.add(app);
                 }
 
                 results.values = newValues;

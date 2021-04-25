@@ -3,8 +3,8 @@ package de.storchp.fdroidbuildstatus.model;
 import java.util.Date;
 
 import de.storchp.fdroidbuildstatus.Constants;
-import de.storchp.fdroidbuildstatus.api.FDroidAPI;
 import de.storchp.fdroidbuildstatus.R;
+import de.storchp.fdroidbuildstatus.api.FDroidAPI;
 import de.storchp.fdroidbuildstatus.api.FDroidBuildRun;
 import retrofit2.Call;
 

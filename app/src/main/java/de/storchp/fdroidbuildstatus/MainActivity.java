@@ -17,26 +17,33 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SearchView;
 
+import com.google.gson.GsonBuilder;
+
 import org.jetbrains.annotations.NotNull;
 
+import java.io.InputStreamReader;
 import java.util.Date;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.jar.JarEntry;
+import java.util.jar.JarInputStream;
 
 import de.storchp.fdroidbuildstatus.api.FDroidAPI;
 import de.storchp.fdroidbuildstatus.api.FDroidBuildRun;
+import de.storchp.fdroidbuildstatus.api.Index;
+import de.storchp.fdroidbuildstatus.api.Update;
 import de.storchp.fdroidbuildstatus.databinding.ActivityMainBinding;
 import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.BuildLoadType;
 import de.storchp.fdroidbuildstatus.model.BuildRun;
 import de.storchp.fdroidbuildstatus.model.BuildRunType;
-import de.storchp.fdroidbuildstatus.api.Update;
 import de.storchp.fdroidbuildstatus.monitor.MonitorJobService;
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils;
 import de.storchp.fdroidbuildstatus.utils.FormatUtils;
 import de.storchp.fdroidbuildstatus.utils.NotificationUtils;
 import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
+import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -51,6 +58,7 @@ public class MainActivity extends AppCompatActivity {
     public static final int REQUEST_CODE_DETAILS = 0;
     public static final int REQUEST_CODE_SETTINGS = 1;
 
+    private static final String DATA_FILE_NAME = "index-v1.json";
     private static final String DIALOG_TAG = "APP_INFO";
     private static final String TAG = MainActivity.class.getSimpleName();
     private static final String F_DROID_ORG_PACKAGES = "://f-droid.org/packages/";
@@ -128,6 +136,9 @@ public class MainActivity extends AppCompatActivity {
         }
 
         loadUpdate();
+        if (!PreferenceUtils.isRepoIndexLoaded(this)) {
+            loadIndex();
+        }
     }
 
     private void loadUpdate() {
@@ -146,8 +157,11 @@ public class MainActivity extends AppCompatActivity {
                     baseApplication.getDbAdapter().saveUpdate(update);
                     PreferenceUtils.setLastUpdateLoaded(MainActivity.this, System.currentTimeMillis());
                     reloadList( PreferenceUtils.getBuildLoadType(MainActivity.this), null);
-                    stopProgress();
+                } else {
+                    Log.e(TAG, "Error loading update: " + response.message());
+                    Toast.makeText(getBaseContext(), getString(R.string.load_update_failed, response.message()), Toast.LENGTH_LONG).show();
                 }
+                stopProgress();
             }
 
             @Override
@@ -159,14 +173,65 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
+    private void loadIndex() {
+        new AlertDialog.Builder(MainActivity.this)
+                .setIcon(R.mipmap.ic_launcher)
+                .setTitle(R.string.app_name)
+                .setMessage(R.string.load_index_question)
+                .setNegativeButton(R.string.not_now, ((dialog, which) -> PreferenceUtils.setRepoIndexLoaded(MainActivity.this)))
+                .setNeutralButton(R.string.download, (dialog, which) -> fetchIndex()).create().show();
+    }
+
+    private void fetchIndex() {
+        startProgress();
+        final Call<ResponseBody> indexCall = baseApplication.getFDroidAPI().getIndex();
+        indexCall.enqueue(new Callback<ResponseBody>() {
+            @Override
+            public void onResponse(@NotNull final Call<ResponseBody> call, @NotNull final Response<ResponseBody> response) {
+                if (response.isSuccessful()) {
+                    try (final JarInputStream jarFile = new JarInputStream(response.body().byteStream(), true)) {
+                        JarEntry indexEntry = null;
+                        JarEntry entry = jarFile.getNextJarEntry();
+                        do {
+                            if (entry.getName().equals(DATA_FILE_NAME)) {
+                                indexEntry = entry;
+                            } else {
+                                entry = jarFile.getNextJarEntry();
+                            }
+                        } while (indexEntry == null && entry != null);
+
+                        if (indexEntry != null) {
+                            final Index index = new GsonBuilder().create().fromJson(new InputStreamReader(jarFile), Index.class);
+                            baseApplication.getDbAdapter().updateApps(index.getApps());
+                            PreferenceUtils.setRepoIndexLoaded(MainActivity.this);
+                            refreshList();
+                            Toast.makeText(getBaseContext(), getString(R.string.load_index_success, index.getApps().size()), Toast.LENGTH_LONG).show();
+                        }
+                    } catch (final Exception e) {
+                        Log.e(TAG, "Error loading repo index", e);
+                        Toast.makeText(getBaseContext(), getString(R.string.load_index_failed, e.getMessage()), Toast.LENGTH_LONG).show();
+                    }
+                } else {
+                    Log.e(TAG, "Error loading repo index: " + response.message());
+                    Toast.makeText(getBaseContext(), getString(R.string.load_index_failed, response.message()), Toast.LENGTH_LONG).show();
+                }
+                stopProgress();
+            }
+
+            @Override
+            public void onFailure(@NotNull final Call<ResponseBody> call, @NotNull final Throwable t) {
+                Log.e(TAG, "Error loading repo index", t);
+                stopProgress();
+                Toast.makeText(getBaseContext(), getString(R.string.load_index_failed, t.getMessage()), Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
     @Override
     protected void onResume() {
         super.onResume();
-
-        final BuildLoadType buildLoadType = PreferenceUtils.getBuildLoadType(this);
-        loadData( buildLoadType, false);
-        restoreListPosition();
-        initBuildLoadTypeButtons(buildLoadType);
+        refreshList();
+        initBuildLoadTypeButtons(PreferenceUtils.getBuildLoadType(this));
     }
 
     private void changeBuildLoadType(final BuildLoadType buildLoadType) {
@@ -413,6 +478,8 @@ public class MainActivity extends AppCompatActivity {
             final AppInfoFragment appInfoFragment = new AppInfoFragment();
             appInfoFragment.show(getSupportFragmentManager(), DIALOG_TAG);
             return true;
+        } else if (id == R.id.action_load_index) {
+            loadIndex();
         }
         return super.onOptionsItemSelected(item);
     }
@@ -437,12 +504,16 @@ public class MainActivity extends AppCompatActivity {
                 adapter.notifyDataSetChanged();
             }
         } else if (requestCode == REQUEST_CODE_SETTINGS) {
-            final BuildLoadType buildLoadType = PreferenceUtils.getBuildLoadType(this);
-            initBuildLoadTypeButtons(buildLoadType);
-            loadData(buildLoadType, false);
+            refreshList();
             // update monitoring service after setting changes
             MonitorJobService.schedule(this);
         }
+    }
+
+    private void refreshList() {
+        final BuildLoadType buildLoadType = PreferenceUtils.getBuildLoadType(this);
+        initBuildLoadTypeButtons(buildLoadType);
+        loadData(buildLoadType, false);
     }
 
 }

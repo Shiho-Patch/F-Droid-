@@ -136,4 +136,12 @@ public class PreferenceUtils {
         putLong(context, R.string.PREF_LAST_UPDATE_LOADED, lastUpdateLoaded);
     }
 
+    public static void setRepoIndexLoaded(final Context context) {
+        putBoolean(context, R.string.PREF_REPO_INDEX_LOADED, true);
+    }
+
+    public static boolean isRepoIndexLoaded(final Context context) {
+        return getSharedPreferences(context).getBoolean(context.getString(R.string.PREF_REPO_INDEX_LOADED), false);
+    }
+
 }

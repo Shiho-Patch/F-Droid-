@@ -1,6 +1,5 @@
 package de.storchp.fdroidbuildstatus.api;
 
-import android.net.Uri;
 import android.text.TextUtils;
 
 import com.google.gson.annotations.SerializedName;
@@ -11,6 +10,8 @@ import java.util.Set;
 
 import de.storchp.fdroidbuildstatus.model.BuildRunType;
 import de.storchp.fdroidbuildstatus.model.BuildStatus;
+
+import static de.storchp.fdroidbuildstatus.utils.FormatUtils.getNameFromSource;
 
 public class BuildItem {
 
@@ -37,19 +38,15 @@ public class BuildItem {
         if (!TextUtils.isEmpty(autoName) && !autoName.startsWith("${")) {
             return autoName;
         }
-        final String nameFromSource = getNameFromSource();
+        final String nameFromSource = getNameFromSource(getSourceCode());
         if (!TextUtils.isEmpty(nameFromSource)) {
             return nameFromSource;
         }
         return "";
     }
 
-    private String getNameFromSource() {
-        try {
-            return Uri.parse(getSourceCode()).getLastPathSegment();
-        } catch (final Exception ignored) {
-        }
-        return null;
+    public boolean hasProperName() {
+        return !TextUtils.isEmpty(name) || (!TextUtils.isEmpty(autoName) && !autoName.startsWith("${"));
     }
 
     public String getId() {

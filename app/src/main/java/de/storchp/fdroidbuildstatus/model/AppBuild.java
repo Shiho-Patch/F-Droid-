@@ -1,7 +1,6 @@
 package de.storchp.fdroidbuildstatus.model;
 
 import android.content.Context;
-import android.text.TextUtils;
 
 import java.util.Objects;
 

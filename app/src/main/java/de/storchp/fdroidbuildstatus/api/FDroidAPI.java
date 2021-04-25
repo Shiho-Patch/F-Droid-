@@ -42,6 +42,9 @@ public interface FDroidAPI {
     @GET("/api/v1/packages/{id}")
     Call<PublishedVersions> getPublishedVersions(@Path("id") final String id);
 
+    @GET("/repo/index-v1.jar")
+    Call<ResponseBody> getIndex();
+
     static Date getLastModified(final retrofit2.Response<FDroidBuildRun> response) {
         Date date = response.headers().getDate("Last-Modified");
         if (date == null) {

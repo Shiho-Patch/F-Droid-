@@ -1,0 +1,1 @@
+- New: possibility to download F-Droid repo index to improve search results and app names

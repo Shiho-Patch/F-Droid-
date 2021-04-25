@@ -19,6 +19,12 @@
         app:showAsAction="ifRoom"
         />
     <item
+        android:id="@+id/action_load_index"
+        android:orderInCategory="100"
+        android:title="@string/action_load_index"
+        app:showAsAction="never"
+        />
+    <item
         android:id="@+id/action_settings"
         android:orderInCategory="100"
         android:title="@string/action_settings"

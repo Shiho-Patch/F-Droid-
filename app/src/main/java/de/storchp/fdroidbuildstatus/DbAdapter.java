@@ -11,6 +11,7 @@ import androidx.annotation.NonNull;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
@@ -21,6 +22,7 @@ import java.util.Set;
 
 import de.storchp.fdroidbuildstatus.api.BuildItem;
 import de.storchp.fdroidbuildstatus.api.FDroidBuildRun;
+import de.storchp.fdroidbuildstatus.api.Index;
 import de.storchp.fdroidbuildstatus.api.SuccessBuildItem;
 import de.storchp.fdroidbuildstatus.api.Update;
 import de.storchp.fdroidbuildstatus.model.App;
@@ -121,11 +123,11 @@ public class DbAdapter {
     }
 
     @NonNull
-    public Map<String, App> getFavourites() {
-        final Map<String, App> apps = new HashMap<>();
+    public Map<String, de.storchp.fdroidbuildstatus.model.App> getFavourites() {
+        final Map<String, de.storchp.fdroidbuildstatus.model.App> apps = new HashMap<>();
         try (final Cursor cursor = db.rawQuery("SELECT * FROM " + DATABASE_TABLE_APPS + " WHERE " + Constants.APPS.FAVOURITE + " = 1", null)) {
             while (cursor.moveToNext()) {
-                final App app = createAppFromCursor(cursor);
+                final de.storchp.fdroidbuildstatus.model.App app = createAppFromCursor(cursor);
                 apps.put(app.getId(), app);
             }
         }
@@ -133,8 +135,8 @@ public class DbAdapter {
     }
 
     @NonNull
-    private App createAppFromCursor(@NonNull final Cursor cursor) {
-        final App app = new App();
+    private de.storchp.fdroidbuildstatus.model.App createAppFromCursor(@NonNull final Cursor cursor) {
+        final de.storchp.fdroidbuildstatus.model.App app = new de.storchp.fdroidbuildstatus.model.App();
         app.setId(cursor.getString(cursor.getColumnIndex(Constants.APPS.ID)));
         app.setName(cursor.getString(cursor.getColumnIndex(Constants.APPS.NAME)));
         app.setFavourite(cursor.getInt(cursor.getColumnIndex(Constants.APPS.FAVOURITE)) == 1);
@@ -149,11 +151,30 @@ public class DbAdapter {
                     new String[]{String.valueOf(item.getId())}, null, null, null)) {
                 final ContentValues values = new ContentValues();
                 if (cursor.moveToFirst()) {
-                    values.put(Constants.APPS.NAME, item.getAppName());
-                    db.update(DATABASE_TABLE_APPS, values, Constants.APPS.ID + " = ?", new String[]{item.getId()});
+                    if (item.hasProperName()) {
+                        values.put(Constants.APPS.NAME, item.getAppName());
+                        db.update(DATABASE_TABLE_APPS, values, Constants.APPS.ID + " = ?", new String[]{item.getId()});
+                    }
                 } else {
                     values.put(Constants.APPS.ID, item.getId());
                     values.put(Constants.APPS.NAME, item.getAppName());
+                    db.insert(DATABASE_TABLE_APPS, null, values);
+                }
+            }
+        }
+    }
+
+    public void updateApps(final Collection<Index.App> apps) {
+        for (final Index.App app : apps) {
+            try (final Cursor cursor = db.query(DATABASE_TABLE_APPS, null, Constants.APPS.ID + "=?",
+                    new String[]{String.valueOf(app.getPackageName())}, null, null, null)) {
+                final ContentValues values = new ContentValues();
+                if (cursor.moveToFirst()) {
+                    values.put(Constants.APPS.NAME, app.getAppName());
+                    db.update(DATABASE_TABLE_APPS, values, Constants.APPS.ID + " = ?", new String[]{app.getPackageName()});
+                } else {
+                    values.put(Constants.APPS.ID, app.getPackageName());
+                    values.put(Constants.APPS.NAME, app.getAppName());
                     db.insert(DATABASE_TABLE_APPS, null, values);
                 }
             }
@@ -240,10 +261,10 @@ public class DbAdapter {
         return buildRuns;
     }
 
-    public List<App> loadAppBuilds(final Set<BuildRunType> buildRunTypes, final boolean includeFavoritesWithoutBuilds) {
-        final Map<String, App> favourites = includeFavoritesWithoutBuilds ? getFavourites() : Collections.emptyMap();
-        final List<App> apps = new ArrayList<>();
-        App app = null;
+    public List<de.storchp.fdroidbuildstatus.model.App> loadAppBuilds(final Set<BuildRunType> buildRunTypes, final boolean includeFavoritesWithoutBuilds) {
+        final Map<String, de.storchp.fdroidbuildstatus.model.App> favourites = includeFavoritesWithoutBuilds ? getFavourites() : Collections.emptyMap();
+        final List<de.storchp.fdroidbuildstatus.model.App> apps = new ArrayList<>();
+        de.storchp.fdroidbuildstatus.model.App app = null;
         try (final Cursor cursor = db.rawQuery("SELECT b." + Constants.BUILDS.BUILD_RUN_TYPE
                 + ", b." + Constants.BUILDS.ID
                 + ", b." + Constants.BUILDS.STATUS
@@ -264,7 +285,7 @@ public class DbAdapter {
             while (cursor.moveToNext()) {
                 final String id = cursor.getString(cursor.getColumnIndex(Constants.BUILDS.ID));
                 if (app == null || !app.getId().equals(id)) {
-                    app = new App(id, cursor.getString(cursor.getColumnIndex(Constants.APPS.NAME)));
+                    app = new de.storchp.fdroidbuildstatus.model.App(id, cursor.getString(cursor.getColumnIndex(Constants.APPS.NAME)));
                     app.setFavourite(cursor.getInt(cursor.getColumnIndex(Constants.APPS.FAVOURITE)) == 1);
                     app.setDisabled(cursor.getInt(cursor.getColumnIndex(Constants.APPS.DISABLED)) == 1);
                     app.setNeedsUpdate(cursor.getInt(cursor.getColumnIndex(Constants.APPS.NEEDS_UPDATE)) == 1);
@@ -284,11 +305,11 @@ public class DbAdapter {
         return apps;
     }
 
-    public App loadAppBuilds(final String id, final Set<BuildRunType> buildRunTypes) {
+    public de.storchp.fdroidbuildstatus.model.App loadAppBuilds(final String id, final Set<BuildRunType> buildRunTypes) {
         if (id == null) {
             return null;
         }
-        App app = null;
+        de.storchp.fdroidbuildstatus.model.App app = null;
         final List<String> selectionArgs = new ArrayList<>();
         selectionArgs.add(id);
         selectionArgs.addAll(Arrays.asList(toArray(buildRunTypes)));
@@ -313,7 +334,7 @@ public class DbAdapter {
                 , selectionArgs.toArray(new String[0]))) {
             while (cursor.moveToNext()) {
                 if (app == null) {
-                    app = new App(cursor.getString(cursor.getColumnIndex(Constants.BUILDS.ID)), cursor.getString(cursor.getColumnIndex(Constants.APPS.NAME)));
+                    app = new de.storchp.fdroidbuildstatus.model.App(cursor.getString(cursor.getColumnIndex(Constants.BUILDS.ID)), cursor.getString(cursor.getColumnIndex(Constants.APPS.NAME)));
                     app.setFavourite(cursor.getInt(cursor.getColumnIndex(Constants.APPS.FAVOURITE)) == 1);
                     app.setDisabled(cursor.getInt(cursor.getColumnIndex(Constants.APPS.DISABLED)) == 1);
                     app.setNeedsUpdate(cursor.getInt(cursor.getColumnIndex(Constants.APPS.NEEDS_UPDATE)) == 1);
@@ -437,7 +458,7 @@ public class DbAdapter {
         return null;
     }
 
-    public App loadApp(final String id) {
+    public de.storchp.fdroidbuildstatus.model.App loadApp(final String id) {
         if (id == null) {
             return null;
         }
@@ -477,6 +498,19 @@ public class DbAdapter {
 
         db.setTransactionSuccessful();
         db.endTransaction();
+    }
+
+    public List<App> findApps(final String search) {
+        if (search == null) {
+            return null;
+        }
+        final List<App> apps = new ArrayList<>();
+        try (final Cursor cursor = db.rawQuery("SELECT * FROM " + DATABASE_TABLE_APPS + " WHERE " + Constants.APPS.ID + " = ? OR " + Constants.APPS.NAME + " LIKE ?", new String[]{search, search + "%"})) {
+            while (cursor.moveToNext()) {
+                apps.add(createAppFromCursor(cursor));
+            }
+        }
+        return apps;
     }
 
     static class DbOpenHelper extends SQLiteOpenHelper {

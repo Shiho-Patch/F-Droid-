@@ -18,11 +18,11 @@ import java.util.Map;
 import java.util.Set;
 
 import de.storchp.fdroidbuildstatus.BaseApplication;
-import de.storchp.fdroidbuildstatus.api.FDroidAPI;
 import de.storchp.fdroidbuildstatus.R;
+import de.storchp.fdroidbuildstatus.api.BuildItem;
+import de.storchp.fdroidbuildstatus.api.FDroidAPI;
 import de.storchp.fdroidbuildstatus.api.FDroidBuildRun;
 import de.storchp.fdroidbuildstatus.model.App;
-import de.storchp.fdroidbuildstatus.api.BuildItem;
 import de.storchp.fdroidbuildstatus.model.AppNotification;
 import de.storchp.fdroidbuildstatus.model.BuildRun;
 import de.storchp.fdroidbuildstatus.model.BuildRunType;

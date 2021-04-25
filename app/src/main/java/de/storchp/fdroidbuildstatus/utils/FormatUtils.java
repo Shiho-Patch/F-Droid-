@@ -1,5 +1,6 @@
 package de.storchp.fdroidbuildstatus.utils;
 
+import android.net.Uri;
 import android.text.TextUtils;
 
 import java.text.SimpleDateFormat;
@@ -15,6 +16,14 @@ public class FormatUtils {
     public static String formatVersion(final String versionCode, final String version) {
         return (TextUtils.isEmpty(versionCode) ? "" : versionCode)
                 + (TextUtils.isEmpty(version) ? "" : " - " + version);
+    }
+
+    public static String getNameFromSource(final String sourceCode) {
+        try {
+            return Uri.parse(sourceCode).getLastPathSegment();
+        } catch (final Exception ignored) {
+        }
+        return null;
     }
 
 }
