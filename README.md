@@ -64,6 +64,12 @@ This app is translated at: <a href="https://weblate.bubu1.eu/projects/f-droid_bu
     <img src="https://weblate.bubu1.eu/widgets/f-droid_build_status/-/strings-xml/svg-badge.svg" alt="Translation state">
 </a>
 
+## Usefull information
+
+- General F-Droid documentation page: https://f-droid.org/en/docs/
+- F-Droid update processing: https://f-droid.org/en/docs/Update_Processing/
+- https://gitlab.com/fdroid/wiki/-/wikis/FAQ#how-long-does-it-take-for-my-app-to-show-up-on-website-and-client
+
 ## Artwork
 
 - Logo derived from F-Droid: https://gitlab.com/fdroid/artwork
@@ -72,5 +78,6 @@ This app is translated at: <a href="https://weblate.bubu1.eu/projects/f-droid_bu
 
 ## Related Projects
 
+- Recent changes of the build process in F-Droid wiki: https://f-droid.org/wiki/index.php?title=Special:RecentChanges&hidebots=0&days=30&limit=500
 - fdroid-build-checker: https://github.com/johnjohndoe/fdroid-build-checker
 - F-Droid Monitor: https://monitor.f-droid.org/builds
