@@ -18,6 +18,7 @@ public interface Constants {
         String FAVOURITE = "favourite";
         String DISABLED = "disabled";
         String NEEDS_UPDATE = "needs_update";
+        String SOURCE_CODE = "sourceCode";
     }
 
     interface BUILDS {
@@ -28,7 +29,6 @@ public interface Constants {
         String STATUS = "status";
         String LOG = "error"; // was previous only error log
         String METADATA_PATH = "metadatapath";
-        String SOURCE_CODE = "sourceCode";
     }
 
     interface BUILD_RUNS {

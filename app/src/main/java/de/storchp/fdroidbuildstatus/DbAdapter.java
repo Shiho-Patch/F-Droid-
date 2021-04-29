@@ -45,14 +45,15 @@ public class DbAdapter {
     private static final String DATABASE_TABLE_NEEDS_UPDATE = "needs_update";
     private static final String DATABASE_TABLE_NOTIFICATIONS = "notifications";
 
-    private static final int DATABASE_VERSION = 11;
+    private static final int DATABASE_VERSION = 12;
 
     private static final String CREATE_STATEMENT_APPS = "CREATE TABLE " + DATABASE_TABLE_APPS + " ("
             + Constants.APPS.ID + " TEXT PRIMARY KEY,"
             + Constants.APPS.NAME + " TEXT,"
             + Constants.APPS.FAVOURITE + " INTEGER,"
             + Constants.APPS.DISABLED + " INTEGER,"
-            + Constants.APPS.NEEDS_UPDATE + " INTEGER)";
+            + Constants.APPS.NEEDS_UPDATE + " INTEGER,"
+            + Constants.APPS.SOURCE_CODE + " TEXT)";
 
     private static final String CREATE_STATEMENT_BUILD_RUNS = "CREATE TABLE " + DATABASE_TABLE_BUILD_RUNS + " ("
             + Constants.BUILD_RUNS.BUILD_RUN_TYPE + " TEXT PRIMARY KEY,"
@@ -72,7 +73,6 @@ public class DbAdapter {
             + Constants.BUILDS.STATUS + " TEXT,"
             + Constants.BUILDS.LOG + " TEXT,"
             + Constants.BUILDS.METADATA_PATH + " TEXT,"
-            + Constants.BUILDS.SOURCE_CODE + " TEXT,"
             + "PRIMARY KEY (" + Constants.BUILDS.BUILD_RUN_TYPE + ", " + Constants.BUILDS.ID + ", " + Constants.BUILDS.VERSION_CODE + "))";
 
     private static final String CREATE_STATEMENT_DISABLED = "CREATE TABLE " + DATABASE_TABLE_DISABLED + " ("
@@ -142,6 +142,7 @@ public class DbAdapter {
         app.setFavourite(cursor.getInt(cursor.getColumnIndex(Constants.APPS.FAVOURITE)) == 1);
         app.setDisabled(cursor.getInt(cursor.getColumnIndex(Constants.APPS.DISABLED)) == 1);
         app.setNeedsUpdate(cursor.getInt(cursor.getColumnIndex(Constants.APPS.NEEDS_UPDATE)) == 1);
+        app.setSourceCode(cursor.getString(cursor.getColumnIndex(Constants.APPS.SOURCE_CODE)));
         return app;
     }
 
@@ -153,11 +154,15 @@ public class DbAdapter {
                 if (cursor.moveToFirst()) {
                     if (item.hasProperName()) {
                         values.put(Constants.APPS.NAME, item.getAppName());
+                        if (item.getSourceCode() != null) {
+                            values.put(Constants.APPS.SOURCE_CODE, item.getSourceCode());
+                        }
                         db.update(DATABASE_TABLE_APPS, values, Constants.APPS.ID + " = ?", new String[]{item.getId()});
                     }
                 } else {
                     values.put(Constants.APPS.ID, item.getId());
                     values.put(Constants.APPS.NAME, item.getAppName());
+                    values.put(Constants.APPS.SOURCE_CODE, item.getSourceCode());
                     db.insert(DATABASE_TABLE_APPS, null, values);
                 }
             }
@@ -171,10 +176,14 @@ public class DbAdapter {
                 final ContentValues values = new ContentValues();
                 if (cursor.moveToFirst()) {
                     values.put(Constants.APPS.NAME, app.getAppName());
+                    if (app.getSourceCode() != null) {
+                        values.put(Constants.APPS.SOURCE_CODE, app.getSourceCode());
+                    }
                     db.update(DATABASE_TABLE_APPS, values, Constants.APPS.ID + " = ?", new String[]{app.getPackageName()});
                 } else {
                     values.put(Constants.APPS.ID, app.getPackageName());
                     values.put(Constants.APPS.NAME, app.getAppName());
+                    values.put(Constants.APPS.SOURCE_CODE, app.getSourceCode());
                     db.insert(DATABASE_TABLE_APPS, null, values);
                 }
             }
@@ -225,7 +234,6 @@ public class DbAdapter {
             }
             valuesBuild.put(Constants.BUILDS.VERSION_CODE, item.getCurrentVersionCode());
             valuesBuild.put(Constants.BUILDS.METADATA_PATH, item.getMetadatapath());
-            valuesBuild.put(Constants.BUILDS.SOURCE_CODE, item.getSourceCode());
             db.insert(DATABASE_TABLE_BUILDS, null, valuesBuild);
         }
 
@@ -271,7 +279,7 @@ public class DbAdapter {
                 + ", b." + Constants.BUILDS.VERSION
                 + ", b." + Constants.BUILDS.VERSION_CODE
                 + ", b." + Constants.BUILDS.METADATA_PATH
-                + ", b." + Constants.BUILDS.SOURCE_CODE
+                + ", a." + Constants.APPS.SOURCE_CODE
                 + ", a." + Constants.APPS.NAME
                 + ", a." + Constants.APPS.FAVOURITE
                 + ", r." + Constants.BUILD_RUNS.DATA_COMMIT_ID
@@ -289,12 +297,9 @@ public class DbAdapter {
                     app.setFavourite(cursor.getInt(cursor.getColumnIndex(Constants.APPS.FAVOURITE)) == 1);
                     app.setDisabled(cursor.getInt(cursor.getColumnIndex(Constants.APPS.DISABLED)) == 1);
                     app.setNeedsUpdate(cursor.getInt(cursor.getColumnIndex(Constants.APPS.NEEDS_UPDATE)) == 1);
+                    app.setSourceCode(cursor.getString(cursor.getColumnIndex(Constants.APPS.SOURCE_CODE)));
                     apps.add(app);
                     favourites.remove(id);
-                }
-                final String sourceCode = cursor.getString(cursor.getColumnIndex(Constants.BUILDS.SOURCE_CODE));
-                if (sourceCode != null) {
-                    app.setSourceCode(sourceCode);
                 }
                 app.getAppBuilds().add(createAppBuildFromCursor(cursor));
             }
@@ -320,7 +325,7 @@ public class DbAdapter {
                 + ", b." + Constants.BUILDS.VERSION
                 + ", b." + Constants.BUILDS.VERSION_CODE
                 + ", b." + Constants.BUILDS.METADATA_PATH
-                + ", b." + Constants.BUILDS.SOURCE_CODE
+                + ", a." + Constants.APPS.SOURCE_CODE
                 + ", b." + Constants.BUILDS.LOG
                 + ", a." + Constants.APPS.NAME
                 + ", a." + Constants.APPS.FAVOURITE
@@ -338,10 +343,7 @@ public class DbAdapter {
                     app.setFavourite(cursor.getInt(cursor.getColumnIndex(Constants.APPS.FAVOURITE)) == 1);
                     app.setDisabled(cursor.getInt(cursor.getColumnIndex(Constants.APPS.DISABLED)) == 1);
                     app.setNeedsUpdate(cursor.getInt(cursor.getColumnIndex(Constants.APPS.NEEDS_UPDATE)) == 1);
-                }
-                final String sourceCode = cursor.getString(cursor.getColumnIndex(Constants.BUILDS.SOURCE_CODE));
-                if (sourceCode != null) {
-                    app.setSourceCode(sourceCode);
+                    app.setSourceCode(cursor.getString(cursor.getColumnIndex(Constants.APPS.SOURCE_CODE)));
                 }
 
                 app.getAppBuilds().add(createAppBuildFromCursor(cursor));
@@ -552,7 +554,7 @@ public class DbAdapter {
                 db.execSQL("ALTER TABLE " + DATABASE_TABLE_BUILDS + " ADD COLUMN " + Constants.BUILDS.METADATA_PATH + " TEXT");
             }
             if (oldVersion >= 3 && oldVersion < 7) {
-                db.execSQL("ALTER TABLE " + DATABASE_TABLE_BUILDS + " ADD COLUMN " + Constants.BUILDS.SOURCE_CODE + " TEXT");
+                db.execSQL("ALTER TABLE " + DATABASE_TABLE_BUILDS + " ADD COLUMN sourceCode TEXT");
             }
             if (oldVersion < 9) {
                 if (!isTableExists(db, DATABASE_TABLE_DISABLED)) {
@@ -576,6 +578,9 @@ public class DbAdapter {
             }
             if (oldVersion < 11) {
                 db.execSQL(CREATE_STATEMENT_NOTIFICATIONS);
+            }
+            if (oldVersion < 12) {
+                db.execSQL("ALTER TABLE " + DATABASE_TABLE_APPS + " ADD COLUMN " + Constants.APPS.SOURCE_CODE + " TEXT");
             }
             db.setTransactionSuccessful();
             db.endTransaction();
