@@ -37,23 +37,23 @@ The App uses the following F-Droid API endpoints:
 
 ## Legend
 
-![currently running build cycle](artwork/directions_run-24px.png) currently running build cycle (running.json)
+![currently running build cycle](artwork/directions_run-24px.svg) currently running build cycle (running.json)
 
-![last finished build cycle](artwork/history-24px.png) last finished build cycle (build.json)
+![last finished build cycle](artwork/history-24px.svg) last finished build cycle (build.json)
 
-![successful build](artwork/check-24px.png) successful build
+![successful build](artwork/check-24px.svg) successful build
 
-![failed build](artwork/error_outline-24px.png) failed build, incomplete build cycle (maxBuildTimeReached)
+![failed build](artwork/error_outline-24px.svg) failed build, incomplete build cycle (maxBuildTimeReached)
 
-![unknown build](artwork/help_outline-24px.png) unknown build
+![unknown build](artwork/help_outline-24px.svg) unknown build
 
-![non-favourite app](artwork/star_border-24px.png) non-favourite app
+![non-favourite app](artwork/star_border-24px.svg) non-favourite app
 
-![favourite app](artwork/star-24px.png) favourite app
+![favourite app](artwork/star-24px.svg) favourite app
 
-![disabled app](artwork/disabled_by_default_24dp.png) disabled app
+![disabled app](artwork/disabled_by_default_24dp.svg) disabled app
 
-![app needs update](artwork/upgrade_24dp.png) app needs update
+![app needs update](artwork/upgrade_24dp.svg) app needs update
 
 
 ## Translations
