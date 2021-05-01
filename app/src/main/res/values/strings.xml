@@ -15,6 +15,8 @@
     <string name="search_hint">Search apps</string>
     <string name="new_build_notification">New F-Droid build available</string>
     <string name="new_build_notification_fav">New F-Droid build of a favourite app</string>
+    <string name="new_build_notification_fav_names">New F-Droid build of: %s</string>
+    <string name="new_build_notification_favs">New F-Droid build of %d favourite apps</string>
     <string name="channel_name">General</string>
     <string name="channel_description">F-Droid build status notification channel</string>
     <string name="action_about">About</string>

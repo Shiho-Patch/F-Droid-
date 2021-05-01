@@ -1,5 +1,7 @@
 package de.storchp.fdroidbuildstatus.model;
 
+import android.text.TextUtils;
+
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
@@ -61,6 +63,16 @@ public class App {
     }
 
     public String getName() {
+        return name;
+    }
+
+    /**
+     * Returns the name if given otherwise the id
+     */
+    public String getDisplayName() {
+        if (TextUtils.isEmpty(name)) {
+            return id;
+        }
         return name;
     }
 

@@ -14,6 +14,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Collections;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
@@ -87,21 +88,33 @@ public class MonitorJobService extends JobService {
                         Log.d(TAG, "New build detected " + buildRun.getLastModified());
                         baseApplication.getDbAdapter().saveBuildRun(buildRun);
                         final Map<String, App> favourites = baseApplication.getDbAdapter().getFavourites();
-                        final Set<AppNotification> notifiedApps = baseApplication.getDbAdapter().getNotificationsFor(buildRunType, buildRun.getStartTimestamp());
                         final boolean favouritesOnly = PreferenceUtils.isNotifyFavouritesOnly(MonitorJobService.this);
                         if (favouritesOnly) {
-                            boolean notified = false;
+                            final Set<AppNotification> notifiedApps = baseApplication.getDbAdapter().getNotificationsFor(buildRunType, buildRun.getStartTimestamp());
+                            final Set<AppNotification> newFavoriteApps = new HashSet<>();
                             for (final BuildItem item : buildRun.getAllBuilds()) {
                                 final AppNotification appNotification = new AppNotification(item.getId(), item.getCurrentVersionCode());
                                 if (favourites.containsKey(item.getId()) && !notifiedApps.contains(appNotification)) {
-                                    if (!notified) {
-                                        NotificationUtils.createNewBuildNotification(MonitorJobService.this, getString(R.string.new_build_notification_fav));
-                                        notified = true; // one notification is enough
-                                    }
-                                    notifiedApps.add(appNotification);
+                                    newFavoriteApps.add(appNotification);
                                 }
                             }
-                            baseApplication.getDbAdapter().saveNotifications(buildRunType, buildRun.getStartTimestamp(), notifiedApps);
+                            if (!newFavoriteApps.isEmpty()) {
+                                if (newFavoriteApps.size() <= 2) {
+                                    final StringBuilder names = new StringBuilder();
+                                    for (final AppNotification appNotification : newFavoriteApps) {
+                                        final App app = favourites.get(appNotification.getId());
+                                        if (names.length() > 0) {
+                                            names.append(", ");
+                                        }
+                                        names.append(app.getDisplayName());
+                                    }
+                                    NotificationUtils.createNewBuildNotification(MonitorJobService.this, getString(R.string.new_build_notification_fav_names, names.toString()));
+                                } else {
+                                    NotificationUtils.createNewBuildNotification(MonitorJobService.this, getString(R.string.new_build_notification_favs, newFavoriteApps.size()));
+                                }
+                                notifiedApps.addAll(newFavoriteApps);
+                                baseApplication.getDbAdapter().saveNotifications(buildRunType, buildRun.getStartTimestamp(), notifiedApps);
+                            }
                         } else {
                             NotificationUtils.createNewBuildNotification(MonitorJobService.this, getString(R.string.new_build_notification));
                         }
