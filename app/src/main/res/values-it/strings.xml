@@ -96,4 +96,13 @@
     <br/>
     Ultimo aggiornamento build. json: <b>%3s</b><br/>
     Ultimo aggiornamento running.json: <b>%4s</b>]]></string>
+    <string name="load_index_question">Per migliorare i risultati della ricerca e i nomi delle app, puoi scaricare l\'indice delle repo di F-Droid (&gt; 5MB). Questo può essere fatto in seguito tramite il menu.</string>
+    <string name="load_index_success">Caricato %d apps dall\'indice del repository.</string>
+    <string name="load_index_failed">Caricamento indice repo fallito: %s</string>
+    <string name="cancel">Cancella</string>
+    <string name="not_now">Non ora</string>
+    <string name="new_build_notification_favs">Nuova build F-Droid delle %d app preferite</string>
+    <string name="new_build_notification_fav_names">Nuova build F-Droid di: %s</string>
+    <string name="action_load_index">Scarica l\'indice dei repo</string>
+    <string name="download">Scarica</string>
 </resources>
