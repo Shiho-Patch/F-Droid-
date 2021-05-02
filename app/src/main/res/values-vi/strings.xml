@@ -96,4 +96,13 @@
     <br/>
     Lần cập nhật cuối build.json: <b>%3s</b><br/>
     Lần cập nhật cuối running.json: <b>%4s</b>]]></string>
+    <string name="action_load_index">Tải về kho chỉ số</string>
+    <string name="download">Tải về</string>
+    <string name="not_now">Không phải bây giờ</string>
+    <string name="load_index_question"></string>
+    <string name="load_index_success">Nạp %d dụng từ chỉ số kho lưu trữ.</string>
+    <string name="load_index_failed">Nạp kho chỉ thất bại: %s</string>
+    <string name="cancel">Hủy</string>
+    <string name="new_build_notification_fav_names">Mới F-Droid xây dựng của: %s</string>
+    <string name="new_build_notification_favs"></string>
 </resources>
