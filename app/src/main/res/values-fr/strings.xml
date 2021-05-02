@@ -96,4 +96,13 @@
     <string name="needs_update_icon">L\'application doit être actualisée</string>
     <string name="build_log">Journal de bord :</string>
     <string name="builds_label">Construit :</string>
+    <string name="load_index_success">Chargement de %d applications à partir de l\'index du référentiel.</string>
+    <string name="load_index_failed">Le chargement de l\'index du repo a échoué : %s</string>
+    <string name="cancel">Annuler</string>
+    <string name="action_load_index">Télécharger l\'index du repo</string>
+    <string name="download">Télécharger</string>
+    <string name="new_build_notification_fav_names">Nouvelle version de F-Droid : %s</string>
+    <string name="not_now">Pas maintenant</string>
+    <string name="load_index_question">Pour améliorer les résultats de recherche et les noms d\'affichage des applications, vous pouvez télécharger l\'index du repo F-Droid (&gt; 5MB). Cette opération peut être effectuée ultérieurement via le menu.</string>
+    <string name="new_build_notification_favs">Nouvelle version de F-Droid avec %d applications préférées</string>
 </resources>
