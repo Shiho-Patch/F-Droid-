@@ -96,4 +96,13 @@
     <string name="needs_update_icon">Обновление приложения</string>
     <string name="build_log">Билдлог:</string>
     <string name="builds_label">Строит:</string>
+    <string name="cancel">Отмена</string>
+    <string name="new_build_notification_fav_names">Новая сборка F-Droid от: %s</string>
+    <string name="download">Скачать</string>
+    <string name="not_now">Не сейчас</string>
+    <string name="load_index_success">Загружено %d приложений из индекса хранилища.</string>
+    <string name="load_index_failed">Загрузка индекса репо не удалась: %s</string>
+    <string name="action_load_index">Скачать индекс репо</string>
+    <string name="load_index_question">Для улучшения результатов поиска и отображения названий приложений можно загрузить индекс репо F-Droid (&gt; 5 МБ). Это можно сделать позже через меню.</string>
+    <string name="new_build_notification_favs">Новая сборка F-Droid с %d любимых приложений</string>
 </resources>
