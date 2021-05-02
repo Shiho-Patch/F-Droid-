@@ -95,4 +95,13 @@
     <string name="needs_update_icon">App heeft update nodig</string>
     <string name="build_log">Bouwlog:</string>
     <string name="builds_label">Gebouwd:</string>
+    <string name="load_index_failed">Laden repo index mislukt: %s</string>
+    <string name="cancel">Annuleren</string>
+    <string name="load_index_question">Om de zoekresultaten en app-weergaven te verbeteren, kunt u de F-Droid repo index downloaden (&gt; 5MB). Dit kan later worden gedaan via het menu.</string>
+    <string name="new_build_notification_favs">Nieuwe F-Droid build van %d favoriete apps</string>
+    <string name="new_build_notification_fav_names">Nieuwe F-Droid build van: %s</string>
+    <string name="action_load_index">Repo index downloaden</string>
+    <string name="download">Downloaden</string>
+    <string name="not_now">Niet nu</string>
+    <string name="load_index_success">%d apps geladen van repository index.</string>
 </resources>
