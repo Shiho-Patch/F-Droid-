@@ -103,4 +103,6 @@
     <string name="not_now">Ikke nu</string>
     <string name="download">Hent</string>
     <string name="action_load_index">Hent repo-indeks</string>
+    <string name="new_build_notification_fav_names">Nyt F-Droid build af: %s</string>
+    <string name="new_build_notification_favs">Ny F-Droid build af %d yndlingsapps</string>
 </resources>
