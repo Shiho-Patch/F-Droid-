@@ -97,4 +97,13 @@
     ]]></string>
     <string name="show_unknown_favourite_builds">Näytä suosikit ilman rakennustilaa</string>
     <string name="at_list_one_build_load_type">Ainakin yhden ladattavan rakennussyklin tyypin on oltava käytössä</string>
+    <string name="load_index_success">Ladattu %d sovellusta arkiston indeksistä.</string>
+    <string name="load_index_failed">Repo-indeksin lataaminen epäonnistui: %s</string>
+    <string name="cancel">Peruuta</string>
+    <string name="download">Lataa</string>
+    <string name="not_now">Ei nyt</string>
+    <string name="new_build_notification_fav_names">Uusi F-Droid-build: %s</string>
+    <string name="new_build_notification_favs">Uusi F-Droid-build: %d suosikkisovelluksista</string>
+    <string name="action_load_index">Lataa repo index</string>
+    <string name="load_index_question">Voit parantaa hakutuloksia ja sovellusten näyttönimiä lataamalla F-Droidin repo-indeksin (&gt; 5MB). Tämä voidaan tehdä myöhemmin valikon kautta.</string>
 </resources>
