@@ -99,10 +99,10 @@
     <string name="action_load_index">Tải về kho chỉ số</string>
     <string name="download">Tải về</string>
     <string name="not_now">Không phải bây giờ</string>
-    <string name="load_index_question"></string>
+    <string name="load_index_question">Để cải thiện kết quả tìm kiếm và tên hiển thị của ứng dụng, bạn có thể tải xuống mục lục kho của F-Droid (&gt; 5MB). Việc này có thể được làm vào lúc sau qua menu.</string>
     <string name="load_index_success">Nạp %d dụng từ chỉ số kho lưu trữ.</string>
     <string name="load_index_failed">Nạp kho chỉ thất bại: %s</string>
     <string name="cancel">Hủy</string>
     <string name="new_build_notification_fav_names">Mới F-Droid xây dựng của: %s</string>
-    <string name="new_build_notification_favs"></string>
+    <string name="new_build_notification_favs">Bản dựng F-Droid mới của %d ứng dụng yêu thích</string>
 </resources>
