@@ -1,0 +1,2 @@
+- New: chinese translation
+- Updated translations
