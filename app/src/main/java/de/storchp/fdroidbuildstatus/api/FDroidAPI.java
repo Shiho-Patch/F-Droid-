@@ -10,6 +10,7 @@ import java.io.IOException;
 import java.util.Date;
 
 import de.storchp.fdroidbuildstatus.BuildConfig;
+import de.storchp.fdroidbuildstatus.utils.UserAgentInterceptor;
 import okhttp3.Interceptor;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
@@ -61,7 +62,7 @@ public interface FDroidAPI {
         loggingInterceptor.setLevel(HttpLoggingInterceptor.Level.BASIC);
 
         final OkHttpClient.Builder builder = new OkHttpClient.Builder()
-                .addInterceptor(new UserAgentInterceptor(BuildConfig.APPLICATION_ID + "/" + BuildConfig.VERSION_NAME + "(" + BuildConfig.VERSION_CODE + "); Android " + Build.VERSION.RELEASE + "/" + Build.VERSION.SDK_INT));
+                .addInterceptor(new UserAgentInterceptor());
 
         if (BuildConfig.DEBUG) {
             builder.addInterceptor(loggingInterceptor);
@@ -76,26 +77,6 @@ public interface FDroidAPI {
                 .build();
 
         return retrofit.create(FDroidAPI.class);
-    }
-
-    /* This interceptor adds a custom User-Agent. */
-    class UserAgentInterceptor implements Interceptor {
-
-        private final String userAgent;
-
-        public UserAgentInterceptor(final String userAgent) {
-            this.userAgent = userAgent;
-        }
-
-        @NotNull
-        @Override
-        public Response intercept(final Interceptor.Chain chain) throws IOException {
-            final Request originalRequest = chain.request();
-            final Request requestWithUserAgent = originalRequest.newBuilder()
-                    .header("User-Agent", userAgent)
-                    .build();
-            return chain.proceed(requestWithUserAgent);
-        }
     }
 
 }

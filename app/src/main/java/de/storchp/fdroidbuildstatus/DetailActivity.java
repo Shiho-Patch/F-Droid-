@@ -18,6 +18,9 @@ import org.jetbrains.annotations.NotNull;
 import java.io.IOException;
 import java.util.concurrent.atomic.AtomicInteger;
 
+import de.storchp.fdroidbuildstatus.api.Build;
+import de.storchp.fdroidbuildstatus.api.GitlabAPI;
+import de.storchp.fdroidbuildstatus.api.Metadata;
 import de.storchp.fdroidbuildstatus.api.PublishedVersions;
 import de.storchp.fdroidbuildstatus.databinding.ActivityDetailBinding;
 import de.storchp.fdroidbuildstatus.model.App;
@@ -100,7 +103,40 @@ public class DetailActivity extends AppCompatActivity {
             });
 
             fetchPublishedVersions(app.getId());
+            fetchMetadataVersion(app.getId());
         }
+    }
+
+    private void fetchMetadataVersion(final String id) {
+        startProgress();
+        final Call<Metadata> call = GitlabAPI.create().getFdroidDataMetadata(id);
+
+        call.enqueue(new Callback<Metadata>() {
+            @Override
+            public void onResponse(@NotNull final Call<Metadata> call, @NotNull final Response<Metadata> response) {
+                if (response.isSuccessful()) {
+                    Log.d(TAG, "loaded metadata versions");
+                    final Metadata metadata = response.body();
+                    if (metadata != null) {
+                        final Build highestVersion = metadata.getHighestVersion();
+                        binding.metadataVersion.setText(getString(R.string.metadata_version, FormatUtils.formatVersion(highestVersion.getVersionCode(), highestVersion.getVersionName())));
+                    }
+                } else if (response.code() == 404) {
+                    binding.metadataVersion.setText(R.string.metadata_version_none);
+                } else {
+                    Log.d(TAG, "server contact failed");
+                    Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_metadata_versions_failed, response), Toast.LENGTH_LONG).show();
+                }
+                stopProgress();
+            }
+
+            @Override
+            public void onFailure(@NotNull final Call<Metadata> call, @NotNull final Throwable t) {
+                Log.e(TAG, "error", t);
+                Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_metadata_versions_failed, t.getMessage()), Toast.LENGTH_LONG).show();
+                stopProgress();
+            }
+        });
     }
 
     private void loadAndSetBuildLog(final AppBuild appBuild) {

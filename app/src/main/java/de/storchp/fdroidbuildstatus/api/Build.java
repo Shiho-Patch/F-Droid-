@@ -1,7 +1,10 @@
 package de.storchp.fdroidbuildstatus.api;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import java.util.Objects;
 
+@JsonIgnoreProperties(ignoreUnknown=true)
 public class Build {
 
     private String versionCode;
