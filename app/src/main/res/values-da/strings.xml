@@ -105,4 +105,9 @@
     <string name="action_load_index">Hent repo-indeks</string>
     <string name="new_build_notification_fav_names">Nyt F-Droid build af: %s</string>
     <string name="new_build_notification_favs">Ny F-Droid build af %d yndlingsapps</string>
+    <string name="metadata_version">Højeste version af metadata:
+\n- %s</string>
+    <string name="metadata_version_unknown">Højeste metadata-version: \?</string>
+    <string name="metadata_version_none">Højeste metadata-version: ikke fundet</string>
+    <string name="loading_metadata_versions_failed">Kunne ikke indlæse metadataversioner fra Gitlab: %s</string>
 </resources>
