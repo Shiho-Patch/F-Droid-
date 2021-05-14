@@ -104,4 +104,9 @@
     <string name="download">Hent</string>
     <string name="load_index_question">For at forbedre søgeresultaterne og app-visningsnavnene kan du downloade F-Droid-repo-indekset (&gt; 5 MB). Dette kan gøres senere via menuen.</string>
     <string name="load_index_success">Indlæses %d apps fra indekset for lageret.</string>
+    <string name="metadata_version">Högsta version av metadata:
+\n- %s</string>
+    <string name="metadata_version_unknown">Högsta metadataversion: \?</string>
+    <string name="metadata_version_none">Högsta version av metadata: inte funnen</string>
+    <string name="loading_metadata_versions_failed">Kunde inte ladda metadataversioner från Gitlab: %s</string>
 </resources>
