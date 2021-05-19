@@ -6,6 +6,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Parcelable;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.Menu;
@@ -62,6 +63,7 @@ public class MainActivity extends AppCompatActivity {
     private static final String DIALOG_TAG = "APP_INFO";
     private static final String TAG = MainActivity.class.getSimpleName();
     private static final String F_DROID_ORG_PACKAGES = "://f-droid.org/packages/";
+    private static final String LIST_INSTANCE_STATE = "LIST_INSTANCE_STATE";
 
     private ActivityMainBinding binding;
     private MainAppListAdapter adapter;
@@ -70,8 +72,7 @@ public class MainActivity extends AppCompatActivity {
     private final AtomicInteger runningFetches = new AtomicInteger(0);
 
     private String lastSearch;
-    private int listPositionIndex;
-    private int listPositionTop;
+    private Parcelable listInstanceState;
 
     @Override
     protected void onCreate(final Bundle savedInstanceState) {
@@ -83,7 +84,6 @@ public class MainActivity extends AppCompatActivity {
         baseApplication = (BaseApplication) getApplication();
 
         binding.buildList.setOnItemClickListener((parent, view, position, id) -> {
-            saveListPosition();
             final App item = adapter.getItemForPosition(position);
             final Intent detailIntent = new Intent( this, DetailActivity.class );
             detailIntent.putExtra(EXTRA_BUILD_ITEM_ID, item.getId());
@@ -138,6 +138,10 @@ public class MainActivity extends AppCompatActivity {
         loadUpdate();
         if (!PreferenceUtils.isRepoIndexLoaded(this)) {
             loadIndex();
+        }
+
+        if (savedInstanceState!=null) {
+            listInstanceState = savedInstanceState.getParcelable(LIST_INSTANCE_STATE);
         }
     }
 
@@ -231,6 +235,9 @@ public class MainActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         refreshList();
+        if (listInstanceState != null) {
+            binding.buildList.onRestoreInstanceState(listInstanceState);
+        }
         initBuildLoadTypeButtons(PreferenceUtils.getBuildLoadType(this));
     }
 
@@ -468,7 +475,6 @@ public class MainActivity extends AppCompatActivity {
 
         //noinspection SimplifiableIfStatement
         if (id == R.id.action_settings) {
-            saveListPosition();
             startActivityForResult(new Intent(this, SettingsActivity.class), REQUEST_CODE_SETTINGS);
             return true;
         } else if (id == R.id.action_refresh) {
@@ -482,18 +488,6 @@ public class MainActivity extends AppCompatActivity {
             loadIndex();
         }
         return super.onOptionsItemSelected(item);
-    }
-
-    private void saveListPosition() {
-        listPositionIndex = binding.buildList.getFirstVisiblePosition();
-        final View v = binding.buildList.getChildAt(0);
-        listPositionTop = (v == null) ? 0 : (v.getTop() - binding.buildList.getPaddingTop());
-    }
-
-    private void restoreListPosition() {
-        if (listPositionIndex > 0) {
-            binding.buildList.setSelectionFromTop(listPositionIndex, listPositionTop);
-        }
     }
 
     @Override
@@ -514,6 +508,18 @@ public class MainActivity extends AppCompatActivity {
         final BuildLoadType buildLoadType = PreferenceUtils.getBuildLoadType(this);
         initBuildLoadTypeButtons(buildLoadType);
         loadData(buildLoadType, false);
+    }
+
+    @Override
+    public void onSaveInstanceState(final Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putParcelable(LIST_INSTANCE_STATE, binding.buildList.onSaveInstanceState());
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        listInstanceState = binding.buildList.onSaveInstanceState();
     }
 
 }
