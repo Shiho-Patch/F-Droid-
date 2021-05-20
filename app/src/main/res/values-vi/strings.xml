@@ -60,8 +60,8 @@
     <string name="load_update_failed">Tải update.json thất bại: %s</string>
     <string name="disabled_icon">Ứng dụng đã bị tắt</string>
     <string name="needs_update_icon">Ứng dụng cần cập nhật</string>
-    <string name="build_log">Buildlog:</string>
-    <string name="builds_label">Builds:</string>
+    <string name="build_log">Nhật ký xây dựng:</string>
+    <string name="builds_label">Bản dựng:</string>
     <string name="app_name">F-Droid Build Status</string>
     <string name="update_failed">Cập nhật trạng thái xây dựng thất bại: %1s</string>
     <string name="favourite_icon">Dấu hiệu yêu thích</string>
