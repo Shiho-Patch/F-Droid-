@@ -65,4 +65,49 @@
         Azken eguneratzea eraikitzeko.json: <b>%3s</b><br/>
         Azken eguneratzea martxan.json: <b>%4s</b>
         ]]></string>
+    <string name="load_index_question">Bilaketaren emaitzak hobetzeko eta aplikazioa pantaila-izenak, deskargatu ahal izango duzu, F-Droid repo indizea (&gt; 5 MB). Hori egin daiteke, geroago menu bidez.</string>
+    <string name="load_index_success">Kargatu %d aplikazioak biltegi indizea.</string>
+    <string name="not_now">Ez orain</string>
+    <string name="load_index_failed">Kargatzen repo indizea huts egin du: %s</string>
+    <string name="cancel">Utzi</string>
+    <string name="action_load_index">Deskargatu repo indizea</string>
+    <string name="download">Deskargatu</string>
+    <string name="metadata_version_none">Altuena metadata bertsioa: ez da aurkitu</string>
+    <string name="metadata_version_unknown">Altuena metadata bertsioa: \?</string>
+    <string name="metadata_version">Altuena metadata bertsioa:
+\n· %s</string>
+    <string name="loading_metadata_versions_failed">Ezin karga metadata bertsio batetik Gitlab: %s</string>
+    <string name="loading_build_log_failed">Kargatzen eraikitzeko saioa huts egin du: %s</string>
+    <string name="build_log">Eraikuntza-erregistroa:</string>
+    <string name="build_run_type_merged">Batu biak (build eta running.json)</string>
+    <string name="build_run_type_running">Exekutatzen ari da (running.json)</string>
+    <string name="build_run_type_finished">Amaitutako eraikuntzak (build.json)</string>
+    <string name="action_source">Iturburu kodea</string>
+    <string name="action_metadata">Metadatuak</string>
+    <string name="new_build_notification_favs">F-Droid eraikuntza berria %d aplikazio gogokoenekin</string>
+    <string name="new_build_notification_fav_names">New F-Droid eraikitzeko: %s</string>
+    <string name="update_interval_title">Eguneratu tartea</string>
+    <string name="update_check_title">Egiaztatu eraikitzeko egoera aldian-aldian</string>
+    <string name="notify_favourites_summary_off">Jakinarazi guztiak eraikitzeko egoera-eguneratzeak</string>
+    <string name="notify_favourites_summary_on">Jakinarazi bakarrik eraiki egoera eguneratzeak gogoko apps</string>
+    <string name="build_status_head_running">korrika egiten</string>
+    <string name="build_status_head_running_with_subcommand">exekutatzen (%s)</string>
+    <string name="load_running_build_cycle">Karga exekutatzen eraikitzeko zikloa</string>
+    <string name="show_unknown_favourite_builds">Erakutsi gogokoen gabe eraikitzeko egoera</string>
+    <string name="buildRunTypeIcon">Eraikitzeko exekutatu mota</string>
+    <string name="build_status_head_build">Eraikitzeko zikloa:</string>
+    <string name="loading_published_versions_failed">Ezin karga argitaratutako bertsio-tik F-Droid: %s</string>
+    <string name="update_failed">Eguneratzeko eraikitzeko status huts egin du: %1s</string>
+    <string name="status_icon">Egoera ikonoa</string>
+    <string name="action_open">Ireki Aplikazio Xehetasunak</string>
+    <string name="app_name">F-Droid Build Status</string>
+    <string name="build_error">Eraikitzeko errorea: %1s</string>
+    <string name="unknown_build_version">Generoa eraiki bertsioa</string>
+    <string name="channel_description">F-Droid eraikitzeko egoera jakinarazpen channel</string>
+    <string name="new_build_notification">New F-Droid eraikitzeko eskuragarri</string>
+    <string name="new_build_notification_fav">New F-Droid eraikitzeko baten gogoko app</string>
+    <string name="load_build_type">Eraikitzeko ziklo mota karga ikuspegi nagusian</string>
+    <string name="build_check_type">Eraikitzeko ziklo-mota egiaztatu planoan</string>
+    <string name="title_activity_details">Eraikitzeko Xehetasunak</string>
+    <string name="add_not_found_app_as_favourite">App id \"%s\" ez da aurkitu. Ziur zaude gehitu nahi duzun bezala gustukoena\?</string>
 </resources>
