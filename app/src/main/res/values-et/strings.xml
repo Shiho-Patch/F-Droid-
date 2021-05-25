@@ -1,2 +1,92 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+<resources>
+    <string name="app_name">F-Droid Build Status</string>
+    <string name="action_settings">Seaded</string>
+    <string name="update_failed">Ehituse staatuse uuendamine ebaõnnestus: %1s</string>
+    <string name="status_icon">Staatuse ikoon</string>
+    <string name="action_open">Avatud rakenduse üksikasjad</string>
+    <string name="action_search">Otsi rakendust</string>
+    <string name="build_error">Ehitusviga: %1s</string>
+    <string name="favourite_icon">Lemmikindikaator</string>
+    <string name="action_refresh">Värskenda</string>
+    <string name="success_build_version">"Edukus: "</string>
+    <string name="unknown_build_version">Teadmata versioon</string>
+    <string name="search_hint">Rakenduste otsimine</string>
+    <string name="new_build_notification">Uus F-Droid build saadaval</string>
+    <string name="new_build_notification_fav">Lemmikrakenduse uus F-Droid versioon</string>
+    <string name="failed_build_version">"Ebaõnnestunud: "</string>
+    <string name="new_build_notification_favs">Uus F-Droid build %d lemmikrakendustest</string>
+    <string name="channel_name">Üldine</string>
+    <string name="new_build_notification_fav_names">Uus F-Droid build: %s</string>
+    <string name="channel_description">F-Droid ehitamise staatuse teavituskanal</string>
+    <string name="action_about">Umbes</string>
+    <string name="app_info_title">Umbes</string>
+    <string name="ok">OK</string>
+    <string name="title_activity_settings">Seaded</string>
+    <string name="build_status">Algus: %s
+\nLõpp: %s
+\nViimati muudetud: %s
+\nEdu: %d
+\nEbaõnnestunud: %d</string>
+    <string name="not_found_build_item_name">Rakendus ei leitud</string>
+    <string name="add_not_found_app_as_favourite">Rakendust id \"%s\" ei leitud. Kas olete kindel, et soovite selle lemmikuks lisada\?</string>
+    <string name="title_activity_details">Ehitusdetailid</string>
+    <string name="build_check_type">Ehita tsükli tüüp, mida kontrollida taustal</string>
+    <string name="load_build_type">Ehita tsükli tüüp laadimiseks põhivaates</string>
+    <string name="general_settings_category_title">Üldised seaded</string>
+    <string name="update_background_check_category_title">Tausta kontroll</string>
+    <string name="update_check_title">Kontrollige perioodiliselt ehitamise staatust</string>
+    <string name="update_interval_title">Ajakohastamise intervall</string>
+    <string name="notify_favourites_title">Teavita ainult lemmikuid</string>
+    <string name="notify_favourites_summary_off">Teavitage kõiki ehituse staatuse uuendusi</string>
+    <string name="notify_favourites_summary_on">Teavitage ainult lemmikrakenduste staatuse värskenduste loomisest</string>
+    <string name="update_interval_1_hour">1 tund</string>
+    <string name="build_status_head_finished">lõpetanud</string>
+    <string name="build_status_head_running">töötab</string>
+    <string name="update_interval_48_hours">48 tundi</string>
+    <string name="update_interval_24_hours">24 tundi</string>
+    <string name="update_interval_12_hours">12 tundi</string>
+    <string name="update_interval_5_hours">5 tundi</string>
+    <string name="update_interval_2_hours">2 tundi</string>
+    <string name="build_status_start">Alusta:</string>
+    <string name="build_status_end">Lõpp:</string>
+    <string name="build_status_last_modified">Muudetud:</string>
+    <string name="build_status_successful">Edukas:</string>
+    <string name="buildRunTypeIcon">Build run tüüp</string>
+    <string name="show_unknown_favourite_builds">Näita lemmikuid ilma ehitusstaatuseta</string>
+    <string name="load_running_build_cycle">Laadige jooksev ehitustsükkel</string>
+    <string name="at_list_one_build_load_type">Vähemalt üks laadimistsükli tüüp peab olema lubatud</string>
+    <string name="published_versions">Avaldatud versioonid:</string>
+    <string name="published_versions_unknown">Avaldatud versioonid: \?</string>
+    <string name="published_versions_none">Avaldatud versioonid: ei leitud</string>
+    <string name="metadata_version_unknown">Suurim metaandmete versioon: \?</string>
+    <string name="loading_build_log_failed">Ehitusprotokolli laadimine ebaõnnestus: %s</string>
+    <string name="version_code_none">Puudub</string>
+    <string name="action_metadata">Metaandmed</string>
+    <string name="action_source">Lähtekood</string>
+    <string name="build_run_type_finished">Valmis buildid (build.json)</string>
+    <string name="build_run_type_running">Käimasolevad ehitised (running.json)</string>
+    <string name="build_run_type_merged">Ühendage mõlemad (build ja running.json)</string>
+    <string name="load_update_failed">Laadimine ebaõnnestus update.json: %s</string>
+    <string name="load_index_success">Laaditud %d rakendusi repositooriumi indeksist.</string>
+    <string name="load_index_failed">Repo indeksi laadimine ebaõnnestus: %s</string>
+    <string name="cancel">Tühista</string>
+    <string name="builds_label">Hooned:</string>
+    <string name="metadata_version_none">Kõrgeim metaandmete versioon: ei leitud</string>
+    <string name="loading_published_versions_failed">F-Droidist ei õnnestunud laadida avaldatud versioone: %s</string>
+    <string name="loading_metadata_versions_failed">Gitlabist ei õnnestunud laadida metaandmete versioone: %s</string>
+    <string name="disabled_icon">Rakendus on välja lülitatud</string>
+    <string name="build_log">Ehituslogi:</string>
+    <string name="needs_update_icon">App vajab värskendust</string>
+    <string name="action_load_index">Lae repo indeks alla</string>
+    <string name="download">Lae alla</string>
+    <string name="not_now">Praegu mitte</string>
+    <string name="load_index_question">Otsingutulemuste ja rakenduste nimede kuvamise parandamiseks saate alla laadida F-Droid repo indeksi (&gt; 5MB). Seda saab teha hiljem menüü kaudu.</string>
+    <string name="app_info_text">Versioon: &lt;b&gt;%1s (%2d)&lt;/b&gt;&lt;br/&gt; &lt;br/&gt; See rakendus loeb &lt;b&gt;&lt;a href=https://f-droid.org&gt;F-Droid&lt;/a&gt;&lt;/b&gt; ehitamise staatuse &lt;b&gt;&lt;a href=https://f-droid.org/repo/status/build.json&gt;Finished&lt;/a&gt;&lt;/b&gt; ja/või &lt;b&gt;&lt;a href=https://f-droid. org/repo/status/running.json&gt;Running&lt;/a&gt;&lt;/b&gt; ehitustsüklit.&lt;br/&gt; See on litsentsitud &lt;b&gt;&lt;a href=http://choosealicense.com/licenses/mit/&gt;MIT-Litsents&lt;/a&gt;&lt;/b&gt; alusel.&lt;br/&gt; Rakenduse arendamine ja probleemid Codebergil: &lt;b&gt;&lt;a href=https://codeberg.org/pstorch/F-Droid_Build_Status&gt;pstorch/F-Droid_Build_Status&lt;/a&gt;&lt;/b&gt;. &lt;br/&gt; &lt;br/&gt; Legend: &lt;br/&gt; - &lt;img src=ic_check_24px/&gt; edukas build&lt;br/&gt; - &lt;img src=ic_error_outline_24px/&gt; ebaõnnestunud build, mittetäielik ehitustsükkel&lt;br/&gt; - &lt;img src=ic_questionmark_outline_24px/&gt; tundmatu ehitamine&lt;br/&gt; - &lt;img src=ic_directions_run_24px/&gt; hetkel käimasolev ehitustsükkel&lt;br/&gt; - &lt;img src=ic_history_24px/&gt; viimane lõpetatud build tsükkel&lt;br/&gt; - &lt;img src=ic_star_24px/&gt; lemmikrakendus&lt;br/&gt; - &lt;img src=ic_star_border_24px/&gt; ei ole lemmikrakendust&lt;br/&gt; - &lt;img src=ic_share_black_24dp/&gt; avatud rakendus F-Droidis&lt;br/&gt; - &lt;img src=ic_source_24px/&gt; avatud build metaandmed&lt;br/&gt; - &lt;img src=ic_code_24px/&gt; avatud allikarepo&lt;br/&gt; - &lt;img src=ic_disabled_by_default_black_24dp/&gt; disabled app&lt;br/&gt; - &lt;img src=ic_upgrade_black_24dp/&gt; app needs update&lt;br/&gt; &lt;br/&gt; Last update build. json: &lt;b&gt;%3s&lt;/b&gt;&lt;br/&gt; Viimane uuendus running.json: &lt;b&gt;%4s&lt;/b&gt;</string>
+    <string name="build_status_head_running_with_subcommand">töötab (%s)</string>
+    <string name="build_status_failed">Ebaõnnestus:</string>
+    <string name="build_status_head_build">Ehituse tsükkel:</string>
+    <string name="load_finished_build_cycle">Laadige valmis ehitustsükkel</string>
+    <string name="metadata_version">Kõrgeim metaandmete versioon:
+\n- %s</string>
+</resources>
