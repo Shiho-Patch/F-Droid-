@@ -1,2 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+<resources>
+    <string name="action_settings">Innstillinger</string>
+    <string name="status_icon">Statusikon</string>
+    <string name="action_open">Åpne programdetaljer</string>
+    <string name="action_search">Søk i programmet</string>
+    <string name="build_error">Byggfeil: %1s</string>
+    <string name="favourite_icon">Favoritt-indikator</string>
+    <string name="action_refresh">Gjenoppfrisk</string>
+    <string name="success_build_version">"Vellykket: "</string>
+    <string name="failed_build_version">"Mislykket: "</string>
+    <string name="unknown_build_version">Ukjent byggversjon</string>
+    <string name="search_hint">Søk i programmer</string>
+    <string name="new_build_notification">Nytt F-Droid-bygg tilgjengelig</string>
+    <string name="new_build_notification_fav">Nytt F-Droid-bygg av et favorittprogram</string>
+    <string name="new_build_notification_fav_names">Nytt F-Droid-bygg av: %s</string>
+    <string name="channel_name">Generelt</string>
+    <string name="action_about">Om</string>
+    <string name="app_info_title">Om</string>
+    <string name="ok">OK</string>
+    <string name="title_activity_settings">Innstillinger</string>
+    <string name="not_found_build_item_name">Fant ikke programmet</string>
+    <string name="title_activity_details">Byggdetaljer</string>
+    <string name="general_settings_category_title">Generelle innstillinger</string>
+    <string name="update_background_check_category_title">Bakgrunnskontroll</string>
+    <string name="update_interval_title">Oppdateringsintervall</string>
+    <string name="update_interval_1_hour">1 time</string>
+    <string name="update_interval_2_hours">2 timer</string>
+    <string name="update_interval_5_hours">5 timer</string>
+    <string name="update_interval_12_hours">12 timer</string>
+    <string name="update_interval_24_hours">24 timer</string>
+    <string name="update_interval_48_hours">48 timer</string>
+    <string name="build_status_head_finished">fullført</string>
+    <string name="build_status_head_running">kjører</string>
+    <string name="build_status_head_running_with_subcommand">kjører (%s)</string>
+    <string name="build_status_start">Start:</string>
+    <string name="build_status_end">Slutt:</string>
+    <string name="build_status_last_modified">Endret:</string>
+    <string name="build_status_successful">Vellykket:</string>
+    <string name="build_status_failed">Mislykket:</string>
+    <string name="build_status_head_build">Byggsyklus:</string>
+</resources>
