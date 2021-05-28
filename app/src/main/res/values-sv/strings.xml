@@ -67,18 +67,18 @@
         Den är licensierad under <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/>
         App-utveckling och frågor på Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. <br/>
         <br/> Legend: <br/>
-        - <img src=ic_check_24px/> lyckad uppbyggnad<br/>
-        - <img src=ic_error_outline_24px/> misslyckad uppbyggnad, ofullständig byggnadscykel<br/>
-        - <img src=ic_questionmark_outline_24px/> okänd byggnad<br/>
-        - <img src=ic_directions_run_24px/> pågående byggnadscykel<br/>
-        - <img src=ic_history_24px/> senast avslutad byggcykel<br/>
-        - <img src=ic_star_24px/> favoritprogram<br/>
-        - <img src=ic_star_border_24px/> inget favoritprogram<br/>
-        - <img src=ic_share_black_24dp/> öppen app i F-Droid<br/>
-        - <img src=ic_source_24px/> öppna byggmetadata<br/>
-        - <img src=ic_code_24px/> öppen källkodsrepo<br/>
-        - <img src=ic_disabled_by_default_black_24dp/> appen är inaktiverad<br/>
-        - <img src=ic_upgrade_black_24dp/> appen behöver uppdateras<br/>
+        - <img src="ic_check_24px"/> lyckad uppbyggnad<br/>
+        - <img src="ic_error_outline_24px"/> misslyckad uppbyggnad, ofullständig byggnadscykel<br/>
+        - <img src="ic_questionmark_outline_24px"/> okänd byggnad<br/>
+        - <img src="ic_directions_run_24px"/> pågående byggnadscykel<br/>
+        - <img src="ic_history_24px"/> senast avslutad byggcykel<br/>
+        - <img src="ic_star_24px"/> favoritprogram<br/>
+        - <img src="ic_star_border_24px"/> inget favoritprogram<br/>
+        - <img src="ic_share_black_24dp"/> öppen app i F-Droid<br/>
+        - <img src="ic_source_24px"/> öppna byggmetadata<br/>
+        - <img src="ic_code_24px"/> öppen källkodsrepo<br/>
+        - <img src="ic_disabled_by_default_black_24dp"/> appen är inaktiverad<br/>
+        - <img src="ic_upgrade_black_24dp"/> appen behöver uppdateras<br/>
         <br/>
         Senast uppdaterade build. json: <b>%3s</b><br/> Senaste uppdatering running.json: <b>%4s</b>
         ]]></string>

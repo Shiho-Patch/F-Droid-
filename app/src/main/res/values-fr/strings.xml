@@ -71,23 +71,23 @@
     <string name="app_name">F-Droid Build Status</string>
     <string name="app_info_text"><![CDATA[Version : <b>%1s (%2d)</b><br/>
      <br/>
-     Cette App lit le <b><a href="https://f-droid.org">F-Droid</a></b> statut de construction à partir du <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> et/ou <b><a href="https://f-droid. org/repo/status/running.json">Running</a></b> cycles de construction.<br/>
+     Cette App lit le <b><a href="https://f-droid.org">F-Droid</a></b> statut de construction à partir du <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> et/ou <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> cycles de construction.<br/>
      Il est sous licence <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/>
      Développement d\'applications et problèmes sur Codeberg : <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. <br/>
      <br/>
      Légende : <br/>
-     - <img src=ic_check_24px/> construction réussie<br/>
-     - <img src=ic_error_outline_24px/> construction échouée, cycle de construction incomplet<br/>
-     - <img src=ic_questionmark_outline_24px/> construction inconnue<br/>
-     - <img src=ic_directions_run_24px/> cycle de construction en cours<br/>
-     - <img src=ic_history_24px/> dernier cycle de construction terminé<br/>
-     - <img src=ic_star_24px/> application favorite<br/>
-     - <img src=ic_star_border_24px/> pas d\'application favorite<br/>
-     - <img src=ic_share_black_24dp/> ouvrir l\'application dans F-Droid<br/>
-     - <img src=ic_source_24px/> ouvrir les métadonnées de construction<br/>
-     - <img src=ic_code_24px/> ouvrir le repo source<br/>
-     - <img src=ic_disabled_by_default_black_24dp/> app désactivée<br/>
-     - <img src=ic_upgrade_black_24dp/> app needs update<br/>
+     - <img src="ic_check_24px"/> construction réussie<br/>
+     - <img src="ic_error_outline_24px"/> construction échouée, cycle de construction incomplet<br/>
+     - <img src="ic_questionmark_outline_24px"/> construction inconnue<br/>
+     - <img src="ic_directions_run_24px"/> cycle de construction en cours<br/>
+     - <img src="ic_history_24px"/> dernier cycle de construction terminé<br/>
+     - <img src="ic_star_24px"/> application favorite<br/>
+     - <img src="ic_star_border_24px"/> pas d\'application favorite<br/>
+     - <img src="ic_share_black_24dp"/> ouvrir l\'application dans F-Droid<br/>
+     - <img src="ic_source_24px"/> ouvrir les métadonnées de construction<br/>
+     - <img src="ic_code_24px"/> ouvrir le repo source<br/>
+     - <img src="ic_disabled_by_default_black_24dp"/> app désactivée<br/>
+     - <img src="ic_upgrade_black_24dp"/> app needs update<br/>
      <br/>
      Dernière mise à jour du build. json : <b>%3s</b><br/>
      Dernière actualisation running.json : <b>%4s</b>]]></string>

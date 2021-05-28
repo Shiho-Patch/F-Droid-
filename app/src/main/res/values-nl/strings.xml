@@ -63,10 +63,11 @@
     <string name="unknown_build_version">Onbekende bouwversie</string>
     <string name="new_build_notification_fav">Nieuwe F-Droid bouwen van een favoriete app</string>
     <string name="channel_description">F-Droid build status kennisgeving kanaal</string>
-    <string name="app_info_text"><![CDATA[Versie: <b>%1s (%2d) </b> <br/>
-    <br/> Deze app leest de <b><a href="https://f-droid.org">F-Droid</a></b> bouwstatus van de <b><a href="https://f-droid.org/repo/status/build.json">Voltooid</a></b> en / of <b><a href="https://f-droid.org/repo/status/running.json">Draaiende</a></b> build-cycli. <br/>
-    Het is gelicentieerd onder <b> <a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>. <br/>
-    App-ontwikkeling en problemen op Codeberg: <b> <a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. <br/>
+    <string name="app_info_text"><![CDATA[Versie: <b>%1s (%2d)</b> <br/>
+    <br/>
+    Deze app leest de <b><a href="https://f-droid.org">F-Droid</a></b> bouwstatus van de <b><a href="https://f-droid.org/repo/status/build.json">Voltooid</a></b> en / of <b><a href="https://f-droid.org/repo/status/running.json">Draaiende</a></b> build-cycli. <br/>
+    Het is gelicentieerd onder <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>. <br/>
+    App-ontwikkeling en problemen op Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. <br/>
     <br/>
     Legenda: <br/>
     - <img src="ic_check_24px"/> succesvolle build <br/>

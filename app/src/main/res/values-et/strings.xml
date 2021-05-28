@@ -81,8 +81,30 @@
     <string name="action_load_index">Lae repo indeks alla</string>
     <string name="download">Lae alla</string>
     <string name="not_now">Praegu mitte</string>
-    <string name="load_index_question">Otsingutulemuste ja rakenduste nimede kuvamise parandamiseks saate alla laadida F-Droid repo indeksi (&gt; 5MB). Seda saab teha hiljem menüü kaudu.</string>
-    <string name="app_info_text">Versioon: &lt;b&gt;%1s (%2d)&lt;/b&gt;&lt;br/&gt; &lt;br/&gt; See rakendus loeb &lt;b&gt;&lt;a href=https://f-droid.org&gt;F-Droid&lt;/a&gt;&lt;/b&gt; ehitamise staatuse &lt;b&gt;&lt;a href=https://f-droid.org/repo/status/build.json&gt;Finished&lt;/a&gt;&lt;/b&gt; ja/või &lt;b&gt;&lt;a href=https://f-droid. org/repo/status/running.json&gt;Running&lt;/a&gt;&lt;/b&gt; ehitustsüklit.&lt;br/&gt; See on litsentsitud &lt;b&gt;&lt;a href=http://choosealicense.com/licenses/mit/&gt;MIT-Litsents&lt;/a&gt;&lt;/b&gt; alusel.&lt;br/&gt; Rakenduse arendamine ja probleemid Codebergil: &lt;b&gt;&lt;a href=https://codeberg.org/pstorch/F-Droid_Build_Status&gt;pstorch/F-Droid_Build_Status&lt;/a&gt;&lt;/b&gt;. &lt;br/&gt; &lt;br/&gt; Legend: &lt;br/&gt; - &lt;img src=ic_check_24px/&gt; edukas build&lt;br/&gt; - &lt;img src=ic_error_outline_24px/&gt; ebaõnnestunud build, mittetäielik ehitustsükkel&lt;br/&gt; - &lt;img src=ic_questionmark_outline_24px/&gt; tundmatu ehitamine&lt;br/&gt; - &lt;img src=ic_directions_run_24px/&gt; hetkel käimasolev ehitustsükkel&lt;br/&gt; - &lt;img src=ic_history_24px/&gt; viimane lõpetatud build tsükkel&lt;br/&gt; - &lt;img src=ic_star_24px/&gt; lemmikrakendus&lt;br/&gt; - &lt;img src=ic_star_border_24px/&gt; ei ole lemmikrakendust&lt;br/&gt; - &lt;img src=ic_share_black_24dp/&gt; avatud rakendus F-Droidis&lt;br/&gt; - &lt;img src=ic_source_24px/&gt; avatud build metaandmed&lt;br/&gt; - &lt;img src=ic_code_24px/&gt; avatud allikarepo&lt;br/&gt; - &lt;img src=ic_disabled_by_default_black_24dp/&gt; disabled app&lt;br/&gt; - &lt;img src=ic_upgrade_black_24dp/&gt; app needs update&lt;br/&gt; &lt;br/&gt; Last update build. json: &lt;b&gt;%3s&lt;/b&gt;&lt;br/&gt; Viimane uuendus running.json: &lt;b&gt;%4s&lt;/b&gt;</string>
+    <string name="load_index_question">Otsingutulemuste ja rakenduste nimede kuvamise parandamiseks saate alla laadida F-Droid repo indeksi (> 5MB). Seda saab teha hiljem menüü kaudu.</string>
+    <string name="app_info_text"><![CDATA[Versioon: <b>%1s (%2d)</b><br/>
+     <br/>
+     See rakendus loeb <b><a href="https://f-droid.org">F-Droid</a></b> ehitamise staatuse <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> ja/või <b><a href="https://f-droid. org/repo/status/running.json">Running</a></b> ehitustsüklit.<br/>
+     See on litsentsitud <b><a href="http://choosealicense.com/licenses/mit/">MIT-Litsents</a></b> alusel.<br/>
+     Rakenduse arendamine ja probleemid Codebergil: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. <br/>
+     <br/> Legend:
+     <br/>
+     - <img src="ic_check_24px"/> edukas build<br/>
+     - <img src="ic_error_outline_24px"/> ebaõnnestunud build, mittetäielik ehitustsükkel<br/>
+     - <img src="ic_questionmark_outline_24px"/> tundmatu ehitamine<br/>
+     - <img src="ic_directions_run_24px"/> hetkel käimasolev ehitustsükkel<br/>
+     - <img src="ic_history_24px"/> viimane lõpetatud build tsükkel<br/>
+     - <img src="ic_star_24px"/> lemmikrakendus<br/>
+     - <img src="ic_star_border_24px"/> ei ole lemmikrakendust<br/>
+     - <img src="ic_share_black_24dp"/> avatud rakendus F-Droidis<br/>
+     - <img src="ic_source_24px"/> avatud build metaandmed<br/>
+     - <img src="ic_code_24px"/> avatud allikarepo<br/>
+     - <img src="ic_disabled_by_default_black_24dp"/> disabled app<br/>
+     - <img src="ic_upgrade_black_24dp"/> app needs update<br/>
+     <br/>
+     Last update build. json: <b>%3s</b><br/>
+     Viimane uuendus running.json: <b>%4s</b>
+    ]]></string>
     <string name="build_status_head_running_with_subcommand">töötab (%s)</string>
     <string name="build_status_failed">Ebaõnnestus:</string>
     <string name="build_status_head_build">Ehituse tsükkel:</string>
