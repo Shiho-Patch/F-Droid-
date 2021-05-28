@@ -105,4 +105,9 @@
     <string name="new_build_notification_fav_names">Nuova build F-Droid di: %s</string>
     <string name="action_load_index">Scarica l\'indice dei repo</string>
     <string name="download">Scarica</string>
+    <string name="loading_metadata_versions_failed">Impossibile caricare le versioni dei metadati da Gitlab: %s</string>
+    <string name="metadata_version">La più alta versione di metadati:
+\n- %s</string>
+    <string name="metadata_version_unknown">Versione più alta dei metadati: \?</string>
+    <string name="metadata_version_none">Versione più alta dei metadati: non trovata</string>
 </resources>

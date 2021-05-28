@@ -104,4 +104,9 @@
     <string name="load_index_success">Załadowano %d aplikacji z indeksu repozytorium.</string>
     <string name="new_build_notification_favs">Nowa wersja F-Droid z %d ulubionych aplikacji</string>
     <string name="new_build_notification_fav_names">Nowy build F-Droid z: %s</string>
+    <string name="loading_metadata_versions_failed">Nie można załadować wersji metadanych z Gitlab: %s</string>
+    <string name="metadata_version_none">Najwyższa wersja metadanych: nie znaleziono</string>
+    <string name="metadata_version_unknown">Najwyższa wersja metadanych: \?</string>
+    <string name="metadata_version">Najwyższa wersja metadanych:
+\n- %s</string>
 </resources>

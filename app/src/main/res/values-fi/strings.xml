@@ -106,4 +106,9 @@
     <string name="new_build_notification_favs">Uusi F-Droid-build: %d suosikkisovelluksista</string>
     <string name="action_load_index">Lataa repo index</string>
     <string name="load_index_question">Voit parantaa hakutuloksia ja sovellusten näyttönimiä lataamalla F-Droidin repo-indeksin (&gt; 5MB). Tämä voidaan tehdä myöhemmin valikon kautta.</string>
+    <string name="metadata_version">Korkein metatietoversio:
+\n- %s</string>
+    <string name="metadata_version_unknown">Korkein metatietojen versio: \?</string>
+    <string name="metadata_version_none">Korkein metatietoversio: ei löydy</string>
+    <string name="loading_metadata_versions_failed">Metatietoversioita ei voitu ladata Gitlabista: %s</string>
 </resources>

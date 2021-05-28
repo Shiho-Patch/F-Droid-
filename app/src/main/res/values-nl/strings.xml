@@ -104,4 +104,9 @@
     <string name="download">Downloaden</string>
     <string name="not_now">Niet nu</string>
     <string name="load_index_success">%d apps geladen van repository index.</string>
+    <string name="metadata_version">Hoogste metadata versie:
+\n- %s</string>
+    <string name="loading_metadata_versions_failed">Kon metadata-versies van Gitlab niet laden: %s</string>
+    <string name="metadata_version_none">Hoogste metadata versie: niet gevonden</string>
+    <string name="metadata_version_unknown">Hoogste metadata-versie: \?</string>
 </resources>

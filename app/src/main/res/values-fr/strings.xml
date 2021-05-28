@@ -105,4 +105,9 @@
     <string name="not_now">Pas maintenant</string>
     <string name="load_index_question">Pour améliorer les résultats de recherche et les noms d\'affichage des applications, vous pouvez télécharger l\'index du repo F-Droid (&gt; 5MB). Cette opération peut être effectuée ultérieurement via le menu.</string>
     <string name="new_build_notification_favs">Nouvelle version de F-Droid avec %d applications préférées</string>
+    <string name="metadata_version">Version la plus élevée des métadonnées :
+\n- %s</string>
+    <string name="metadata_version_unknown">Version la plus élevée des métadonnées : \?</string>
+    <string name="metadata_version_none">Version la plus élevée des métadonnées : non trouvée</string>
+    <string name="loading_metadata_versions_failed">Impossible de charger les versions des métadonnées de Gitlab : %s</string>
 </resources>

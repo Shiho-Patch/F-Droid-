@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_settings">Setări</string>
+    <string name="update_failed">Actualizarea stării construcției a eșuat: %1s</string>
+    <string name="status_icon">Icoana de stare</string>
+    <string name="action_open">Deschideți Detalii aplicație</string>
+    <string name="action_search">Căutați aplicația</string>
+    <string name="build_error">Eroare de construcție: %1s</string>
+    <string name="favourite_icon">Indicator favorit</string>
+    <string name="action_refresh">Actualizare</string>
+    <string name="success_build_version">"Reușită: "</string>
+    <string name="failed_build_version">"Eșuată: "</string>
+    <string name="unknown_build_version">Versiune de construcție necunoscută</string>
+    <string name="search_hint">Căutați aplicația</string>
+    <string name="new_build_notification">Noul F-Droid build disponibil</string>
+    <string name="new_build_notification_fav">Noua versiune F-Droid a unei aplicații preferate</string>
+    <string name="new_build_notification_fav_names">Nouă versiune F-Droid de: %s</string>
+    <string name="new_build_notification_favs">Noua versiune F-Droid a aplicațiilor favorite %d</string>
+    <string name="channel_description">F-Droid construi canal de notificare a stării de construcție</string>
+    <string name="action_about">Despre</string>
+    <string name="app_info_title">Despre</string>
+    <string name="ok">OK</string>
+    <string name="title_activity_settings">Setări</string>
+    <string name="build_status">Start: %s
+\nSfârș it: %s
+\nUltima modificare: %s
+\nSucces: %d
+\nEșec: %d</string>
+    <string name="not_found_build_item_name">Aplicația nu a fost găsită</string>
+    <string name="add_not_found_app_as_favourite">Aplicația cu id \"%s\" nu a fost găsită. Sunteți sigur că doriți să o adăugați ca favorită\?</string>
+    <string name="title_activity_details">Detalii despre construcție</string>
+    <string name="build_check_type">Tip de ciclu de construcție pentru a verifica în fundal</string>
+    <string name="load_build_type">Tipul de ciclu de construcție care se încarcă în vizualizarea principală</string>
+    <string name="update_background_check_category_title">Verificarea antecedentelor</string>
+    <string name="update_check_title">Verificați periodic starea construcției</string>
+    <string name="build_status_last_modified">Modificată:</string>
+    <string name="app_info_text">Versiunea: &lt;b&gt;%1s (%2d)&lt;/b&gt;&lt;br/&gt; &lt;br/&gt; &lt;br/&gt; Această aplicație citește starea de construcție &lt;b&gt;&lt;a href=https://f-droid.org&gt;F-Droid&lt;/a&gt;&lt;/b&gt; din &lt;b&gt;&lt;a href=https://f-droid.org/repo/status/build.json&gt;Finished&lt;/a&gt;&lt;/b&gt; și/sau &lt;b&gt;&lt;a href=https://f-droid. org/repo/status/status/running.json&gt;Running&lt;/a&gt;&lt;/b&gt; cicluri de construcție.&lt;br/&gt; Este licențiată sub &lt;b&gt;&lt;a href=http://choosealicense.com/licenses/mit/&gt;MIT-License&lt;/a&gt;&lt;/b&gt;.&lt;br/&gt; Dezvoltarea aplicației și Probleme pe Codeberg: &lt;b&gt;&lt;a href=https://codeberg.org/pstorch/F-Droid_Build_Status&gt;pstorch/F-Droid_Build_Status&lt;/a&gt;&lt;/b&gt;. &lt;br/&gt; &lt;br/&gt; &lt;br/&gt; Legenda: &lt;br/&gt; - &lt;img src=ic_check_24px/&gt; construcție reușită&lt;br/&gt; - &lt;img src=ic_error_outline_24px/&gt; construcție eșuată, ciclu de construcție incomplet&lt;br/&gt; - &lt;img src=ic_questionmark_outline_24px/&gt; construcție necunoscută&lt;br/&gt; - &lt;img src=ic_directions_run_24px/&gt; ciclu de construcție în curs de desfășurare&lt;br/&gt; - &lt;img src=ic_directions_run_24px/&gt; ciclu de construcție în curs de desfășurare&lt;br/&gt; - &lt;img src=ic_history_24px/&gt; ultimul ciclu de construcție finalizat&lt;br/&gt; - &lt;img src=ic_star_24px/&gt; aplicația preferată&lt;br/&gt; - &lt;img src=ic_star_border_24px/&gt; nici o aplicație preferată&lt;br/&gt; - &lt;img src=ic_star_border_24px/&gt; nici o aplicație preferată&lt;br/&gt; - - &lt;img src=ic_share_black_24dp/&gt; deschide aplicația în F-Droid&lt;br/&gt; - &lt;img src=ic_source_24px/&gt; deschide metadatele de construcție&lt;br/&gt; - &lt;img src=ic_code_24px/&gt; deschide repo-ul sursă deschisă&lt;br/&gt; - &lt;img src=ic_code_24px/&gt; deschide repo-ul sursă deschisă&lt;br/&gt; - - &lt;img src=ic_disabled_by_default_black_24dp/&gt; aplicație dezactivată&lt;br/&gt; - &lt;img src=ic_upgrade_black_24dp/&gt; aplicația are nevoie de actualizare&lt;br/&gt; &lt;br/&gt; Ultima actualizare build. json: &lt;b&gt;%3s&lt;/b&gt;&lt;br/&gt; Ultima actualizare running.json: &lt;b&gt;%4s&lt;/b&gt;</string>
+</resources>
