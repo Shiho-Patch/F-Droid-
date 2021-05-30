@@ -7,7 +7,7 @@
     <string name="build_error">Byggfeil: %1s</string>
     <string name="favourite_icon">Favoritt-indikator</string>
     <string name="action_refresh">Gjenoppfrisk</string>
-    <string name="success_build_version">"Vellykket: "</string>
+    <string name="success_build_version">"Lykkes: "</string>
     <string name="failed_build_version">"Mislykket: "</string>
     <string name="unknown_build_version">Ukjent byggversjon</string>
     <string name="search_hint">Søk i programmer</string>
@@ -39,4 +39,54 @@
     <string name="build_status_successful">Vellykket:</string>
     <string name="build_status_failed">Mislykket:</string>
     <string name="build_status_head_build">Byggsyklus:</string>
+    <string name="update_failed">Oppdatering bygge status feilet: %1s</string>
+    <string name="new_build_notification_favs">Nye F-Droid bygge %d av % d favoritt-apper</string>
+    <string name="channel_description">F-Droid bygge status varslingskanal</string>
+    <string name="app_name">F-Droid Build Status</string>
+    <string name="app_info_text">Versjon: &lt;b&gt;%1s (%2d)&lt;/b&gt;&lt;br/&gt; &lt;br/&gt; Dette programmet leser &lt;b&gt;&lt;a href=http://f-droid.org&gt;F-Droid&lt;/a&gt;&lt;/b&gt; bygg-status fra &lt;b&gt;&lt;a href=http://f-droid.org/repo/status/bygg.json - &gt;Ferdig&lt;/a&gt;&lt;/b&gt; og/eller &lt;b&gt;&lt;a href=http://f-droid.org/repo/status/kjører.json&gt;Kjører&lt;/a&gt;&lt;/b&gt; bygge sykluser.&lt;br/&gt; Det er lisensiert under &lt;b&gt;&lt;a href=http://choosealicense.com/licenses/mit/&gt;MIT-Lisens&lt;/a&gt;&lt;/b&gt;.&lt;br/&gt; App utvikling og Problemer på Codeberg: &lt;b&gt;&lt;a href=http://codeberg.org/pstorch/F-Droid_Build_Status&gt;pstorch/F-Droid_Build_Status&lt;/a&gt;&lt;/b&gt;.&lt;br/&gt; &lt;br/&gt; Tegnforklaring:&lt;br/&gt; - &lt;img src=ic_check_24px/&gt; vellykket bygge&lt;br/&gt; - &lt;img src=ic_error_outline_24px/&gt; mislyktes bygge, ufullstendig bygge syklus&lt;br/&gt; - &lt;img src=ic_questionmark_outline_24px/&gt; ukjent bygge&lt;br/&gt; - &lt;img src=ic_directions_run_24px/&gt; kjører bygge syklus&lt;br/&gt; - &lt;img src=ic_history_24px/&gt; sist ferdig med å bygge syklus&lt;br/&gt; - &lt;img src=ic_star_24px/&gt; favoritt app&lt;br/&gt; - &lt;img src=ic_star_border_24px/&gt; ingen favoritt app&lt;br/&gt; - &lt;img src=ic_share_black_24dp/&gt; åpne appen i F-Droid&lt;br/&gt; - &lt;img src=ic_source_24px/&gt; åpne bygge metadata&lt;br/&gt; - &lt;img src=ic_code_24px/&gt; åpen kildekode-repo&lt;br/&gt; - &lt;img src=ic_disabled_by_default_black_24dp/&gt; deaktivert app&lt;br/&gt; - &lt;img src=ic_upgrade_black_24dp/&gt; app behov oppdater&lt;br/&gt; &lt;br/&gt; Siste oppdatering bygge.json er: &lt;b&gt;%3s&lt;/b&gt;&lt;br/&gt; Siste oppdatering kjører.json er: &lt;b&gt;%4s&lt;/b&gt;</string>
+    <string name="build_status">Start: %s
+\nSlutt: %s
+\nLastModified: %s
+\nSuksess: %d
+\nFeilet: %d</string>
+    <string name="add_not_found_app_as_favourite">App-id \"%s\" ikke funnet. Er du sikker på at du vil legge det til som favoritt\?</string>
+    <string name="build_check_type">Bygge syklus skriv inn å sjekke i bakgrunnen</string>
+    <string name="load_build_type">Bygge syklus type belastning på hovedvisningen</string>
+    <string name="update_check_title">Sjekk bygge status med jevne mellomrom</string>
+    <string name="notify_favourites_title">Varsle favoritter bare</string>
+    <string name="notify_favourites_summary_off">Varsle alle bygge-status oppdateringer</string>
+    <string name="notify_favourites_summary_on">Varsle bare bygge status oppdateringer av favoritt-apper</string>
+    <string name="loading_published_versions_failed">Kunne ikke laste publisert versjoner fra F-Droid: %s</string>
+    <string name="load_index_question">For å forbedre søkeresultatene og app vise navn, kan du laste ned F-Droid repo indeks (&gt; 5MB). Dette kan gjøres senere via menyen.</string>
+    <string name="buildRunTypeIcon">Bygge kjør inn</string>
+    <string name="show_unknown_favourite_builds">Vis favoritter uten å bygge status</string>
+    <string name="load_running_build_cycle">Legg kjører bygge syklus</string>
+    <string name="download">Laste</string>
+    <string name="not_now">Ikke nå</string>
+    <string name="load_index_success">Lagt %d apps fra depotet indeks.</string>
+    <string name="load_index_failed">Legge i repo-indeksen feilet: %s</string>
+    <string name="cancel">Avbryte</string>
+    <string name="builds_label">Bygge:</string>
+    <string name="build_log">Bygglogg:</string>
+    <string name="needs_update_icon">App trenger oppdatering</string>
+    <string name="disabled_icon">Appen er deaktivert</string>
+    <string name="load_update_failed">Klarte ikke å laste oppdatering.json: %s</string>
+    <string name="build_run_type_running">Kjører bygger (kjører.json)</string>
+    <string name="build_run_type_finished">Ferdig bygger (bygg.json)</string>
+    <string name="version_code_none">Ingenting</string>
+    <string name="loading_build_log_failed">Legge bygge logg feilet: %s</string>
+    <string name="loading_metadata_versions_failed">Kunne ikke laste metadata versjoner fra Gitlab: %s</string>
+    <string name="metadata_version_unknown">Høyeste metadata-versjon: \?</string>
+    <string name="metadata_version">Høyeste metadata-versjon:
+\n· %s</string>
+    <string name="published_versions_none">Publisert versjoner: ikke funnet</string>
+    <string name="published_versions_unknown">Publisert versjoner: \?</string>
+    <string name="published_versions">Publisert versjoner:</string>
+    <string name="load_finished_build_cycle">Legg ferdig med å bygge syklus</string>
+    <string name="action_source">Kildekode</string>
+    <string name="action_metadata">Metadata</string>
+    <string name="action_load_index">Last ned repo index</string>
+    <string name="build_run_type_merged">Flett både bygge og kjøre.json)</string>
+    <string name="metadata_version_none">Høyeste metadata-versjon: ikke funnet</string>
+    <string name="at_list_one_build_load_type">Minst én bygge syklus skriv til legg må være aktivert</string>
 </resources>
