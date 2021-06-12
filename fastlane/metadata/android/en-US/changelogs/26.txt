@@ -1,2 +1,3 @@
+- added translation Chechen
 - updated translations
 - upgrade gradle
