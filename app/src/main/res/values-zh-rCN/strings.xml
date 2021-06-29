@@ -23,4 +23,13 @@
     <string name="not_found_build_item_name">未找到应用</string>
     <string name="success_build_version">"成功： "</string>
     <string name="title_activity_settings">设置</string>
+    <string name="update_failed">更新构建状态失败：%1s</string>
+    <string name="favourite_icon">最喜欢的指标</string>
+    <string name="new_build_notification_fav">最受欢迎的应用程序的新F-Droid构建</string>
+    <string name="new_build_notification_favs">新的F-Droid构建的%d喜爱的应用程序</string>
+    <string name="new_build_notification_fav_names">新的F-Droid构建为：%s</string>
+    <string name="channel_description">F-Droid构建状态通知通道</string>
+    <string name="add_not_found_app_as_favourite">没有找到ID为\"%s \"的应用程序。你确定要把它加为最爱吗？</string>
+    <string name="title_activity_details">建造细节</string>
+    <string name="build_check_type">在背景中检查建立周期类型</string>
 </resources>
