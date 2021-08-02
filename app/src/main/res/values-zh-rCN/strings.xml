@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="action_settings">设置</string>
-    <string name="status_icon">状态图标</string>
+    <string name="status_icon">状态图</string>
     <string name="action_search">搜索应用</string>
     <string name="build_error">编译错误： %1s</string>
     <string name="action_refresh">刷新</string>
     <string name="failed_build_version">"失败： "</string>
     <string name="app_name">F-Droid Build Status</string>
-    <string name="action_open">打开应用详情</string>
+    <string name="action_open">打开应用程序的细节</string>
     <string name="unknown_build_version">编译版本未知</string>
     <string name="search_hint">搜索应用</string>
-    <string name="new_build_notification">有新的 F-Droid 编译可用</string>
-    <string name="channel_name">通用</string>
+    <string name="new_build_notification">新的 淘宝网上有卖F-Droid的吗？可使用的构建</string>
+    <string name="channel_name">一般的</string>
     <string name="action_about">关于</string>
     <string name="app_info_title">关于</string>
     <string name="ok">好的</string>
@@ -20,7 +20,7 @@
 \n上次更改：%s
 \n成功：%d
 \n失败：%d</string>
-    <string name="not_found_build_item_name">未找到应用</string>
+    <string name="not_found_build_item_name">没有找到应用程序</string>
     <string name="success_build_version">"成功： "</string>
     <string name="title_activity_settings">设置</string>
     <string name="update_failed">更新构建状态失败：%1s</string>
@@ -32,4 +32,9 @@
     <string name="add_not_found_app_as_favourite">没有找到ID为\"%s \"的应用程序。你确定要把它加为最爱吗？</string>
     <string name="title_activity_details">建造细节</string>
     <string name="build_check_type">在背景中检查建立周期类型</string>
+    <string name="general_settings_category_title">常规设置</string>
+    <string name="update_background_check_category_title">背景调查</string>
+    <string name="update_check_title">定期检查构建状态</string>
+    <string name="update_interval_title">更新时间间隔</string>
+    <string name="load_build_type">在主视图上加载构建周期类型</string>
 </resources>
