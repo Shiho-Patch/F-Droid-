@@ -43,7 +43,29 @@
     <string name="new_build_notification_favs">Nye F-Droid bygge %d av % d favoritt-apper</string>
     <string name="channel_description">F-Droid bygge status varslingskanal</string>
     <string name="app_name">F-Droid Build Status</string>
-    <string name="app_info_text">Versjon: &lt;b&gt;%1s (%2d)&lt;/b&gt;&lt;br/&gt; &lt;br/&gt; Dette programmet leser &lt;b&gt;&lt;a href=http://f-droid.org&gt;F-Droid&lt;/a&gt;&lt;/b&gt; bygg-status fra &lt;b&gt;&lt;a href=http://f-droid.org/repo/status/bygg.json - &gt;Ferdig&lt;/a&gt;&lt;/b&gt; og/eller &lt;b&gt;&lt;a href=http://f-droid.org/repo/status/kjører.json&gt;Kjører&lt;/a&gt;&lt;/b&gt; bygge sykluser.&lt;br/&gt; Det er lisensiert under &lt;b&gt;&lt;a href=http://choosealicense.com/licenses/mit/&gt;MIT-Lisens&lt;/a&gt;&lt;/b&gt;.&lt;br/&gt; App utvikling og Problemer på Codeberg: &lt;b&gt;&lt;a href=http://codeberg.org/pstorch/F-Droid_Build_Status&gt;pstorch/F-Droid_Build_Status&lt;/a&gt;&lt;/b&gt;.&lt;br/&gt; &lt;br/&gt; Tegnforklaring:&lt;br/&gt; - &lt;img src=ic_check_24px/&gt; vellykket bygge&lt;br/&gt; - &lt;img src=ic_error_outline_24px/&gt; mislyktes bygge, ufullstendig bygge syklus&lt;br/&gt; - &lt;img src=ic_questionmark_outline_24px/&gt; ukjent bygge&lt;br/&gt; - &lt;img src=ic_directions_run_24px/&gt; kjører bygge syklus&lt;br/&gt; - &lt;img src=ic_history_24px/&gt; sist ferdig med å bygge syklus&lt;br/&gt; - &lt;img src=ic_star_24px/&gt; favoritt app&lt;br/&gt; - &lt;img src=ic_star_border_24px/&gt; ingen favoritt app&lt;br/&gt; - &lt;img src=ic_share_black_24dp/&gt; åpne appen i F-Droid&lt;br/&gt; - &lt;img src=ic_source_24px/&gt; åpne bygge metadata&lt;br/&gt; - &lt;img src=ic_code_24px/&gt; åpen kildekode-repo&lt;br/&gt; - &lt;img src=ic_disabled_by_default_black_24dp/&gt; deaktivert app&lt;br/&gt; - &lt;img src=ic_upgrade_black_24dp/&gt; app behov oppdater&lt;br/&gt; &lt;br/&gt; Siste oppdatering bygge.json er: &lt;b&gt;%3s&lt;/b&gt;&lt;br/&gt; Siste oppdatering kjører.json er: &lt;b&gt;%4s&lt;/b&gt;</string>
+    <string name="app_info_text"><![CDATA[Versjon: <b>%1s (%2d)</b><br/>
+    <br/>
+    Dette programmet leser <b><a href="http://f-droid.org">F-Droid</a></b> bygg-status fra <b><a href="http://f-droid.org/repo/status/build.json">Ferdig</a></b> og/eller <b><a href="http://f-droid.org/repo/status/running.json">Kjører</a></b> bygge sykluser.<br/>
+    Det er lisensiert under <b><a href="http://choosealicense.com/licenses/mit/">MIT-Lisens</a></b>.<br/>
+    App utvikling og Problemer på Codeberg: <b><a href="http://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.<br/>
+    <br/>
+    Tegnforklaring:<br/>
+    - <img src="ic_check_24px"/> vellykket bygge<br/>
+    - <img src="ic_error_outline_24px"/> mislyktes bygge, ufullstendig bygge syklus<br/>
+    - <img src="ic_questionmark_outline_24px"/> ukjent bygge<br/>
+    - <img src="ic_directions_run_24px"/> kjører bygge syklus<br/>
+    - <img src="ic_history_24px"/> sist ferdig med å bygge syklus<br/>
+    - <img src="ic_star_24px"/> favoritt app<br/>
+    - <img src="ic_star_border_24px"/> ingen favoritt app<br/>
+    - <img src="ic_share_black_24dp"/> åpne appen i F-Droid<br/>
+    - <img src="ic_source_24px"/> åpne bygge metadata<br/>
+    - <img src="ic_code_24px"/> åpen kildekode-repo<br/>
+    - <img src="ic_disabled_by_default_black_24dp"/> deaktivert app<br/>
+    - <img src="ic_upgrade_black_24dp"/> app behov oppdater<br/>
+    <br/>
+    Siste oppdatering bygge.json er: <b>%3s</b><br/>
+    Siste oppdatering kjører.json er: <b>%4s</b>
+    ]]></string>
     <string name="build_status">Start: %s
 \nSlutt: %s
 \nLastModified: %s

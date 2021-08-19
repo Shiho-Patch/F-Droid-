@@ -81,7 +81,8 @@
     <string name="load_index_success">Ielādētas %d lietotnes no repozitorija indeksa.</string>
     <string name="action_load_index">Lejupielādēt repo indeksu</string>
     <string name="app_info_text"><![CDATA[Versija: <b>%1s (%2d)</b> <br/>
-    <br/> Šī lietotne lasa <b><a href="https://f-droid.org">F-Droid</a></b> būvēšanas statuss no <b><a href="https://f-droid.org/repo/status/build.json">Pabeigts</a></b> un / vai <b><a href="https://f-droid.org/repo/status/running.json">Darbojas</a></b> būvēšanas cikli. <br/>
+    <br/>
+    Šī lietotne lasa <b><a href="https://f-droid.org">F-Droid</a></b> būvēšanas statuss no <b><a href="https://f-droid.org/repo/status/build.json">Pabeigts</a></b> un / vai <b><a href="https://f-droid.org/repo/status/running.json">Darbojas</a></b> būvēšanas cikli. <br/>
     Tas ir licencēts ar <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>. <br/>
     Lietotņu izstrāde un Codeberg problēmas: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. <br/>
     <br/>
@@ -100,7 +101,8 @@
     - <img src="ic_upgrade_black_24dp"/> lietotnei nepieciešams atjauninājums <br/>
     <br/>
     Pēdējā atjauninājuma build.json: <b>%3s</b> <br/>
-    Pēdējais atjauninājums darbojas.json: <b>%4s</b>]]></string>
+    Pēdējais atjauninājums darbojas.json: <b>%4s</b>
+    ]]></string>
     <string name="download">Lejupielādēt</string>
     <string name="load_index_question">Lai uzlabotu meklēšanas rezultātus un lietotņu rādītos nosaukumus, varat lejupielādēt F-Droid repo indeksu (> 5 MB). To var izdarīt vēlāk, izmantojot izvēlni.</string>
     <string name="load_index_failed">Repo indeksa ielādēšana neizdevās: %s</string>
