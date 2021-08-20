@@ -71,6 +71,8 @@ public class DetailActivity extends AppCompatActivity {
     protected void onNewIntent(final Intent intent) {
         super.onNewIntent(intent);
 
+        binding.favouriteIcon.setOnClickListener(this::toggleFavourite);
+
         if (intent != null) {
             final String id = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_ID);
             final String versionCode = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_VERSION_CODE);
