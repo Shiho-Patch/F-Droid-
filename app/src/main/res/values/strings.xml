@@ -113,5 +113,6 @@
     <string name="not_now">Not now</string>
     <string name="download">Download</string>
     <string name="action_load_index">Download repo index</string>
+    <string name="max_log_lines_to_load">Maximum number of loglines</string>
 
 </resources>

@@ -1,20 +1,14 @@
 package de.storchp.fdroidbuildstatus.api;
 
-import android.os.Build;
+import android.net.Uri;
 
 import com.google.gson.GsonBuilder;
 
-import org.jetbrains.annotations.NotNull;
-
-import java.io.IOException;
 import java.util.Date;
 
 import de.storchp.fdroidbuildstatus.BuildConfig;
 import de.storchp.fdroidbuildstatus.utils.UserAgentInterceptor;
-import okhttp3.Interceptor;
 import okhttp3.OkHttpClient;
-import okhttp3.Request;
-import okhttp3.Response;
 import okhttp3.ResponseBody;
 import okhttp3.logging.HttpLoggingInterceptor;
 import retrofit2.Call;
@@ -25,6 +19,8 @@ import retrofit2.http.Headers;
 import retrofit2.http.Path;
 
 public interface FDroidAPI {
+
+    String FDROID_BASE_URL = "https://f-droid.org";
 
     @Headers("Cache-Control: no-cache")
     @GET("/repo/status/build.json")
@@ -54,6 +50,10 @@ public interface FDroidAPI {
         return date;
     }
 
+    static Uri logUri(final String id, final String versionCode) {
+        return Uri.parse(String.format("%s/repo/%s_%s.log.gz", FDroidAPI.FDROID_BASE_URL, id, versionCode));
+    }
+
     static FDroidAPI create() {
         final GsonBuilder gson = new GsonBuilder();
         gson.registerTypeAdapter(FailedBuildItem.class, new FailedBuildItem.Deserializer());
@@ -71,7 +71,7 @@ public interface FDroidAPI {
         final OkHttpClient okHttp = builder.build();
 
         final Retrofit retrofit = new Retrofit.Builder()
-                .baseUrl("https://f-droid.org")
+                .baseUrl(FDROID_BASE_URL)
                 .client(okHttp)
                 .addConverterFactory(GsonConverterFactory.create(gson.create()))
                 .build();

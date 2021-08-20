@@ -144,4 +144,7 @@ public class PreferenceUtils {
         return getSharedPreferences(context).getBoolean(context.getString(R.string.PREF_REPO_INDEX_LOADED), false);
     }
 
+    public static int getMaxLogLines(final Context context) {
+        return Integer.parseInt(getSharedPreferences(context).getString(context.getString(R.string.PREF_MAX_LOG_LINES), "1000"));
+    }
 }

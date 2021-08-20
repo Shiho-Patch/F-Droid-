@@ -1,6 +1,7 @@
 package de.storchp.fdroidbuildstatus;
 
 import android.content.Intent;
+import android.graphics.Paint;
 import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
@@ -12,13 +13,17 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.collection.CircularArray;
 
 import org.jetbrains.annotations.NotNull;
 
+import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.Reader;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import de.storchp.fdroidbuildstatus.api.Build;
+import de.storchp.fdroidbuildstatus.api.FDroidAPI;
 import de.storchp.fdroidbuildstatus.api.GitlabAPI;
 import de.storchp.fdroidbuildstatus.api.Metadata;
 import de.storchp.fdroidbuildstatus.api.PublishedVersions;
@@ -28,7 +33,9 @@ import de.storchp.fdroidbuildstatus.model.AppBuild;
 import de.storchp.fdroidbuildstatus.model.BuildRunType;
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils;
 import de.storchp.fdroidbuildstatus.utils.FormatUtils;
+import de.storchp.fdroidbuildstatus.utils.LoglinesBuffer;
 import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
+import okhttp3.HttpUrl;
 import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -95,7 +102,11 @@ public class DetailActivity extends AppCompatActivity {
                 selectedPos = detailAppBuildListAdapter.findPosBy(versionCode, BuildRunType.valueOf(buildRunType));
             }
             binding.builds.setItemChecked(selectedPos, true);
-            loadAndSetBuildLog(detailAppBuildListAdapter.getItemForPosition(selectedPos));
+
+            final AppBuild selectedBuild = detailAppBuildListAdapter.getItemForPosition(selectedPos);
+            binding.logLabel.setPaintFlags(binding.logLabel.getPaintFlags() | Paint.UNDERLINE_TEXT_FLAG);
+            binding.logLabel.setOnClickListener(v -> startActivity(new Intent(Intent.ACTION_VIEW, FDroidAPI.logUri(id, selectedBuild.getVersionCode()))));
+            loadAndSetBuildLog(selectedBuild);
 
             binding.builds.setOnItemClickListener((parent, view, position, itemId) -> {
                 final AppBuild appBuild = detailAppBuildListAdapter.getItemForPosition(position);
@@ -194,15 +205,23 @@ public class DetailActivity extends AppCompatActivity {
             @Override
             public void onResponse(@NotNull final Call<ResponseBody> call, @NotNull final Response<ResponseBody> response) {
                 if (response.isSuccessful()) {
-                    Log.d(TAG, "loaded logfile");
+                    final HttpUrl url = call.request().url();
+                    Log.d(TAG, "loaded logfile: " + url);
                     try {
                         final ResponseBody body = response.body();
                         if (body != null) {
-                            final String log = body.string();
+                            final BufferedReader reader = new BufferedReader(body.charStream());
+                            String line = reader.readLine();
+                            final LoglinesBuffer buffer = new LoglinesBuffer(PreferenceUtils.getMaxLogLines(DetailActivity.this));
+                            while (line != null) {
+                                buffer.add(line);
+                                line = reader.readLine();
+                            }
+                            final String log = buffer.toString();
                             setBuildLog(log, null, null, buildRunType);
                             baseApplication.getDbAdapter().updateBuildLog(id, versionCode, buildRunType, log);
                         }
-                    } catch (final IOException e) {
+                    } catch (final Exception e) {
                         Log.d(TAG, "get response body failed", e);
                     }
                 } else {
