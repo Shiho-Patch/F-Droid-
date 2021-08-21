@@ -473,12 +473,15 @@ public class MainActivity extends AppCompatActivity {
     public boolean onOptionsItemSelected(final MenuItem item) {
         final int id = item.getItemId();
 
-        //noinspection SimplifiableIfStatement
         if (id == R.id.action_settings) {
             startActivityForResult(new Intent(this, SettingsActivity.class), REQUEST_CODE_SETTINGS);
             return true;
         } else if (id == R.id.action_refresh) {
             loadData( PreferenceUtils.getBuildLoadType(this), true);
+            return true;
+        } else if (id == R.id.action_legend) {
+            final LegendFragment legendFragment = new LegendFragment();
+            legendFragment.show(getSupportFragmentManager(), DIALOG_TAG);
             return true;
         } else if (id == R.id.action_about) {
             final AppInfoFragment appInfoFragment = new AppInfoFragment();

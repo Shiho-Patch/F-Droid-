@@ -26,20 +26,6 @@
         It is licensed under <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/>
         App development and Issues on Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.<br/>
         <br/>
-        Legend:<br/>
-        - <img src="ic_check_24px"/> successful build<br/>
-        - <img src="ic_error_outline_24px"/> failed build, incomplete build cycle<br/>
-        - <img src="ic_questionmark_outline_24px"/> unknown build<br/>
-        - <img src="ic_directions_run_24px"/> currently running build cycle<br/>
-        - <img src="ic_history_24px"/> last finished build cycle<br/>
-        - <img src="ic_star_24px"/> favorite app<br/>
-        - <img src="ic_star_border_24px"/> no favorite app<br/>
-        - <img src="ic_share_black_24dp"/> open app in F-Droid<br/>
-        - <img src="ic_source_24px"/> open build metadata<br/>
-        - <img src="ic_code_24px"/> open source repo<br/>
-        - <img src="ic_disabled_by_default_black_24dp"/> disabled app<br/>
-        - <img src="ic_upgrade_black_24dp"/> app needs update<br/>
-        <br/>
         Last update build.json: <b>%3s</b><br/>
         Last update running.json: <b>%4s</b>
         ]]>
@@ -114,5 +100,20 @@
     <string name="download">Download</string>
     <string name="action_load_index">Download repo index</string>
     <string name="max_log_lines_to_load">Maximum number of loglines</string>
+
+    <string name="ic_check_24px_label">Successful build</string>
+    <string name="ic_error_outline_24px_label">Failed build, incomplete build cycle</string>
+    <string name="ic_questionmark_outline_24px_label">Unknown build</string>
+    <string name="ic_directions_run_24px_label">Currently running build cycle</string>
+    <string name="ic_history_24px_label">Last finished build cycle</string>
+    <string name="ic_star_24px_label">Favorite app</string>
+    <string name="ic_star_border_24px_label">No favorite app</string>
+    <string name="ic_share_black_24dp_label">Open app in F-Droid</string>
+    <string name="ic_source_24px_label">Open build metadata</string>
+    <string name="ic_code_24px_label">Open source repo</string>
+    <string name="ic_disabled_by_default_black_24dp_label">Disabled app</string>
+    <string name="ic_upgrade_black_24dp_label">App needs update</string>
+    <string name="legend_title">Legend</string>
+    <string name="action_legend">Legend</string>
 
 </resources>
