@@ -18,16 +18,7 @@
     <string name="channel_name">Allgemein</string>
     <string name="channel_description">F-Droid Build Status Benachrichtigungskanal</string>
     <string name="action_about">Über</string>
-    <string name="app_info_text"><![CDATA[Version: <b>%1s (%2d)</b><br/>
-    <br/>
-    Diese App liest den <b><a href="https://f-droid.org">F-Droid</a></b> Build Status von dem <b><a href="https://f-droid.org/repo/status/build.json">abgeschlossenen</a></b> und/oder <b><a href="https://f-droid.org/repo/status/running.json">laufenden</a></b> Buildzyklus.<br/>
-    Sie ist lizenziert unter <b><a href="http://choosealicense.com/licenses/mit/">MIT-Lizenz</a></b>.<br/>
-    App Entwicklung und Issues auf Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.<br/>
-    <br/>
-    Letzte Aktualisierung build.json: <b>%3s</b><br/>
-    Letzte Aktualisierung running.json: <b>%4s</b>
-    ]]>
-    </string>
+    <string name="app_info_text">Version: &lt;b&gt;%1s (%2d)&lt;/b&gt;&lt;br/&gt; &lt;br/&gt; Diese App liest den &lt;b&gt;&lt;a href=https://f-droid.org&gt;F-Droid&lt;/a&gt;&lt;/b&gt; Build Status von dem &lt;b&gt;&lt;a href=https://f-droid.org/repo/status/build.json&gt;abgeschlossenen&lt;/a&gt;&lt;/b&gt; und/oder &lt;b&gt;&lt;a href=https://f-droid.org/repo/status/running.json&gt;laufenden&lt;/a&gt;&lt;/b&gt; Buildzyklus.&lt;br/&gt; Sie ist lizenziert unter &lt;b&gt;&lt;a href=http://choosealicense.com/licenses/mit/&gt;MIT-Lizenz&lt;/a&gt;&lt;/b&gt;.&lt;br/&gt; App Entwicklung und Issues auf Codeberg: &lt;b&gt;&lt;a href=https://codeberg.org/pstorch/F-Droid_Build_Status&gt;pstorch/F-Droid_Build_Status&lt;/a&gt;&lt;/b&gt;.&lt;br/&gt; &lt;br/&gt; Letzte Aktualisierung build.json: &lt;b&gt;%3s&lt;/b&gt;&lt;br/&gt; Letzte Aktualisierung running.json: &lt;b&gt;%4s&lt;/b&gt;</string>
     <string name="app_info_title">Über</string>
     <string name="ok">OK</string>
     <string name="title_activity_settings">Einstellungen</string>
@@ -94,4 +85,19 @@
     <string name="new_build_notification_fav_names">Neuer F-Droid build von: %s</string>
     <string name="new_build_notification_favs">Neuer F-Droid build mit %d favorisierten Apps</string>
     <string name="action_load_index">Repository index herunterladen</string>
+    <string name="ic_check_24px_label">Erfolgreicher Build</string>
+    <string name="ic_error_outline_24px_label">Fehlgeschlagener Build, unfertiger Buildcycle</string>
+    <string name="max_log_lines_to_load">Maximale Anzahl Logzeilen</string>
+    <string name="ic_upgrade_black_24dp_label">App benötigt Aktualisierung</string>
+    <string name="legend_title">Legende</string>
+    <string name="action_legend">Legende</string>
+    <string name="ic_questionmark_outline_24px_label">Unbekannter Build</string>
+    <string name="ic_directions_run_24px_label">Aktuell laufender Buildcycle</string>
+    <string name="ic_star_24px_label">Favorisierte App</string>
+    <string name="ic_star_border_24px_label">Keine favorisierte App</string>
+    <string name="ic_share_black_24dp_label">Öffne App in F-Droid</string>
+    <string name="ic_source_24px_label">Öffne Build Metadaten</string>
+    <string name="ic_code_24px_label">Öffne Quelltextrepository</string>
+    <string name="ic_disabled_by_default_black_24dp_label">Deaktivierte App</string>
+    <string name="ic_history_24px_label">Zuletzt abgeschlossener Buildcycle</string>
 </resources>
