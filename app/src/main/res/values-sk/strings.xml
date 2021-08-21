@@ -90,20 +90,6 @@
     Je licencovaná pod <b><a href="http://choosealicense.com/licenses/mit/">Licenciou MIT</a></b>.<br/>
     Vývoj aplikácie a problémy na Codebergu: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. <br/>
     <br/>
-    Legenda: <br/>
-    - <img src="ic_check_24px"/> úspešné zostavenie<br/>
-    - <img src="ic_error_outline_24px"/> neúspešné zostavenie, nedokončený cyklus zostavovania<br/>
-    - <img src="ic_questionmark_outline_24px"/> neznáme zostavenie<br/>
-    - <img src="ic_directions_run_24px"/> práve prebiehajúci cyklus zostavovania<br/>
-    - <img src="ic_history_24px"/> posledný ukončený cyklus zostavovania<br/>
-    - <img src="ic_star_24px"/> obľúbená aplikácia<br/>
-    - <img src="ic_star_border_24px"/> žiadna obľúbená aplikácia<br/>
-    - <img src="ic_share_black_24dp"/> otvorená aplikácia v aplikácii F-Droid<br/>
-    - <img src="ic_source_24px"/> otvorené metadáta zostavenia<br/>
-    - <img src="ic_code_24px"/> otvorené repozitáre zdrojového kódu<br/>
-    - <img src="ic_disabled_by_default_black_24dp"/> vypnutá aplikácia<br/>
-    - <img src="ic_upgrade_black_24dp"/> aplikácia potrebuje aktualizáciu<br/>
-    <br/>
     Posledná aktualizácia zostavenia. json: <b>%3s</b><br/>
     Posledná aktualizácia bežiaci.json: <b>%4s</b>]]></string>
     <string name="metadata_version_none">Najvyššia verzia metadát: nenájdená</string>

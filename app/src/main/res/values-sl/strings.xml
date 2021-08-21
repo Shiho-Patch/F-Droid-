@@ -80,20 +80,6 @@
     Licencirana je pod <b><a href="http://choosealicense.com/licenses/mit/">Licenco MIT</a></b>.<br/>
     Razvoj aplikacije in vprašanja na Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. <br/>
     <br/>
-    Legenda: <br/>
-    - <img src="ic_check_24px"/> uspešna sestava<br/>
-    - <img src="ic_error_outline_24px"/> neuspešna sestava, nedokončan cikel gradnje<br/>
-    - <img src="ic_questionmark_outline_24px"/> neznana gradnja<br/>
-    - <img src="ic_directions_run_24px"/> trenutno potekajoči cikel gradnje<br/>
-    - <img src="ic_history_24px"/> zadnji končani cikel gradnje<br/>
-    - <img src="ic_star_24px"/> priljubljena aplikacija<br/>
-    - <img src="ic_star_border_24px"/> ni priljubljena aplikacija<br/>
-    - <img src="ic_share_black_24dp"/> odprta aplikacija v programu F-Droid<br/>
-    - <img src="ic_source_24px"/> odprti metapodatki o gradnji<br/>
-    - <img src="ic_code_24px"/> odprta koda<br/>
-    - <img src="ic_disabled_by_default_black_24dp"/> onemogočena aplikacija<br/>
-    - <img src="ic_upgrade_black_24dp"/> aplikacija potrebuje posodobitev<br/>
-    <br/>
     Zadnja posodobljena sestava. json: <b>%3s</b><br/>
     Zadnja posodobitev running.json: <b>%4s</b>]]></string>
     <string name="action_source">Izvorna koda</string>

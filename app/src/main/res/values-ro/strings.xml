@@ -40,20 +40,6 @@
     Este licențiată sub <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/>
     Dezvoltarea aplicației și Probleme pe Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. <br/>
     <br/>
-    Legenda: <br/>
-    - <img src="ic_check_24px"/> construcție reușită<br/>
-    - <img src="ic_error_outline_24px"/> construcție eșuată, ciclu de construcție incomplet<br/>
-    - <img src="ic_questionmark_outline_24px"/> construcție necunoscută<br/>
-    - <img src="ic_directions_run_24px"/> ciclu de construcție în curs de desfășurare<br/>
-    - <img src="ic_history_24px"/> ultimul ciclu de construcție finalizat<br/>
-    - <img src="ic_star_24px"/> aplicația preferată<br/>
-    - <img src="ic_star_border_24px"/> nici o aplicație preferată<br/>
-    - <img src="ic_share_black_24dp"/> deschide aplicația în F-Droid<br/>
-    - <img src="ic_source_24px"/> deschide metadatele de construcție<br/>
-    - <img src="ic_code_24px"/> deschide repo-ul sursă deschisă<br/>
-    - <img src="ic_disabled_by_default_black_24dp"/> aplicație dezactivată<br/>
-    - <img src="ic_upgrade_black_24dp"/> aplicația are nevoie de actualizare<br/>
-    <br/>
     Ultima actualizare build. json: <b>%3s</b><br/>
     Ultima actualizare running.json: <b>%4s</b>
     ]]></string>

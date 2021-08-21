@@ -67,20 +67,6 @@
     Jest on licencjonowany na mocy <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/>
     Rozwój aplikacji i problemy na Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. <br/>
     <br/>
-    Legenda: <br/>
-    - <img src="ic_check_24px"/> udana budowa<br/>
-    - <img src="ic_error_outline_24px"/> nieudana budowa<br/>
-    - <img src="ic_questionmark_outline_24px"/> unknown build<br/>
-    - <img src="ic_directions_run_24px"/> currently running build cycle<br/>
-    - <img src="ic_history_24px"/> last finished build cycle<br/>
-    - <img src="ic_star_24px"/> favorite app<br/>
-    - <img src="ic_star_border_24px"/> no favorite app<br/>
-    - <img src="ic_share_black_24dp"/> open app in F-Droid<br/>
-    - <img src="ic_source_24px"/> open build metadata<br/>
-    - <img src="ic_code_24px"/> open source repo<br/>
-    - <img src="ic_disabled_by_default_black_24dp"/> disabled app<br/>
-    - <img src="ic_upgrade_black_24dp"/> app needs update<br/>
-    <br/>
     Ostatnia aktualizacja build. json: <b>%3s</b><br/>
     Ostatnia aktualizacja running.json: <b>%4s</b>]]></string>
     <string name="build_status_head_finished">zakończono</string>

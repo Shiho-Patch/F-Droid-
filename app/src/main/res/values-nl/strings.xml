@@ -69,20 +69,6 @@
     Het is gelicentieerd onder <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>. <br/>
     App-ontwikkeling en problemen op Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. <br/>
     <br/>
-    Legenda: <br/>
-    - <img src="ic_check_24px"/> succesvolle build <br/>
-    - <img src="ic_error_outline_24px"/> mislukte build, onvolledige build-cyclus <br/>
-    - <img src="ic_questionmark_outline_24px"/> onbekende build <br/>
-    - <img src="ic_directions_run_24px"/> momenteel lopende build-cyclus <br/>
-    - <img src="ic_history_24px"/> laatst voltooide bouwcyclus <br/>
-    - <img src="ic_star_24px"/> favoriete app <br/>
-    - <img src="ic_star_border_24px"/> geen favoriete app <br/>
-    - <img src="ic_share_black_24dp"/> open app in F-Droid <br/>
-    - <img src="ic_source_24px"/> open build metadata <br/>
-    - <img src="ic_code_24px"/> open source repo <br/>
-    - <img src="ic_disabled_by_default_black_24dp"/> disabled app<br/>
-    - <img src="ic_upgrade_black_24dp"/> app needs update<br/>
-    <br/>
     Laatste update build.json: <b>%3s </b> <br/>
     Laatste update running.json: <b>%4s </b>]]></string>
     <string name="update_interval_1_hour">1 uur</string>

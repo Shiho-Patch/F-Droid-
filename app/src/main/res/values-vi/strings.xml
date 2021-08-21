@@ -80,20 +80,6 @@
     Nó được cấp phép dưới giấy phép <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/>
     Sự phát triển ứng dụng và Vấn đề trên Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.<br/>
     <br/>
-    Chú giải:<br/>
-    - <img src="ic_check_24px"/> xây dụng thành công<br/>
-    - <img src="ic_error_outline_24px"/> xây dựng thất bại, chu kỳ xây dựng không hoàn thiện<br/>
-    - <img src="ic_questionmark_outline_24px"/> bản dựng không xác định<br/>
-    - <img src="ic_directions_run_24px"/> chu kỳ xây dựng hiện tại đang chạy<br/>
-    - <img src="ic_history_24px"/> chu kỳ xây dựng cuối đã hoàn thành<br/>
-    - <img src="ic_star_24px"/> ứng dụng yêu thích<br/>
-    - <img src="ic_star_border_24px"/> không có ứng dụng yêu thích<br/>
-    - <img src="ic_share_black_24dp"/> mở ứng dụng trong F-Droid<br/>
-    - <img src="ic_source_24px"/> mở siêu dữ liệu xây dựng<br/>
-    - <img src="ic_code_24px"/> mở kho mã nguồn<br/>
-    - <img src="ic_disabled_by_default_black_24dp"/> ứng dụng bị tắt<br/>
-    - <img src="ic_upgrade_black_24dp"/> ứng dụng cần cập nhật<br/>
-    <br/>
     Lần cập nhật cuối build.json: <b>%3s</b><br/>
     Lần cập nhật cuối running.json: <b>%4s</b>]]></string>
     <string name="action_load_index">Tải về mục lục kho</string>

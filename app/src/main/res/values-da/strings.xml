@@ -75,20 +75,6 @@
     Den er licenseret under <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a> </b>. <br/>
     Appudvikling og problemer på Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.<br/>
     <br/>
-    Forklaring: <br/>
-    - <img src="ic_check_24px"/> vellykket build <br/>
-    - <img src="ic_error_outline_24px"/> mislykket build, ufuldstændig build-cyklus <br/>
-    - <img src="ic_questionmark_outline_24px"/> ukendt build <br/>
-    - <img src="ic_directions_run_24px"/> kører i øjeblikket build-cyklus <br/>
-    - <img src="ic_history_24px"/> sidst afsluttet build-cyklus <br/>
-    - <img src="ic_star_24px"/> favorit-app <br/>
-    - <img src="ic_star_border_24px"/> ingen favorit-app <br/>
-    - <img src="ic_share_black_24dp"/> åben app i F-Droid <br/>
-    - <img src="ic_source_24px"/> open build metadata <br/>
-    - <img src="ic_code_24px"/> open source repo <br/>
-    - <img src="ic_disabled_by_default_black_24dp"/> disabled app<br/>
-    - <img src="ic_upgrade_black_24dp"/> app needs update<br/>
-    <br/>
     Sidste opdatering build.json: <b>%3s </b> <br/>
     Sidste opdatering running.json: <b>%4s </b>]]></string>
     <string name="load_update_failed">Det lykkedes ikke at indlæse update.json: %s</string>

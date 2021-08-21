@@ -84,20 +84,6 @@
      A <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b> licenc alatt áll.<br/>
      Az alkalmazás fejlesztése és a problémák a Codeberg-en: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. <br/>
      <br/>
-     Legenda: <br/>
-     - <img src="ic_check_24px"/> sikeres build<br/>
-     - <img src="ic_error_outline_24px"/> sikertelen build, befejezetlen építési ciklus<br/>
-     - <img src="ic_questionmark_outline_24px"/> ismeretlen építés<br/>
-     - <img src="ic_directions_run_24px"/> jelenleg futó építési ciklus<br/>
-     - <img src="ic_history_24px"/> utoljára befejezett építési ciklus<br/>
-     - <img src="ic_star_24px"/> kedvenc alkalmazás<br/>
-     - <img src="ic_star_border_24px"/> nincs kedvenc alkalmazás<br/>
-     - <img src="ic_share_black_24dp"/> nyitott alkalmazás az F-Droidban<br/>
-     - <img src="ic_source_24px"/> nyitott build metaadatok<br/>
-     - <img src="ic_code_24px"/> nyitott forráskódú repo<br/>
-     - <img src="ic_disabled_by_default_black_24dp"/> disabled app<br/>
-     - <img src="ic_upgrade_black_24dp"/> app needs update<br/>
-     <br/>
      Utolsó frissítés build. json: <b>%3s</b><br/>
      Utolsó frissítés running.json: <b>%4s</b>]]></string>
     <string name="build_status_start">Kezdje:</string>

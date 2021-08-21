@@ -7,20 +7,6 @@
     Je licencována pod <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/>
     Vývoj aplikací a problémy na Codebergu: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. <br/>
     <br/>
-    Legenda: <br/>
-    - <img src="ic_check_24px"/> úspěšné sestavení<br/>
-    - <img src="ic_error_outline_24px"/> neúspěšné sestavení, nedokončený cyklus sestavení<br/>
-    - <img src="ic_questionmark_outline_24px"/> neznámé sestavení<br/>
-    - <img src="ic_directions_run_24px"/> právě probíhající cyklus sestavení<br/>
-    - <img src="ic_history_24px"/> poslední ukončený cyklus sestavení<br/>
-    - <img src="ic_star_24px"/> oblíbená aplikace<br/>
-    - <img src="ic_star_border_24px"/> žádná oblíbená aplikace<br/>
-    - <img src="ic_share_black_24dp"/> otevřená aplikace ve F-Droidu<br/>
-    - <img src="ic_source_24px"/> otevřená metadata sestavení<br/>
-    - <img src="ic_code_24px"/> otevřené zdrojové repozitáře<br/>
-    - <img src="ic_disabled_by_default_black_24dp"/> zakázaná aplikace<br/>
-    - <img src="ic_upgrade_black_24dp"/> aplikace potřebuje aktualizaci<br/>
-    <br/>
     Poslední aktualizace sestavení. json: Poslední aktualizace běží.json: <b>%3s</b><br/>
     Poslední aktualizace běží: <b>%4s</b>
     ]]></string>

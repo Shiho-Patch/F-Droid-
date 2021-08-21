@@ -88,5 +88,4 @@
     <string name="loading_metadata_versions_failed">无法从Gitlab加载元数据版本：%s</string>
     <string name="loading_published_versions_failed">无法从F-Droid加载已发布的版本：%s</string>
     <string name="build_status_head_running_with_subcommand">正在运行 (%s)</string>
-    <string name="app_info_text"></string>
 </resources>

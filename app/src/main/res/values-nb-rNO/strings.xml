@@ -49,20 +49,6 @@
     Det er lisensiert under <b><a href="http://choosealicense.com/licenses/mit/">MIT-Lisens</a></b>.<br/>
     App utvikling og Problemer på Codeberg: <b><a href="http://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.<br/>
     <br/>
-    Tegnforklaring:<br/>
-    - <img src="ic_check_24px"/> vellykket bygge<br/>
-    - <img src="ic_error_outline_24px"/> mislyktes bygge, ufullstendig bygge syklus<br/>
-    - <img src="ic_questionmark_outline_24px"/> ukjent bygge<br/>
-    - <img src="ic_directions_run_24px"/> kjører bygge syklus<br/>
-    - <img src="ic_history_24px"/> sist ferdig med å bygge syklus<br/>
-    - <img src="ic_star_24px"/> favoritt app<br/>
-    - <img src="ic_star_border_24px"/> ingen favoritt app<br/>
-    - <img src="ic_share_black_24dp"/> åpne appen i F-Droid<br/>
-    - <img src="ic_source_24px"/> åpne bygge metadata<br/>
-    - <img src="ic_code_24px"/> åpen kildekode-repo<br/>
-    - <img src="ic_disabled_by_default_black_24dp"/> deaktivert app<br/>
-    - <img src="ic_upgrade_black_24dp"/> app behov oppdater<br/>
-    <br/>
     Siste oppdatering bygge.json er: <b>%3s</b><br/>
     Siste oppdatering kjører.json er: <b>%4s</b>
     ]]></string>

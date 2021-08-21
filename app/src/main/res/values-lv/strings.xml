@@ -86,20 +86,6 @@
     Tas ir licencēts ar <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>. <br/>
     Lietotņu izstrāde un Codeberg problēmas: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. <br/>
     <br/>
-    Leģenda: <br/>
-    - <img src="ic_check_24px"/> veiksmīga būvēšana <br/>
-    - <img src="ic_error_outline_24px"/> neizdevies būvējums, nepilnīgs būvēšanas cikls <br/>
-    - <img src="ic_questionmark_outline_24px"/> nezināms būvējums <br/>
-    - <img src="ic_directions_run_24px"/> pašlaik darbojas būvēšanas cikls <br/>
-    - <img src="ic_history_24px"/> pēdējais pabeigtais veidošanas cikls <br/>
-    - <img src="ic_star_24px"/> iecienītā lietotne <br/>
-    - <img src="ic_star_border_24px"/> nav iecienītākās lietotnes <br/>
-    - <img src="ic_share_black_24dp"/> atvērta lietotne F-Droid <br/>
-    - <img src="ic_source_24px"/> atvērta būvējuma metadati <br/>
-    - <img src="ic_code_24px"/> atvērtā koda repo <br/>
-    - <img src="ic_disabled_by_default_black_24dp"/> atspējota lietotne <br/>
-    - <img src="ic_upgrade_black_24dp"/> lietotnei nepieciešams atjauninājums <br/>
-    <br/>
     Pēdējā atjauninājuma build.json: <b>%3s</b> <br/>
     Pēdējais atjauninājums darbojas.json: <b>%4s</b>
     ]]></string>
