@@ -105,14 +105,10 @@ public class DetailActivity extends AppCompatActivity {
             }
             binding.builds.setItemChecked(selectedPos, true);
 
-            final AppBuild selectedBuild = detailAppBuildListAdapter.getItemForPosition(selectedPos);
-            binding.logLabel.setPaintFlags(binding.logLabel.getPaintFlags() | Paint.UNDERLINE_TEXT_FLAG);
-            binding.logLabel.setOnClickListener(v -> startActivity(new Intent(Intent.ACTION_VIEW, FDroidAPI.logUri(id, selectedBuild.getVersionCode()))));
-            loadAndSetBuildLog(selectedBuild);
+            loadAndSetBuildLog(detailAppBuildListAdapter.getItemForPosition(selectedPos));
 
             binding.builds.setOnItemClickListener((parent, view, position, itemId) -> {
-                final AppBuild appBuild = detailAppBuildListAdapter.getItemForPosition(position);
-                loadAndSetBuildLog(appBuild);
+                loadAndSetBuildLog(detailAppBuildListAdapter.getItemForPosition(position));
             });
 
             fetchPublishedVersions(app.getId());
@@ -154,12 +150,18 @@ public class DetailActivity extends AppCompatActivity {
 
     private void loadAndSetBuildLog(final AppBuild appBuild) {
         if (appBuild.getBuildRunType().isUpdateable()) {
+            binding.logLabel.setVisibility(View.VISIBLE);
+            binding.logLabel.setPaintFlags(binding.logLabel.getPaintFlags() | Paint.UNDERLINE_TEXT_FLAG);
+            binding.logLabel.setOnClickListener(v -> startActivity(new Intent(Intent.ACTION_VIEW, FDroidAPI.logUri(app.getId(), appBuild.getVersionCode()))));
+
             final String log = baseApplication.getDbAdapter().getBuildLog(app.getId(), appBuild.getVersionCode(), appBuild.getBuildRunType());
             if (log != null) {
                 setBuildLog(log, app.getId(), appBuild.getVersionCode(), appBuild.getBuildRunType());
             } else {
                 fetchBuildLog(app.getId(), appBuild.getVersionCode(), appBuild.getBuildRunType());
             }
+        } else {
+            binding.logLabel.setVisibility(View.GONE);
         }
     }
 

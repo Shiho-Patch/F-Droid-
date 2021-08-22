@@ -1,1 +1,2 @@
 - Extracted Legend from About dialog
+- Hide buildlog link when build is unknown
