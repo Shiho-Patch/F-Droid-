@@ -2,9 +2,7 @@ package de.storchp.fdroidbuildstatus;
 
 import android.app.Dialog;
 import android.os.Bundle;
-import android.text.Html;
 import android.text.method.LinkMovementMethod;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
@@ -37,27 +35,19 @@ public class AppInfoFragment extends DialogFragment {
 
         binding = ActivityAboutBinding.inflate(getLayoutInflater(), null, false);
 
-        setHtmlText(binding.aboutVersion, getString(R.string.about_version, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE));
+        FormatUtils.setHtmlText(binding.aboutVersion, getString(R.string.about_version, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE));
 
         binding.aboutInfo.setMovementMethod(LinkMovementMethod.getInstance());
-        setHtmlText(binding.aboutInfo, getString(R.string.about_info));
+        FormatUtils.setHtmlText(binding.aboutInfo, getString(R.string.about_info));
 
         final Map<BuildRunType, BuildRun> buildRuns = ((BaseApplication) fragmentActivity.getApplication()).getDbAdapter().loadBuildRuns(BuildLoadType.MERGED.getBuildRunTypes());
         final String lastUpdateBuild = getLastUpdate(buildRuns, BuildRunType.FINISHED);
         final String lastUpdateRunning = getLastUpdate(buildRuns, BuildRunType.RUNNING);
-        setHtmlText(binding.aboutLastUpdate, getString(R.string.about_last_update, lastUpdateBuild, lastUpdateRunning));
+        FormatUtils.setHtmlText(binding.aboutLastUpdate, getString(R.string.about_last_update, lastUpdateBuild, lastUpdateRunning));
 
         builder.setView(binding.getRoot());
 
         return builder.create();
-    }
-
-    private void setHtmlText(final TextView textView, final String text) {
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.N) {
-            textView.setText(Html.fromHtml(text, Html.FROM_HTML_MODE_COMPACT));
-        } else {
-            textView.setText(Html.fromHtml(text));
-        }
     }
 
     @Override

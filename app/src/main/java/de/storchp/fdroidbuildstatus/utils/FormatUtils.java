@@ -1,7 +1,9 @@
 package de.storchp.fdroidbuildstatus.utils;
 
 import android.net.Uri;
+import android.text.Html;
 import android.text.TextUtils;
+import android.widget.TextView;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -26,4 +28,11 @@ public class FormatUtils {
         return null;
     }
 
+    public static void setHtmlText(final TextView textView, final String text) {
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.N) {
+            textView.setText(Html.fromHtml(text, Html.FROM_HTML_MODE_COMPACT));
+        } else {
+            textView.setText(Html.fromHtml(text));
+        }
+    }
 }
