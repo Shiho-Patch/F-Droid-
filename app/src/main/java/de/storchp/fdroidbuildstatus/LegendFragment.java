@@ -23,7 +23,7 @@ public class LegendFragment extends DialogFragment {
     @NonNull
     @Override
     public Dialog onCreateDialog(final Bundle savedInstanceState) {
-        final AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
+        final AlertDialog.Builder builder = new AlertDialog.Builder(requireActivity());
         builder.setIcon(R.mipmap.ic_launcher)
                 .setTitle(R.string.legend_title)
                 .setPositiveButton(R.string.ok, null);

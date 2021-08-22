@@ -20,12 +20,14 @@
     <string name="channel_name">General</string>
     <string name="channel_description">F-Droid build status notification channel</string>
     <string name="action_about">About</string>
-    <string name="app_info_text"><![CDATA[Version: <b>%1s (%2d)</b><br/>
-        <br/>
+    <string name="about_version"><![CDATA[Version: <b>%1s (%2d)</b>]]></string>
+    <string name="about_info"><![CDATA[
         This App reads the <b><a href="https://f-droid.org">F-Droid</a></b> build status from the <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> and/or <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> build cycles.<br/>
         It is licensed under <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/>
-        App development and Issues on Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.<br/>
-        <br/>
+        App development and Issues on Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.
+        ]]>
+    </string>
+    <string name="about_last_update"><![CDATA[
         Last update build.json: <b>%3s</b><br/>
         Last update running.json: <b>%4s</b>
         ]]>

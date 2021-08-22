@@ -5,6 +5,8 @@
 
     <ListView
         android:id="@+id/icons_list"
+        android:paddingStart="@dimen/fragment_padding"
+        android:paddingEnd="@dimen/fragment_padding"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"/>
 
