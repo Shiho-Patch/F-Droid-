@@ -18,7 +18,18 @@
     <string name="channel_name">Allgemein</string>
     <string name="channel_description">F-Droid Build Status Benachrichtigungskanal</string>
     <string name="action_about">Über</string>
-    <string name="app_info_text">Version: &lt;b&gt;%1s (%2d)&lt;/b&gt;&lt;br/&gt; &lt;br/&gt; Diese App liest den &lt;b&gt;&lt;a href=https://f-droid.org&gt;F-Droid&lt;/a&gt;&lt;/b&gt; Build Status von dem &lt;b&gt;&lt;a href=https://f-droid.org/repo/status/build.json&gt;abgeschlossenen&lt;/a&gt;&lt;/b&gt; und/oder &lt;b&gt;&lt;a href=https://f-droid.org/repo/status/running.json&gt;laufenden&lt;/a&gt;&lt;/b&gt; Buildzyklus.&lt;br/&gt; Sie ist lizenziert unter &lt;b&gt;&lt;a href=http://choosealicense.com/licenses/mit/&gt;MIT-Lizenz&lt;/a&gt;&lt;/b&gt;.&lt;br/&gt; App Entwicklung und Issues auf Codeberg: &lt;b&gt;&lt;a href=https://codeberg.org/pstorch/F-Droid_Build_Status&gt;pstorch/F-Droid_Build_Status&lt;/a&gt;&lt;/b&gt;.&lt;br/&gt; &lt;br/&gt; Letzte Aktualisierung build.json: &lt;b&gt;%3s&lt;/b&gt;&lt;br/&gt; Letzte Aktualisierung running.json: &lt;b&gt;%4s&lt;/b&gt;</string>
+    <string name="about_version"><![CDATA[Version: <b>%1s (%2d)</b>]]></string>
+    <string name="about_info"><![CDATA[
+        Diese App liest den <b><a href="https://f-droid.org">F-Droid</a></b> Build Status von dem <b><a href="https://f-droid.org/repo/status/build.json">abgeschlossenen</a></b> und/oder <b><a href="https://f-droid.org/repo/status/running.json">laufenden</a></b> Buildzyklus.<br/>
+        Sie ist lizenziert unter <b><a href="http://choosealicense.com/licenses/mit/">MIT-Lizenz</a></b>.<br/>
+        App Entwicklung und Issues auf Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.
+        ]]>
+    </string>
+    <string name="about_last_update"><![CDATA[
+        Letzte Aktualisierung build.json: <b>%1s</b><br/>
+        Letzte Aktualisierung running.json: <b>%2s</b>
+        ]]>
+    </string>
     <string name="app_info_title">Über</string>
     <string name="ok">OK</string>
     <string name="title_activity_settings">Einstellungen</string>

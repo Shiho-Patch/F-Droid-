@@ -43,15 +43,18 @@
     <string name="new_build_notification_favs">Nye F-Droid bygge %d av % d favoritt-apper</string>
     <string name="channel_description">F-Droid bygge status varslingskanal</string>
     <string name="app_name">F-Droid Build Status</string>
-    <string name="app_info_text"><![CDATA[Versjon: <b>%1s (%2d)</b><br/>
-    <br/>
-    Dette programmet leser <b><a href="http://f-droid.org">F-Droid</a></b> bygg-status fra <b><a href="http://f-droid.org/repo/status/build.json">Ferdig</a></b> og/eller <b><a href="http://f-droid.org/repo/status/running.json">Kjører</a></b> bygge sykluser.<br/>
-    Det er lisensiert under <b><a href="http://choosealicense.com/licenses/mit/">MIT-Lisens</a></b>.<br/>
-    App utvikling og Problemer på Codeberg: <b><a href="http://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.<br/>
-    <br/>
-    Siste oppdatering bygge.json er: <b>%3s</b><br/>
-    Siste oppdatering kjører.json er: <b>%4s</b>
-    ]]></string>
+    <string name="about_version"><![CDATA[Versjon: <b>%1s (%2d)</b>]]></string>
+    <string name="about_info"><![CDATA[
+        Dette programmet leser <b><a href="http://f-droid.org">F-Droid</a></b> bygg-status fra <b><a href="http://f-droid.org/repo/status/build.json">Ferdig</a></b> og/eller <b><a href="http://f-droid.org/repo/status/running.json">Kjører</a></b> bygge sykluser.<br/>
+        Det er lisensiert under <b><a href="http://choosealicense.com/licenses/mit/">MIT-Lisens</a></b>.<br/>
+        App utvikling og Problemer på Codeberg: <b><a href="http://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.
+        ]]>
+    </string>
+    <string name="about_last_update"><![CDATA[
+        Siste oppdatering build.json: <b>%1s</b><br/>
+        Siste oppdatering running.json: <b>%2s</b>
+        ]]>
+    </string>
     <string name="build_status">Start: %s
 \nSlutt: %s
 \nLastModified: %s

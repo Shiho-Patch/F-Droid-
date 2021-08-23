@@ -28,8 +28,8 @@
         ]]>
     </string>
     <string name="about_last_update"><![CDATA[
-        Last update build.json: <b>%3s</b><br/>
-        Last update running.json: <b>%4s</b>
+        Last update build.json: <b>%1s</b><br/>
+        Last update running.json: <b>%2s</b>
         ]]>
     </string>
     <string name="app_info_title">About</string>

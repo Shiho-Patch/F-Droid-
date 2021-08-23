@@ -17,13 +17,18 @@
     <string name="channel_name">Главное</string>
     <string name="channel_description">F-Droid статус сборки в уведомлениях</string>
     <string name="action_about">О F-Droid Build Status</string>
-    <string name="app_info_text"><![CDATA[Версия: <b>%1s (%2d)</b><br/>
-    <br/>
-    Это приложение для чтения <b><a href="https://f-droid.org">F-Droid</a></b> статуса сборки из<b><a href="https://f-droid.org/repo/status/build.json">Готовых</a></b> и/или <b><a href="https://f-droid.org/repo/status/running.json">Запущенных</a></b> сборочных целей.<br/> Она под лицензией <b><a href="http://choosealicense.com/licenses/mit/">MIT</a></b>.<br/>
-    Разработка приложения и вопросы на Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.<br/>
-    <br/>
-    Последнее обновление build.json: <b>%3s</b><br/>
-    Последнее обновление running.json: <b>%4s</b>]]></string>
+    <string name="about_version"><![CDATA[Версия: <b>%1s (%2d)</b>]]></string>
+    <string name="about_info"><![CDATA[
+        Это приложение для чтения <b><a href="https://f-droid.org">F-Droid</a></b> статуса сборки из<b><a href="https://f-droid.org/repo/status/build.json">Готовых</a></b> и/или <b><a href="https://f-droid.org/repo/status/running.json">Запущенных</a></b> сборочных целей.<br/>
+        Она под лицензией <b><a href="http://choosealicense.com/licenses/mit/">MIT</a></b>.<br/>
+        Разработка приложения и вопросы на Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.
+        ]]>
+    </string>
+    <string name="about_last_update"><![CDATA[
+        Последнее обновление build.json: <b>%1s</b><br/>
+        Последнее обновление running.json: <b>%2s</b>
+        ]]>
+    </string>
     <string name="app_info_title">О F-Droid Build Status</string>
     <string name="title_activity_settings">Настройки</string>
     <string name="build_status">Старт: %s\n

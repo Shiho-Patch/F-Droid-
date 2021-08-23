@@ -1,15 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="action_about">O</string>
-    <string name="app_info_text"><![CDATA[Verze: <b>%1s (%2d)</b><br/>
-    <br/>
-    Tato aplikace čte stav sestavení <b><a href="https://f-droid.org">F-Droid</a></b> z cyklů <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> a/nebo <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b>. <br/>
-    Je licencována pod <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/>
-    Vývoj aplikací a problémy na Codebergu: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. <br/>
-    <br/>
-    Poslední aktualizace sestavení. json: Poslední aktualizace běží.json: <b>%3s</b><br/>
-    Poslední aktualizace běží: <b>%4s</b>
-    ]]></string>
+    <string name="about_version"><![CDATA[Verze: <b>%1s (%2d)</b>]]></string>
+    <string name="about_info"><![CDATA[
+        Tato aplikace čte stav sestavení <b><a href="https://f-droid.org">F-Droid</a></b> z cyklů <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> a/nebo <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b>. <br/>
+        Je licencována pod <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/>
+        Vývoj aplikací a problémy na Codebergu: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.
+        ]]>
+    </string>
+    <string name="about_last_update"><![CDATA[
+        Poslední aktualizace build.json: <b>%1s</b><br/>
+        Poslední aktualizace running.json: <b>%2s</b>
+        ]]>
+    </string>
     <string name="app_name">F-Droid Build Status</string>
     <string name="action_settings">Nastavení</string>
     <string name="update_failed">Aktualizace stavu sestavení se nezdařila: %1s</string>

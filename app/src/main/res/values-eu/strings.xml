@@ -43,7 +43,18 @@
     <string name="title_activity_settings">Ezarpenak</string>
     <string name="ok">OK</string>
     <string name="app_info_title">Buruz</string>
-    <string name="app_info_text">Bertsioa: <b>%1s (%2d)</b><br/> <br/> Aplikazio Hau irakurtzen <b><a href="http://f-droid.org">F-Droid</a></b> eraikitzeko egoera batetik <b><a href="http://f-droid.org/repo/status/build.json">Amaitu</a></b> eta/edo <b><a href="http://f-droid.org/repo/status/running.json">Exekutatzen</a></b> eraikitzeko zikloak.<br/> da lizentziapean <b><a href="http://choosealicense.com/licenses/mit/">MIT-Lizentzia</a></b>.<br/> App garapena eta Gai Codeberg: <b><a href="http://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.<br/> <br/> Azken eguneratzea build.json: <b>%3s</b><br/> Azken eguneratzea running.json: <b>%4s</b></string>
+    <string name="about_version"><![CDATA[Bertsioa: <b>%1s (%2d)</b>]]></string>
+    <string name="about_info"><![CDATA[
+        Aplikazio Hau irakurtzen <b><a href="http://f-droid.org">F-Droid</a></b> eraikitzeko egoera batetik <b><a href="http://f-droid.org/repo/status/build.json">Amaitu</a></b> eta/edo <b><a href="http://f-droid.org/repo/status/running.json">Exekutatzen</a></b> eraikitzeko zikloak.<br/>
+        Da lizentziapean <b><a href="http://choosealicense.com/licenses/mit/">MIT-Lizentzia</a></b>.<br/>
+        App garapena eta Gai Codeberg: <b><a href="http://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.
+        ]]>
+    </string>
+    <string name="about_last_update"><![CDATA[
+        Azken eguneratzea build.json: <b>%1s</b><br/>
+        Azken eguneratzea running.json: <b>%2s</b>
+        ]]>
+    </string>
     <string name="load_index_question">Bilaketaren emaitzak hobetzeko eta aplikazioa pantaila-izenak, deskargatu ahal izango duzu, F-Droid repo indizea (&gt; 5 MB). Hori egin daiteke, geroago menu bidez.</string>
     <string name="load_index_success">Kargatu %d aplikazioak biltegi indizea.</string>
     <string name="not_now">Ez orain</string>

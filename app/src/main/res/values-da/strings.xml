@@ -69,14 +69,18 @@
     <string name="load_build_type">Opbygningscyklustype, der skal indlæses i hovedvisningen</string>
     <string name="add_not_found_app_as_favourite">App med id \"%s\" ikke fundet. Er du sikker på, at du ønsker at tilføje den som favorit\?</string>
     <string name="build_error">Opbygningsfejl: %1s</string>
-    <string name="app_info_text"><![CDATA[Version: <b>%1s (%2d) </b> <br/>
-    <br/>
-    Denne app læser <b> <a href="https://f-droid.org">F-Droid</a></b> build-status fra <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> og / eller <b> <a href="https: //f-droid.org/repo/status/running.json">Kører</a></b> build-cyklusser. <br/>
-    Den er licenseret under <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a> </b>. <br/>
-    Appudvikling og problemer på Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.<br/>
-    <br/>
-    Sidste opdatering build.json: <b>%3s </b> <br/>
-    Sidste opdatering running.json: <b>%4s </b>]]></string>
+    <string name="about_version"><![CDATA[Version: <b>%1s (%2d)</b>]]></string>
+    <string name="about_info"><![CDATA[
+        Denne app læser <b> <a href="https://f-droid.org">F-Droid</a></b> build-status fra <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> og / eller <b> <a href="https: //f-droid.org/repo/status/running.json">Kører</a></b> build-cyklusser. <br/>
+        Den er licenseret under <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a> </b>. <br/>
+        Appudvikling og problemer på Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.
+        ]]>
+    </string>
+    <string name="about_last_update"><![CDATA[
+        Sidste opdatering build.json: <b>%1s</b><br/>
+        Sidste opdatering running.json: <b>%2s</b>
+        ]]>
+    </string>
     <string name="load_update_failed">Det lykkedes ikke at indlæse update.json: %s</string>
     <string name="disabled_icon">Appen er deaktiveret</string>
     <string name="needs_update_icon">App skal opdateres</string>
