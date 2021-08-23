@@ -69,14 +69,18 @@
     <string name="notify_favourites_summary_on">Notifier uniquement des mises à jour du build des apps favorites</string>
     <string name="update_background_check_category_title">Vérifier en arrière-plan</string>
     <string name="app_name">F-Droid Build Status</string>
-    <string name="about_version">Version : <b>%1s (%2d)</b></string>
+    <string name="about_version"><![CDATA[Version : <b>%1s (%2d)</b>]]></string>
     <string name="about_info"><![CDATA[
          Cette App lit le <b><a href="https://f-droid.org">F-Droid</a></b> statut de construction à partir du <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> et/ou <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> cycles de construction.<br/>
          Il est sous licence <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/>
          Développement d\'applications et problèmes sur Codeberg : <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.
         ]]>
     </string>
-    <string name="about_last_update">Dernière actualisation build.json : <b>%1s</b><br/> Dernière actualisation running.json : <b>%2s</b></string>
+    <string name="about_last_update"><![CDATA[
+        Dernière actualisation build.json : <b>%1s</b><br/>
+        Dernière actualisation running.json : <b>%2s</b>
+        ]]>
+    </string>
     <string name="load_update_failed">Impossible de charger update.json : %s</string>
     <string name="disabled_icon">Application désactivée</string>
     <string name="needs_update_icon">L\'application doit être actualisée</string>
