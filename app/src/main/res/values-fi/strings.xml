@@ -72,18 +72,13 @@
     <string name="disabled_icon">Sovellus on pois käytöstä</string>
     <string name="build_run_type_merged">Yhdistä molemmat (build ja running.json)</string>
     <string name="load_update_failed">update.json in lataaminen epäonnistui: %s</string>
-    <string name="about_version"><![CDATA[Versio: <b>%1s (%2d)</b>]]></string>
-    <string name="about_info"><![CDATA[
-        Tämä sovellus lukee <b><a href="https://f-droid.org">F-Droid</a></b> build-statuksen <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> ja/tai <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> build cycles.<br/>
+    <string name="about_version">Versio:</string>
+    <string name="about_info">Tämä sovellus lukee <b><a href="https://f-droid.org">F-Droid</a></b> build-statuksen <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> ja/tai <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> build cycles.<br/>
         Se on lisensoitu <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>:n alaisuudessa.<br/>
         Sovelluksen kehitys ja ongelmat Codebergissä: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.
-        ]]>
     </string>
-    <string name="about_last_update"><![CDATA[
-        Viimeisin päivitys build.json: <b>%1s</b><br/>
-        Viimeisin päivitys running.json: <b>%2s</b>
-        ]]>
-    </string>
+    <string name="about_last_update_build_label">Viimeisin päivitys build.json:</string>
+    <string name="about_last_update_running_label">Viimeisin päivitys running.json:</string>
     <string name="show_unknown_favourite_builds">Näytä suosikit ilman rakennustilaa</string>
     <string name="at_list_one_build_load_type">Ainakin yhden ladattavan rakennussyklin tyypin on oltava käytössä</string>
     <string name="load_index_success">Ladattu %d sovellusta arkiston indeksistä.</string>

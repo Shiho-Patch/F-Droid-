@@ -35,15 +35,12 @@ public class AppInfoFragment extends DialogFragment {
 
         binding = ActivityAboutBinding.inflate(getLayoutInflater(), null, false);
 
-        FormatUtils.setHtmlText(binding.aboutVersion, getString(R.string.about_version, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE));
-
+        binding.aboutVersionText.setText(String.format("%s (%s)", BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE));
         binding.aboutInfo.setMovementMethod(LinkMovementMethod.getInstance());
-        FormatUtils.setHtmlText(binding.aboutInfo, getString(R.string.about_info));
 
         final Map<BuildRunType, BuildRun> buildRuns = ((BaseApplication) fragmentActivity.getApplication()).getDbAdapter().loadBuildRuns(BuildLoadType.MERGED.getBuildRunTypes());
-        final String lastUpdateBuild = getLastUpdate(buildRuns, BuildRunType.FINISHED);
-        final String lastUpdateRunning = getLastUpdate(buildRuns, BuildRunType.RUNNING);
-        FormatUtils.setHtmlText(binding.aboutLastUpdate, getString(R.string.about_last_update, lastUpdateBuild, lastUpdateRunning));
+        binding.aboutLastUpdateBuildText.setText(getLastUpdate(buildRuns, BuildRunType.FINISHED));
+        binding.aboutLastUpdateRunningText.setText(getLastUpdate(buildRuns, BuildRunType.RUNNING));
 
         builder.setView(binding.getRoot());
 

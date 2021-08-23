@@ -78,18 +78,13 @@
     <string name="not_now">Most nem</string>
     <string name="load_index_success">Betöltött %d alkalmazás az adattár indexéből.</string>
     <string name="channel_name">Általános</string>
-    <string name="about_version"><![CDATA[Változat: <b>%1s (%2d)</b>]]></string>
-    <string name="about_info"><![CDATA[
-         Ez az alkalmazás a <b><a href="https://f-droid.org">F-Droid</a></b> build státuszt a <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> és/vagy <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> építési ciklusokból.<br/>
+    <string name="about_version">Változat:</string>
+    <string name="about_info">Ez az alkalmazás a <b><a href="https://f-droid.org">F-Droid</a></b> build státuszt a <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> és/vagy <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> építési ciklusokból.<br/>
          A <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b> licenc alatt áll.<br/>
          Az alkalmazás fejlesztése és a problémák a Codeberg-en: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.
-        ]]>
     </string>
-    <string name="about_last_update"><![CDATA[
-        Utolsó frissítés build.json: <b>%1s</b><br/>
-        Utolsó frissítés running.json: <b>%2s</b>
-        ]]>
-    </string>
+    <string name="about_last_update_build_label">Utolsó frissítés build.json:</string>
+    <string name="about_last_update_running_label">Utolsó frissítés running.json:</string>
     <string name="build_status_start">Kezdje:</string>
     <string name="show_unknown_favourite_builds">Kedvencek megjelenítése építési állapot nélkül</string>
     <string name="at_list_one_build_load_type">Legalább egy betöltendő építési ciklus típusnak engedélyezve kell lennie</string>

@@ -61,18 +61,13 @@
     <string name="version_code_none">Brak</string>
     <string name="loading_build_log_failed">Ładowanie dziennika budowy nie powiodło się: %s</string>
     <string name="loading_published_versions_failed">Nie można załadować opublikowanych wersji z F-Droid: %s</string>
-    <string name="about_version"><![CDATA[Wersja: <b>%1s (%2d)</b>]]></string>
-    <string name="about_info"><![CDATA[
-        Ta aplikacja odczytuje status kompilacji <b><a href="https://f-droid.org">F-Droid</a></b> z <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> i/lub <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> cykli budowania.<br/>
+    <string name="about_version">Wersja:</string>
+    <string name="about_info">Ta aplikacja odczytuje status kompilacji <b><a href="https://f-droid.org">F-Droid</a></b> z <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> i/lub <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> cykli budowania.<br/>
         Jest on licencjonowany na mocy <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/>
         Rozwój aplikacji i problemy na Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.
-        ]]>
     </string>
-    <string name="about_last_update"><![CDATA[
-        Ostatnia aktualizacja build.json: <b>%1s</b><br/>
-        Ostatnia aktualizacja running.json: <b>%2s</b>
-        ]]>
-    </string>
+    <string name="about_last_update_build_label">Ostatnia aktualizacja build.json:</string>
+    <string name="about_last_update_running_label">Ostatnia aktualizacja running.json:</string>
     <string name="build_status_head_finished">zakończono</string>
     <string name="published_versions_none">Opublikowane wersje: nie znaleziono</string>
     <string name="published_versions">Opublikowane wersje:</string>

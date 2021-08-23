@@ -88,18 +88,13 @@
     <string name="loading_metadata_versions_failed">无法从Gitlab加载元数据版本：%s</string>
     <string name="loading_published_versions_failed">无法从F-Droid加载已发布的版本：%s</string>
     <string name="build_status_head_running_with_subcommand">正在运行 (%s)</string>
-    <string name="about_version"><![CDATA[版本。<b>%1s (%2d)</b>]]></string>
-    <string name="about_info"><![CDATA[
-        本应用从<b><a href="https://f-droid.org">F-Droid</a></b>构建周期中读取<b><a href="https://f-droid.org/repo/status/build.json">完成</a></b>和/或<b><a href="https://f-droid.org/repo/status/running.json">运行</a></b>构建状态。
+    <string name="about_version">版本。</string>
+    <string name="about_info">本应用从<b><a href="https://f-droid.org">F-Droid</a></b>构建周期中读取<b><a href="https://f-droid.org/repo/status/build.json">完成</a></b>和/或<b><a href="https://f-droid.org/repo/status/running.json">运行</a></b>构建状态。
         它是在<b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>的许可下的。
         应用开发和问题在 Codeberg。<b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.
-        ]]>
     </string>
-    <string name="about_last_update"><![CDATA[
-        最后更新 build.json: <b>%1s</b><br/>
-        最后更新 running.json: <b>%2s</b>
-        ]]>
-    </string>
+    <string name="about_last_update_build_label">最后更新 build.json:</string>
+    <string name="about_last_update_running_label">最后更新 running.json:</string>
     <string name="ic_disabled_by_default_black_24dp_label">残缺的应用程序</string>
     <string name="max_log_lines_to_load">最多可以有几条日志</string>
     <string name="ic_check_24px_label">成功建设</string>
