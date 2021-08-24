@@ -95,4 +95,19 @@
     <string name="builds_label">Sestavy:</string>
     <string name="build_log">Protokol sestavení:</string>
     <string name="needs_update_icon">Aplikace vyžaduje aktualizaci</string>
+    <string name="max_log_lines_to_load">Maximální počet logline</string>
+    <string name="ic_error_outline_24px_label">Neúspěšné sestavení, nedokončený cyklus sestavení</string>
+    <string name="ic_questionmark_outline_24px_label">Neznámá konstrukce</string>
+    <string name="ic_directions_run_24px_label">Aktuálně probíhající cyklus sestavení</string>
+    <string name="ic_history_24px_label">Poslední dokončený cyklus sestavení</string>
+    <string name="legend_title">Legenda</string>
+    <string name="action_legend">Legenda</string>
+    <string name="ic_star_24px_label">Oblíbené aplikace</string>
+    <string name="ic_check_24px_label">Úspěšné sestavení</string>
+    <string name="ic_code_24px_label">Open source repozitář</string>
+    <string name="ic_disabled_by_default_black_24dp_label">Zakázaná aplikace</string>
+    <string name="ic_upgrade_black_24dp_label">Aplikace vyžaduje aktualizaci</string>
+    <string name="ic_share_black_24dp_label">Otevření aplikace ve F-Droid</string>
+    <string name="ic_source_24px_label">Otevřená metadata sestavení</string>
+    <string name="ic_star_border_24px_label">Neoblíbená aplikace</string>
 </resources>
