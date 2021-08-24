@@ -95,4 +95,17 @@
     <string name="metadata_version_unknown">Högsta metadataversion: \?</string>
     <string name="metadata_version_none">Högsta version av metadata: inte funnen</string>
     <string name="loading_metadata_versions_failed">Kunde inte ladda metadataversioner från Gitlab: %s</string>
+    <string name="ic_directions_run_24px_label">Byggcykel som körs för närvarande</string>
+    <string name="ic_questionmark_outline_24px_label">Okänd konstruktion</string>
+    <string name="ic_error_outline_24px_label">Misslyckad uppbyggnad, ofullständig uppbyggnadscykel</string>
+    <string name="ic_check_24px_label">Framgångsrikt byggande</string>
+    <string name="max_log_lines_to_load">Max antal loglines</string>
+    <string name="ic_star_24px_label">Favorit-app</string>
+    <string name="ic_share_black_24dp_label">Öppna appen i F-Droid</string>
+    <string name="ic_star_border_24px_label">Ingen favoritapp</string>
+    <string name="ic_history_24px_label">Senaste avslutade byggcykel</string>
+    <string name="ic_source_24px_label">Öppna byggmetadata</string>
+    <string name="ic_code_24px_label">Repo för öppen källkod</string>
+    <string name="ic_disabled_by_default_black_24dp_label">Inaktiverad app</string>
+    <string name="ic_upgrade_black_24dp_label">Appen behöver uppdateras</string>
 </resources>
