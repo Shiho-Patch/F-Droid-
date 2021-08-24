@@ -92,7 +92,22 @@
     <string name="about_last_update_build_label">Posledná aktualizácia build.json:</string>
     <string name="about_last_update_running_label">Posledná aktualizácia running.json:</string>
     <string name="metadata_version_none">Najvyššia verzia metadát: nenájdená</string>
-    <string name="load_index_question">Ak chcete zlepšiť výsledky vyhľadávania a zobrazenie názvov aplikácií, môžete si stiahnuť index repozitára F-Droid (> 5 MB). To môžete urobiť neskôr prostredníctvom ponuky.</string>
+    <string name="load_index_question">Ak chcete zlepšiť výsledky vyhľadávania a zobrazenie názvov aplikácií, môžete si stiahnuť index repozitára F-Droid (&gt; 5 MB). To môžete urobiť neskôr prostredníctvom ponuky.</string>
     <string name="build_run_type_finished">Dokončené zostavy (build.json)</string>
     <string name="loading_metadata_versions_failed">Nepodarilo sa načítať verzie metadát zo služby Gitlab: %s</string>
+    <string name="ic_star_24px_label">Obľúbené aplikácie</string>
+    <string name="ic_check_24px_label">Úspešné vybudovanie</string>
+    <string name="ic_error_outline_24px_label">Neúspešné zostavenie, nedokončený cyklus zostavenia</string>
+    <string name="ic_questionmark_outline_24px_label">Neznáma konštrukcia</string>
+    <string name="ic_history_24px_label">Posledný dokončený cyklus zostavovania</string>
+    <string name="ic_source_24px_label">Otvorené metaúdaje o zostavení</string>
+    <string name="ic_code_24px_label">Open source repozitár</string>
+    <string name="ic_disabled_by_default_black_24dp_label">Zakázaná aplikácia</string>
+    <string name="ic_upgrade_black_24dp_label">App potrebuje aktualizáciu</string>
+    <string name="legend_title">Legenda</string>
+    <string name="action_legend">Legenda</string>
+    <string name="ic_share_black_24dp_label">Otvorenie aplikácie vo F-Droid</string>
+    <string name="max_log_lines_to_load">Maximálny počet loglineov</string>
+    <string name="ic_directions_run_24px_label">Aktuálne prebiehajúci cyklus zostavovania</string>
+    <string name="ic_star_border_24px_label">Žiadne obľúbené aplikácie</string>
 </resources>
