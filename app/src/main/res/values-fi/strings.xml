@@ -95,4 +95,19 @@
     <string name="metadata_version_unknown">Korkein metatietojen versio: \?</string>
     <string name="metadata_version_none">Korkein metatietoversio: ei löydy</string>
     <string name="loading_metadata_versions_failed">Metatietoversioita ei voitu ladata Gitlabista: %s</string>
+    <string name="ic_disabled_by_default_black_24dp_label">Poistettu käytöstä sovellus</string>
+    <string name="max_log_lines_to_load">Lyhenteiden enimmäismäärä</string>
+    <string name="ic_star_24px_label">Suosikkisovellus</string>
+    <string name="ic_star_border_24px_label">Ei suosikkisovellusta</string>
+    <string name="ic_source_24px_label">Avoimet rakentamisen metatiedot</string>
+    <string name="ic_code_24px_label">Avoimen lähdekoodin repo</string>
+    <string name="ic_upgrade_black_24dp_label">App tarvitsee päivityksen</string>
+    <string name="action_legend">Selite</string>
+    <string name="ic_check_24px_label">Onnistunut rakentaminen</string>
+    <string name="ic_error_outline_24px_label">Epäonnistunut rakentaminen, epätäydellinen rakentamissykli</string>
+    <string name="ic_questionmark_outline_24px_label">Tuntematon rakenne</string>
+    <string name="ic_directions_run_24px_label">Tällä hetkellä käynnissä oleva rakennussykli</string>
+    <string name="ic_history_24px_label">Viimeisin valmis rakennussykli</string>
+    <string name="ic_share_black_24dp_label">Avaa sovellus F-Droid</string>
+    <string name="legend_title">Selite</string>
 </resources>

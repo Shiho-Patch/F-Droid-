@@ -95,4 +95,19 @@
 \n- %s</string>
     <string name="metadata_version_unknown">Versione più alta dei metadati: \?</string>
     <string name="metadata_version_none">Versione più alta dei metadati: non trovata</string>
+    <string name="ic_history_24px_label">Ultimo ciclo di costruzione finito</string>
+    <string name="ic_directions_run_24px_label">Ciclo di costruzione in corso</string>
+    <string name="ic_star_border_24px_label">Nessuna app preferita</string>
+    <string name="ic_disabled_by_default_black_24dp_label">App disattivata</string>
+    <string name="ic_upgrade_black_24dp_label">L\'app deve essere aggiornata</string>
+    <string name="legend_title">Leggenda</string>
+    <string name="action_legend">Leggenda</string>
+    <string name="ic_error_outline_24px_label">Costruzione fallita, ciclo di costruzione incompleto</string>
+    <string name="ic_check_24px_label">Costruzione di successo</string>
+    <string name="ic_questionmark_outline_24px_label">Costruzione sconosciuta</string>
+    <string name="max_log_lines_to_load">Numero massimo di logline</string>
+    <string name="ic_share_black_24dp_label">Aprire l\'app in F-Droid</string>
+    <string name="ic_source_24px_label">Aprire i metadati di build</string>
+    <string name="ic_code_24px_label">Repo open source</string>
+    <string name="ic_star_24px_label">App preferita</string>
 </resources>

@@ -95,4 +95,15 @@
     <string name="metadata_version_unknown">Højeste metadata-version: \?</string>
     <string name="metadata_version_none">Højeste metadata-version: ikke fundet</string>
     <string name="loading_metadata_versions_failed">Kunne ikke indlæse metadataversioner fra Gitlab: %s</string>
+    <string name="ic_history_24px_label">Sidste afsluttede byggecyklus</string>
+    <string name="ic_share_black_24dp_label">Åbn appen i F-Droid</string>
+    <string name="legend_title">Legende</string>
+    <string name="ic_upgrade_black_24dp_label">App skal opdateres</string>
+    <string name="ic_questionmark_outline_24px_label">Ukendt opbygning</string>
+    <string name="ic_directions_run_24px_label">I øjeblikket kører byggecyklus</string>
+    <string name="ic_star_border_24px_label">Ingen favorit-app</string>
+    <string name="action_legend">Legende</string>
+    <string name="max_log_lines_to_load">Maksimalt antal loglinjer</string>
+    <string name="ic_check_24px_label">Vellykket opbygning</string>
+    <string name="ic_error_outline_24px_label">Fejlslagen opbygning, ufuldstændig opbygningscyklus</string>
 </resources>

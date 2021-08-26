@@ -8,7 +8,7 @@
     <string name="action_refresh">Làm mới</string>
     <string name="success_build_version">"Thành công: "</string>
     <string name="failed_build_version">"Thất bại: "</string>
-    <string name="unknown_build_version">Phiên bản bản dựng không xác định</string>
+    <string name="unknown_build_version">Không rõ xây dựng bản</string>
     <string name="search_hint">Tìm kiếm ứng dụng</string>
     <string name="new_build_notification_fav">Bản dựng F-Droid mới của một ứng dụng yêu thích</string>
     <string name="channel_name">Chung</string>
@@ -84,7 +84,7 @@
     <string name="action_load_index">Tải về mục lục kho</string>
     <string name="download">Tải về</string>
     <string name="not_now">Không phải bây giờ</string>
-    <string name="load_index_question">Để cải thiện kết quả tìm kiếm và tên hiển thị của ứng dụng, bạn có thể tải xuống mục lục kho của F-Droid (> 5MB). Việc này có thể được làm vào lúc sau qua menu.</string>
+    <string name="load_index_question">Để cải thiện kết quả tìm kiếm và tên hiển thị của ứng dụng, bạn có thể tải xuống mục lục kho của F-Droid (&gt; 5MB). Việc này có thể được làm vào lúc sau qua menu.</string>
     <string name="load_index_success">Đã tải %d ứng dụng từ mục lục kho.</string>
     <string name="load_index_failed">Tải mục lục kho thất bại: %s</string>
     <string name="cancel">Hủy</string>
@@ -95,4 +95,19 @@
     <string name="metadata_version_unknown">Phiên bản siêu dữ liệu cao nhất: \?</string>
     <string name="metadata_version_none">Phiên bản siêu dữ liệu cao nhất: không tìm thấy</string>
     <string name="loading_metadata_versions_failed">Không thể tải các phiên bản siêu dữ liệu từ Gitlab: %s</string>
+    <string name="action_legend">Truyền thuyết</string>
+    <string name="ic_error_outline_24px_label">Thất bại trong việc xây dựng, không đầy đủ xây dựng chu kỳ</string>
+    <string name="ic_questionmark_outline_24px_label">Không rõ xây dựng</string>
+    <string name="ic_directions_run_24px_label">Hiện đang chạy xây dựng chu kỳ</string>
+    <string name="ic_history_24px_label">Cuối cùng đã hoàn thành xây dựng chu kỳ</string>
+    <string name="ic_star_24px_label">Thích ứng dụng</string>
+    <string name="ic_star_border_24px_label">Không thích ứng dụng</string>
+    <string name="ic_source_24px_label">Mở xây dựng siêu dữ liệu</string>
+    <string name="ic_code_24px_label">Nguồn mở kho</string>
+    <string name="ic_disabled_by_default_black_24dp_label">Vô hiệu ứng dụng</string>
+    <string name="ic_upgrade_black_24dp_label">Ứng dụng cần cập nhật</string>
+    <string name="legend_title">Truyền thuyết</string>
+    <string name="max_log_lines_to_load">Tối đa số loglines</string>
+    <string name="ic_check_24px_label">Thành công xây dựng</string>
+    <string name="ic_share_black_24dp_label">Mở ứng dụng trong F-Droid</string>
 </resources>

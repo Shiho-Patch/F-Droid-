@@ -74,8 +74,8 @@
          Il est sous licence <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/>
          Développement d\'applications et problèmes sur Codeberg : <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.
     </string>
-    <string name="about_last_update_build_label">Dernière actualisation build.json:</string>
-    <string name="about_last_update_running_label">Dernière actualisation running.json:</string>
+    <string name="about_last_update_build_label">Dernière mise à jour du fichier build.json :</string>
+    <string name="about_last_update_running_label">Dernière mise à jour en cours.json :</string>
     <string name="load_update_failed">Impossible de charger update.json : %s</string>
     <string name="disabled_icon">Application désactivée</string>
     <string name="needs_update_icon">L\'application doit être actualisée</string>
@@ -95,4 +95,19 @@
     <string name="metadata_version_unknown">Version la plus élevée des métadonnées : \?</string>
     <string name="metadata_version_none">Version la plus élevée des métadonnées : non trouvée</string>
     <string name="loading_metadata_versions_failed">Impossible de charger les versions des métadonnées de Gitlab : %s</string>
+    <string name="ic_upgrade_black_24dp_label">L\'application doit être mise à jour</string>
+    <string name="action_legend">Légende</string>
+    <string name="ic_disabled_by_default_black_24dp_label">Application désactivée</string>
+    <string name="ic_check_24px_label">Construction réussie</string>
+    <string name="ic_error_outline_24px_label">Échec de la construction, cycle de construction incomplet</string>
+    <string name="ic_questionmark_outline_24px_label">Construction inconnue</string>
+    <string name="ic_history_24px_label">Dernier cycle de construction terminé</string>
+    <string name="ic_star_border_24px_label">Aucune application favorite</string>
+    <string name="ic_source_24px_label">Métadonnées de construction ouvertes</string>
+    <string name="ic_code_24px_label">Répertoire des sources ouvertes</string>
+    <string name="legend_title">Légende</string>
+    <string name="ic_share_black_24dp_label">Ouvrir l\'application dans F-Droid</string>
+    <string name="max_log_lines_to_load">Nombre maximum de loglines</string>
+    <string name="ic_directions_run_24px_label">Cycle de construction en cours</string>
+    <string name="ic_star_24px_label">Application favorite</string>
 </resources>
