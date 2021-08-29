@@ -54,17 +54,8 @@ public class AppBuild implements Comparable<AppBuild> {
     }
 
     public String getMetadataUri(final String id) {
-        String metadataUri = Constants.FDROIDDATA_BLOB_URI;
-        if (dataCommitId == null) {
-            metadataUri += "master";
-        } else {
-            metadataUri += dataCommitId;
-        }
-        if (metadatapath == null) {
-            metadataUri += "/metadata/" + id + ".yml";
-        } else {
-            metadataUri += metadatapath;
-        }
+        String metadataUri = Constants.FDROIDDATA_BLOB_URI + (dataCommitId == null ? "master" : dataCommitId);
+        metadataUri += metadatapath == null ? "/metadata/" + id + ".yml" : metadatapath;
         return metadataUri;
     }
 
