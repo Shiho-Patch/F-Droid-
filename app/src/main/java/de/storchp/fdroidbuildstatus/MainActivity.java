@@ -1,5 +1,8 @@
 package de.storchp.fdroidbuildstatus;
 
+import static de.storchp.fdroidbuildstatus.utils.DrawableUtils.setMenuIconTint;
+
+import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.SearchManager;
 import android.content.Context;
@@ -14,7 +17,9 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.Toast;
 
-import androidx.annotation.Nullable;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SearchView;
 
@@ -49,15 +54,11 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-import static de.storchp.fdroidbuildstatus.utils.DrawableUtils.setMenuIconTint;
-
 public class MainActivity extends AppCompatActivity {
 
     public static final String EXTRA_BUILD_ITEM_ID = "EXTRA_BUILD_ITEM_ID";
     public static final String EXTRA_BUILD_ITEM_VERSION_CODE = "EXTRA_BUILD_ITEM_VERSION_CODE";
     public static final String EXTRA_BUILD_ITEM_RUN_TYPE = "EXTRA_BUILD_ITEM_RUN_TYPE";
-    public static final int REQUEST_CODE_DETAILS = 0;
-    public static final int REQUEST_CODE_SETTINGS = 1;
 
     private static final String DATA_FILE_NAME = "index-v1.json";
     private static final String DIALOG_TAG = "APP_INFO";
@@ -74,6 +75,14 @@ public class MainActivity extends AppCompatActivity {
     private String lastSearch;
     private Parcelable listInstanceState;
 
+    ActivityResultLauncher<Intent> detailActivityResultLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            result -> {
+                if (adapter != null) {
+                    adapter.notifyDataSetChanged();
+                }
+            });
+
     @Override
     protected void onCreate(final Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -87,7 +96,7 @@ public class MainActivity extends AppCompatActivity {
             final App item = adapter.getItemForPosition(position);
             final Intent detailIntent = new Intent( this, DetailActivity.class );
             detailIntent.putExtra(EXTRA_BUILD_ITEM_ID, item.getId());
-            startActivityForResult(detailIntent, REQUEST_CODE_DETAILS);
+            detailActivityResultLauncher.launch(detailIntent);
         });
 
         binding.buildList.setOnItemLongClickListener((parent, view, position, id) -> {
@@ -153,14 +162,15 @@ public class MainActivity extends AppCompatActivity {
 
         startProgress();
         final Call<Update> updateCall = baseApplication.getFDroidAPI().getUpdate();
-        updateCall.enqueue(new Callback<Update>() {
+        updateCall.enqueue(new Callback<>() {
             @Override
             public void onResponse(@NotNull final Call<Update> call, @NotNull final Response<Update> response) {
                 if (response.isSuccessful()) {
                     final Update update = response.body();
+                    assert update != null;
                     baseApplication.getDbAdapter().saveUpdate(update);
                     PreferenceUtils.setLastUpdateLoaded(MainActivity.this, System.currentTimeMillis());
-                    reloadList( PreferenceUtils.getBuildLoadType(MainActivity.this), null);
+                    reloadList(PreferenceUtils.getBuildLoadType(MainActivity.this), null);
                 } else {
                     Log.e(TAG, "Error loading update: " + response.message());
                     Toast.makeText(getBaseContext(), getString(R.string.load_update_failed, response.message()), Toast.LENGTH_LONG).show();
@@ -189,27 +199,30 @@ public class MainActivity extends AppCompatActivity {
     private void fetchIndex() {
         startProgress();
         final Call<ResponseBody> indexCall = baseApplication.getFDroidAPI().getIndex();
-        indexCall.enqueue(new Callback<ResponseBody>() {
+        indexCall.enqueue(new Callback<>() {
             @Override
             public void onResponse(@NotNull final Call<ResponseBody> call, @NotNull final Response<ResponseBody> response) {
                 if (response.isSuccessful()) {
-                    try (final JarInputStream jarFile = new JarInputStream(response.body().byteStream(), true)) {
-                        JarEntry indexEntry = null;
-                        JarEntry entry = jarFile.getNextJarEntry();
-                        do {
-                            if (entry.getName().equals(DATA_FILE_NAME)) {
-                                indexEntry = entry;
-                            } else {
-                                entry = jarFile.getNextJarEntry();
-                            }
-                        } while (indexEntry == null && entry != null);
+                    try {
+                        assert response.body() != null;
+                        try (final JarInputStream jarFile = new JarInputStream(response.body().byteStream(), true)) {
+                            JarEntry indexEntry = null;
+                            JarEntry entry = jarFile.getNextJarEntry();
+                            do {
+                                if (entry.getName().equals(DATA_FILE_NAME)) {
+                                    indexEntry = entry;
+                                } else {
+                                    entry = jarFile.getNextJarEntry();
+                                }
+                            } while (indexEntry == null && entry != null);
 
-                        if (indexEntry != null) {
-                            final Index index = new GsonBuilder().create().fromJson(new InputStreamReader(jarFile), Index.class);
-                            baseApplication.getDbAdapter().updateApps(index.getApps());
-                            PreferenceUtils.setRepoIndexLoaded(MainActivity.this);
-                            refreshList();
-                            Toast.makeText(getBaseContext(), getString(R.string.load_index_success, index.getApps().size()), Toast.LENGTH_LONG).show();
+                            if (indexEntry != null) {
+                                final Index index = new GsonBuilder().create().fromJson(new InputStreamReader(jarFile), Index.class);
+                                baseApplication.getDbAdapter().updateApps(index.getApps());
+                                PreferenceUtils.setRepoIndexLoaded(MainActivity.this);
+                                refreshList();
+                                Toast.makeText(getBaseContext(), getString(R.string.load_index_success, index.getApps().size()), Toast.LENGTH_LONG).show();
+                            }
                         }
                     } catch (final Exception e) {
                         Log.e(TAG, "Error loading repo index", e);
@@ -328,17 +341,18 @@ public class MainActivity extends AppCompatActivity {
         final Call<FDroidBuildRun> buildStatusCall = buildRunType.getBuildRun(baseApplication.getFDroidAPI());
         startProgress();
 
-        buildStatusCall.enqueue(new Callback<FDroidBuildRun>() {
+        buildStatusCall.enqueue(new Callback<>() {
             @Override
             public void onResponse(@NotNull final Call<FDroidBuildRun> call, @NotNull final Response<FDroidBuildRun> response) {
                 final FDroidBuildRun buildRun;
                 if (response.isSuccessful()) {
                     buildRun = response.body();
+                    assert buildRun != null;
                     buildRun.setLastModified(FDroidAPI.getLastModified(response));
                     buildRun.setLastUpdated(new Date());
                     buildRun.setBuildRunType(buildRunType);
                     baseApplication.getDbAdapter().saveBuildRun(buildRun);
-                    reloadList( PreferenceUtils.getBuildLoadType(MainActivity.this), null);
+                    reloadList(PreferenceUtils.getBuildLoadType(MainActivity.this), null);
                     stopProgress();
                 }
             }
@@ -469,12 +483,22 @@ public class MainActivity extends AppCompatActivity {
         adapter.getFilter().filter(search);
     }
 
+    ActivityResultLauncher<Intent> settingsActivityResultLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            result -> {
+                if (result.getResultCode() == Activity.RESULT_OK) {
+                    refreshList();
+                    // update monitoring service after setting changes
+                    MonitorJobService.schedule(MainActivity.this);
+                }
+            });
+
     @Override
     public boolean onOptionsItemSelected(final MenuItem item) {
         final int id = item.getItemId();
 
         if (id == R.id.action_settings) {
-            startActivityForResult(new Intent(this, SettingsActivity.class), REQUEST_CODE_SETTINGS);
+            settingsActivityResultLauncher.launch(new Intent(this, SettingsActivity.class));
             return true;
         } else if (id == R.id.action_refresh) {
             loadData( PreferenceUtils.getBuildLoadType(this), true);
@@ -493,20 +517,6 @@ public class MainActivity extends AppCompatActivity {
         return super.onOptionsItemSelected(item);
     }
 
-    @Override
-    protected void onActivityResult(final int requestCode, final int resultCode, @Nullable final Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == REQUEST_CODE_DETAILS) {
-            if (adapter != null) {
-                adapter.notifyDataSetChanged();
-            }
-        } else if (requestCode == REQUEST_CODE_SETTINGS) {
-            refreshList();
-            // update monitoring service after setting changes
-            MonitorJobService.schedule(this);
-        }
-    }
-
     private void refreshList() {
         final BuildLoadType buildLoadType = PreferenceUtils.getBuildLoadType(this);
         initBuildLoadTypeButtons(buildLoadType);
@@ -514,7 +524,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     @Override
-    public void onSaveInstanceState(final Bundle outState) {
+    public void onSaveInstanceState(@NonNull final Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.putParcelable(LIST_INSTANCE_STATE, binding.buildList.onSaveInstanceState());
     }

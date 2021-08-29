@@ -1,5 +1,7 @@
 package de.storchp.fdroidbuildstatus;
 
+import static de.storchp.fdroidbuildstatus.utils.DrawableUtils.setMenuIconTint;
+
 import android.content.Intent;
 import android.graphics.Paint;
 import android.net.Uri;
@@ -13,13 +15,10 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.collection.CircularArray;
 
 import org.jetbrains.annotations.NotNull;
 
 import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.Reader;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import de.storchp.fdroidbuildstatus.api.Build;
@@ -40,8 +39,6 @@ import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
-
-import static de.storchp.fdroidbuildstatus.utils.DrawableUtils.setMenuIconTint;
 
 public class DetailActivity extends AppCompatActivity {
 
@@ -107,9 +104,7 @@ public class DetailActivity extends AppCompatActivity {
 
             loadAndSetBuildLog(detailAppBuildListAdapter.getItemForPosition(selectedPos));
 
-            binding.builds.setOnItemClickListener((parent, view, position, itemId) -> {
-                loadAndSetBuildLog(detailAppBuildListAdapter.getItemForPosition(position));
-            });
+            binding.builds.setOnItemClickListener((parent, view, position, itemId) -> loadAndSetBuildLog(detailAppBuildListAdapter.getItemForPosition(position)));
 
             fetchPublishedVersions(app.getId());
             fetchMetadataVersion(app.getId());
@@ -120,7 +115,7 @@ public class DetailActivity extends AppCompatActivity {
         startProgress();
         final Call<Metadata> call = GitlabAPI.create().getFdroidDataMetadata(id);
 
-        call.enqueue(new Callback<Metadata>() {
+        call.enqueue(new Callback<>() {
             @Override
             public void onResponse(@NotNull final Call<Metadata> call, @NotNull final Response<Metadata> response) {
                 if (response.isSuccessful()) {
@@ -169,7 +164,7 @@ public class DetailActivity extends AppCompatActivity {
         startProgress();
         final Call<PublishedVersions> call = baseApplication.getFDroidAPI().getPublishedVersions(id);
 
-        call.enqueue(new Callback<PublishedVersions>() {
+        call.enqueue(new Callback<>() {
             @Override
             public void onResponse(@NotNull final Call<PublishedVersions> call, @NotNull final Response<PublishedVersions> response) {
                 if (response.isSuccessful()) {
@@ -205,7 +200,7 @@ public class DetailActivity extends AppCompatActivity {
         startProgress();
         final Call<ResponseBody> call = baseApplication.getFDroidAPI().getBuildLog(id, versionCode);
 
-        call.enqueue(new Callback<ResponseBody>() {
+        call.enqueue(new Callback<>() {
             @Override
             public void onResponse(@NotNull final Call<ResponseBody> call, @NotNull final Response<ResponseBody> response) {
                 if (response.isSuccessful()) {
