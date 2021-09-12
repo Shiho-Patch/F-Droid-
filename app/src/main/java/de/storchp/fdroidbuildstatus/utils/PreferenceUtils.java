@@ -13,6 +13,7 @@ import de.storchp.fdroidbuildstatus.Constants;
 import de.storchp.fdroidbuildstatus.R;
 import de.storchp.fdroidbuildstatus.model.BuildLoadType;
 import de.storchp.fdroidbuildstatus.model.BuildRunType;
+import de.storchp.fdroidbuildstatus.model.MetadataLinkType;
 
 public class PreferenceUtils {
 
@@ -38,7 +39,7 @@ public class PreferenceUtils {
         try {
             return BuildLoadType.valueOf(getSharedPreferences(context).getString(context.getString(R.string.PREF_LOAD_BUILD_RUN_TYPE), BuildLoadType.MERGED.toString()));
         } catch (final Exception ignored) {
-            return BuildLoadType.FINISHED;
+            return BuildLoadType.MERGED;
         }
     }
 
@@ -46,6 +47,17 @@ public class PreferenceUtils {
         putString(context, R.string.PREF_LOAD_BUILD_RUN_TYPE, buildLoadType.name());
     }
 
+    public static MetadataLinkType getMetadataLinkType(final Context context) {
+        try {
+            return MetadataLinkType.valueOf(getSharedPreferences(context).getString(context.getString(R.string.PREF_METADATA_LINK_TYPE), MetadataLinkType.ASK.toString()));
+        } catch (final Exception ignored) {
+            return MetadataLinkType.ASK;
+        }
+    }
+
+    public static void setMetadataLinkType(final Context context, final MetadataLinkType metadataLinkType) {
+        putString(context, R.string.PREF_METADATA_LINK_TYPE, metadataLinkType.name());
+    }
     public static long getUpdateInterval(final Context context) {
         try {
             return Long.parseLong(getSharedPreferences(context).getString(context.getString(R.string.PREF_UPDATE_INTERVAL), String.valueOf(Constants.TIME.TWO_HOURS)));

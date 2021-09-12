@@ -24,6 +24,14 @@
             app:title="@string/max_log_lines_to_load"
             app:useSimpleSummaryProvider="true" />
 
+        <ListPreference
+            app:defaultValue="ASK"
+            app:entries="@array/metadata_link_types"
+            app:entryValues="@array/metadata_link_type_values"
+            app:key="PREF_METADATA_LINK_TYPE"
+            app:title="@string/metadata_link_type"
+            app:useSimpleSummaryProvider="true" />
+
     </PreferenceCategory>
 
     <PreferenceCategory app:title="@string/update_background_check_category_title">

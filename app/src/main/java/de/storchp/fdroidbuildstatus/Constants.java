@@ -2,7 +2,6 @@ package de.storchp.fdroidbuildstatus;
 
 public interface Constants {
 
-    String FDROIDDATA_BLOB_URI = "https://gitlab.com/fdroid/fdroiddata/-/blob/";
     String FDROID_PACKAGES_URI = "https://f-droid.org/packages/";
     String COUNTER = "COUNTER";
 

@@ -112,8 +112,8 @@ public class App {
         return appBuilds;
     }
 
-    public String getMetadataUri() {
-        return Constants.FDROIDDATA_BLOB_URI + "master/metadata/" + getId() + ".yml";
+    public String getMetadataUri(final MetadataLinkType metadataLinkType) {
+        return metadataLinkType.getMetadataBaseUri() + "master/metadata/" + getId() + ".yml";
     }
 
 }

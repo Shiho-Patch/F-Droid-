@@ -30,6 +30,7 @@ import de.storchp.fdroidbuildstatus.databinding.ActivityDetailBinding;
 import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.AppBuild;
 import de.storchp.fdroidbuildstatus.model.BuildRunType;
+import de.storchp.fdroidbuildstatus.model.MetadataLinkType;
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils;
 import de.storchp.fdroidbuildstatus.utils.FormatUtils;
 import de.storchp.fdroidbuildstatus.utils.LoglinesBuffer;
@@ -62,6 +63,13 @@ public class DetailActivity extends AppCompatActivity {
         }
 
         onNewIntent(getIntent());
+
+        getSupportFragmentManager().setFragmentResultListener(MetadataLinkTypeFragment.METADATA_LINK_TYPE_REQUEST, this, (requestKey, bundle) -> {
+            final MetadataLinkType metadataLinkType = MetadataLinkType.valueOf(bundle.getString(MetadataLinkTypeFragment.METADATA_LINK_TYPE_RESULT));
+            if (metadataLinkType.getMetadataBaseUri() != null) {
+                openMetadataLink(metadataLinkType);
+            }
+        });
     }
 
     @Override
@@ -268,14 +276,15 @@ public class DetailActivity extends AppCompatActivity {
             startActivity(intent);
             return true;
         } else if (id == R.id.action_metadata) {
-            final AppBuild appBuild = (AppBuild) binding.builds.getSelectedItem();
-            String metadataUri = app.getMetadataUri();
-            if (appBuild != null) {
-                metadataUri = appBuild.getMetadataUri(app.getId());
+            final MetadataLinkType metadataLinkType = PreferenceUtils.getMetadataLinkType(this);
+            if (metadataLinkType.getMetadataBaseUri() != null) {
+                openMetadataLink(metadataLinkType);
+                return true;
+            } else {
+                final MetadataLinkTypeFragment metadataLinkTypeFragment = new MetadataLinkTypeFragment();
+                metadataLinkTypeFragment.show(getSupportFragmentManager(), MetadataLinkTypeFragment.METADATA_LINK_TYPE_REQUEST);
+                return true;
             }
-            final Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(metadataUri));
-            startActivity(intent);
-            return true;
         } else if (id == R.id.action_source) {
             try {
                 final Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(app.getSourceCode()));
@@ -286,6 +295,16 @@ public class DetailActivity extends AppCompatActivity {
             }
         }
         return super.onOptionsItemSelected(item);
+    }
+
+    private void openMetadataLink(final MetadataLinkType metadataLinkType) {
+        final AppBuild appBuild = (AppBuild) binding.builds.getSelectedItem();
+        String metadataUri = app.getMetadataUri(metadataLinkType);
+        if (appBuild != null) {
+            metadataUri = appBuild.getMetadataUri(metadataLinkType, app.getId());
+        }
+        final Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(metadataUri));
+        startActivity(intent);
     }
 
     public void toggleFavourite(final View view) {

@@ -46,6 +46,18 @@
         <item>10000</item>
     </string-array>
 
+    <string-array name="metadata_link_types">
+        <item>@string/metadata_link_ask</item>
+        <item>@string/metadata_link_yaml</item>
+        <item>@string/metadata_link_gitlab</item>
+    </string-array>
+
+    <string-array name="metadata_link_type_values">
+        <item>ASK</item>
+        <item>YAML</item>
+        <item>GITLAB</item>
+    </string-array>
+
     <string-array name="icons">
         <item>ic_check_24px</item>
         <item>ic_error_outline_24px</item>
@@ -76,4 +88,7 @@
         <item>@string/ic_upgrade_black_24dp_label</item>
     </string-array>
 
+    <string name="metadata_link_ask">Always ask</string>
+    <string name="metadata_link_yaml">Open raw yaml file</string>
+    <string name="metadata_link_gitlab">Open Gitlab page</string>
 </resources>

@@ -112,5 +112,7 @@
     <string name="ic_upgrade_black_24dp_label">App needs update</string>
     <string name="legend_title">Legend</string>
     <string name="action_legend">Legend</string>
+    <string name="metadata_link_type">Metadata link</string>
+    <string name="metadata_link_always">Always</string>
 
 </resources>

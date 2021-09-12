@@ -4,7 +4,6 @@ import android.content.Context;
 
 import java.util.Objects;
 
-import de.storchp.fdroidbuildstatus.Constants;
 import de.storchp.fdroidbuildstatus.utils.FormatUtils;
 
 public class AppBuild implements Comparable<AppBuild> {
@@ -53,8 +52,8 @@ public class AppBuild implements Comparable<AppBuild> {
         this.metadatapath = metadatapath;
     }
 
-    public String getMetadataUri(final String id) {
-        String metadataUri = Constants.FDROIDDATA_BLOB_URI + (dataCommitId == null ? "master" : dataCommitId);
+    public String getMetadataUri(final MetadataLinkType metadataLinkType, final String id) {
+        String metadataUri = metadataLinkType.getMetadataBaseUri() + (dataCommitId == null ? "master" : dataCommitId);
         metadataUri += metadatapath == null ? "/metadata/" + id + ".yml" : metadatapath;
         return metadataUri;
     }

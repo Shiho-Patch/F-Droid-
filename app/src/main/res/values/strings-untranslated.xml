@@ -9,4 +9,5 @@
     <string name="PREF_LAST_UPDATE_LOADED" translatable="false">PREF_LAST_UPDATE_LOADED</string>
     <string name="PREF_REPO_INDEX_LOADED" translatable="false">PREF_REPO_INDEX_LOADED</string>
     <string name="PREF_MAX_LOG_LINES" translatable="false">PREF_MAX_LOG_LINES</string>
+    <string name="PREF_METADATA_LINK_TYPE" translatable="false">PREF_METADATA_LINK_TYPE</string>
 </resources>

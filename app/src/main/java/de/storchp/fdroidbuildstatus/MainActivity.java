@@ -61,7 +61,6 @@ public class MainActivity extends AppCompatActivity {
     public static final String EXTRA_BUILD_ITEM_RUN_TYPE = "EXTRA_BUILD_ITEM_RUN_TYPE";
 
     private static final String DATA_FILE_NAME = "index-v1.json";
-    private static final String DIALOG_TAG = "APP_INFO";
     private static final String TAG = MainActivity.class.getSimpleName();
     private static final String F_DROID_ORG_PACKAGES = "://f-droid.org/packages/";
     private static final String LIST_INSTANCE_STATE = "LIST_INSTANCE_STATE";
@@ -505,11 +504,11 @@ public class MainActivity extends AppCompatActivity {
             return true;
         } else if (id == R.id.action_legend) {
             final LegendFragment legendFragment = new LegendFragment();
-            legendFragment.show(getSupportFragmentManager(), DIALOG_TAG);
+            legendFragment.show(getSupportFragmentManager(), "LEGEND");
             return true;
         } else if (id == R.id.action_about) {
             final AppInfoFragment appInfoFragment = new AppInfoFragment();
-            appInfoFragment.show(getSupportFragmentManager(), DIALOG_TAG);
+            appInfoFragment.show(getSupportFragmentManager(), "APP_INFO");
             return true;
         } else if (id == R.id.action_load_index) {
             loadIndex();
