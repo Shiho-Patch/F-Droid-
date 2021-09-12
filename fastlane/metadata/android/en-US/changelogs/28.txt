@@ -1,1 +1,2 @@
 - New: add an option to view the raw yml metadata
+- Fix: 24h date/time format

@@ -12,7 +12,7 @@ import java.util.Locale;
 public class FormatUtils {
 
     public static String formatShortDateTime(final long millis) {
-        return new SimpleDateFormat("dd/MM hh:mm", Locale.getDefault()).format(new Date(millis));
+        return new SimpleDateFormat("dd/MM HH:mm", Locale.getDefault()).format(new Date(millis));
     }
 
     public static String formatVersion(final String versionCode, final String version) {
