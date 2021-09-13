@@ -76,6 +76,13 @@ This app is translated at: <a href="https://weblate.bubu1.eu/projects/f-droid_bu
 - Icons from: https://github.com/material-components/material-components
 - Acryl painting from @mondstern: https://pixelfed.social/p/mondstern/254646998685323264 (many thanks  :heart_eyes:)
 
+## Chat
+
+If you would like to get in touch:
+
+Matrix: `#fdroid-build-status:matrix.org` or via [Element.io](https://app.element.io/#/room/#fdroid-build-status:matrix.org`
+
+
 ## Related Projects
 
 - Recent changes of the build process in F-Droid wiki: https://f-droid.org/wiki/index.php?title=Special:RecentChanges&hidebots=0&days=30&limit=500
