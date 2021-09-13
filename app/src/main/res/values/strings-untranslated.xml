@@ -10,4 +10,6 @@
     <string name="PREF_REPO_INDEX_LOADED" translatable="false">PREF_REPO_INDEX_LOADED</string>
     <string name="PREF_MAX_LOG_LINES" translatable="false">PREF_MAX_LOG_LINES</string>
     <string name="PREF_METADATA_LINK_TYPE" translatable="false">PREF_METADATA_LINK_TYPE</string>
+    <string name="PREF_FDROID_API_URI" translatable="false">PREF_FDROID_API_URI</string>
+    <string name="FDROID_API_URI_DEFAULT" translatable="false">https://f-droid.org/</string>
 </resources>

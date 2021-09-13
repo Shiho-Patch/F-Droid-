@@ -114,5 +114,6 @@
     <string name="action_legend">Legend</string>
     <string name="metadata_link_type">Metadata link</string>
     <string name="metadata_link_always">Always</string>
+    <string name="fdroid_api_url">F-Droid API URL (leave blank for default)</string>
 
 </resources>

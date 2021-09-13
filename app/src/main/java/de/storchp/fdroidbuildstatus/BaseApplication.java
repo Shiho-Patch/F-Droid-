@@ -6,11 +6,11 @@ import android.content.Context;
 import de.storchp.fdroidbuildstatus.api.FDroidAPI;
 import de.storchp.fdroidbuildstatus.monitor.MonitorJobService;
 import de.storchp.fdroidbuildstatus.utils.NotificationUtils;
+import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
 
 public class BaseApplication extends Application {
 
     private static final String TAG = BaseApplication.class.getSimpleName();
-    private static final long ONE_HOUR = 1000 * 60 * 60;
 
     private FDroidAPI api;
     private DbAdapter dbAdapter;
@@ -36,9 +36,13 @@ public class BaseApplication extends Application {
 
     public FDroidAPI getFDroidAPI() {
         if (api == null) {
-            api = FDroidAPI.create();
+            api = FDroidAPI.create(PreferenceUtils.getFDroidApiUrl(this));
         }
         return api;
+    }
+
+    public void resetFDroidApi() {
+        api = null;
     }
 
 }

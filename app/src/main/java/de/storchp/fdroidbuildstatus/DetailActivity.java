@@ -155,7 +155,7 @@ public class DetailActivity extends AppCompatActivity {
         if (appBuild.getBuildRunType().isUpdateable()) {
             binding.logLabel.setVisibility(View.VISIBLE);
             binding.logLabel.setPaintFlags(binding.logLabel.getPaintFlags() | Paint.UNDERLINE_TEXT_FLAG);
-            binding.logLabel.setOnClickListener(v -> startActivity(new Intent(Intent.ACTION_VIEW, FDroidAPI.logUri(app.getId(), appBuild.getVersionCode()))));
+            binding.logLabel.setOnClickListener(v -> startActivity(new Intent(Intent.ACTION_VIEW, FDroidAPI.logUri(PreferenceUtils.getFDroidApiUrl(this), app.getId(), appBuild.getVersionCode()))));
 
             final String log = baseApplication.getDbAdapter().getBuildLog(app.getId(), appBuild.getVersionCode(), appBuild.getBuildRunType());
             if (log != null) {

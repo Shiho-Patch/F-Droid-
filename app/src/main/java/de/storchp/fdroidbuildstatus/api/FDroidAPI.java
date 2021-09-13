@@ -7,6 +7,7 @@ import com.google.gson.GsonBuilder;
 import java.util.Date;
 
 import de.storchp.fdroidbuildstatus.BuildConfig;
+import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
 import de.storchp.fdroidbuildstatus.utils.UserAgentInterceptor;
 import okhttp3.OkHttpClient;
 import okhttp3.ResponseBody;
@@ -20,26 +21,24 @@ import retrofit2.http.Path;
 
 public interface FDroidAPI {
 
-    String FDROID_BASE_URL = "https://f-droid.org";
-
     @Headers("Cache-Control: no-cache")
-    @GET("/repo/status/build.json")
+    @GET("repo/status/build.json")
     Call<FDroidBuildRun> getFinishedBuildRun();
 
     @Headers("Cache-Control: no-cache")
-    @GET("/repo/status/running.json")
+    @GET("repo/status/running.json")
     Call<FDroidBuildRun> getRunningBuildRun();
 
-    @GET("/repo/status/update.json")
+    @GET("repo/status/update.json")
     Call<Update> getUpdate();
 
-    @GET("/repo/{id}_{versionCode}.log.gz")
+    @GET("repo/{id}_{versionCode}.log.gz")
     Call<ResponseBody> getBuildLog(@Path("id") final String id, @Path("versionCode") final String versionCode);
 
-    @GET("/api/v1/packages/{id}")
+    @GET("api/v1/packages/{id}")
     Call<PublishedVersions> getPublishedVersions(@Path("id") final String id);
 
-    @GET("/repo/index-v1.jar")
+    @GET("repo/index-v1.jar")
     Call<ResponseBody> getIndex();
 
     static Date getLastModified(final retrofit2.Response<FDroidBuildRun> response) {
@@ -50,11 +49,11 @@ public interface FDroidAPI {
         return date;
     }
 
-    static Uri logUri(final String id, final String versionCode) {
-        return Uri.parse(String.format("%s/repo/%s_%s.log.gz", FDroidAPI.FDROID_BASE_URL, id, versionCode));
+    static Uri logUri(final String fdroidApiUrl, final String id, final String versionCode) {
+        return Uri.parse(String.format("%srepo/%s_%s.log.gz", fdroidApiUrl, id, versionCode));
     }
 
-    static FDroidAPI create() {
+    static FDroidAPI create(final String fdroidApiUrl) {
         final GsonBuilder gson = new GsonBuilder();
         gson.registerTypeAdapter(FailedBuildItem.class, new FailedBuildItem.Deserializer());
 
@@ -71,7 +70,7 @@ public interface FDroidAPI {
         final OkHttpClient okHttp = builder.build();
 
         final Retrofit retrofit = new Retrofit.Builder()
-                .baseUrl(FDROID_BASE_URL)
+                .baseUrl(fdroidApiUrl)
                 .client(okHttp)
                 .addConverterFactory(GsonConverterFactory.create(gson.create()))
                 .build();

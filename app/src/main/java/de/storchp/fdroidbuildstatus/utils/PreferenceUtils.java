@@ -127,8 +127,8 @@ public class PreferenceUtils {
         putString(context, key, uri != null ? uri.toString() : null);
     }
 
-    private static Uri getUri(final Context context, final String key) {
-        return toUri(getSharedPreferences(context).getString(key, null));
+    private static Uri getUri(final Context context, final int key) {
+        return toUri(getSharedPreferences(context).getString(context.getString(key), null));
     }
 
     public static Uri toUri(final String uriString) {
@@ -159,4 +159,14 @@ public class PreferenceUtils {
     public static int getMaxLogLines(final Context context) {
         return Integer.parseInt(getSharedPreferences(context).getString(context.getString(R.string.PREF_MAX_LOG_LINES), "1000"));
     }
+
+    public static String getFDroidApiUrl(final Context context) {
+        final Uri apiUri = getUri(context, R.string.PREF_FDROID_API_URI);
+        if (apiUri != null && apiUri.getScheme() != null && apiUri.getScheme().matches("https?")) {
+            final String apiUrl = apiUri.toString();
+            return apiUrl + (apiUrl.endsWith("/") ? "" : "/");
+        }
+        return context.getString(R.string.FDROID_API_URI_DEFAULT);
+    }
+
 }
