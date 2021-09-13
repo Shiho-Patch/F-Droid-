@@ -80,7 +80,7 @@ This app is translated at: <a href="https://weblate.bubu1.eu/projects/f-droid_bu
 
 If you would like to get in touch:
 
-Matrix: `#fdroid-build-status:matrix.org` or via [Element.io](https://app.element.io/#/room/#fdroid-build-status:matrix.org`
+Matrix: `#fdroid-build-status:matrix.org` or via [Element.io](https://app.element.io/#/room/#fdroid-build-status:matrix.org)
 
 
 ## Related Projects
