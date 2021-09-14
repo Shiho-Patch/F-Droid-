@@ -12,12 +12,20 @@ import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 
 import org.jetbrains.annotations.NotNull;
 
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.FileOutputStream;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.io.OutputStreamWriter;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import de.storchp.fdroidbuildstatus.api.Build;
@@ -168,9 +176,9 @@ public class DetailActivity extends AppCompatActivity {
 
             final String log = baseApplication.getDbAdapter().getBuildLog(app.getId(), appBuild.getVersionCode(), appBuild.getBuildRunType());
             if (log != null) {
-                setBuildLog(log, app.getId(), appBuild.getVersionCode(), appBuild.getBuildRunType());
+                setBuildLog(log, app.getId(), appBuild.getVersionCode(), appBuild.getBuildRunType(), new UILogConsumer());
             } else {
-                fetchBuildLog(app.getId(), appBuild.getVersionCode(), appBuild.getBuildRunType());
+                fetchBuildLog(app.getId(), appBuild.getVersionCode(), appBuild.getBuildRunType(), new UILogConsumer());
             }
         } else {
             binding.logLabel.setVisibility(View.GONE);
@@ -178,12 +186,33 @@ public class DetailActivity extends AppCompatActivity {
         }
     }
 
+    ActivityResultLauncher<String> downloadLogResultLauncher = registerForActivityResult(
+            new ActivityResultContracts.CreateDocument(),
+            result -> {
+                try {
+                    fetchBuildLog(app.getId(), appBuild.getVersionCode(), appBuild.getBuildRunType(), (id, versionCode, buildRunType, reader) -> {
+                        final BufferedWriter writer = new BufferedWriter(new FileWriter(getContentResolver().openFileDescriptor(result, "w").getFileDescriptor()));
+                        String line = reader.readLine();
+                        while (line != null) {
+                            writer.write(line);
+                            writer.newLine();
+                            line = reader.readLine();
+                        }
+                        writer.close();
+                    });
+                } catch (Exception e) {
+                    Log.e(TAG,"Error downloading logfile to Document URI", e);
+                    Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_build_log_failed, e.getMessage()), Toast.LENGTH_LONG).show();
+                }
+            });
+
+
     private void onBuildlogDownload(final BuildlogType buildlogType) {
         // TODO: handle all types according to the BuildlogType enum
         if (buildlogType == BuildlogType.GZ) {
             startActivity(new Intent(Intent.ACTION_VIEW, FDroidAPI.logUri(app.getId(), appBuild.getVersionCode())));
         } else if (buildlogType == BuildlogType.LOG) {
-            // TODO: ask for a directory and download uncompressed log into that folder
+            downloadLogResultLauncher.launch(String.format("%s_%s.log", app.getId(), appBuild.getVersionCode()));
         } else {
             final BuildlogTypeFragment buildlogTypeFragment = new BuildlogTypeFragment();
             buildlogTypeFragment.show(getSupportFragmentManager(), BuildlogTypeFragment.BUILDLOG_TYPE_REQUEST);
@@ -226,7 +255,27 @@ public class DetailActivity extends AppCompatActivity {
         });
     }
 
-    private void fetchBuildLog(final String id, final String versionCode, final BuildRunType buildRunType) {
+    private interface LogConsumer {
+        void consume(final String id, final String versionCode, final BuildRunType buildRunType, final BufferedReader reader) throws IOException;
+    }
+
+    private class UILogConsumer implements LogConsumer {
+
+        @Override
+        public void consume(final String id, final String versionCode, final BuildRunType buildRunType, final BufferedReader reader) throws IOException {
+            String line = reader.readLine();
+            final LoglinesBuffer buffer = new LoglinesBuffer(PreferenceUtils.getMaxLogLines(DetailActivity.this));
+            while (line != null) {
+                buffer.add(line);
+                line = reader.readLine();
+            }
+            final String log = buffer.toString();
+            setBuildLog(log, null, null, buildRunType, new UILogConsumer());
+            baseApplication.getDbAdapter().updateBuildLog(id, versionCode, buildRunType, log);
+        }
+    }
+
+    private void fetchBuildLog(final String id, final String versionCode, final BuildRunType buildRunType, final LogConsumer consumer) {
         startProgress();
         final Call<ResponseBody> call = baseApplication.getFDroidAPI().getBuildLog(id, versionCode);
 
@@ -239,19 +288,11 @@ public class DetailActivity extends AppCompatActivity {
                     try {
                         final ResponseBody body = response.body();
                         if (body != null) {
-                            final BufferedReader reader = new BufferedReader(body.charStream());
-                            String line = reader.readLine();
-                            final LoglinesBuffer buffer = new LoglinesBuffer(PreferenceUtils.getMaxLogLines(DetailActivity.this));
-                            while (line != null) {
-                                buffer.add(line);
-                                line = reader.readLine();
-                            }
-                            final String log = buffer.toString();
-                            setBuildLog(log, null, null, buildRunType);
-                            baseApplication.getDbAdapter().updateBuildLog(id, versionCode, buildRunType, log);
+                            consumer.consume(id, versionCode, buildRunType, new BufferedReader(body.charStream()));
                         }
                     } catch (final Exception e) {
                         Log.d(TAG, "get response body failed", e);
+                        Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_build_log_failed, response), Toast.LENGTH_LONG).show();
                     }
                 } else {
                     Log.d(TAG, "server contact failed");
@@ -262,20 +303,20 @@ public class DetailActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(@NotNull final Call<ResponseBody> call, @NotNull final Throwable t) {
-                Log.e(TAG, "error", t);
+                Log.e(TAG, "Error fetching build log", t);
                 Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_build_log_failed, t.getMessage()), Toast.LENGTH_LONG).show();
                 stopProgress();
             }
         });
     }
 
-    private void setBuildLog(final String log, final String id, final String versionCode, final BuildRunType buildRunType) {
+    private void setBuildLog(final String log, final String id, final String versionCode, final BuildRunType buildRunType, final LogConsumer logConsumer) {
         Log.d(TAG, "Log.size: " + log.length());
         final String[] lines = log.split("\n");
         binding.buildLog.setAdapter(new ArrayAdapter<>(this, R.layout.item_logline, lines));
         if (lines.length == 1 && id != null && versionCode != null) {
             // we might have an incomplete build log with only 1 line, fetch again
-            fetchBuildLog(id, versionCode, buildRunType);
+            fetchBuildLog(id, versionCode, buildRunType, logConsumer);
         }
     }
 
