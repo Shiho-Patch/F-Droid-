@@ -22,6 +22,7 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SearchView;
+import androidx.core.content.ContextCompat;
 
 import com.google.gson.GsonBuilder;
 
@@ -261,8 +262,10 @@ public class MainActivity extends AppCompatActivity {
 
     private void initBuildLoadTypeButtons(final BuildLoadType buildLoadType) {
         final Set<BuildRunType> buildRunTypes = buildLoadType.getBuildRunTypes();
-        binding.buildStatusHeadFinished.setBackgroundColor(buildRunTypes.contains(BuildRunType.FINISHED) ? getResources().getColor(R.color.colorPrimary) : getResources().getColor(R.color.disabled));
-        binding.buildStatusHeadRunning.setBackgroundColor(buildRunTypes.contains(BuildRunType.RUNNING) ? getResources().getColor(R.color.colorPrimary) : getResources().getColor(R.color.disabled));
+        final int colorPrimary = ContextCompat.getColor(this, R.color.colorPrimary);
+        final int colorDisabled = ContextCompat.getColor(this, R.color.disabled);
+        binding.buildStatusHeadFinished.setBackgroundColor(buildRunTypes.contains(BuildRunType.FINISHED) ? colorPrimary : colorDisabled);
+        binding.buildStatusHeadRunning.setBackgroundColor(buildRunTypes.contains(BuildRunType.RUNNING) ? colorPrimary : colorDisabled);
     }
 
     private void toggleFavourite(final App item) {

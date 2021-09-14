@@ -58,6 +58,18 @@
         <item>GITLAB</item>
     </string-array>
 
+    <string-array name="buildlog_types">
+        <item>@string/buildlog_type_ask</item>
+        <item>@string/buildlog_type_log</item>
+        <item>@string/buildlog_type_gz</item>
+    </string-array>
+
+    <string-array name="buildlog_type_values">
+        <item>ASK</item>
+        <item>LOG</item>
+        <item>GZ</item>
+    </string-array>
+
     <string-array name="icons">
         <item>ic_check_24px</item>
         <item>ic_error_outline_24px</item>
@@ -88,7 +100,4 @@
         <item>@string/ic_upgrade_black_24dp_label</item>
     </string-array>
 
-    <string name="metadata_link_ask">Always ask</string>
-    <string name="metadata_link_yaml">Open raw yaml file</string>
-    <string name="metadata_link_gitlab">Open Gitlab page</string>
 </resources>

@@ -3,7 +3,6 @@ package de.storchp.fdroidbuildstatus;
 import static de.storchp.fdroidbuildstatus.utils.DrawableUtils.setMenuIconTint;
 
 import android.content.Intent;
-import android.graphics.Paint;
 import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
@@ -30,6 +29,7 @@ import de.storchp.fdroidbuildstatus.databinding.ActivityDetailBinding;
 import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.AppBuild;
 import de.storchp.fdroidbuildstatus.model.BuildRunType;
+import de.storchp.fdroidbuildstatus.model.BuildlogType;
 import de.storchp.fdroidbuildstatus.model.MetadataLinkType;
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils;
 import de.storchp.fdroidbuildstatus.utils.FormatUtils;
@@ -49,6 +49,7 @@ public class DetailActivity extends AppCompatActivity {
     private App app;
     private BaseApplication baseApplication;
     private final AtomicInteger runningFetches = new AtomicInteger(0);
+    private AppBuild appBuild;
 
     @Override
     protected void onCreate(final Bundle savedInstanceState) {
@@ -68,6 +69,12 @@ public class DetailActivity extends AppCompatActivity {
             final MetadataLinkType metadataLinkType = MetadataLinkType.valueOf(bundle.getString(MetadataLinkTypeFragment.METADATA_LINK_TYPE_RESULT));
             if (metadataLinkType.getMetadataBaseUri() != null) {
                 openMetadataLink(metadataLinkType);
+            }
+        });
+        getSupportFragmentManager().setFragmentResultListener(BuildlogTypeFragment.BUILDLOG_TYPE_REQUEST, this, (requestKey, bundle) -> {
+            final BuildlogType buildlogType = BuildlogType.valueOf(bundle.getString(BuildlogTypeFragment.BUILDLOG_TYPE_RESULT));
+            if (buildlogType.getExtension() != null) {
+                onBuildlogDownload(buildlogType);
             }
         });
     }
@@ -110,9 +117,9 @@ public class DetailActivity extends AppCompatActivity {
             }
             binding.builds.setItemChecked(selectedPos, true);
 
-            loadAndSetBuildLog(detailAppBuildListAdapter.getItemForPosition(selectedPos));
+            onBuildSelected(detailAppBuildListAdapter.getItemForPosition(selectedPos));
 
-            binding.builds.setOnItemClickListener((parent, view, position, itemId) -> loadAndSetBuildLog(detailAppBuildListAdapter.getItemForPosition(position)));
+            binding.builds.setOnItemClickListener((parent, view, position, itemId) -> onBuildSelected(detailAppBuildListAdapter.getItemForPosition(position)));
 
             fetchPublishedVersions(app.getId());
             fetchMetadataVersion(app.getId());
@@ -151,11 +158,13 @@ public class DetailActivity extends AppCompatActivity {
         });
     }
 
-    private void loadAndSetBuildLog(final AppBuild appBuild) {
+    private void onBuildSelected(final AppBuild selectedAppBuild) {
+        this.appBuild = selectedAppBuild;
         if (appBuild.getBuildRunType().isUpdateable()) {
             binding.logLabel.setVisibility(View.VISIBLE);
-            binding.logLabel.setPaintFlags(binding.logLabel.getPaintFlags() | Paint.UNDERLINE_TEXT_FLAG);
-            binding.logLabel.setOnClickListener(v -> startActivity(new Intent(Intent.ACTION_VIEW, FDroidAPI.logUri(app.getId(), appBuild.getVersionCode()))));
+            binding.logDownloadButton.setVisibility(View.VISIBLE);
+            binding.logDownloadButton.setOnClickListener(v -> onBuildlogDownload(PreferenceUtils.getBuildlogType(this)));
+            DrawableUtils.setIconWithTint(this, binding.logDownloadButton, R.drawable.ic_download, binding.logLabel.getCurrentTextColor());
 
             final String log = baseApplication.getDbAdapter().getBuildLog(app.getId(), appBuild.getVersionCode(), appBuild.getBuildRunType());
             if (log != null) {
@@ -165,6 +174,19 @@ public class DetailActivity extends AppCompatActivity {
             }
         } else {
             binding.logLabel.setVisibility(View.GONE);
+            binding.logDownloadButton.setVisibility(View.GONE);
+        }
+    }
+
+    private void onBuildlogDownload(final BuildlogType buildlogType) {
+        // TODO: handle all types according to the BuildlogType enum
+        if (buildlogType == BuildlogType.GZ) {
+            startActivity(new Intent(Intent.ACTION_VIEW, FDroidAPI.logUri(app.getId(), appBuild.getVersionCode())));
+        } else if (buildlogType == BuildlogType.LOG) {
+            // TODO: ask for a directory and download uncompressed log into that folder
+        } else {
+            final BuildlogTypeFragment buildlogTypeFragment = new BuildlogTypeFragment();
+            buildlogTypeFragment.show(getSupportFragmentManager(), BuildlogTypeFragment.BUILDLOG_TYPE_REQUEST);
         }
     }
 
