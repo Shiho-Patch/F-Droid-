@@ -108,4 +108,8 @@
     <string name="ic_code_24px_label">Repo för öppen källkod</string>
     <string name="ic_disabled_by_default_black_24dp_label">Inaktiverad app</string>
     <string name="ic_upgrade_black_24dp_label">Appen behöver uppdateras</string>
+    <string name="legend_title">Legenden</string>
+    <string name="metadata_link_type">Metadatalänkar</string>
+    <string name="metadata_link_always">Alltid</string>
+    <string name="action_legend">Legenden</string>
 </resources>
