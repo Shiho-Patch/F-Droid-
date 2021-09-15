@@ -107,4 +107,6 @@
     <string name="ic_upgrade_black_24dp_label">应用需要更新</string>
     <string name="legend_title">图例</string>
     <string name="action_legend">图例</string>
+    <string name="metadata_link_always">始终</string>
+    <string name="metadata_link_type">元数据链接</string>
 </resources>
