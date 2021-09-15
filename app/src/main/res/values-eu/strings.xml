@@ -110,4 +110,6 @@
     <string name="legend_title">Kondaira</string>
     <string name="action_legend">Kondaira</string>
     <string name="ic_code_24px_label">Open source biltegiko</string>
+    <string name="metadata_link_type">Metadata lotura</string>
+    <string name="metadata_link_always">Beti</string>
 </resources>
