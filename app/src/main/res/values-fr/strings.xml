@@ -110,4 +110,6 @@
     <string name="max_log_lines_to_load">Nombre maximum de loglines</string>
     <string name="ic_directions_run_24px_label">Cycle de construction en cours</string>
     <string name="ic_star_24px_label">Application favorite</string>
+    <string name="metadata_link_type">lien métadonnées</string>
+    <string name="metadata_link_always">toujours</string>
 </resources>
