@@ -111,4 +111,6 @@
     <string name="ic_upgrade_black_24dp_label">Приложение требует обновления</string>
     <string name="ic_share_black_24dp_label">Открыть приложение в F-Droid</string>
     <string name="ic_star_24px_label">Любимое приложение</string>
+    <string name="metadata_link_type">Ссылки метаданных</string>
+    <string name="metadata_link_always">Всегда</string>
 </resources>
