@@ -110,4 +110,6 @@
     <string name="ic_share_black_24dp_label">Otevření aplikace ve F-Droid</string>
     <string name="ic_source_24px_label">Otevřená metadata sestavení</string>
     <string name="ic_star_border_24px_label">Neoblíbená aplikace</string>
+    <string name="metadata_link_always">Vždy</string>
+    <string name="metadata_link_type">Metadatové odkazy</string>
 </resources>
