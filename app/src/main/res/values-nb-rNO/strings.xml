@@ -108,6 +108,8 @@
     <string name="ic_error_outline_24px_label">Mislyktes bygge, ufullstendig bygge syklus</string>
     <string name="ic_source_24px_label">Åpne bygge metadata</string>
     <string name="ic_code_24px_label">Åpen kildekode repo</string>
-    <string name="action_legend">Sammendrag</string>
-    <string name="legend_title">Sammendrag</string>
+    <string name="action_legend">Legende</string>
+    <string name="legend_title">Legende</string>
+    <string name="metadata_link_always">Alltid</string>
+    <string name="metadata_link_type">Metadata lenke</string>
 </resources>
