@@ -110,4 +110,6 @@
     <string name="action_legend">Legenda</string>
     <string name="ic_source_24px_label">Odprti metapodatki o gradnji</string>
     <string name="ic_code_24px_label">Odprtokodni repro</string>
+    <string name="metadata_link_always">Vedno</string>
+    <string name="metadata_link_type">Metapodatkovne povezave</string>
 </resources>
