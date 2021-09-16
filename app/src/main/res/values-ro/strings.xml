@@ -95,4 +95,21 @@
     <string name="download">Descarcă</string>
     <string name="action_load_index">Descărcați indicele repo</string>
     <string name="load_index_question">Pentru a îmbunătăți rezultatele căutării și numele de afișare a aplicațiilor, puteți descărca F-Droid repo index (&gt; 5MB). Acest lucru se poate face mai târziu prin meniu.</string>
+    <string name="ic_share_black_24dp_label">Deschide aplicația în F-Droid</string>
+    <string name="ic_source_24px_label">Metadate de construcție deschise</string>
+    <string name="ic_code_24px_label">Repo cu sursă deschisă</string>
+    <string name="ic_disabled_by_default_black_24dp_label">Aplicație dezactivată</string>
+    <string name="ic_upgrade_black_24dp_label">Aplicația trebuie actualizată</string>
+    <string name="legend_title">Legendă</string>
+    <string name="action_legend">Legendă</string>
+    <string name="metadata_link_type">Linkuri de metadate</string>
+    <string name="ic_check_24px_label">Construcție reușită</string>
+    <string name="ic_error_outline_24px_label">Construire eșuată, ciclu de construcție incomplet</string>
+    <string name="ic_questionmark_outline_24px_label">Construcție necunoscută</string>
+    <string name="ic_directions_run_24px_label">În prezent se execută un ciclu de construcție</string>
+    <string name="ic_history_24px_label">Ultimul ciclu de construcție terminat</string>
+    <string name="max_log_lines_to_load">Numărul maxim de logline</string>
+    <string name="ic_star_border_24px_label">Nici o aplicație favorită</string>
+    <string name="ic_star_24px_label">Aplicația preferată</string>
+    <string name="metadata_link_always">Mereu</string>
 </resources>

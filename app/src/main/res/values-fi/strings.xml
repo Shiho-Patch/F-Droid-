@@ -110,4 +110,6 @@
     <string name="ic_history_24px_label">Viimeisin valmis rakennussykli</string>
     <string name="ic_share_black_24dp_label">Avaa sovellus F-Droid</string>
     <string name="legend_title">Selite</string>
+    <string name="metadata_link_type">Metatietolinkit</string>
+    <string name="metadata_link_always">Aina</string>
 </resources>

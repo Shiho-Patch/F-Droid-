@@ -108,5 +108,8 @@
     <string name="ic_code_24px_label">Avatud lähtekoodiga repo</string>
     <string name="ic_disabled_by_default_black_24dp_label">Keelatud rakendus</string>
     <string name="ic_upgrade_black_24dp_label">Rakendus vajab värskendamist</string>
-    <string name="legend_title"></string>
+    <string name="legend_title">Selgitus</string>
+    <string name="metadata_link_type">Metaandmed lingid</string>
+    <string name="metadata_link_always">Alati</string>
+    <string name="action_legend">Selgitus</string>
 </resources>

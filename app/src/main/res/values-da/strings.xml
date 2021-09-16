@@ -106,4 +106,10 @@
     <string name="max_log_lines_to_load">Maksimalt antal loglinjer</string>
     <string name="ic_check_24px_label">Vellykket opbygning</string>
     <string name="ic_error_outline_24px_label">Fejlslagen opbygning, ufuldstændig opbygningscyklus</string>
+    <string name="ic_source_24px_label">Åbne byggemetadata</string>
+    <string name="ic_code_24px_label">Open Source-repo</string>
+    <string name="ic_star_24px_label">Favorit-app</string>
+    <string name="metadata_link_always">Altid</string>
+    <string name="metadata_link_type">Links til metadata</string>
+    <string name="ic_disabled_by_default_black_24dp_label">Deaktiveret app</string>
 </resources>

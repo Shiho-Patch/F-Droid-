@@ -110,4 +110,6 @@
     <string name="ic_source_24px_label">Aprire i metadati di build</string>
     <string name="ic_code_24px_label">Repo open source</string>
     <string name="ic_star_24px_label">App preferita</string>
+    <string name="metadata_link_always">Sempre</string>
+    <string name="metadata_link_type">Metatietojen linkit</string>
 </resources>

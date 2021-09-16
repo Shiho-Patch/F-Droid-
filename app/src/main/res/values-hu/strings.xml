@@ -110,4 +110,6 @@
     <string name="legend_title">Legenda</string>
     <string name="ic_upgrade_black_24dp_label">App frissítésre szorul</string>
     <string name="ic_error_outline_24px_label">Sikertelen építés, befejezetlen építési ciklus</string>
+    <string name="metadata_link_type">Metaadat linkek</string>
+    <string name="metadata_link_always">Mindig</string>
 </resources>
