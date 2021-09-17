@@ -13,6 +13,7 @@ import de.storchp.fdroidbuildstatus.Constants;
 import de.storchp.fdroidbuildstatus.R;
 import de.storchp.fdroidbuildstatus.model.BuildLoadType;
 import de.storchp.fdroidbuildstatus.model.BuildRunType;
+import de.storchp.fdroidbuildstatus.model.BuildlogType;
 import de.storchp.fdroidbuildstatus.model.MetadataLinkType;
 
 public class PreferenceUtils {
@@ -58,6 +59,19 @@ public class PreferenceUtils {
     public static void setMetadataLinkType(final Context context, final MetadataLinkType metadataLinkType) {
         putString(context, R.string.PREF_METADATA_LINK_TYPE, metadataLinkType.name());
     }
+
+    public static BuildlogType getBuildlogType(final Context context) {
+        try {
+            return BuildlogType.valueOf(getSharedPreferences(context).getString(context.getString(R.string.PREF_BUILDLOG_TYPE), BuildlogType.ASK.toString()));
+        } catch (final Exception ignored) {
+            return BuildlogType.ASK;
+        }
+    }
+
+    public static void setBuildlogType(final Context context, final BuildlogType buildlogType) {
+        putString(context, R.string.PREF_BUILDLOG_TYPE, buildlogType.name());
+    }
+
     public static long getUpdateInterval(final Context context) {
         try {
             return Long.parseLong(getSharedPreferences(context).getString(context.getString(R.string.PREF_UPDATE_INTERVAL), String.valueOf(Constants.TIME.TWO_HOURS)));

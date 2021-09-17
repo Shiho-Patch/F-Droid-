@@ -32,6 +32,14 @@
             app:title="@string/metadata_link_type"
             app:useSimpleSummaryProvider="true" />
 
+        <ListPreference
+            app:defaultValue="ASK"
+            app:entries="@array/buildlog_types"
+            app:entryValues="@array/buildlog_type_values"
+            app:key="PREF_BUILDLOG_TYPE"
+            app:title="@string/buildlog_type"
+            app:useSimpleSummaryProvider="true" />
+
     </PreferenceCategory>
 
     <PreferenceCategory app:title="@string/update_background_check_category_title">

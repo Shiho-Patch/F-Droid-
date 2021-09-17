@@ -114,5 +114,13 @@
     <string name="action_legend">Legend</string>
     <string name="metadata_link_type">Metadata link</string>
     <string name="metadata_link_always">Always</string>
+    <string name="metadata_link_ask">Always ask</string>
+    <string name="metadata_link_yaml">Open raw yaml file</string>
+    <string name="metadata_link_gitlab">Open Gitlab page</string>
+    <string name="buildlog_type_log">Download as .log file</string>
+    <string name="buildlog_type_gz">Download as .log.gz file</string>
+    <string name="buildlog_type_ask">Always ask</string>
+    <string name="buildlog_type_always">Always</string>
+    <string name="buildlog_type">Buildlog type</string>
 
 </resources>
