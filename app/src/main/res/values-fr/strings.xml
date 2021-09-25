@@ -112,4 +112,12 @@
     <string name="ic_star_24px_label">Application favorite</string>
     <string name="metadata_link_type">lien métadonnées</string>
     <string name="metadata_link_always">toujours</string>
+    <string name="metadata_link_yaml">Ouvrir le fichier yaml brut</string>
+    <string name="metadata_link_gitlab">Ouvrir une page Gitlab</string>
+    <string name="buildlog_type_gz">Télécharger le fichier .log.gz</string>
+    <string name="buildlog_type">Type de journal de bord</string>
+    <string name="metadata_link_ask">Demande toujours</string>
+    <string name="buildlog_type_ask">Demande toujours</string>
+    <string name="buildlog_type_always">Toujours</string>
+    <string name="buildlog_type_log">Télécharger le fichier .log</string>
 </resources>
