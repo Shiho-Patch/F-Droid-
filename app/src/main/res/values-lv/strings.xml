@@ -112,4 +112,12 @@
     <string name="ic_check_24px_label">Veiksmīga būvniecība</string>
     <string name="ic_source_24px_label">Atvērt izveides metadatus</string>
     <string name="ic_directions_run_24px_label">Pašlaik darbojas izveides cikls</string>
+    <string name="metadata_link_yaml">Atvērt neapstrādāto yaml failu</string>
+    <string name="metadata_link_gitlab">Atvērt Gitlab lapu</string>
+    <string name="buildlog_type_log">Lejupielādēt kā .log failu</string>
+    <string name="buildlog_type">Būvdarbu žurnāla tips</string>
+    <string name="metadata_link_ask">Vienmēr jautājiet</string>
+    <string name="buildlog_type_ask">Vienmēr jautājiet</string>
+    <string name="buildlog_type_always">Vienmēr</string>
+    <string name="buildlog_type_gz">Lejupielādēt kā .log.gz datni</string>
 </resources>
