@@ -112,4 +112,12 @@
     <string name="ic_star_border_24px_label">Nici o aplicație favorită</string>
     <string name="ic_star_24px_label">Aplicația preferată</string>
     <string name="metadata_link_always">Mereu</string>
+    <string name="buildlog_type_ask">Cereți întotdeauna</string>
+    <string name="metadata_link_ask">Cereți întotdeauna</string>
+    <string name="buildlog_type_always">Mereu</string>
+    <string name="buildlog_type">Tip buildlog</string>
+    <string name="buildlog_type_gz">Descărcare ca fișier .log.gz</string>
+    <string name="buildlog_type_log">Descărcare ca fișier .log</string>
+    <string name="metadata_link_gitlab">Deschideți pagina Gitlab</string>
+    <string name="metadata_link_yaml">Deschideți fișierul raw yaml</string>
 </resources>
