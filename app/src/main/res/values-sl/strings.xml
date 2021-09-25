@@ -112,4 +112,12 @@
     <string name="ic_code_24px_label">Odprtokodni repro</string>
     <string name="metadata_link_always">Vedno</string>
     <string name="metadata_link_type">Metapodatkovne povezave</string>
+    <string name="metadata_link_ask">Vedno vprašajte</string>
+    <string name="metadata_link_yaml">Odpri surovo datoteko yaml</string>
+    <string name="metadata_link_gitlab">Odpri stran Gitlab</string>
+    <string name="buildlog_type_log">Prenesi kot datoteko .log</string>
+    <string name="buildlog_type_gz">Prenesite datoteko .log.gz</string>
+    <string name="buildlog_type_ask">Vedno vprašajte</string>
+    <string name="buildlog_type_always">Vedno</string>
+    <string name="buildlog_type">Vrsta dnevnika</string>
 </resources>
