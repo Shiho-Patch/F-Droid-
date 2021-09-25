@@ -112,4 +112,12 @@
     <string name="ic_code_24px_label">Open source biltegiko</string>
     <string name="metadata_link_type">Metadata lotura</string>
     <string name="metadata_link_always">Beti</string>
+    <string name="metadata_link_yaml">Ireki raw fitxategia yaml</string>
+    <string name="metadata_link_ask">Beti galdetu</string>
+    <string name="metadata_link_gitlab">Ireki Gitlab orria</string>
+    <string name="buildlog_type_log">Deskargatu gisa .egunkari-fitxategia</string>
+    <string name="buildlog_type_gz">Deskargatu gisa .saioa.gz fitxategia</string>
+    <string name="buildlog_type">Eraikitzeko saioa mota</string>
+    <string name="buildlog_type_ask">Beti galdetu</string>
+    <string name="buildlog_type_always">Beti</string>
 </resources>
