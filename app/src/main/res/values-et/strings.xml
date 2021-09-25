@@ -112,4 +112,12 @@
     <string name="metadata_link_type">Metaandmed lingid</string>
     <string name="metadata_link_always">Alati</string>
     <string name="action_legend">Selgitus</string>
+    <string name="buildlog_type">Buildlogi tüüp</string>
+    <string name="buildlog_type_gz">Laadi alla .log.gz failina</string>
+    <string name="buildlog_type_log">Laadi alla .log failina</string>
+    <string name="metadata_link_gitlab">Avage Gitlabi leht</string>
+    <string name="metadata_link_yaml">Avage toores yaml fail</string>
+    <string name="metadata_link_ask">Küsige alati</string>
+    <string name="buildlog_type_ask">Küsige alati</string>
+    <string name="buildlog_type_always">Alati</string>
 </resources>
