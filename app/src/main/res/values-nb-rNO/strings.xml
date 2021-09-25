@@ -112,4 +112,12 @@
     <string name="legend_title">Legende</string>
     <string name="metadata_link_always">Alltid</string>
     <string name="metadata_link_type">Metadata lenke</string>
+    <string name="buildlog_type">Bygge logg type</string>
+    <string name="buildlog_type_gz">Last ned som .logge.gz fil</string>
+    <string name="metadata_link_gitlab">Åpne Gitlab side</string>
+    <string name="metadata_link_yaml">Åpne raw-yaml fil</string>
+    <string name="metadata_link_ask">Spør alltid</string>
+    <string name="buildlog_type_ask">Spør alltid</string>
+    <string name="buildlog_type_always">Alltid</string>
+    <string name="buildlog_type_log">Last ned som .loggfil</string>
 </resources>
