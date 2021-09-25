@@ -112,4 +112,12 @@
     <string name="ic_share_black_24dp_label">Mở ứng dụng trong F-Droid</string>
     <string name="metadata_link_always">Luôn luôn</string>
     <string name="metadata_link_type">Dữ liệu liên kết</string>
+    <string name="metadata_link_ask">Luôn hỏi</string>
+    <string name="metadata_link_yaml">Mở tệp yaml thô</string>
+    <string name="metadata_link_gitlab">Mở trang Gitlab</string>
+    <string name="buildlog_type_log">Tải xuống dưới dạng tệp .log</string>
+    <string name="buildlog_type_gz">Tải xuống dưới dạng tệp .log.gz</string>
+    <string name="buildlog_type_ask">Luôn hỏi</string>
+    <string name="buildlog_type_always">Luôn luôn</string>
+    <string name="buildlog_type">Loại nhật ký xây dựng</string>
 </resources>
