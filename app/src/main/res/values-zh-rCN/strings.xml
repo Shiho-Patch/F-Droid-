@@ -109,4 +109,12 @@
     <string name="action_legend">图例</string>
     <string name="metadata_link_always">始终</string>
     <string name="metadata_link_type">元数据链接</string>
+    <string name="buildlog_type">建设日志类型</string>
+    <string name="buildlog_type_gz">下载为.log.gz文件</string>
+    <string name="buildlog_type_log">下载为.log文件</string>
+    <string name="metadata_link_gitlab">打开Gitlab页面</string>
+    <string name="metadata_link_ask">总是问</string>
+    <string name="buildlog_type_ask">总是问</string>
+    <string name="buildlog_type_always">始终</string>
+    <string name="metadata_link_yaml">打开原始的yaml文件</string>
 </resources>
