@@ -112,4 +112,12 @@
     <string name="legend_title">Selite</string>
     <string name="metadata_link_type">Metatietolinkit</string>
     <string name="metadata_link_always">Aina</string>
+    <string name="buildlog_type_ask">Kysy aina</string>
+    <string name="metadata_link_ask">Aina</string>
+    <string name="metadata_link_yaml">Avaa raaka yaml tiedosto</string>
+    <string name="metadata_link_gitlab">Avaa Gitlab sivu</string>
+    <string name="buildlog_type_log">Lataa .log tiedostona</string>
+    <string name="buildlog_type_gz">Lataa .log.gz tiedostona</string>
+    <string name="buildlog_type_always">Aina</string>
+    <string name="buildlog_type">Buildlogin tyyppi</string>
 </resources>
