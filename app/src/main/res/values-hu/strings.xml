@@ -112,4 +112,12 @@
     <string name="ic_error_outline_24px_label">Sikertelen építés, befejezetlen építési ciklus</string>
     <string name="metadata_link_type">Metaadat linkek</string>
     <string name="metadata_link_always">Mindig</string>
+    <string name="buildlog_type">Buildlog típus</string>
+    <string name="buildlog_type_always">Mindig</string>
+    <string name="buildlog_type_ask">Mindig kérdezz</string>
+    <string name="buildlog_type_gz">Letöltés .log.gz fájlban</string>
+    <string name="buildlog_type_log">Letöltés .log fájlban</string>
+    <string name="metadata_link_gitlab">Gitlab oldal megnyitása</string>
+    <string name="metadata_link_yaml">Nyers yaml-fájl megnyitása</string>
+    <string name="metadata_link_ask">Mindig kérdezz</string>
 </resources>
