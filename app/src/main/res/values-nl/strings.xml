@@ -117,7 +117,7 @@
     <string name="buildlog_type_always">Altijd</string>
     <string name="metadata_link_ask">Altijd vragen</string>
     <string name="metadata_link_gitlab">Gitlab openen</string>
-    <string name="buildlog_type_log">Downloaden als .log file</string>
-    <string name="buildlog_type_gz">Downloaden als .log.gz-bestand</string>
+    <string name="buildlog_type_log">Downloaden als .log bestand</string>
+    <string name="buildlog_type_gz">Downloaden als .log.gz bestand</string>
     <string name="metadata_link_yaml">Open onbewerkt yaml bestand</string>
 </resources>
