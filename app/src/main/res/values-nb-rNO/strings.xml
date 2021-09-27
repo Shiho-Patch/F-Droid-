@@ -77,8 +77,8 @@
     <string name="needs_update_icon">App trenger oppdatering</string>
     <string name="disabled_icon">Appen er deaktivert</string>
     <string name="load_update_failed">Klarte ikke å laste oppdatering.json: %s</string>
-    <string name="build_run_type_running">Kjører bygger (kjører.json)</string>
-    <string name="build_run_type_finished">Ferdig bygger (bygg.json)</string>
+    <string name="build_run_type_running">Kjører bygger (running.json)</string>
+    <string name="build_run_type_finished">Ferdig bygger (build.json)</string>
     <string name="version_code_none">Ingenting</string>
     <string name="loading_build_log_failed">Legge bygge logg feilet: %s</string>
     <string name="loading_metadata_versions_failed">Kunne ikke laste metadata versjoner fra Gitlab: %s</string>
@@ -113,11 +113,11 @@
     <string name="metadata_link_always">Alltid</string>
     <string name="metadata_link_type">Metadata lenke</string>
     <string name="buildlog_type">Bygge logg type</string>
-    <string name="buildlog_type_gz">Last ned som .logge.gz fil</string>
+    <string name="buildlog_type_gz">Last ned som .log.gz fil</string>
     <string name="metadata_link_gitlab">Åpne Gitlab side</string>
     <string name="metadata_link_yaml">Åpne raw-yaml fil</string>
     <string name="metadata_link_ask">Spør alltid</string>
     <string name="buildlog_type_ask">Spør alltid</string>
     <string name="buildlog_type_always">Alltid</string>
-    <string name="buildlog_type_log">Last ned som .loggfil</string>
+    <string name="buildlog_type_log">Last ned som .log fil</string>
 </resources>
