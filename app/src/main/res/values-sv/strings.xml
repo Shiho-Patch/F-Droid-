@@ -112,4 +112,12 @@
     <string name="metadata_link_type">Metadatalänkar</string>
     <string name="metadata_link_always">Alltid</string>
     <string name="action_legend">Legenden</string>
+    <string name="metadata_link_ask">Fråga alltid</string>
+    <string name="buildlog_type_ask">Fråga alltid</string>
+    <string name="metadata_link_yaml">Öppna rå yaml-fil</string>
+    <string name="metadata_link_gitlab">Öppna Gitlab sida</string>
+    <string name="buildlog_type_log">Ladda ner som .log fil</string>
+    <string name="buildlog_type_gz">Hämta som .log.gz fil</string>
+    <string name="buildlog_type">Typ av loggbok</string>
+    <string name="buildlog_type_always">Alltid</string>
 </resources>

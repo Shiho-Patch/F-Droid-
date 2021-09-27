@@ -113,4 +113,12 @@
     <string name="ic_star_24px_label">Любимое приложение</string>
     <string name="metadata_link_type">Ссылки метаданных</string>
     <string name="metadata_link_always">Всегда</string>
+    <string name="buildlog_type">Тип журнала сборки</string>
+    <string name="buildlog_type_gz">Загрузите файл .log.gz</string>
+    <string name="buildlog_type_log">Загрузить как файл .log</string>
+    <string name="metadata_link_gitlab">Открыть страницу Gitlab</string>
+    <string name="metadata_link_yaml">Открыть необработанный yaml-файл</string>
+    <string name="metadata_link_ask">Всегда просите</string>
+    <string name="buildlog_type_ask">Всегда просите</string>
+    <string name="buildlog_type_always">Всегда</string>
 </resources>

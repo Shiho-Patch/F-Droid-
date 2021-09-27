@@ -112,4 +112,12 @@
     <string name="ic_star_24px_label">App preferita</string>
     <string name="metadata_link_always">Sempre</string>
     <string name="metadata_link_type">Metatietojen linkit</string>
+    <string name="buildlog_type">Tipo di registro di bordo</string>
+    <string name="buildlog_type_gz">Scarica come file .log.gz</string>
+    <string name="buildlog_type_log">Scarica come file .log</string>
+    <string name="metadata_link_gitlab">Aprire la pagina Gitlab</string>
+    <string name="metadata_link_yaml">Aprire file yaml grezzo</string>
+    <string name="metadata_link_ask">Chiedi sempre</string>
+    <string name="buildlog_type_always">Sempre</string>
+    <string name="buildlog_type_ask">Chiedi sempre</string>
 </resources>

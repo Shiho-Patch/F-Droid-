@@ -112,4 +112,12 @@
     <string name="metadata_link_always">Altid</string>
     <string name="metadata_link_type">Links til metadata</string>
     <string name="ic_disabled_by_default_black_24dp_label">Deaktiveret app</string>
+    <string name="buildlog_type">Type af opbygget log</string>
+    <string name="buildlog_type_log">Download som .log fil</string>
+    <string name="buildlog_type_gz">Download som .log.gz fil</string>
+    <string name="metadata_link_gitlab">Åbn Gitlab siden</string>
+    <string name="metadata_link_yaml">Åbn rå yaml fil</string>
+    <string name="buildlog_type_ask">Spørg altid</string>
+    <string name="metadata_link_ask">Spørg altid</string>
+    <string name="buildlog_type_always">Altid</string>
 </resources>

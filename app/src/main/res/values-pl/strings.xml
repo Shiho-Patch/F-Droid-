@@ -112,4 +112,12 @@
     <string name="action_legend">Legenda</string>
     <string name="max_log_lines_to_load">Maksymalna liczba loglinów</string>
     <string name="ic_code_24px_label">Otwarte źródło repo</string>
+    <string name="buildlog_type">Typ dziennika budowy</string>
+    <string name="buildlog_type_always">Zawsze</string>
+    <string name="buildlog_type_ask">Zawsze pytaj</string>
+    <string name="buildlog_type_gz">Pobierz jako plik .log.gz</string>
+    <string name="buildlog_type_log">Pobierz jako plik .log</string>
+    <string name="metadata_link_gitlab">Otworzyć stronę Gitlab</string>
+    <string name="metadata_link_yaml">Otwórz plik raw yaml</string>
+    <string name="metadata_link_ask">Zawsze pytaj</string>
 </resources>

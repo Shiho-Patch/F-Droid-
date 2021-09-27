@@ -112,4 +112,12 @@
     <string name="ic_star_border_24px_label">Geen favoriete app</string>
     <string name="ic_share_black_24dp_label">App openen in F-Droid</string>
     <string name="ic_source_24px_label">Open bouw metadata</string>
+    <string name="buildlog_type">Bouwlog type</string>
+    <string name="buildlog_type_ask">Altijd vragen</string>
+    <string name="buildlog_type_always">Altijd</string>
+    <string name="metadata_link_ask">Altijd vragen</string>
+    <string name="metadata_link_gitlab">Gitlab openen</string>
+    <string name="buildlog_type_log">Downloaden als .log bestand</string>
+    <string name="buildlog_type_gz">Downloaden als .log.gz bestand</string>
+    <string name="metadata_link_yaml">Open onbewerkt yaml bestand</string>
 </resources>

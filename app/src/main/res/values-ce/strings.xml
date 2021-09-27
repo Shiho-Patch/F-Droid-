@@ -112,4 +112,12 @@
     <string name="ic_star_border_24px_label">Neoblíbená aplikace</string>
     <string name="metadata_link_always">Vždy</string>
     <string name="metadata_link_type">Metadatové odkazy</string>
+    <string name="metadata_link_gitlab">Otevřít stránku Gitlab</string>
+    <string name="metadata_link_ask">Vždy se ptejte</string>
+    <string name="metadata_link_yaml">Otevřít surový soubor yaml</string>
+    <string name="buildlog_type_log">Stáhnout jako soubor .log</string>
+    <string name="buildlog_type_gz">Stáhněte si soubor .log.gz</string>
+    <string name="buildlog_type">Typ sestavení</string>
+    <string name="buildlog_type_always">Vždy</string>
+    <string name="buildlog_type_ask">Vždy se zeptejte</string>
 </resources>

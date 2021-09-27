@@ -112,4 +112,12 @@
     <string name="ic_star_border_24px_label">Žiadne obľúbené aplikácie</string>
     <string name="metadata_link_always">Vždy</string>
     <string name="metadata_link_type">Odkazy na metadáta</string>
+    <string name="buildlog_type">Typ denníka</string>
+    <string name="buildlog_type_always">Vždy</string>
+    <string name="buildlog_type_ask">Vždy sa opýtajte</string>
+    <string name="buildlog_type_gz">Stiahnutie súboru .log.gz</string>
+    <string name="buildlog_type_log">Stiahnuť ako súbor .log</string>
+    <string name="metadata_link_gitlab">Otvorte stránku Gitlab</string>
+    <string name="metadata_link_yaml">Otvoriť surový súbor yaml</string>
+    <string name="metadata_link_ask">Vždy sa spýtajte</string>
 </resources>
