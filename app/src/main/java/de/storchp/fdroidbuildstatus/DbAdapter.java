@@ -3,6 +3,7 @@ package de.storchp.fdroidbuildstatus;
 import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
+import android.database.SQLException;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 import android.util.Log;
@@ -326,7 +327,6 @@ public class DbAdapter {
                 + ", b." + Constants.BUILDS.VERSION_CODE
                 + ", b." + Constants.BUILDS.METADATA_PATH
                 + ", a." + Constants.APPS.SOURCE_CODE
-                + ", b." + Constants.BUILDS.LOG
                 + ", a." + Constants.APPS.NAME
                 + ", a." + Constants.APPS.FAVOURITE
                 + ", r." + Constants.BUILD_RUNS.DATA_COMMIT_ID

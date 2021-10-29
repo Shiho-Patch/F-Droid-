@@ -21,11 +21,8 @@ import org.jetbrains.annotations.NotNull;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
-import java.io.FileOutputStream;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.io.OutputStream;
-import java.io.OutputStreamWriter;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import de.storchp.fdroidbuildstatus.api.Build;
@@ -174,7 +171,13 @@ public class DetailActivity extends AppCompatActivity {
             binding.logDownloadButton.setOnClickListener(v -> onBuildlogDownload(PreferenceUtils.getBuildlogType(this)));
             DrawableUtils.setIconWithTint(this, binding.logDownloadButton, R.drawable.ic_download, binding.logLabel.getCurrentTextColor());
 
-            final String log = baseApplication.getDbAdapter().getBuildLog(app.getId(), appBuild.getVersionCode(), appBuild.getBuildRunType());
+            String log = null;
+            try {
+                log = baseApplication.getDbAdapter().getBuildLog(app.getId(), appBuild.getVersionCode(), appBuild.getBuildRunType());
+            } catch (final Exception e) {
+                Log.e(TAG,"Error downloading logfile from database", e);
+                Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_build_log_failed, e.getMessage()), Toast.LENGTH_LONG).show();
+            }
             if (log != null) {
                 setBuildLog(log, app.getId(), appBuild.getVersionCode(), appBuild.getBuildRunType(), new UILogConsumer());
             } else {
