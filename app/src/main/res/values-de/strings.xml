@@ -106,4 +106,14 @@
     <string name="ic_code_24px_label">Öffne Quelltextrepository</string>
     <string name="ic_disabled_by_default_black_24dp_label">Deaktivierte App</string>
     <string name="ic_history_24px_label">Zuletzt abgeschlossener Buildcycle</string>
+    <string name="metadata_link_always">Immer</string>
+    <string name="metadata_link_type">Metadaten Link</string>
+    <string name="buildlog_type_always">Immer</string>
+    <string name="buildlog_type_ask">Frag immer</string>
+    <string name="buildlog_type_gz">Herunterladen als .log.gz-Datei</string>
+    <string name="buildlog_type_log">Herunterladen als .log-Datei</string>
+    <string name="metadata_link_gitlab">Gitlab-Seite öffnen</string>
+    <string name="metadata_link_ask">Frag immer</string>
+    <string name="metadata_link_yaml">Öffne raw yaml Datei</string>
+    <string name="buildlog_type">Buildlog-Typ</string>
 </resources>
