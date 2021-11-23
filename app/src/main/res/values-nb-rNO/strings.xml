@@ -40,7 +40,7 @@
     <string name="build_status_failed">Mislykket:</string>
     <string name="build_status_head_build">Byggsyklus:</string>
     <string name="update_failed">Oppdatering bygge status feilet: %1s</string>
-    <string name="new_build_notification_favs">Nye F-Droid bygge %d av % d favoritt-apper</string>
+    <string name="new_build_notification_favs">Nye F-Droid bygge %d av favoritt-apper</string>
     <string name="channel_description">F-Droid bygge status varslingskanal</string>
     <string name="app_name">F-Droid Build Status</string>
     <string name="about_version">Versjon:</string>
