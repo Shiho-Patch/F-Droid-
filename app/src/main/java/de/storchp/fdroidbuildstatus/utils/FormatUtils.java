@@ -28,11 +28,4 @@ public class FormatUtils {
         return null;
     }
 
-    public static void setHtmlText(final TextView textView, final String text) {
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.N) {
-            textView.setText(Html.fromHtml(text, Html.FROM_HTML_MODE_COMPACT));
-        } else {
-            textView.setText(Html.fromHtml(text));
-        }
-    }
 }
