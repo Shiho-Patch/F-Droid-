@@ -6,7 +6,6 @@
     <string name="update_interval_12_hours">12 stundas</string>
     <string name="update_interval_24_hours">24 stundas</string>
     <string name="update_interval_48_hours">24 stundas</string>
-    <string name="app_name">F-Droid Build Status</string>
     <string name="action_settings">Iestatījumi</string>
     <string name="update_failed">Celtnes statusa atjaunināšana neizdevās: %1s</string>
     <string name="status_icon">Statusa ikona</string>

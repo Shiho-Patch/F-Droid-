@@ -62,7 +62,6 @@
     <string name="needs_update_icon">Ứng dụng cần cập nhật</string>
     <string name="build_log">Nhật ký xây dựng:</string>
     <string name="builds_label">Bản dựng:</string>
-    <string name="app_name">F-Droid Build Status</string>
     <string name="update_failed">Cập nhật trạng thái xây dựng thất bại: %1s</string>
     <string name="favourite_icon">Dấu hiệu yêu thích</string>
     <string name="add_not_found_app_as_favourite">Không tìm thấy ứng dụng có id \"%s\". Bạn có chắc bạn muốn thêm nó làm yêu thích không\?</string>

@@ -17,7 +17,6 @@
     <string name="status_icon">Tilan kuvake</string>
     <string name="update_failed">Rakennuksen tilan päivitys epäonnistui: %1s</string>
     <string name="action_settings">Asetukset</string>
-    <string name="app_name">F-Droid Build Status</string>
     <string name="update_interval_1_hour">1 tunti</string>
     <string name="update_interval_2_hours">2 tuntia</string>
     <string name="update_interval_5_hours">5 tuntia</string>

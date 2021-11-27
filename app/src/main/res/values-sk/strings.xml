@@ -8,7 +8,6 @@
     <string name="action_refresh">Obnoviť</string>
     <string name="success_build_version">"Úspech: "</string>
     <string name="failed_build_version">"Neúspešne: "</string>
-    <string name="app_name">F-Droid Build Status</string>
     <string name="new_build_notification">K dispozícii je nové zostavenie systému F-Droid</string>
     <string name="new_build_notification_fav_names">Nové zostavenie F-Droid: %s</string>
     <string name="new_build_notification_favs">Nové zostavenie F-Droid %d obľúbených aplikácií</string>

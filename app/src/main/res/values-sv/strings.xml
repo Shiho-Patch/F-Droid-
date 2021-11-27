@@ -17,7 +17,6 @@
     <string name="status_icon">Statusikon</string>
     <string name="update_failed">Uppdatering av byggstatus misslyckades: %1s</string>
     <string name="action_settings">Inställningar</string>
-    <string name="app_name">F-Droid Build Status</string>
     <string name="app_info_title">Om</string>
     <string name="update_interval_2_hours">2 timmar</string>
     <string name="update_interval_5_hours">5 timmar</string>

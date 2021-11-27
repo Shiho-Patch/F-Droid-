@@ -42,7 +42,6 @@
     <string name="about_last_update_build_label">Ultima actualizare build.json:</string>
     <string name="about_last_update_running_label">Ultima actualizare running.json:</string>
     <string name="channel_name">Generalități</string>
-    <string name="app_name">F-Droid Build Status</string>
     <string name="build_status_end">Sfârșit:</string>
     <string name="build_status_start">Începe:</string>
     <string name="build_status_head_running_with_subcommand">rulează (%s)</string>

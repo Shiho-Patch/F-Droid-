@@ -6,7 +6,6 @@
     <string name="status_icon">Ikona stanu</string>
     <string name="action_settings">Ustawienia</string>
     <string name="update_failed">Aktualizacja statusu kompilacji nie powiodła się: %1s</string>
-    <string name="app_name">F-Droid budowy Status</string>
     <string name="action_refresh">Odśwież</string>
     <string name="failed_build_version">"Nieudana: "</string>
     <string name="action_about">O</string>

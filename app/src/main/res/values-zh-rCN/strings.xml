@@ -6,7 +6,6 @@
     <string name="build_error">构建错误： %1s</string>
     <string name="action_refresh">刷新</string>
     <string name="failed_build_version">"失败： "</string>
-    <string name="app_name">F-Droid Build Status</string>
     <string name="action_open">打开应用详细信息</string>
     <string name="unknown_build_version">构建版本未知</string>
     <string name="search_hint">搜索应用</string>

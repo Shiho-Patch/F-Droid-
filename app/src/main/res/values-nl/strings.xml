@@ -56,7 +56,6 @@
     <string name="action_metadata">Metagegevens</string>
     <string name="version_code_none">Niemand</string>
     <string name="build_run_type_running">Lopende builds (running.json)</string>
-    <string name="app_name">F-Droid Bouwstatus</string>
     <string name="action_settings">Instelling</string>
     <string name="update_failed">Het bijwerken van de bouwstatus is mislukt: %1s</string>
     <string name="success_build_version">"Succesvol: "</string>

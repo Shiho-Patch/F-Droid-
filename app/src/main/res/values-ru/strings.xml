@@ -75,7 +75,6 @@
     <string name="build_run_type_finished">Завершенные сборки (build.json)</string>
     <string name="build_run_type_running">Запущеные сборки (running.json)</string>
     <string name="build_run_type_merged">Соединить оба (собраные и running.json)</string>
-    <string name="app_name">F-Droid Build Status</string>
     <string name="ok">OK</string>
     <string name="load_update_failed">Не загрузил update.json: %s</string>
     <string name="disabled_icon">App отключен</string>

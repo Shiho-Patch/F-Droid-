@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="update_failed">Aggiornamento dello stato di compilazione fallito: %1s</string>
-    <string name="app_name">F-Droid Build Status</string>
     <string name="status_icon">Icona di stato</string>
     <string name="action_open">Apri Dettagli App</string>
     <string name="action_search">Cerca App</string>

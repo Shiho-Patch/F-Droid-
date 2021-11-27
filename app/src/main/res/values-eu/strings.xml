@@ -85,7 +85,6 @@
     <string name="update_failed">Eguneratzeko eraikitzeko status huts egin du: %1s</string>
     <string name="status_icon">Egoera ikonoa</string>
     <string name="action_open">Ireki Aplikazio Xehetasunak</string>
-    <string name="app_name">F-Droid Build Status</string>
     <string name="build_error">Eraikitzeko errorea: %1s</string>
     <string name="unknown_build_version">Generoa eraiki bertsioa</string>
     <string name="channel_description">F-Droid eraikitzeko egoera jakinarazpen channel</string>

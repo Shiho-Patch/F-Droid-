@@ -8,7 +8,6 @@
     </string>
     <string name="about_last_update_build_label">Poslední aktualizace build.json:</string>
     <string name="about_last_update_running_label">Poslední aktualizace running.json:</string>
-    <string name="app_name">F-Droid Build Status</string>
     <string name="action_settings">Nastavení</string>
     <string name="update_failed">Aktualizace stavu sestavení se nezdařila: %1s</string>
     <string name="status_icon">Ikona stavu</string>

@@ -19,7 +19,6 @@
     <string name="channel_name">Splošno</string>
     <string name="channel_description">F-Droid kanal za obveščanje o stanju gradnje</string>
     <string name="action_about">O</string>
-    <string name="app_name">F-Droid Build Status</string>
     <string name="update_interval_1_hour">1 ura</string>
     <string name="update_interval_2_hours">2 uri</string>
     <string name="update_interval_5_hours">5 ur</string>

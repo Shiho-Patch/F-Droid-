@@ -37,7 +37,6 @@
     <string name="action_search">Søg i appen</string>
     <string name="action_open">Åbn detaljer om appen</string>
     <string name="update_failed">Opdatering af opbygningsstatus mislykkedes: %1s</string>
-    <string name="app_name">F-Droid Build-status</string>
     <string name="action_settings">Indstillinger</string>
     <string name="status_icon">Status ikon</string>
     <string name="build_run_type_merged">Sammenlæg begge (build og running.json)</string>
