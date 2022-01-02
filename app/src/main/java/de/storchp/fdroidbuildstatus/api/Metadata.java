@@ -10,7 +10,7 @@ import java.util.Set;
 public class Metadata {
 
     @JsonProperty("Builds")
-    private Set<Build> builds = new HashSet<>();
+    private final Set<Build> builds = new HashSet<>();
 
     public Set<Build> getBuilds() {
         return builds;

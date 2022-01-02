@@ -53,9 +53,4 @@ public class MetadataLinkTypeFragment extends DialogFragment {
         dismiss();
     }
 
-    @Override
-    public void onDestroyView() {
-        super.onDestroyView();
-    }
-
 }

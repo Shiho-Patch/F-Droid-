@@ -73,7 +73,7 @@ public class MonitorJobService extends JobService {
         final BuildRunType buildRunType = PreferenceUtils.getBuildCheckType(this);
         final Call<FDroidBuildRun> buildStatusCall = buildRunType.getBuildRun(baseApplication.getFDroidAPI());
 
-        buildStatusCall.enqueue(new Callback<FDroidBuildRun>() {
+        buildStatusCall.enqueue(new Callback<>() {
             @Override
             public void onResponse(@NotNull final Call<FDroidBuildRun> call, @NotNull final Response<FDroidBuildRun> response) {
                 Log.d(TAG, "build status response: " + response.isSuccessful());

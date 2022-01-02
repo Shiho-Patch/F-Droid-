@@ -75,7 +75,7 @@ public class MainActivity extends AppCompatActivity {
     private String lastSearch;
     private Parcelable listInstanceState;
 
-    ActivityResultLauncher<Intent> detailActivityResultLauncher = registerForActivityResult(
+    final ActivityResultLauncher<Intent> detailActivityResultLauncher = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
             result -> {
                 if (adapter != null) {
@@ -485,7 +485,7 @@ public class MainActivity extends AppCompatActivity {
         adapter.getFilter().filter(search);
     }
 
-    ActivityResultLauncher<Intent> settingsActivityResultLauncher = registerForActivityResult(
+    final ActivityResultLauncher<Intent> settingsActivityResultLauncher = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
             result -> {
                 if (result.getResultCode() == Activity.RESULT_OK) {

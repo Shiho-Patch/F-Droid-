@@ -189,7 +189,7 @@ public class DetailActivity extends AppCompatActivity {
         }
     }
 
-    ActivityResultLauncher<String> downloadLogResultLauncher = registerForActivityResult(
+    final ActivityResultLauncher<String> downloadLogResultLauncher = registerForActivityResult(
             new ActivityResultContracts.CreateDocument(),
             result -> {
                 try {
@@ -336,7 +336,6 @@ public class DetailActivity extends AppCompatActivity {
     public boolean onOptionsItemSelected(final MenuItem item) {
         final int id = item.getItemId();
 
-        //noinspection SimplifiableIfStatement
         if (id == R.id.action_open) {
             final Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(app.getFdroidUri()));
             startActivity(intent);
@@ -345,12 +344,11 @@ public class DetailActivity extends AppCompatActivity {
             final MetadataLinkType metadataLinkType = PreferenceUtils.getMetadataLinkType(this);
             if (metadataLinkType.getMetadataBaseUri() != null) {
                 openMetadataLink(metadataLinkType);
-                return true;
             } else {
                 final MetadataLinkTypeFragment metadataLinkTypeFragment = new MetadataLinkTypeFragment();
                 metadataLinkTypeFragment.show(getSupportFragmentManager(), MetadataLinkTypeFragment.METADATA_LINK_TYPE_REQUEST);
-                return true;
             }
+            return true;
         } else if (id == R.id.action_source) {
             try {
                 final Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(app.getSourceCode()));

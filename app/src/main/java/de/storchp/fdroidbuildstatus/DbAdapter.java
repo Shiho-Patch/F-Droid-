@@ -3,7 +3,6 @@ package de.storchp.fdroidbuildstatus;
 import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
-import android.database.SQLException;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 import android.util.Log;
@@ -112,7 +111,7 @@ public class DbAdapter {
                 new String[]{String.valueOf(id)}, null, null, null)) {
             final ContentValues values = new ContentValues();
             if (cursor.moveToFirst()) {
-                final int fav = cursor.getInt(cursor.getColumnIndex(Constants.APPS.FAVOURITE));
+                final int fav = cursor.getInt(cursor.getColumnIndexOrThrow(Constants.APPS.FAVOURITE));
                 values.put(Constants.APPS.FAVOURITE, fav == 0 ? 1 : 0);
                 db.update(DATABASE_TABLE_APPS, values, Constants.APPS.ID + " = ?", new String[]{id});
                 return;
@@ -138,12 +137,12 @@ public class DbAdapter {
     @NonNull
     private de.storchp.fdroidbuildstatus.model.App createAppFromCursor(@NonNull final Cursor cursor) {
         final de.storchp.fdroidbuildstatus.model.App app = new de.storchp.fdroidbuildstatus.model.App();
-        app.setId(cursor.getString(cursor.getColumnIndex(Constants.APPS.ID)));
-        app.setName(cursor.getString(cursor.getColumnIndex(Constants.APPS.NAME)));
-        app.setFavourite(cursor.getInt(cursor.getColumnIndex(Constants.APPS.FAVOURITE)) == 1);
-        app.setDisabled(cursor.getInt(cursor.getColumnIndex(Constants.APPS.DISABLED)) == 1);
-        app.setNeedsUpdate(cursor.getInt(cursor.getColumnIndex(Constants.APPS.NEEDS_UPDATE)) == 1);
-        app.setSourceCode(cursor.getString(cursor.getColumnIndex(Constants.APPS.SOURCE_CODE)));
+        app.setId(cursor.getString(cursor.getColumnIndexOrThrow(Constants.APPS.ID)));
+        app.setName(cursor.getString(cursor.getColumnIndexOrThrow(Constants.APPS.NAME)));
+        app.setFavourite(cursor.getInt(cursor.getColumnIndexOrThrow(Constants.APPS.FAVOURITE)) == 1);
+        app.setDisabled(cursor.getInt(cursor.getColumnIndexOrThrow(Constants.APPS.DISABLED)) == 1);
+        app.setNeedsUpdate(cursor.getInt(cursor.getColumnIndexOrThrow(Constants.APPS.NEEDS_UPDATE)) == 1);
+        app.setSourceCode(cursor.getString(cursor.getColumnIndexOrThrow(Constants.APPS.SOURCE_CODE)));
         return app;
     }
 
@@ -254,8 +253,8 @@ public class DbAdapter {
                 buildRuns.put(buildRun.getBuildRunType(), buildRun);
                 try (final Cursor cursorBuildCount = db.rawQuery("SELECT " + Constants.BUILDS.STATUS + ", count(*) AS " + Constants.COUNTER + " FROM " + DATABASE_TABLE_BUILDS + " WHERE " + Constants.BUILDS.BUILD_RUN_TYPE + " = ? GROUP BY " + Constants.BUILDS.STATUS, new String[]{buildRun.getBuildRunType().name()})) {
                     while (cursorBuildCount.moveToNext()) {
-                        final int count = cursorBuildCount.getInt(cursorBuildCount.getColumnIndex(Constants.COUNTER));
-                        switch (BuildStatus.valueOf(cursorBuildCount.getString(cursorBuildCount.getColumnIndex(Constants.BUILDS.STATUS)))) {
+                        final int count = cursorBuildCount.getInt(cursorBuildCount.getColumnIndexOrThrow(Constants.COUNTER));
+                        switch (BuildStatus.valueOf(cursorBuildCount.getString(cursorBuildCount.getColumnIndexOrThrow(Constants.BUILDS.STATUS)))) {
                             case SUCCESS:
                                 buildRun.setSuccessCount(count);
                                 break;
@@ -292,13 +291,13 @@ public class DbAdapter {
                 + " WHERE b." + Constants.BUILDS.BUILD_RUN_TYPE + " IN (" + makePlaceholders(buildRunTypes.size()) + ")"
                 + " ORDER BY b." + Constants.BUILDS.ID, toArray(buildRunTypes))) {
             while (cursor.moveToNext()) {
-                final String id = cursor.getString(cursor.getColumnIndex(Constants.BUILDS.ID));
+                final String id = cursor.getString(cursor.getColumnIndexOrThrow(Constants.BUILDS.ID));
                 if (app == null || !app.getId().equals(id)) {
-                    app = new de.storchp.fdroidbuildstatus.model.App(id, cursor.getString(cursor.getColumnIndex(Constants.APPS.NAME)));
-                    app.setFavourite(cursor.getInt(cursor.getColumnIndex(Constants.APPS.FAVOURITE)) == 1);
-                    app.setDisabled(cursor.getInt(cursor.getColumnIndex(Constants.APPS.DISABLED)) == 1);
-                    app.setNeedsUpdate(cursor.getInt(cursor.getColumnIndex(Constants.APPS.NEEDS_UPDATE)) == 1);
-                    app.setSourceCode(cursor.getString(cursor.getColumnIndex(Constants.APPS.SOURCE_CODE)));
+                    app = new de.storchp.fdroidbuildstatus.model.App(id, cursor.getString(cursor.getColumnIndexOrThrow(Constants.APPS.NAME)));
+                    app.setFavourite(cursor.getInt(cursor.getColumnIndexOrThrow(Constants.APPS.FAVOURITE)) == 1);
+                    app.setDisabled(cursor.getInt(cursor.getColumnIndexOrThrow(Constants.APPS.DISABLED)) == 1);
+                    app.setNeedsUpdate(cursor.getInt(cursor.getColumnIndexOrThrow(Constants.APPS.NEEDS_UPDATE)) == 1);
+                    app.setSourceCode(cursor.getString(cursor.getColumnIndexOrThrow(Constants.APPS.SOURCE_CODE)));
                     apps.add(app);
                     favourites.remove(id);
                 }
@@ -339,11 +338,12 @@ public class DbAdapter {
                 , selectionArgs.toArray(new String[0]))) {
             while (cursor.moveToNext()) {
                 if (app == null) {
-                    app = new de.storchp.fdroidbuildstatus.model.App(cursor.getString(cursor.getColumnIndex(Constants.BUILDS.ID)), cursor.getString(cursor.getColumnIndex(Constants.APPS.NAME)));
-                    app.setFavourite(cursor.getInt(cursor.getColumnIndex(Constants.APPS.FAVOURITE)) == 1);
-                    app.setDisabled(cursor.getInt(cursor.getColumnIndex(Constants.APPS.DISABLED)) == 1);
-                    app.setNeedsUpdate(cursor.getInt(cursor.getColumnIndex(Constants.APPS.NEEDS_UPDATE)) == 1);
-                    app.setSourceCode(cursor.getString(cursor.getColumnIndex(Constants.APPS.SOURCE_CODE)));
+                    app = new de.storchp.fdroidbuildstatus.model.App(cursor.getString(cursor.getColumnIndexOrThrow(Constants.BUILDS.ID)),
+                            cursor.getString(cursor.getColumnIndexOrThrow(Constants.APPS.NAME)));
+                    app.setFavourite(cursor.getInt(cursor.getColumnIndexOrThrow(Constants.APPS.FAVOURITE)) == 1);
+                    app.setDisabled(cursor.getInt(cursor.getColumnIndexOrThrow(Constants.APPS.DISABLED)) == 1);
+                    app.setNeedsUpdate(cursor.getInt(cursor.getColumnIndexOrThrow(Constants.APPS.NEEDS_UPDATE)) == 1);
+                    app.setSourceCode(cursor.getString(cursor.getColumnIndexOrThrow(Constants.APPS.SOURCE_CODE)));
                 }
 
                 app.getAppBuilds().add(createAppBuildFromCursor(cursor));
@@ -379,26 +379,26 @@ public class DbAdapter {
     @NonNull
     private AppBuild createAppBuildFromCursor(final Cursor cursor) {
         final AppBuild build = new AppBuild();
-        build.setStatus(BuildStatus.valueOf(cursor.getString(cursor.getColumnIndex(Constants.BUILDS.STATUS))));
-        build.setBuildRunType(BuildRunType.valueOf(cursor.getString(cursor.getColumnIndex(Constants.BUILDS.BUILD_RUN_TYPE))));
-        build.setVersion(cursor.getString(cursor.getColumnIndex(Constants.BUILDS.VERSION)));
-        build.setVersionCode(cursor.getString(cursor.getColumnIndex(Constants.BUILDS.VERSION_CODE)));
-        build.setMetadatapath(cursor.getString(cursor.getColumnIndex(Constants.BUILDS.METADATA_PATH)));
-        build.setDataCommitId(cursor.getString(cursor.getColumnIndex(Constants.BUILD_RUNS.DATA_COMMIT_ID)));
+        build.setStatus(BuildStatus.valueOf(cursor.getString(cursor.getColumnIndexOrThrow(Constants.BUILDS.STATUS))));
+        build.setBuildRunType(BuildRunType.valueOf(cursor.getString(cursor.getColumnIndexOrThrow(Constants.BUILDS.BUILD_RUN_TYPE))));
+        build.setVersion(cursor.getString(cursor.getColumnIndexOrThrow(Constants.BUILDS.VERSION)));
+        build.setVersionCode(cursor.getString(cursor.getColumnIndexOrThrow(Constants.BUILDS.VERSION_CODE)));
+        build.setMetadatapath(cursor.getString(cursor.getColumnIndexOrThrow(Constants.BUILDS.METADATA_PATH)));
+        build.setDataCommitId(cursor.getString(cursor.getColumnIndexOrThrow(Constants.BUILD_RUNS.DATA_COMMIT_ID)));
         return build;
     }
 
     @NonNull
     private BuildRun createBuildRunFromCursor(final Cursor cursor) {
         final BuildRun buildRun = new BuildRun();
-        buildRun.setBuildRunType(BuildRunType.valueOf(cursor.getString(cursor.getColumnIndex(Constants.BUILD_RUNS.BUILD_RUN_TYPE))));
-        buildRun.setStartTimestamp(cursor.getLong(cursor.getColumnIndex(Constants.BUILD_RUNS.START)));
-        buildRun.setEndTimestamp(cursor.getLong(cursor.getColumnIndex(Constants.BUILD_RUNS.END)));
-        buildRun.setLastModified(new Date(cursor.getLong(cursor.getColumnIndex(Constants.BUILD_RUNS.LAST_MODIFIED))));
-        buildRun.setLastUpdated(new Date(cursor.getLong(cursor.getColumnIndex(Constants.BUILD_RUNS.LAST_UPDATED))));
-        buildRun.setMaxBuildTimeReached(cursor.getInt(cursor.getColumnIndex(Constants.BUILD_RUNS.MAX_BUILD_TIME_REACHED)) == 1);
-        buildRun.setSubcommand(cursor.getString(cursor.getColumnIndex(Constants.BUILD_RUNS.SUBCOMMAND)));
-        buildRun.setCommitId(cursor.getString(cursor.getColumnIndex(Constants.BUILD_RUNS.DATA_COMMIT_ID)));
+        buildRun.setBuildRunType(BuildRunType.valueOf(cursor.getString(cursor.getColumnIndexOrThrow(Constants.BUILD_RUNS.BUILD_RUN_TYPE))));
+        buildRun.setStartTimestamp(cursor.getLong(cursor.getColumnIndexOrThrow(Constants.BUILD_RUNS.START)));
+        buildRun.setEndTimestamp(cursor.getLong(cursor.getColumnIndexOrThrow(Constants.BUILD_RUNS.END)));
+        buildRun.setLastModified(new Date(cursor.getLong(cursor.getColumnIndexOrThrow(Constants.BUILD_RUNS.LAST_MODIFIED))));
+        buildRun.setLastUpdated(new Date(cursor.getLong(cursor.getColumnIndexOrThrow(Constants.BUILD_RUNS.LAST_UPDATED))));
+        buildRun.setMaxBuildTimeReached(cursor.getInt(cursor.getColumnIndexOrThrow(Constants.BUILD_RUNS.MAX_BUILD_TIME_REACHED)) == 1);
+        buildRun.setSubcommand(cursor.getString(cursor.getColumnIndexOrThrow(Constants.BUILD_RUNS.SUBCOMMAND)));
+        buildRun.setCommitId(cursor.getString(cursor.getColumnIndexOrThrow(Constants.BUILD_RUNS.DATA_COMMIT_ID)));
         return buildRun;
     }
 
@@ -453,7 +453,7 @@ public class DbAdapter {
                 new String[]{Constants.BUILDS.LOG}, Constants.BUILDS.ID + " = ? AND " + Constants.BUILDS.VERSION_CODE + " = ? AND " + Constants.BUILDS.BUILD_RUN_TYPE + " = ?",
                 new String[]{id, versionCode, buildRunType.name()}, null, null, null)) {
             if (cursor.moveToFirst()) {
-                return cursor.getString(cursor.getColumnIndex(Constants.BUILDS.LOG));
+                return cursor.getString(cursor.getColumnIndexOrThrow(Constants.BUILDS.LOG));
             }
         }
 
@@ -478,7 +478,8 @@ public class DbAdapter {
                 Constants.NOTIFICATIONS.BUILD_RUN_TYPE + " = ? AND " + Constants.NOTIFICATIONS.START + " = ?",
                 new String[]{buildRunType.name(), String.valueOf(startTimestamp)}, null, null, null)) {
             while (cursor.moveToNext()) {
-                notifiedApps.add(new AppNotification(cursor.getString(cursor.getColumnIndex(Constants.NOTIFICATIONS.ID)), cursor.getString(cursor.getColumnIndex(Constants.NOTIFICATIONS.VERSION_CODE))));
+                notifiedApps.add(new AppNotification(cursor.getString(cursor.getColumnIndexOrThrow(Constants.NOTIFICATIONS.ID)),
+                        cursor.getString(cursor.getColumnIndexOrThrow(Constants.NOTIFICATIONS.VERSION_CODE))));
             }
         }
 

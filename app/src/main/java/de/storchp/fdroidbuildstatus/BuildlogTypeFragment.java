@@ -13,7 +13,6 @@ import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.FragmentActivity;
 
 import de.storchp.fdroidbuildstatus.model.BuildlogType;
-import de.storchp.fdroidbuildstatus.model.MetadataLinkType;
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils;
 import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
 
@@ -52,11 +51,6 @@ public class BuildlogTypeFragment extends DialogFragment {
         result.putString(BUILDLOG_TYPE_RESULT, buildlogType.name());
         getParentFragmentManager().setFragmentResult(BUILDLOG_TYPE_REQUEST, result);
         dismiss();
-    }
-
-    @Override
-    public void onDestroyView() {
-        super.onDestroyView();
     }
 
 }

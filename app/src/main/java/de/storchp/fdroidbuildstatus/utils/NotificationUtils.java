@@ -25,7 +25,8 @@ public class NotificationUtils {
         Log.d(TAG, "new notification: " + text);
 
         final Intent intent = new Intent(context, MainActivity.class);
-        final PendingIntent pIntent = PendingIntent.getActivity(context, (int) System.currentTimeMillis(), intent, 0);
+        final int flags = Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_IMMUTABLE : PendingIntent.FLAG_UPDATE_CURRENT;
+        final PendingIntent pIntent = PendingIntent.getActivity(context, (int) System.currentTimeMillis(), intent, flags);
 
         final NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
                 .setContentTitle(context.getString(R.string.app_name))

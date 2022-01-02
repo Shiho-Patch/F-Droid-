@@ -1,9 +1,7 @@
 package de.storchp.fdroidbuildstatus.utils;
 
 import android.net.Uri;
-import android.text.Html;
 import android.text.TextUtils;
-import android.widget.TextView;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
