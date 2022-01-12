@@ -89,13 +89,13 @@ public class PreferenceUtils {
     }
 
     private static void putBoolean(final Context context, final int key, final boolean value) {
-        final SharedPreferences.Editor editor = getSharedPreferences(context).edit();
+        final var editor = getSharedPreferences(context).edit();
         editor.putBoolean(context.getString(key), value);
         editor.apply();
     }
 
     private static void putString(final Context context, final int key, final String value) {
-        final SharedPreferences.Editor editor = getSharedPreferences(context).edit();
+        final var editor = getSharedPreferences(context).edit();
         if (value == null) {
             editor.remove(context.getString(key));
         } else {
@@ -105,19 +105,19 @@ public class PreferenceUtils {
     }
 
     private static void putStringSet(final Context context, final int key, final Set<String> value) {
-        final SharedPreferences.Editor editor = getSharedPreferences(context).edit();
+        final var editor = getSharedPreferences(context).edit();
         editor.putStringSet(context.getString(key), value);
         editor.apply();
     }
 
     private static void putLong(final Context context, final int key, final long value) {
-        final SharedPreferences.Editor editor = getSharedPreferences(context).edit();
+        final var editor = getSharedPreferences(context).edit();
         editor.putLong(context.getString(key), value);
         editor.apply();
     }
 
     private static void putDouble(final Context context, final int key, final double value) {
-        final SharedPreferences.Editor editor = getSharedPreferences(context).edit();
+        final var editor = getSharedPreferences(context).edit();
         editor.putLong(context.getString(key), Double.doubleToRawLongBits(value));
         editor.apply();
     }
@@ -131,8 +131,7 @@ public class PreferenceUtils {
 
     private static Boolean getOptionalBoolean(final Context context, final int key) {
         if (getSharedPreferences(context).contains(context.getString(key))) {
-            final String stringValue = getSharedPreferences(context).getString(context.getString(key), "false");
-            return Boolean.valueOf(stringValue);
+            return Boolean.valueOf(getSharedPreferences(context).getString(context.getString(key), "false"));
         }
         return null;
     }

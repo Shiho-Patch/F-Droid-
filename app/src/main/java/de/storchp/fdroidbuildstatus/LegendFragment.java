@@ -23,18 +23,16 @@ public class LegendFragment extends DialogFragment {
     @NonNull
     @Override
     public Dialog onCreateDialog(final Bundle savedInstanceState) {
-        final AlertDialog.Builder builder = new AlertDialog.Builder(requireActivity());
-        builder.setIcon(R.mipmap.ic_launcher)
-                .setTitle(R.string.legend_title)
-                .setPositiveButton(R.string.ok, null);
-
         binding = ActivityLegendBinding.inflate(getLayoutInflater(), null, false);
-        final LegendAdapter adapter = new LegendAdapter(
-                getContext(), getResources().getStringArray(R.array.icons), getResources().getStringArray(R.array.icon_labels));
-        binding.iconsList.setAdapter(adapter);
-        builder.setView(binding.getRoot());
+        binding.iconsList.setAdapter(new LegendAdapter(
+                getContext(), getResources().getStringArray(R.array.icons), getResources().getStringArray(R.array.icon_labels)));
 
-        return builder.create();
+        return new AlertDialog.Builder(requireActivity())
+                .setIcon(R.mipmap.ic_launcher)
+                .setTitle(R.string.legend_title)
+                .setPositiveButton(R.string.ok, null)
+                .setView(binding.getRoot())
+                .create();
     }
 
     @Override
@@ -73,7 +71,7 @@ public class LegendFragment extends DialogFragment {
 
         @Override
         public View getView(final int position, final View convertView, final ViewGroup parent) {
-            View rowView = convertView;
+            var rowView = convertView;
             // reuse views
             final ItemLegendBinding binding;
             if (rowView == null) {
@@ -85,8 +83,10 @@ public class LegendFragment extends DialogFragment {
             }
 
             binding.legendItem.setText(labels[position]);
-            final int drawableResourceId = context.getResources().getIdentifier(icons[position], "drawable", context.getPackageName());
-            DrawableUtils.setCompoundDrawablesLeft(context, binding.legendItem, drawableResourceId, binding.legendItem.getCurrentTextColor());
+            DrawableUtils.setCompoundDrawablesLeft(context,
+                    binding.legendItem,
+                    context.getResources().getIdentifier(icons[position], "drawable", context.getPackageName()),
+                    binding.legendItem.getCurrentTextColor());
 
             return rowView;
         }

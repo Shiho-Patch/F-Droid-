@@ -24,8 +24,8 @@ import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.Collectors;
 
-import de.storchp.fdroidbuildstatus.api.Build;
 import de.storchp.fdroidbuildstatus.api.FDroidAPI;
 import de.storchp.fdroidbuildstatus.api.GitlabAPI;
 import de.storchp.fdroidbuildstatus.api.Metadata;
@@ -63,7 +63,7 @@ public class DetailActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
 
         baseApplication = (BaseApplication) getApplication();
-        final ActionBar actionBar = getSupportActionBar();
+        final var actionBar = getSupportActionBar();
         if (actionBar != null) {
             actionBar.setDisplayHomeAsUpEnabled(true);
         }
@@ -71,13 +71,13 @@ public class DetailActivity extends AppCompatActivity {
         onNewIntent(getIntent());
 
         getSupportFragmentManager().setFragmentResultListener(MetadataLinkTypeFragment.METADATA_LINK_TYPE_REQUEST, this, (requestKey, bundle) -> {
-            final MetadataLinkType metadataLinkType = MetadataLinkType.valueOf(bundle.getString(MetadataLinkTypeFragment.METADATA_LINK_TYPE_RESULT));
+            final var metadataLinkType = MetadataLinkType.valueOf(bundle.getString(MetadataLinkTypeFragment.METADATA_LINK_TYPE_RESULT));
             if (metadataLinkType.getMetadataBaseUri() != null) {
                 openMetadataLink(metadataLinkType);
             }
         });
         getSupportFragmentManager().setFragmentResultListener(BuildlogTypeFragment.BUILDLOG_TYPE_REQUEST, this, (requestKey, bundle) -> {
-            final BuildlogType buildlogType = BuildlogType.valueOf(bundle.getString(BuildlogTypeFragment.BUILDLOG_TYPE_RESULT));
+            final var buildlogType = BuildlogType.valueOf(bundle.getString(BuildlogTypeFragment.BUILDLOG_TYPE_RESULT));
             if (buildlogType.getExtension() != null) {
                 onBuildlogDownload(buildlogType);
             }
@@ -91,9 +91,9 @@ public class DetailActivity extends AppCompatActivity {
         binding.favouriteIcon.setOnClickListener(this::toggleFavourite);
 
         if (intent != null) {
-            final String id = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_ID);
-            final String versionCode = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_VERSION_CODE);
-            final String buildRunType = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_RUN_TYPE);
+            final var id = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_ID);
+            final var versionCode = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_VERSION_CODE);
+            final var buildRunType = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_RUN_TYPE);
             app = baseApplication.getDbAdapter().loadAppBuilds(id, PreferenceUtils.getBuildLoadType(this).getBuildRunTypes());
 
             if (app == null) {
@@ -114,7 +114,7 @@ public class DetailActivity extends AppCompatActivity {
             binding.disabledIcon.setVisibility(app.isDisabled() ? View.VISIBLE : View.GONE);
             binding.needsUpdateIcon.setVisibility(app.isNeedsUpdate() ? View.VISIBLE : View.GONE);
 
-            final DetailAppBuildListAdapter detailAppBuildListAdapter = new DetailAppBuildListAdapter(this, app.getAppBuilds());
+            final var detailAppBuildListAdapter = new DetailAppBuildListAdapter(this, app.getAppBuilds());
             binding.builds.setAdapter(detailAppBuildListAdapter);
             int selectedPos = 0;
             if (versionCode != null) {
@@ -133,17 +133,17 @@ public class DetailActivity extends AppCompatActivity {
 
     private void fetchMetadataVersion(final String id) {
         startProgress();
-        final Call<Metadata> call = GitlabAPI.create().getFdroidDataMetadata(id);
+        final var call = GitlabAPI.create().getFdroidDataMetadata(id);
 
         call.enqueue(new Callback<>() {
             @Override
             public void onResponse(@NotNull final Call<Metadata> call, @NotNull final Response<Metadata> response) {
                 if (response.isSuccessful()) {
                     Log.d(TAG, "loaded metadata versions");
-                    final Metadata metadata = response.body();
+                    final var metadata = response.body();
                     if (metadata != null) {
-                        final Build highestVersion = metadata.getHighestVersion();
-                        binding.metadataVersion.setText(getString(R.string.metadata_version, FormatUtils.formatVersion(highestVersion.getVersionCode(), highestVersion.getVersionName())));
+                        metadata.getHighestVersion().ifPresent(
+                                highestVersion -> binding.metadataVersion.setText(getString(R.string.metadata_version, FormatUtils.formatVersion(highestVersion.getVersionCode(), highestVersion.getVersionName()))));
                     }
                 } else if (response.code() == 404) {
                     binding.metadataVersion.setText(R.string.metadata_version_none);
@@ -165,7 +165,7 @@ public class DetailActivity extends AppCompatActivity {
 
     private void onBuildSelected(final AppBuild selectedAppBuild) {
         this.appBuild = selectedAppBuild;
-        if (appBuild.getBuildRunType().isUpdateable()) {
+        if (appBuild.getBuildRunType().isUpdatable()) {
             binding.logLabel.setVisibility(View.VISIBLE);
             binding.logDownloadButton.setVisibility(View.VISIBLE);
             binding.logDownloadButton.setOnClickListener(v -> onBuildlogDownload(PreferenceUtils.getBuildlogType(this)));
@@ -194,13 +194,15 @@ public class DetailActivity extends AppCompatActivity {
             result -> {
                 try {
                     fetchBuildLog(app.getId(), appBuild.getVersionCode(), appBuild.getBuildRunType(), (id, versionCode, buildRunType, reader) -> {
-                        final BufferedWriter writer = new BufferedWriter(new FileWriter(getContentResolver().openFileDescriptor(result, "w").getFileDescriptor()));
-                        String line = reader.readLine();
-                        while (line != null) {
-                            writer.write(line);
-                            writer.newLine();
-                            line = reader.readLine();
-                        }
+                        final var writer = new BufferedWriter(new FileWriter(getContentResolver().openFileDescriptor(result, "w").getFileDescriptor()));
+                        reader.lines().forEach(line -> {
+                            try {
+                                writer.write(line);
+                                writer.newLine();
+                            } catch (final IOException exception) {
+                                throw new RuntimeException(exception);
+                            }
+                        });
                         writer.close();
                     });
                 } catch (Exception e) {
@@ -211,33 +213,34 @@ public class DetailActivity extends AppCompatActivity {
 
 
     private void onBuildlogDownload(final BuildlogType buildlogType) {
-        // TODO: handle all types according to the BuildlogType enum
-        if (buildlogType == BuildlogType.GZ) {
-            startActivity(new Intent(Intent.ACTION_VIEW, FDroidAPI.logUri(app.getId(), appBuild.getVersionCode())));
-        } else if (buildlogType == BuildlogType.LOG) {
-            downloadLogResultLauncher.launch(String.format("%s_%s.log", app.getId(), appBuild.getVersionCode()));
-        } else {
-            final BuildlogTypeFragment buildlogTypeFragment = new BuildlogTypeFragment();
-            buildlogTypeFragment.show(getSupportFragmentManager(), BuildlogTypeFragment.BUILDLOG_TYPE_REQUEST);
+        switch (buildlogType) {
+            case GZ :
+                startActivity(new Intent(Intent.ACTION_VIEW, FDroidAPI.logUri(app.getId(), appBuild.getVersionCode())));
+                break;
+            case LOG :
+                downloadLogResultLauncher.launch(String.format("%s_%s.log", app.getId(), appBuild.getVersionCode()));
+                break;
+            default :
+                final BuildlogTypeFragment buildlogTypeFragment = new BuildlogTypeFragment();
+                buildlogTypeFragment.show(getSupportFragmentManager(), BuildlogTypeFragment.BUILDLOG_TYPE_REQUEST);
         }
     }
 
     private void fetchPublishedVersions(final String id) {
         startProgress();
-        final Call<PublishedVersions> call = baseApplication.getFDroidAPI().getPublishedVersions(id);
+        final var call = baseApplication.getFDroidAPI().getPublishedVersions(id);
 
         call.enqueue(new Callback<>() {
             @Override
             public void onResponse(@NotNull final Call<PublishedVersions> call, @NotNull final Response<PublishedVersions> response) {
                 if (response.isSuccessful()) {
                     Log.d(TAG, "loaded published versions");
-                    final PublishedVersions publishedVersions = response.body();
+                    final var publishedVersions = response.body();
                     if (publishedVersions != null) {
-                        final StringBuilder versions = new StringBuilder(getResources().getString(R.string.published_versions));
-                        for (final PublishedVersions.PublishedPackage version : publishedVersions.getPackages()) {
-                            versions.append("\n\u00B7 ")
-                                    .append(FormatUtils.formatVersion(version.getVersionCode(), version.getVersionName()));
-                        }
+                        final var versions = new StringBuilder(getResources().getString(R.string.published_versions))
+                                .append(publishedVersions.getPackages().stream()
+                                        .map(version -> FormatUtils.formatVersion(version.getVersionCode(), version.getVersionName()))
+                                        .collect(Collectors.joining("\n\u00B7 ")));
                         binding.publishedVersions.setText(versions);
                     }
                 } else if (response.code() == 404) {
@@ -265,14 +268,10 @@ public class DetailActivity extends AppCompatActivity {
     private class UILogConsumer implements LogConsumer {
 
         @Override
-        public void consume(final String id, final String versionCode, final BuildRunType buildRunType, final BufferedReader reader) throws IOException {
-            String line = reader.readLine();
-            final LoglinesBuffer buffer = new LoglinesBuffer(PreferenceUtils.getMaxLogLines(DetailActivity.this));
-            while (line != null) {
-                buffer.add(line);
-                line = reader.readLine();
-            }
-            final String log = buffer.toString();
+        public void consume(final String id, final String versionCode, final BuildRunType buildRunType, final BufferedReader reader) {
+            final var buffer = new LoglinesBuffer(PreferenceUtils.getMaxLogLines(DetailActivity.this));
+            reader.lines().forEach(buffer::add);
+            final var log = buffer.toString();
             setBuildLog(log, null, null, buildRunType, new UILogConsumer());
             baseApplication.getDbAdapter().updateBuildLog(id, versionCode, buildRunType, log);
         }
@@ -280,16 +279,15 @@ public class DetailActivity extends AppCompatActivity {
 
     private void fetchBuildLog(final String id, final String versionCode, final BuildRunType buildRunType, final LogConsumer consumer) {
         startProgress();
-        final Call<ResponseBody> call = baseApplication.getFDroidAPI().getBuildLog(id, versionCode);
+        final var call = baseApplication.getFDroidAPI().getBuildLog(id, versionCode);
 
         call.enqueue(new Callback<>() {
             @Override
             public void onResponse(@NotNull final Call<ResponseBody> call, @NotNull final Response<ResponseBody> response) {
                 if (response.isSuccessful()) {
-                    final HttpUrl url = call.request().url();
-                    Log.d(TAG, "loaded logfile: " + url);
+                    Log.d(TAG, "loaded logfile: " + call.request().url());
                     try {
-                        final ResponseBody body = response.body();
+                        final var body = response.body();
                         if (body != null) {
                             consumer.consume(id, versionCode, buildRunType, new BufferedReader(body.charStream()));
                         }
@@ -315,7 +313,7 @@ public class DetailActivity extends AppCompatActivity {
 
     private void setBuildLog(final String log, final String id, final String versionCode, final BuildRunType buildRunType, final LogConsumer logConsumer) {
         Log.d(TAG, "Log.size: " + log.length());
-        final String[] lines = log.split("\n");
+        final var lines = log.split("\n");
         binding.buildLog.setAdapter(new ArrayAdapter<>(this, R.layout.item_logline, lines));
         if (lines.length == 1 && id != null && versionCode != null) {
             // we might have an incomplete build log with only 1 line, fetch again
@@ -337,22 +335,20 @@ public class DetailActivity extends AppCompatActivity {
         final int id = item.getItemId();
 
         if (id == R.id.action_open) {
-            final Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(app.getFdroidUri()));
-            startActivity(intent);
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(app.getFdroidUri())));
             return true;
         } else if (id == R.id.action_metadata) {
-            final MetadataLinkType metadataLinkType = PreferenceUtils.getMetadataLinkType(this);
+            final var metadataLinkType = PreferenceUtils.getMetadataLinkType(this);
             if (metadataLinkType.getMetadataBaseUri() != null) {
                 openMetadataLink(metadataLinkType);
             } else {
-                final MetadataLinkTypeFragment metadataLinkTypeFragment = new MetadataLinkTypeFragment();
+                final var metadataLinkTypeFragment = new MetadataLinkTypeFragment();
                 metadataLinkTypeFragment.show(getSupportFragmentManager(), MetadataLinkTypeFragment.METADATA_LINK_TYPE_REQUEST);
             }
             return true;
         } else if (id == R.id.action_source) {
             try {
-                final Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(app.getSourceCode()));
-                startActivity(intent);
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(app.getSourceCode())));
                 return true;
             } catch (final Exception e) {
                 Log.e(TAG, "Failed to start activity for SourceCode: " + app.getSourceCode());
@@ -362,13 +358,12 @@ public class DetailActivity extends AppCompatActivity {
     }
 
     private void openMetadataLink(final MetadataLinkType metadataLinkType) {
-        final AppBuild appBuild = (AppBuild) binding.builds.getSelectedItem();
-        String metadataUri = app.getMetadataUri(metadataLinkType);
+        final var appBuild = (AppBuild) binding.builds.getSelectedItem();
+        var metadataUri = app.getMetadataUri(metadataLinkType);
         if (appBuild != null) {
             metadataUri = appBuild.getMetadataUri(metadataLinkType, app.getId());
         }
-        final Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(metadataUri));
-        startActivity(intent);
+        startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(metadataUri)));
     }
 
     public void toggleFavourite(final View view) {

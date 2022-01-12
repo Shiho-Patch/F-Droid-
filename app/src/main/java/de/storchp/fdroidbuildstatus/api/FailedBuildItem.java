@@ -1,6 +1,5 @@
 package de.storchp.fdroidbuildstatus.api;
 
-import com.google.gson.JsonArray;
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
@@ -25,7 +24,7 @@ public class FailedBuildItem extends BuildItem {
             try {
                 final FailedBuildItem item = new FailedBuildItem();
                 if (json.isJsonArray()) {
-                    final JsonArray elements = json.getAsJsonArray();
+                    final var elements = json.getAsJsonArray();
                     item.setId(elements.get(0).getAsString());
                     item.setCurrentVersionCode(elements.get(1).getAsString());
                     item.setLog(elements.get(2).getAsString());

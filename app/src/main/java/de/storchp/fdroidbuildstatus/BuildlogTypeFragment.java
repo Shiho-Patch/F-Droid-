@@ -24,30 +24,30 @@ public class BuildlogTypeFragment extends DialogFragment {
     @NonNull
     @Override
     public Dialog onCreateDialog(final Bundle savedInstanceState) {
-        final FragmentActivity fragmentActivity = requireActivity();
-        final LayoutInflater inflater = requireActivity().getLayoutInflater();
-
-        final AlertDialog.Builder builder = new AlertDialog.Builder(fragmentActivity);
-        final View view = inflater.inflate(R.layout.dialog_buildlog_type, null);
+        final var fragmentActivity = requireActivity();
+        final var view = requireActivity().getLayoutInflater().inflate(R.layout.dialog_buildlog_type, null);
         final CheckBox always = view.findViewById(R.id.always);
+
         final ImageButton log = view.findViewById(R.id.log);
         log.setOnClickListener(view1 -> sendResult(fragmentActivity, always, BuildlogType.LOG));
         log.setImageDrawable(DrawableUtils.getTintedDrawable(fragmentActivity, R.drawable.ic_log, always.getCurrentTextColor()));
+
         final ImageButton gz = view.findViewById(R.id.gz);
         gz.setOnClickListener(view1 -> sendResult(fragmentActivity, always, BuildlogType.GZ));
         gz.setImageDrawable(DrawableUtils.getTintedDrawable(fragmentActivity, R.drawable.ic_gz, always.getCurrentTextColor()));
 
-        builder.setView(view);
-        builder.setIcon(R.mipmap.ic_launcher)
-                .setTitle(R.string.buildlog_type);
-        return builder.create();
+        return new AlertDialog.Builder(fragmentActivity)
+                .setView(view)
+                .setIcon(R.mipmap.ic_launcher)
+                .setTitle(R.string.buildlog_type)
+                .create();
     }
 
     private void sendResult(final FragmentActivity fragmentActivity, final CheckBox always, final BuildlogType buildlogType) {
         if (always.isChecked()) {
             PreferenceUtils.setBuildlogType(fragmentActivity, buildlogType);
         }
-        final Bundle result = new Bundle();
+        final var result = new Bundle();
         result.putString(BUILDLOG_TYPE_RESULT, buildlogType.name());
         getParentFragmentManager().setFragmentResult(BUILDLOG_TYPE_REQUEST, result);
         dismiss();

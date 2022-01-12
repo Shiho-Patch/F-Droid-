@@ -19,23 +19,21 @@ public interface GitlabAPI {
     Call<Metadata> getFdroidDataMetadata(@Path("id") final String id);
 
     static GitlabAPI create() {
-        final ObjectMapper mapper = new ObjectMapper(new YAMLFactory());
+        final var mapper = new ObjectMapper(new YAMLFactory());
 
-        final HttpLoggingInterceptor loggingInterceptor = new HttpLoggingInterceptor();
+        final var loggingInterceptor = new HttpLoggingInterceptor();
         loggingInterceptor.setLevel(HttpLoggingInterceptor.Level.BASIC);
 
-        final OkHttpClient.Builder builder = new OkHttpClient.Builder()
+        final var builder = new OkHttpClient.Builder()
                 .addInterceptor(new UserAgentInterceptor());
 
         if (BuildConfig.DEBUG) {
             builder.addInterceptor(loggingInterceptor);
         }
 
-        final OkHttpClient okHttp = builder.build();
-
-        final Retrofit retrofit = new Retrofit.Builder()
+        final var retrofit = new Retrofit.Builder()
                 .baseUrl("https://gitlab.com")
-                .client(okHttp)
+                .client(builder.build())
                 .addConverterFactory(JacksonConverterFactory.create(mapper))
                 .build();
 

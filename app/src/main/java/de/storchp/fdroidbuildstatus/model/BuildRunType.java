@@ -47,11 +47,11 @@ public enum BuildRunType {
         }
     };
 
-    private final boolean updateable;
+    private final boolean updatable;
     private final int iconRes;
 
-    BuildRunType(final boolean updateable, final int iconRes) {
-        this.updateable = updateable;
+    BuildRunType(final boolean updatable, final int iconRes) {
+        this.updatable = updatable;
         this.iconRes = iconRes;
     }
 
@@ -63,8 +63,8 @@ public enum BuildRunType {
         return lastUpdated == null || System.currentTimeMillis() - lastUpdated.getTime() > Constants.TIME.ONE_HOUR;
     }
 
-    public boolean isUpdateable() {
-        return updateable;
+    public boolean isUpdatable() {
+        return updatable;
     }
 
     public int getIconRes() {

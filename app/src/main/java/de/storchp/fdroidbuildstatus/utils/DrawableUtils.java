@@ -12,7 +12,7 @@ import androidx.core.graphics.drawable.DrawableCompat;
 public class DrawableUtils {
 
     public static void setMenuIconTint(final Context context, final Menu menu, final int itemId, final int color) {
-        Drawable drawable = menu.findItem(itemId).getIcon();
+        var drawable = menu.findItem(itemId).getIcon();
         drawable = DrawableCompat.wrap(drawable);
         DrawableCompat.setTint(drawable, ContextCompat.getColor(context, color));
         menu.findItem(itemId).setIcon(drawable);
@@ -32,7 +32,7 @@ public class DrawableUtils {
 
     public static Drawable getTintedDrawable(final Context context, final int imageId, final int color) {
         if (imageId > 0) {
-            final Drawable unwrappedDrawable = ContextCompat.getDrawable(context, imageId);
+            final var unwrappedDrawable = ContextCompat.getDrawable(context, imageId);
             final Drawable wrappedDrawable;
             if (unwrappedDrawable != null) {
                 wrappedDrawable = DrawableCompat.wrap(unwrappedDrawable);

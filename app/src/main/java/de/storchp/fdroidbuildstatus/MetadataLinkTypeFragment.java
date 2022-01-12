@@ -24,11 +24,8 @@ public class MetadataLinkTypeFragment extends DialogFragment {
     @NonNull
     @Override
     public Dialog onCreateDialog(final Bundle savedInstanceState) {
-        final FragmentActivity fragmentActivity = requireActivity();
-        final LayoutInflater inflater = requireActivity().getLayoutInflater();
-
-        final AlertDialog.Builder builder = new AlertDialog.Builder(fragmentActivity);
-        final View view = inflater.inflate(R.layout.dialog_metadata_link_type, null);
+        final var fragmentActivity = requireActivity();
+        final var view = requireActivity().getLayoutInflater().inflate(R.layout.dialog_metadata_link_type, null);
         final CheckBox always = view.findViewById(R.id.always);
         final ImageButton yaml = view.findViewById(R.id.yaml);
         yaml.setOnClickListener(view1 -> sendResult(fragmentActivity, always, MetadataLinkType.YAML));
@@ -37,17 +34,18 @@ public class MetadataLinkTypeFragment extends DialogFragment {
         gitlab.setOnClickListener(view1 -> sendResult(fragmentActivity, always, MetadataLinkType.GITLAB));
         gitlab.setImageDrawable(DrawableUtils.getTintedDrawable(fragmentActivity, R.drawable.ic_gitlab, always.getCurrentTextColor()));
 
-        builder.setView(view);
-        builder.setIcon(R.mipmap.ic_launcher)
-                .setTitle(R.string.metadata_link_type);
-        return builder.create();
+        return new AlertDialog.Builder(fragmentActivity)
+                .setView(view)
+                .setIcon(R.mipmap.ic_launcher)
+                .setTitle(R.string.metadata_link_type)
+                .create();
     }
 
     private void sendResult(final FragmentActivity fragmentActivity, final CheckBox always, final MetadataLinkType metadataLinkType) {
         if (always.isChecked()) {
             PreferenceUtils.setMetadataLinkType(fragmentActivity, metadataLinkType);
         }
-        final Bundle result = new Bundle();
+        final var result = new Bundle();
         result.putString(METADATA_LINK_TYPE_RESULT, metadataLinkType.name());
         getParentFragmentManager().setFragmentResult(METADATA_LINK_TYPE_REQUEST, result);
         dismiss();

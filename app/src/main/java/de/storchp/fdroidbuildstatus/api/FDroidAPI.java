@@ -43,7 +43,7 @@ public interface FDroidAPI {
     Call<ResponseBody> getIndex();
 
     static Date getLastModified(final retrofit2.Response<FDroidBuildRun> response) {
-        Date date = response.headers().getDate("Last-Modified");
+        var date = response.headers().getDate("Last-Modified");
         if (date == null) {
             date = new Date(); // fallback
         }
@@ -55,24 +55,21 @@ public interface FDroidAPI {
     }
 
     static FDroidAPI create() {
-        final GsonBuilder gson = new GsonBuilder();
-        gson.registerTypeAdapter(FailedBuildItem.class, new FailedBuildItem.Deserializer());
+        final var gson = new GsonBuilder().registerTypeAdapter(FailedBuildItem.class, new FailedBuildItem.Deserializer());
 
-        final HttpLoggingInterceptor loggingInterceptor = new HttpLoggingInterceptor();
+        final var loggingInterceptor = new HttpLoggingInterceptor();
         loggingInterceptor.setLevel(HttpLoggingInterceptor.Level.BASIC);
 
-        final OkHttpClient.Builder builder = new OkHttpClient.Builder()
+        final var builder = new OkHttpClient.Builder()
                 .addInterceptor(new UserAgentInterceptor());
 
         if (BuildConfig.DEBUG) {
             builder.addInterceptor(loggingInterceptor);
         }
 
-        final OkHttpClient okHttp = builder.build();
-
-        final Retrofit retrofit = new Retrofit.Builder()
+        final var retrofit = new Retrofit.Builder()
                 .baseUrl(FDROID_BASE_URL)
-                .client(okHttp)
+                .client(builder.build())
                 .addConverterFactory(GsonConverterFactory.create(gson.create()))
                 .build();
 

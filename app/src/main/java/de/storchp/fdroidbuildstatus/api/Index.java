@@ -1,13 +1,13 @@
 package de.storchp.fdroidbuildstatus.api;
 
+import static de.storchp.fdroidbuildstatus.utils.FormatUtils.getNameFromSource;
+
 import android.text.TextUtils;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import static de.storchp.fdroidbuildstatus.utils.FormatUtils.getNameFromSource;
 
 public class Index {
 
@@ -47,25 +47,16 @@ public class Index {
             if (!TextUtils.isEmpty(name)) {
                 return name;
             }
-            String localizedName = null;
-            for (final Map.Entry<String, LocalizedName> entry : localized.entrySet()) {
-                if (!TextUtils.isEmpty(entry.getValue().getName())) {
-                    localizedName = entry.getValue().getName();
-                    if (entry.getKey().startsWith("en")) {
-                        return entry.getValue().getName();
-                    }
-                }
-            }
-            if (!TextUtils.isEmpty(localizedName)) {
-                return localizedName;
-            }
-
-            final String nameFromSource = getNameFromSource(getSourceCode());
-            if (!TextUtils.isEmpty(nameFromSource)) {
-                return nameFromSource;
-            }
-
-            return "";
+            return localized.entrySet().stream()
+                    .filter(e -> !TextUtils.isEmpty(e.getValue().getName()))
+                    .filter(e -> e.getKey().startsWith("en"))
+                    .map(e -> e.getValue().getName())
+                    .findFirst()
+                        .orElseGet(() -> localized.values().stream()
+                        .map(LocalizedName::getName)
+                        .filter(n -> !TextUtils.isEmpty(n))
+                        .findAny()
+                            .orElseGet(() -> getNameFromSource(getSourceCode())));
         }
     }
 

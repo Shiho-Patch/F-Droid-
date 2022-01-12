@@ -51,22 +51,21 @@ public class DetailAppBuildListAdapter extends BaseAdapter {
 
     @Override
     public View getView(final int position, final View convertView, @NonNull final ViewGroup parent) {
-        View rowView = convertView;
+        var rowView = convertView;
         // reuse views
         final ItemDetailAppbuildBinding binding;
         if (rowView == null) {
-            final LayoutInflater inflater = context.getLayoutInflater();
-            binding = ItemDetailAppbuildBinding.inflate(inflater, parent, false);
+            binding = ItemDetailAppbuildBinding.inflate(context.getLayoutInflater(), parent, false);
             rowView = binding.getRoot();
             rowView.setTag(binding);
         } else {
             binding = (ItemDetailAppbuildBinding) rowView.getTag();
         }
 
-        final AppBuild item = appBuilds.get(position);
+        final var item = appBuilds.get(position);
         binding.version.setText(item.getFullVersion(context));
         DrawableUtils.setIconWithTint(context, binding.statusIcon, item.getStatus().getIconRes(), binding.version.getCurrentTextColor());
-        if (item.getBuildRunType().isUpdateable()) {
+        if (item.getBuildRunType().isUpdatable()) {
             DrawableUtils.setIconWithTint(context, binding.buildRunType, item.getBuildRunType().getIconRes(), binding.version.getCurrentTextColor());
         } else {
             binding.buildRunType.setImageDrawable(null);
@@ -76,14 +75,12 @@ public class DetailAppBuildListAdapter extends BaseAdapter {
     }
 
     public int findPosBy(final String versionCode, final BuildRunType buildRunType) {
-        for (int i = 0; i < appBuilds.size(); i++) {
-            final AppBuild appBuild = appBuilds.get(i);
-            if (appBuild.getVersionCode().equals(versionCode)
-                && appBuild.getBuildRunType() == buildRunType) {
-                return i;
-            }
-        }
-        return -1;
+        return appBuilds.stream()
+                .filter(a -> a.getVersionCode().equals(versionCode)
+                        && a.getBuildRunType() == buildRunType)
+                .findFirst()
+                .map(appBuilds::indexOf)
+                .orElse(-1);
     }
 
 }

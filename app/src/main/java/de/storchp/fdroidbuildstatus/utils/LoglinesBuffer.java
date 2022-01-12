@@ -3,6 +3,8 @@ package de.storchp.fdroidbuildstatus.utils;
 import androidx.annotation.NonNull;
 
 import java.util.Iterator;
+import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
 
 public class LoglinesBuffer implements Iterable<String> {
 
@@ -27,14 +29,7 @@ public class LoglinesBuffer implements Iterable<String> {
 
     @NonNull
     public String toString() {
-        final StringBuilder log = new StringBuilder();
-        for (final String line : this) {
-            if (log.length() > 0) {
-                log.append('\n');
-            }
-            log.append(line);
-        }
-        return log.toString();
+        return StreamSupport.stream(this.spliterator(), false).collect(Collectors.joining("\n"));
     }
 
     @NonNull

@@ -56,8 +56,8 @@ public class PublishedVersions {
             if (this == o) return true;
             if (!(o instanceof PublishedPackage)) return false;
             final PublishedPackage that = (PublishedPackage) o;
-            return versionName.equals(that.versionName) &&
-                    versionCode.equals(that.versionCode);
+            return Objects.equals(versionName, that.versionName) &&
+                    Objects.equals(versionCode, that.versionCode);
         }
 
         @Override

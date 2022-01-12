@@ -30,7 +30,7 @@ public class Build {
     public boolean equals(final Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        final Build build = (Build) o;
+        final var build = (Build) o;
         return Objects.equals(versionCode, build.versionCode);
     }
 

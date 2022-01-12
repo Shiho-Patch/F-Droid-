@@ -3,6 +3,8 @@ package de.storchp.fdroidbuildstatus.utils;
 import android.net.Uri;
 import android.text.TextUtils;
 
+import androidx.annotation.NonNull;
+
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
@@ -18,12 +20,13 @@ public class FormatUtils {
                 + (TextUtils.isEmpty(version) ? "" : " - " + version);
     }
 
+    @NonNull
     public static String getNameFromSource(final String sourceCode) {
         try {
             return Uri.parse(sourceCode).getLastPathSegment();
         } catch (final Exception ignored) {
         }
-        return null;
+        return "";
     }
 
 }

@@ -30,9 +30,9 @@ public class SuccessBuildIdItem extends BuildItem {
         @Override
         public SuccessBuildIdItem deserialize(final JsonElement json, final Type typeOfT, final JsonDeserializationContext context) {
             try {
-                final SuccessBuildIdItem item = new SuccessBuildIdItem();
+                final var item = new SuccessBuildIdItem();
                 if (json.isJsonArray()) {
-                    final JsonArray elements = json.getAsJsonArray();
+                    final var elements = json.getAsJsonArray();
                     item.setId(elements.get(0).getAsString());
                     item.setCurrentVersionCode(elements.get(1).getAsString());
                 }

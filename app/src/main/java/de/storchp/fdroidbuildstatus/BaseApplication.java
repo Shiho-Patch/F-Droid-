@@ -9,9 +9,6 @@ import de.storchp.fdroidbuildstatus.utils.NotificationUtils;
 
 public class BaseApplication extends Application {
 
-    private static final String TAG = BaseApplication.class.getSimpleName();
-    private static final long ONE_HOUR = 1000 * 60 * 60;
-
     private FDroidAPI api;
     private DbAdapter dbAdapter;
 

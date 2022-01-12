@@ -24,10 +24,8 @@ public class UserAgentInterceptor implements Interceptor {
     @NotNull
     @Override
     public Response intercept(final Chain chain) throws IOException {
-        final Request originalRequest = chain.request();
-        final Request requestWithUserAgent = originalRequest.newBuilder()
+        return chain.proceed(chain.request().newBuilder()
                 .header("User-Agent", userAgent)
-                .build();
-        return chain.proceed(requestWithUserAgent);
+                .build());
     }
 }

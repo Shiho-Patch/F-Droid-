@@ -50,7 +50,7 @@ public class App {
         if (this == o) return true;
         if (!(o instanceof App)) return false;
         final App app = (App) o;
-        return id.equals(app.id);
+        return Objects.equals(id, app.id);
     }
 
     @Override

@@ -93,14 +93,13 @@ public class MainActivity extends AppCompatActivity {
         baseApplication = (BaseApplication) getApplication();
 
         binding.buildList.setOnItemClickListener((parent, view, position, id) -> {
-            final App item = adapter.getItemForPosition(position);
-            final Intent detailIntent = new Intent( this, DetailActivity.class );
-            detailIntent.putExtra(EXTRA_BUILD_ITEM_ID, item.getId());
+            final var detailIntent = new Intent( this, DetailActivity.class );
+            detailIntent.putExtra(EXTRA_BUILD_ITEM_ID, adapter.getItemForPosition(position).getId());
             detailActivityResultLauncher.launch(detailIntent);
         });
 
         binding.buildList.setOnItemLongClickListener((parent, view, position, id) -> {
-            final App item = adapter.getItemForPosition(position);
+            final var item = adapter.getItemForPosition(position);
             if (getString(R.string.not_found_build_item_name).equals(item.getName())) {
                 new AlertDialog.Builder(MainActivity.this)
                         .setIcon(R.mipmap.ic_launcher)
@@ -114,7 +113,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         binding.buildStatusHeadFinished.setOnClickListener((buttonView) -> {
-            final Set<BuildRunType> buildRunTypes = PreferenceUtils.getBuildLoadType(this).getBuildRunTypes();
+            final var buildRunTypes = PreferenceUtils.getBuildLoadType(this).getBuildRunTypes();
 
             if (!buildRunTypes.contains(BuildRunType.FINISHED)) {
                 changeBuildLoadType(BuildLoadType.MERGED);
@@ -128,7 +127,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         binding.buildStatusHeadRunning.setOnClickListener((buttonView) -> {
-            final Set<BuildRunType> buildRunTypes = PreferenceUtils.getBuildLoadType(this).getBuildRunTypes();
+            final var buildRunTypes = PreferenceUtils.getBuildLoadType(this).getBuildRunTypes();
             if (!buildRunTypes.contains(BuildRunType.RUNNING)) {
                 changeBuildLoadType(BuildLoadType.MERGED);
             } else if (buildRunTypes.contains(BuildRunType.FINISHED)) {
@@ -155,19 +154,17 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void loadUpdate() {
-        final long lastUpdate = PreferenceUtils.getLastUpdateLoaded(this);
-        if (System.currentTimeMillis() - lastUpdate < Constants.TIME.ONE_DAY) {
+        if (System.currentTimeMillis() - PreferenceUtils.getLastUpdateLoaded(this) < Constants.TIME.ONE_DAY) {
             return; // use cached data
         }
 
         startProgress();
-        final Call<Update> updateCall = baseApplication.getFDroidAPI().getUpdate();
+        final var updateCall = baseApplication.getFDroidAPI().getUpdate();
         updateCall.enqueue(new Callback<>() {
             @Override
             public void onResponse(@NotNull final Call<Update> call, @NotNull final Response<Update> response) {
-                if (response.isSuccessful()) {
-                    final Update update = response.body();
-                    assert update != null;
+                final var update = response.body();
+                if (response.isSuccessful() && update != null) {
                     baseApplication.getDbAdapter().saveUpdate(update);
                     PreferenceUtils.setLastUpdateLoaded(MainActivity.this, System.currentTimeMillis());
                     reloadList(PreferenceUtils.getBuildLoadType(MainActivity.this), null);
@@ -193,21 +190,23 @@ public class MainActivity extends AppCompatActivity {
                 .setTitle(R.string.app_name)
                 .setMessage(R.string.load_index_question)
                 .setNegativeButton(R.string.not_now, ((dialog, which) -> PreferenceUtils.setRepoIndexLoaded(MainActivity.this)))
-                .setNeutralButton(R.string.download, (dialog, which) -> fetchIndex()).create().show();
+                .setNeutralButton(R.string.download, (dialog, which) -> fetchIndex())
+                .create()
+                .show();
     }
 
     private void fetchIndex() {
         startProgress();
-        final Call<ResponseBody> indexCall = baseApplication.getFDroidAPI().getIndex();
+        final var indexCall = baseApplication.getFDroidAPI().getIndex();
         indexCall.enqueue(new Callback<>() {
             @Override
             public void onResponse(@NotNull final Call<ResponseBody> call, @NotNull final Response<ResponseBody> response) {
-                if (response.isSuccessful()) {
+                final var body = response.body();
+                if (response.isSuccessful() && body != null) {
                     try {
-                        assert response.body() != null;
-                        try (final JarInputStream jarFile = new JarInputStream(response.body().byteStream(), true)) {
+                        try (final var jarFile = new JarInputStream(body.byteStream(), true)) {
                             JarEntry indexEntry = null;
-                            JarEntry entry = jarFile.getNextJarEntry();
+                            var entry = jarFile.getNextJarEntry();
                             do {
                                 if (entry.getName().equals(DATA_FILE_NAME)) {
                                     indexEntry = entry;
@@ -217,7 +216,7 @@ public class MainActivity extends AppCompatActivity {
                             } while (indexEntry == null && entry != null);
 
                             if (indexEntry != null) {
-                                final Index index = new GsonBuilder().create().fromJson(new InputStreamReader(jarFile), Index.class);
+                                final var index = new GsonBuilder().create().fromJson(new InputStreamReader(jarFile), Index.class);
                                 baseApplication.getDbAdapter().updateApps(index.getApps());
                                 PreferenceUtils.setRepoIndexLoaded(MainActivity.this);
                                 refreshList();
@@ -261,7 +260,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void initBuildLoadTypeButtons(final BuildLoadType buildLoadType) {
-        final Set<BuildRunType> buildRunTypes = buildLoadType.getBuildRunTypes();
+        final var buildRunTypes = buildLoadType.getBuildRunTypes();
         final int colorPrimary = ContextCompat.getColor(this, R.color.colorPrimary);
         final int colorDisabled = ContextCompat.getColor(this, R.color.disabled);
         binding.buildStatusHeadFinished.setBackgroundColor(buildRunTypes.contains(BuildRunType.FINISHED) ? colorPrimary : colorDisabled);
@@ -281,7 +280,7 @@ public class MainActivity extends AppCompatActivity {
         if (Intent.ACTION_SEARCH.equals(intent.getAction())) {
             lastSearch = intent.getStringExtra(SearchManager.QUERY);
         } else if (Intent.ACTION_SEND.equals(intent.getAction())) {
-            final String text = intent.getStringExtra(Intent.EXTRA_TEXT);
+            final var text = intent.getStringExtra(Intent.EXTRA_TEXT);
             if (text != null) {
                 final int pos = text.indexOf(F_DROID_ORG_PACKAGES);
                 if (pos > 0) {
@@ -289,12 +288,11 @@ public class MainActivity extends AppCompatActivity {
                 }
             }
         } else if (intent.getData() != null && Intent.ACTION_VIEW.equals(intent.getAction())) {
-            final Uri data = intent.getData();
-            final String scheme = data.getScheme();
-            final String path = data.getPath();
+            final var data = intent.getData();
+            final var path = data.getPath();
             String packageName = null;
             if (data.isHierarchical()) {
-                final String host = data.getHost();
+                final var host = data.getHost();
                 if (host == null) {
                     return;
                 }
@@ -313,7 +311,7 @@ public class MainActivity extends AppCompatActivity {
                         packageName = data.getQueryParameter("id");
                         break;
                 }
-            } else if ("fdroid.app".equals(scheme)) {
+            } else if ("fdroid.app".equals(data.getScheme())) {
                 // fdroid.app:app.id
                 packageName = data.getSchemeSpecificPart();
             }
@@ -326,30 +324,27 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void loadData(final BuildLoadType buildLoadType, final boolean forceUpdate) {
-        final Map<BuildRunType, BuildRun> buildRuns = baseApplication.getDbAdapter().loadBuildRuns( buildLoadType.getBuildRunTypes());
+        final var buildRuns = baseApplication.getDbAdapter().loadBuildRuns( buildLoadType.getBuildRunTypes());
         reloadList(buildLoadType, buildRuns);
 
-        for (final BuildRunType buildRunType : buildLoadType.getBuildRunTypes()) {
-            if (buildRunType.isUpdateable()) {
-                final BuildRun buildRun = buildRuns.get(buildRunType);
-                if (forceUpdate || buildRun == null || buildRun.needsUpdate()) {
-                    fetchData(buildRunType);
-                }
-            }
-        }
+        buildLoadType.getBuildRunTypes().stream()
+            .filter(BuildRunType::isUpdatable)
+            .filter(b -> {
+                final BuildRun buildRun = buildRuns.get(b);
+                return forceUpdate || buildRun == null || buildRun.needsUpdate();
+            })
+            .forEach(this::fetchData);
     }
 
     private void fetchData(final BuildRunType buildRunType) {
-        final Call<FDroidBuildRun> buildStatusCall = buildRunType.getBuildRun(baseApplication.getFDroidAPI());
+        final var buildStatusCall = buildRunType.getBuildRun(baseApplication.getFDroidAPI());
         startProgress();
 
         buildStatusCall.enqueue(new Callback<>() {
             @Override
             public void onResponse(@NotNull final Call<FDroidBuildRun> call, @NotNull final Response<FDroidBuildRun> response) {
-                final FDroidBuildRun buildRun;
-                if (response.isSuccessful()) {
-                    buildRun = response.body();
-                    assert buildRun != null;
+                final var buildRun = response.body();
+                if (response.isSuccessful() && buildRun != null) {
                     buildRun.setLastModified(FDroidAPI.getLastModified(response));
                     buildRun.setLastUpdated(new Date());
                     buildRun.setBuildRunType(buildRunType);
@@ -391,7 +386,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void setBuildStatusText(final Map<BuildRunType, BuildRun> buildRuns) {
-        final BuildRun buildRunRunning = buildRuns.get(BuildRunType.RUNNING);
+        final var buildRunRunning = buildRuns.get(BuildRunType.RUNNING);
         if (buildRunRunning != null) {
             if (!"build".equals(buildRunRunning.getSubcommand())) {
                 binding.buildStatusHeadRunning.setText(getString(R.string.build_status_head_running_with_subcommand, buildRunRunning.getSubcommand()));
@@ -411,7 +406,7 @@ public class MainActivity extends AppCompatActivity {
             binding.buildStatusSuccessfulRunning.setText("");
             binding.buildStatusFailedRunning.setText("");
         }
-        final BuildRun buildRunFinished = buildRuns.get(BuildRunType.FINISHED);
+        final var buildRunFinished = buildRuns.get(BuildRunType.FINISHED);
         if (buildRunFinished != null) {
             binding.buildStatusStartFinished.setText(FormatUtils.formatShortDateTime(buildRunFinished.getStartTimestamp()));
             binding.buildStatusEndFinished.setText(FormatUtils.formatShortDateTime(buildRunFinished.getEndTimestamp()));
@@ -441,8 +436,7 @@ public class MainActivity extends AppCompatActivity {
         setMenuIconTint(this, menu, R.id.action_search, R.color.design_default_color_on_primary);
         setMenuIconTint(this, menu, R.id.action_refresh, R.color.design_default_color_on_primary);
 
-        final SearchManager manager = (SearchManager) getSystemService(Context.SEARCH_SERVICE);
-        final MenuItem searchMenu = menu.findItem(R.id.action_search);
+        final var searchMenu = menu.findItem(R.id.action_search);
         searchMenu.setOnActionExpandListener(new MenuItem.OnActionExpandListener() {
             @Override
             public boolean onMenuItemActionExpand(final MenuItem arg0) {
@@ -457,8 +451,8 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        final SearchView searchView = (SearchView) searchMenu.getActionView();
-        searchView.setSearchableInfo(manager.getSearchableInfo(getComponentName()));
+        final var searchView = (SearchView) searchMenu.getActionView();
+        searchView.setSearchableInfo(((SearchManager) getSystemService(Context.SEARCH_SERVICE)).getSearchableInfo(getComponentName()));
         searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
 
             @Override
@@ -520,7 +514,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void refreshList() {
-        final BuildLoadType buildLoadType = PreferenceUtils.getBuildLoadType(this);
+        final var buildLoadType = PreferenceUtils.getBuildLoadType(this);
         initBuildLoadTypeButtons(buildLoadType);
         loadData(buildLoadType, false);
     }

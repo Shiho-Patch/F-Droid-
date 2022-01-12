@@ -34,12 +34,8 @@ public class FDroidBuildRun extends BuildRun {
 
     public void setBuildRunType(final BuildRunType buildRunType) {
         super.setBuildRunType(buildRunType);
-        for (final BuildItem item : failedBuilds) {
-            item.setBuildRunType(buildRunType);
-        }
-        for (final BuildItem item : successfulBuildIds) {
-            item.setBuildRunType(buildRunType);
-        }
+        failedBuilds.forEach(i -> i.setBuildRunType(buildRunType));
+        successfulBuildIds.forEach(i -> i.setBuildRunType(buildRunType));
     }
 
     public void merge(final FDroidBuildRun buildRun) {
@@ -80,16 +76,12 @@ public class FDroidBuildRun extends BuildRun {
     }
 
     public String findVersionFor(final String id, final String versionCode) {
-        for (final BuildItem item : successfulBuilds) {
-            if (item.getId().equals(id)) {
-                for (final Build build: item.getBuilds()) {
-                    if (build.getVersionCode().equals(versionCode)) {
-                        return build.getVersionName();
-                    }
-                }
-            }
-        }
-        return null;
+        return successfulBuilds.stream()
+                .filter(i -> i.getId().equals(id))
+                .flatMap(i -> i.getBuilds().stream())
+                .filter(b -> b.getVersionCode().equals(versionCode))
+                .map(Build::getVersionName)
+                .findFirst().orElse(null);
     }
 
 }

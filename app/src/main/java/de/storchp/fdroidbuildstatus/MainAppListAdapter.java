@@ -11,7 +11,7 @@ import android.widget.Filterable;
 import androidx.annotation.NonNull;
 
 import java.util.ArrayList;
-import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
 
@@ -65,7 +65,7 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
         View rowView = convertView;
         // reuse views
         final ItemMainAppBinding binding;
-        final LayoutInflater inflater = context.getLayoutInflater();
+        final var inflater = context.getLayoutInflater();
         if (rowView == null) {
             binding = ItemMainAppBinding.inflate(inflater, parent, false);
             rowView = binding.getRoot();
@@ -74,7 +74,7 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
             binding = (ItemMainAppBinding) rowView.getTag();
         }
 
-        final App item = appList.get(position);
+        final var item = appList.get(position);
         binding.appName.setText(item.getName());
         binding.appId.setText(item.getId());
         DrawableUtils.setIconWithTint(context, binding.disabledIcon, R.drawable.ic_disabled_by_default_black_24dp, binding.appName.getCurrentTextColor());
@@ -84,21 +84,23 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
         binding.needsUpdateIcon.setVisibility(item.isNeedsUpdate() ? View.VISIBLE : View.GONE);
 
         binding.appBuilds.removeAllViews();
-        final ArrayList<AppBuild> appBuilds = new ArrayList<>(item.getAppBuilds());
-        Collections.sort(appBuilds);
-        for (final AppBuild build : appBuilds) {
-            @NonNull final ItemMainAppbuildBinding bindingBuild = ItemMainAppbuildBinding.inflate(inflater, parent, false);
-            bindingBuild.version.setText(build.getFullVersion(context));
-            if (build.getBuildRunType().isUpdateable()) {
-                DrawableUtils.setIconWithTint(context, bindingBuild.buildRunType, build.getBuildRunType().getIconRes(), bindingBuild.version.getCurrentTextColor());
-            } else {
-                bindingBuild.buildRunType.setImageDrawable(null);
-            }
-            DrawableUtils.setIconWithTint(context, bindingBuild.statusIcon, build.getStatus().getIconRes(), bindingBuild.version.getCurrentTextColor());
-            binding.appBuilds.addView(bindingBuild.getRoot());
-        }
+        item.getAppBuilds().stream()
+                .sorted()
+                .forEach(build -> addAppBuild(parent, binding, inflater, build));
 
         return rowView;
+    }
+
+    private void addAppBuild(final @NonNull ViewGroup parent, final ItemMainAppBinding binding, final LayoutInflater inflater, final AppBuild build) {
+        @NonNull final var bindingBuild = ItemMainAppbuildBinding.inflate(inflater, parent, false);
+        bindingBuild.version.setText(build.getFullVersion(context));
+        if (build.getBuildRunType().isUpdatable()) {
+            DrawableUtils.setIconWithTint(context, bindingBuild.buildRunType, build.getBuildRunType().getIconRes(), bindingBuild.version.getCurrentTextColor());
+        } else {
+            bindingBuild.buildRunType.setImageDrawable(null);
+        }
+        DrawableUtils.setIconWithTint(context, bindingBuild.statusIcon, build.getStatus().getIconRes(), bindingBuild.version.getCurrentTextColor());
+        binding.appBuilds.addView(bindingBuild.getRoot());
     }
 
     public Filter getFilter() {
@@ -115,27 +117,24 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
     private class ArrayFilter extends Filter {
         @Override
         protected FilterResults performFiltering(final CharSequence search) {
-            final FilterResults results = new FilterResults();
+            final var results = new FilterResults();
 
             if (search == null || search.length() == 0) {
                 synchronized (lock) {
-                    final List<App> list = new ArrayList<>(allAppList);
-                    results.values = list;
-                    results.count = list.size();
+                    results.values = new ArrayList<>(allAppList);
+                    results.count = allAppList.size();
                 }
             } else {
-                final String searchString = search.toString().toLowerCase();
-                final List<App> newValues = new ArrayList<>(allAppList.size());
+                final var searchString = search.toString().toLowerCase();
+                final var newValues = new ArrayList<>(allAppList.size());
 
-                for (final App item : allAppList) {
-                    if ((item.getName() != null && item.getName().toLowerCase().contains(searchString))
-                        || (item.getId() != null && item.getId().toLowerCase().contains(searchString))) {
-                        newValues.add(item);
-                    }
-                }
+                allAppList.stream()
+                        .filter(app -> (app.getName() != null && app.getName().toLowerCase().contains(searchString))
+                                || (app.getId() != null && app.getId().toLowerCase().contains(searchString)))
+                        .forEach(newValues::add);
 
                 if (newValues.isEmpty()) {
-                    final List<App> apps = dbAdapter.findApps(search.toString());
+                    final var apps = dbAdapter.findApps(search.toString());
                     if (apps.isEmpty()) {
                         newValues.add(new App(search.toString(), context.getString(R.string.not_found_build_item_name)));
                     } else {
@@ -151,8 +150,8 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
         }
 
         @Override
+        @SuppressWarnings("unchecked")
         protected void publishResults(final CharSequence constraint, final FilterResults results) {
-            //noinspection unchecked
             appList = (List<App>) results.values;
             if (results.count > 0) {
                 notifyDataSetChanged();
@@ -172,18 +171,7 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
      * Sort favourites over running build over failed build
      */
     private void sort() {
-        Collections.sort(appList, (o1, o2) -> {
-            final boolean fav1 = o1.isFavourite();
-            final boolean fav2 = o2.isFavourite();
-
-            if (fav1 && !fav2) {
-                return -1;
-            } else if (fav2 && !fav1) {
-                return 1;
-            }
-
-            return o1.getId().compareTo(o2.getId());
-        });
+        appList.sort(Comparator.comparing(App::isFavourite).reversed().thenComparing(App::getId));
     }
 
 }

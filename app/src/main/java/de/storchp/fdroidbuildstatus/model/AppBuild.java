@@ -2,6 +2,7 @@ package de.storchp.fdroidbuildstatus.model;
 
 import android.content.Context;
 
+import java.util.Comparator;
 import java.util.Objects;
 
 import de.storchp.fdroidbuildstatus.utils.FormatUtils;
@@ -79,7 +80,7 @@ public class AppBuild implements Comparable<AppBuild> {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         final AppBuild appBuild = (AppBuild) o;
-        return versionCode.equals(appBuild.versionCode) &&
+        return Objects.equals(versionCode, appBuild.versionCode) &&
                 buildRunType == appBuild.buildRunType;
     }
 
