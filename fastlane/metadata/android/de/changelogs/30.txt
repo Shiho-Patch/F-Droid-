@@ -1,1 +1,2 @@
 - Übersetzungen wurden aktualisiert
+- minSdk auf 24 angehoben und Java Code modernisiert
