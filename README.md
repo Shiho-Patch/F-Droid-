@@ -1,6 +1,6 @@
 # <img src="app/src/main/ic_launcher-playstore.png" alt="F-Droid Build Status" height="40"></img> F-Droid Build Status
 
-Android App for the F-Droid build status API.
+Android App to show and monitor the current F-Droid build status. It uses the F-Droid build server API.
 
 <a href="https://f-droid.org/en/packages/de.storchp.fdroidbuildstatus/">
                 <img alt="Get it on F-Droid" src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" height="60" align="middle">
