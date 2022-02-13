@@ -15,7 +15,6 @@ import de.storchp.fdroidbuildstatus.model.BuildStatus;
 
 public class BuildItem {
 
-    protected String log;
     private String id;
     @SerializedName("AutoName") private String autoName;
     @SerializedName("Name") private String name;
@@ -75,14 +74,6 @@ public class BuildItem {
 
     public void setStatus(final BuildStatus status) {
         this.status = status;
-    }
-
-    public void setLog(final String log) {
-        this.log = log;
-    }
-
-    public String getLog() {
-        return log;
     }
 
     public String getName() {

@@ -27,7 +27,6 @@ public class FailedBuildItem extends BuildItem {
                     final var elements = json.getAsJsonArray();
                     item.setId(elements.get(0).getAsString());
                     item.setCurrentVersionCode(elements.get(1).getAsString());
-                    item.setLog(elements.get(2).getAsString());
                 }
                 return item;
             } catch (final Exception e) {

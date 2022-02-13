@@ -9,7 +9,6 @@ import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 import android.util.Log;
 
-import androidx.annotation.IntRange;
 import androidx.annotation.NonNull;
 
 import java.util.ArrayList;
@@ -22,8 +21,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 
 import de.storchp.fdroidbuildstatus.api.BuildItem;
 import de.storchp.fdroidbuildstatus.api.FDroidBuildRun;
@@ -227,7 +224,6 @@ public class DbAdapter {
                 valuesBuild.put(Constants.BUILDS.VERSION, buildRun.findVersionFor(item.getId(), item.getCurrentVersionCode()));
             }
             valuesBuild.put(Constants.BUILDS.STATUS, item.getStatus().name());
-            valuesBuild.put(Constants.BUILDS.LOG, item.getLog());
 
             if (item.getStatus() == BuildStatus.SUCCESS) {
                 for (final BuildItem successItem : buildRun.getSuccessfulBuilds()) {
