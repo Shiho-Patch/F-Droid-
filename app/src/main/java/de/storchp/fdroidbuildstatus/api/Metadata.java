@@ -1,5 +1,7 @@
 package de.storchp.fdroidbuildstatus.api;
 
+import static java.util.Comparator.comparing;
+
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
@@ -19,6 +21,6 @@ public class Metadata {
     }
 
     public Optional<Build> getHighestVersion() {
-        return builds.stream().max(Comparator.comparing(Build::getVersionCode));
+        return builds.stream().max(comparing(Build::getVersionCodeAsLong));
     }
 }

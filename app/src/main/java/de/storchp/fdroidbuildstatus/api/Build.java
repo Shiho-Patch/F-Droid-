@@ -10,8 +10,25 @@ public class Build {
     private String versionCode;
     private String versionName;
 
+    public Build() {
+    }
+
+    public Build(final String versionCode, final String versionName) {
+        this.versionCode = versionCode;
+        this.versionName = versionName;
+    }
+
     public String getVersionCode() {
         return versionCode;
+    }
+
+    public long getVersionCodeAsLong() {
+        try {
+            return Long.parseLong(versionCode);
+        } catch (final Exception ignored) {
+            // ignore
+        }
+        return -1;
     }
 
     public void setVersionCode(final String versionCode) {
