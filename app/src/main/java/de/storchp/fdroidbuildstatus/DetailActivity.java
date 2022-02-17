@@ -239,8 +239,8 @@ public class DetailActivity extends AppCompatActivity {
                     if (publishedVersions != null) {
                         final var versions = new StringBuilder(getResources().getString(R.string.published_versions))
                                 .append(publishedVersions.getPackages().stream()
-                                        .map(version -> FormatUtils.formatVersion(version.getVersionCode(), version.getVersionName()))
-                                        .collect(Collectors.joining("\n\u00B7 ")));
+                                        .map(version -> "\n\u00B7 " + FormatUtils.formatVersion(version.getVersionCode(), version.getVersionName()))
+                                        .collect(Collectors.joining()));
                         binding.publishedVersions.setText(versions);
                     }
                 } else if (response.code() == 404) {
