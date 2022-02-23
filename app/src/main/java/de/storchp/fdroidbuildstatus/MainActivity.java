@@ -41,6 +41,7 @@ import de.storchp.fdroidbuildstatus.api.FDroidBuildRun;
 import de.storchp.fdroidbuildstatus.api.Index;
 import de.storchp.fdroidbuildstatus.api.Update;
 import de.storchp.fdroidbuildstatus.databinding.ActivityMainBinding;
+import de.storchp.fdroidbuildstatus.databinding.MainListHeaderBinding;
 import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.BuildLoadType;
 import de.storchp.fdroidbuildstatus.model.BuildRun;
@@ -67,6 +68,7 @@ public class MainActivity extends AppCompatActivity {
     private static final String LIST_INSTANCE_STATE = "LIST_INSTANCE_STATE";
 
     private ActivityMainBinding binding;
+    private MainListHeaderBinding headerBinding;
     private MainAppListAdapter adapter;
     private BaseApplication baseApplication;
 
@@ -90,6 +92,9 @@ public class MainActivity extends AppCompatActivity {
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
+        headerBinding = MainListHeaderBinding.inflate((getLayoutInflater()));
+        binding.buildList.addHeaderView(headerBinding.getRoot());
+
         baseApplication = (BaseApplication) getApplication();
 
         binding.buildList.setOnItemClickListener((parent, view, position, id) -> {
@@ -112,7 +117,7 @@ public class MainActivity extends AppCompatActivity {
             return true;
         });
 
-        binding.buildStatusHeadFinished.setOnClickListener((buttonView) -> {
+        headerBinding.buildStatusHeadFinished.setOnClickListener((buttonView) -> {
             final var buildRunTypes = PreferenceUtils.getBuildLoadType(this).getBuildRunTypes();
 
             if (!buildRunTypes.contains(BuildRunType.FINISHED)) {
@@ -126,7 +131,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        binding.buildStatusHeadRunning.setOnClickListener((buttonView) -> {
+        headerBinding.buildStatusHeadRunning.setOnClickListener((buttonView) -> {
             final var buildRunTypes = PreferenceUtils.getBuildLoadType(this).getBuildRunTypes();
             if (!buildRunTypes.contains(BuildRunType.RUNNING)) {
                 changeBuildLoadType(BuildLoadType.MERGED);
@@ -263,8 +268,8 @@ public class MainActivity extends AppCompatActivity {
         final var buildRunTypes = buildLoadType.getBuildRunTypes();
         final int colorPrimary = ContextCompat.getColor(this, R.color.colorPrimary);
         final int colorDisabled = ContextCompat.getColor(this, R.color.disabled);
-        binding.buildStatusHeadFinished.setBackgroundColor(buildRunTypes.contains(BuildRunType.FINISHED) ? colorPrimary : colorDisabled);
-        binding.buildStatusHeadRunning.setBackgroundColor(buildRunTypes.contains(BuildRunType.RUNNING) ? colorPrimary : colorDisabled);
+        headerBinding.buildStatusHeadFinished.setBackgroundColor(buildRunTypes.contains(BuildRunType.FINISHED) ? colorPrimary : colorDisabled);
+        headerBinding.buildStatusHeadRunning.setBackgroundColor(buildRunTypes.contains(BuildRunType.RUNNING) ? colorPrimary : colorDisabled);
     }
 
     private void toggleFavourite(final App item) {
@@ -389,43 +394,44 @@ public class MainActivity extends AppCompatActivity {
         final var buildRunRunning = buildRuns.get(BuildRunType.RUNNING);
         if (buildRunRunning != null) {
             if (!"build".equals(buildRunRunning.getSubcommand())) {
-                binding.buildStatusHeadRunning.setText(getString(R.string.build_status_head_running_with_subcommand, buildRunRunning.getSubcommand()));
+                headerBinding.buildStatusHeadRunning.setText(getString(R.string.build_status_head_running_with_subcommand, buildRunRunning.getSubcommand()));
             } else {
-                binding.buildStatusHeadRunning.setText(R.string.build_status_head_running);
+                headerBinding.buildStatusHeadRunning.setText(R.string.build_status_head_running);
             }
-            binding.buildStatusStartRunning.setText(FormatUtils.formatShortDateTime(buildRunRunning.getStartTimestamp()));
-            binding.buildStatusEndRunning.setText(buildRunRunning.getEndTimestamp() > 0 ? FormatUtils.formatShortDateTime(buildRunRunning.getEndTimestamp()) : "");
-            binding.buildStatusLastModifiedRunning.setText(FormatUtils.formatShortDateTime(buildRunRunning.getLastModified().getTime()));
-            binding.buildStatusSuccessfulRunning.setText(String.valueOf(buildRunRunning.getSuccessCount()));
-            binding.buildStatusFailedRunning.setText(String.valueOf(buildRunRunning.getFailedCount()));
+            headerBinding.buildStatusStartRunning.setText(FormatUtils.formatShortDateTime(buildRunRunning.getStartTimestamp()));
+            headerBinding.buildStatusEndRunning.setText(buildRunRunning.getEndTimestamp() > 0 ? FormatUtils.formatShortDateTime(buildRunRunning.getEndTimestamp()) : "");
+            headerBinding.buildStatusLastModifiedRunning.setText(FormatUtils.formatShortDateTime(buildRunRunning.getLastModified().getTime()));
+            headerBinding.buildStatusSuccessfulRunning.setText(String.valueOf(buildRunRunning.getSuccessCount()));
+            headerBinding.buildStatusFailedRunning.setText(String.valueOf(buildRunRunning.getFailedCount()));
         } else {
-            binding.buildStatusHeadRunning.setText(R.string.build_status_head_running);
-            binding.buildStatusStartRunning.setText("");
-            binding.buildStatusEndRunning.setText("");
-            binding.buildStatusLastModifiedRunning.setText("");
-            binding.buildStatusSuccessfulRunning.setText("");
-            binding.buildStatusFailedRunning.setText("");
+            headerBinding.buildStatusHeadRunning.setText(R.string.build_status_head_running);
+            headerBinding.buildStatusStartRunning.setText("");
+            headerBinding.buildStatusEndRunning.setText("");
+            headerBinding.buildStatusLastModifiedRunning.setText("");
+            headerBinding.buildStatusSuccessfulRunning.setText("");
+            headerBinding.buildStatusFailedRunning.setText("");
         }
         final var buildRunFinished = buildRuns.get(BuildRunType.FINISHED);
         if (buildRunFinished != null) {
-            binding.buildStatusStartFinished.setText(FormatUtils.formatShortDateTime(buildRunFinished.getStartTimestamp()));
-            binding.buildStatusEndFinished.setText(FormatUtils.formatShortDateTime(buildRunFinished.getEndTimestamp()));
-            binding.buildStatusLastModifiedFinished.setText(FormatUtils.formatShortDateTime(buildRunFinished.getLastModified().getTime()));
-            binding.buildStatusSuccessfulFinished.setText(String.valueOf(buildRunFinished.getSuccessCount()));
-            binding.buildStatusFailedFinished.setText(String.valueOf(buildRunFinished.getFailedCount()));
+            headerBinding.buildStatusStartFinished.setText(FormatUtils.formatShortDateTime(buildRunFinished.getStartTimestamp()));
+            headerBinding.buildStatusEndFinished.setText(FormatUtils.formatShortDateTime(buildRunFinished.getEndTimestamp()));
+            headerBinding.buildStatusLastModifiedFinished.setText(FormatUtils.formatShortDateTime(buildRunFinished.getLastModified().getTime()));
+            headerBinding.buildStatusSuccessfulFinished.setText(String.valueOf(buildRunFinished.getSuccessCount()));
+            headerBinding.buildStatusFailedFinished.setText(String.valueOf(buildRunFinished.getFailedCount()));
             if (buildRunFinished.isMaxBuildTimeReached()) {
-                DrawableUtils.setCompoundDrawablesRight(this, binding.buildStatusEndFinished, R.drawable.ic_error_outline_24px, binding.buildStatusEnd.getCurrentTextColor());
-                binding.buildStatusEndFinished.setCompoundDrawablePadding(5);
+                DrawableUtils.setCompoundDrawablesRight(this, headerBinding.buildStatusEndFinished,
+                        R.drawable.ic_error_outline_24px, headerBinding.buildStatusEnd.getCurrentTextColor());
+                headerBinding.buildStatusEndFinished.setCompoundDrawablePadding(5);
             } else {
-                binding.buildStatusEndFinished.setCompoundDrawables(null, null, null, null);
+                headerBinding.buildStatusEndFinished.setCompoundDrawables(null, null, null, null);
             }
         } else {
-            binding.buildStatusStartFinished.setText("");
-            binding.buildStatusEndFinished.setText("");
-            binding.buildStatusEndFinished.setCompoundDrawables(null, null, null, null);
-            binding.buildStatusLastModifiedFinished.setText("");
-            binding.buildStatusSuccessfulFinished.setText("");
-            binding.buildStatusFailedFinished.setText("");
+            headerBinding.buildStatusStartFinished.setText("");
+            headerBinding.buildStatusEndFinished.setText("");
+            headerBinding.buildStatusEndFinished.setCompoundDrawables(null, null, null, null);
+            headerBinding.buildStatusLastModifiedFinished.setText("");
+            headerBinding.buildStatusSuccessfulFinished.setText("");
+            headerBinding.buildStatusFailedFinished.setText("");
         }
     }
 

@@ -45,7 +45,7 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
             return null;
         }
 
-        return appList.get(position);
+        return appList.get(position - 1);
     }
 
     public int getCount() {
