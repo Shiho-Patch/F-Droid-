@@ -14,7 +14,7 @@ import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.appcompat.app.ActionBar;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import org.jetbrains.annotations.NotNull;
@@ -40,7 +40,6 @@ import de.storchp.fdroidbuildstatus.utils.DrawableUtils;
 import de.storchp.fdroidbuildstatus.utils.FormatUtils;
 import de.storchp.fdroidbuildstatus.utils.LoglinesBuffer;
 import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
-import okhttp3.HttpUrl;
 import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.Callback;

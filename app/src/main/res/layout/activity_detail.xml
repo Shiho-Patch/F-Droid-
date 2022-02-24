@@ -98,17 +98,6 @@
             android:text="@string/metadata_version_unknown"
             />
 
-        <TextView
-            android:id="@+id/builds_label"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textIsSelectable="true"
-            android:textAppearance="?android:attr/textAppearanceMedium"
-            android:layout_below="@id/metadata_version"
-            android:layout_alignParentStart="true"
-            android:text="@string/builds_label"
-            />
-
         <ListView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -116,7 +105,7 @@
             android:choiceMode="singleChoice"
             android:layout_marginTop="8dp"
             android:layout_alignParentStart="true"
-            android:layout_below="@+id/builds_label"
+            android:layout_below="@+id/metadata_version"
             />
 
         <TextView

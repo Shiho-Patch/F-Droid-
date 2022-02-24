@@ -1,1 +1,2 @@
 - Scrolling on the main page including headline
+- Support for landscape format on details page

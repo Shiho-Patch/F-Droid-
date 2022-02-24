@@ -1,1 +1,2 @@
 - Scrolling auf der Hauptseite mit Kopfzeile
+- Unterstützung für Querformat auf der Detailseite
