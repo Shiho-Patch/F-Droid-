@@ -48,12 +48,16 @@ import retrofit2.Response;
 public class DetailActivity extends AppCompatActivity {
 
     private static final String TAG = DetailActivity.class.getSimpleName();
+    public static final String BUNDLE_PUBLISHED_VERSION = "PUBLISHED_VERSION";
+    public static final String BUNDLE_METADATA_VERSION = "METADATA_VERSION";
 
     private ActivityDetailBinding binding;
     private App app;
     private BaseApplication baseApplication;
     private final AtomicInteger runningFetches = new AtomicInteger(0);
     private AppBuild appBuild;
+    private String publishedVersionText;
+    private String metadataVersionText;
 
     @Override
     protected void onCreate(final Bundle savedInstanceState) {
@@ -67,7 +71,7 @@ public class DetailActivity extends AppCompatActivity {
             actionBar.setDisplayHomeAsUpEnabled(true);
         }
 
-        onNewIntent(getIntent());
+        binding.favouriteIcon.setOnClickListener(this::toggleFavourite);
 
         getSupportFragmentManager().setFragmentResultListener(MetadataLinkTypeFragment.METADATA_LINK_TYPE_REQUEST, this, (requestKey, bundle) -> {
             final var metadataLinkType = MetadataLinkType.valueOf(bundle.getString(MetadataLinkTypeFragment.METADATA_LINK_TYPE_RESULT));
@@ -84,11 +88,24 @@ public class DetailActivity extends AppCompatActivity {
     }
 
     @Override
-    protected void onNewIntent(final Intent intent) {
-        super.onNewIntent(intent);
+    protected void onSaveInstanceState(@NonNull final Bundle outState) {
+        outState.putString(BUNDLE_PUBLISHED_VERSION, publishedVersionText);
+        outState.putString(BUNDLE_METADATA_VERSION, metadataVersionText);
+        super.onSaveInstanceState(outState);
+    }
 
-        binding.favouriteIcon.setOnClickListener(this::toggleFavourite);
+    @Override
+    protected void onRestoreInstanceState(@NonNull final Bundle savedInstanceState) {
+        super.onRestoreInstanceState(savedInstanceState);
+        publishedVersionText = savedInstanceState.getString(BUNDLE_PUBLISHED_VERSION);
+        metadataVersionText = savedInstanceState.getString(BUNDLE_METADATA_VERSION);
+    }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        final Intent intent = getIntent();
         if (intent != null) {
             final var id = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_ID);
             final var versionCode = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_VERSION_CODE);
@@ -131,6 +148,10 @@ public class DetailActivity extends AppCompatActivity {
     }
 
     private void fetchMetadataVersion(final String id) {
+        if (metadataVersionText != null) {
+            binding.metadataVersion.setText(metadataVersionText);
+            return;
+        }
         startProgress();
         final var call = GitlabAPI.create().getFdroidDataMetadata(id);
 
@@ -142,10 +163,14 @@ public class DetailActivity extends AppCompatActivity {
                     final var metadata = response.body();
                     if (metadata != null) {
                         metadata.getHighestVersion().ifPresent(
-                                highestVersion -> binding.metadataVersion.setText(getString(R.string.metadata_version, FormatUtils.formatVersion(highestVersion.getVersionCode(), highestVersion.getVersionName()))));
+                                highestVersion -> {
+                                    metadataVersionText = getString(R.string.metadata_version, FormatUtils.formatVersion(highestVersion.getVersionCode(), highestVersion.getVersionName()));
+                                    binding.metadataVersion.setText(metadataVersionText);
+                                });
                     }
                 } else if (response.code() == 404) {
-                    binding.metadataVersion.setText(R.string.metadata_version_none);
+                    metadataVersionText = getString(R.string.metadata_version_none);
+                    binding.metadataVersion.setText(metadataVersionText);
                 } else {
                     Log.d(TAG, "server contact failed");
                     Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_metadata_versions_failed, response), Toast.LENGTH_LONG).show();
@@ -226,6 +251,10 @@ public class DetailActivity extends AppCompatActivity {
     }
 
     private void fetchPublishedVersions(final String id) {
+        if (publishedVersionText != null) {
+            binding.publishedVersions.setText(publishedVersionText);
+            return;
+        }
         startProgress();
         final var call = baseApplication.getFDroidAPI().getPublishedVersions(id);
 
@@ -236,14 +265,15 @@ public class DetailActivity extends AppCompatActivity {
                     Log.d(TAG, "loaded published versions");
                     final var publishedVersions = response.body();
                     if (publishedVersions != null) {
-                        final var versions = new StringBuilder(getResources().getString(R.string.published_versions))
-                                .append(publishedVersions.getPackages().stream()
+                        publishedVersionText = getResources().getString(R.string.published_versions) +
+                                publishedVersions.getPackages().stream()
                                         .map(version -> "\n\u00B7 " + FormatUtils.formatVersion(version.getVersionCode(), version.getVersionName()))
-                                        .collect(Collectors.joining()));
-                        binding.publishedVersions.setText(versions);
+                                        .collect(Collectors.joining());
+                        binding.publishedVersions.setText(publishedVersionText);
                     }
                 } else if (response.code() == 404) {
-                    binding.publishedVersions.setText(R.string.published_versions_none);
+                    publishedVersionText = getString(R.string.published_versions_none);
+                    binding.publishedVersions.setText(publishedVersionText);
                 } else {
                     Log.d(TAG, "server contact failed");
                     Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_published_versions_failed, response), Toast.LENGTH_LONG).show();
