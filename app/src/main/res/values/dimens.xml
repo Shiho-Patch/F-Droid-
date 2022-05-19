@@ -8,4 +8,6 @@
     <dimen name="activity_horizontal_margin">16dp</dimen>
     <dimen name="fragment_padding">14dp</dimen>
     <dimen name="fragment_text_size">16sp</dimen>
+    <dimen name="standard_padding">16dp</dimen>
+    <dimen name="standard_list_item_size">72dp</dimen>
 </resources>

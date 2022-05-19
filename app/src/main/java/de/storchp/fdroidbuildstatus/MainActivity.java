@@ -7,7 +7,6 @@ import android.app.AlertDialog;
 import android.app.SearchManager;
 import android.content.Context;
 import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
 import android.os.Parcelable;
 import android.text.TextUtils;
@@ -31,7 +30,6 @@ import org.jetbrains.annotations.NotNull;
 import java.io.InputStreamReader;
 import java.util.Date;
 import java.util.Map;
-import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.jar.JarEntry;
 import java.util.jar.JarInputStream;
@@ -98,7 +96,7 @@ public class MainActivity extends AppCompatActivity {
         baseApplication = (BaseApplication) getApplication();
 
         binding.buildList.setOnItemClickListener((parent, view, position, id) -> {
-            final var detailIntent = new Intent( this, DetailActivity.class );
+            final var detailIntent = new Intent(this, DetailActivity.class);
             detailIntent.putExtra(EXTRA_BUILD_ITEM_ID, adapter.getItemForPosition(position).getId());
             detailActivityResultLauncher.launch(detailIntent);
         });
@@ -153,7 +151,7 @@ public class MainActivity extends AppCompatActivity {
             loadIndex();
         }
 
-        if (savedInstanceState!=null) {
+        if (savedInstanceState != null) {
             listInstanceState = savedInstanceState.getParcelable(LIST_INSTANCE_STATE);
         }
     }
@@ -329,16 +327,16 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void loadData(final BuildLoadType buildLoadType, final boolean forceUpdate) {
-        final var buildRuns = baseApplication.getDbAdapter().loadBuildRuns( buildLoadType.getBuildRunTypes());
+        final var buildRuns = baseApplication.getDbAdapter().loadBuildRuns(buildLoadType.getBuildRunTypes());
         reloadList(buildLoadType, buildRuns);
 
         buildLoadType.getBuildRunTypes().stream()
-            .filter(BuildRunType::isUpdatable)
-            .filter(b -> {
-                final BuildRun buildRun = buildRuns.get(b);
-                return forceUpdate || buildRun == null || buildRun.needsUpdate();
-            })
-            .forEach(this::fetchData);
+                .filter(BuildRunType::isUpdatable)
+                .filter(b -> {
+                    final BuildRun buildRun = buildRuns.get(b);
+                    return forceUpdate || buildRun == null || buildRun.needsUpdate();
+                })
+                .forEach(this::fetchData);
     }
 
     private void fetchData(final BuildRunType buildRunType) {
@@ -503,7 +501,7 @@ public class MainActivity extends AppCompatActivity {
             settingsActivityResultLauncher.launch(new Intent(this, SettingsActivity.class));
             return true;
         } else if (id == R.id.action_refresh) {
-            loadData( PreferenceUtils.getBuildLoadType(this), true);
+            loadData(PreferenceUtils.getBuildLoadType(this), true);
             return true;
         } else if (id == R.id.action_legend) {
             final LegendFragment legendFragment = new LegendFragment();

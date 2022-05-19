@@ -121,5 +121,8 @@
     <string name="buildlog_type_ask">Always ask</string>
     <string name="buildlog_type_always">Always</string>
     <string name="buildlog_type">Buildlog type</string>
+    <string name="error_crash_title">%1$s crashed</string>
+    <string name="share">Share</string>
+    <string name="bug_report">Report bug</string>
 
 </resources>
