@@ -116,4 +116,7 @@
     <string name="metadata_link_ask">Chiedi sempre</string>
     <string name="buildlog_type_always">Sempre</string>
     <string name="buildlog_type_ask">Chiedi sempre</string>
+    <string name="share">Condividi</string>
+    <string name="bug_report">Segnala un bug</string>
+    <string name="error_crash_title">%1$s crashato</string>
 </resources>
