@@ -119,4 +119,7 @@
     <string name="buildlog_type_ask">Luôn hỏi</string>
     <string name="buildlog_type_always">Luôn luôn</string>
     <string name="buildlog_type">Loại nhật ký xây dựng</string>
+    <string name="error_crash_title">%1$s đã dừng đột ngột</string>
+    <string name="share">Chia sẻ</string>
+    <string name="bug_report">Báo cáo lỗi</string>
 </resources>
