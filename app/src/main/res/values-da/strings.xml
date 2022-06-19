@@ -15,18 +15,12 @@
     <string name="build_check_type">Opbygningscyklustype til kontrol i baggrunden</string>
     <string name="title_activity_details">Byg detaljer</string>
     <string name="not_found_build_item_name">App ikke fundet</string>
-    <string name="build_status">Start: %s
-\nSlut: %s
-\nLastModified: %s
-\nSucces: %d
-\nMislykkedes: %d</string>
     <string name="app_info_title">Om</string>
     <string name="ok">OK</string>
     <string name="title_activity_settings">Indstillinger</string>
     <string name="action_about">Om</string>
     <string name="channel_description">F-Droid meddelelse om status for F-Droid-bygning</string>
     <string name="channel_name">Generelt</string>
-    <string name="new_build_notification_fav">Ny F-Droid-version af en favorit-app</string>
     <string name="new_build_notification">Ny F-Droid build tilgængelig</string>
     <string name="search_hint">Søg apps</string>
     <string name="unknown_build_version">Ukendt opbygningsversion</string>
@@ -50,11 +44,8 @@
     <string name="published_versions_unknown">Offentliggjorte versioner: ?</string>
     <string name="published_versions">Offentliggjorte versioner:</string>
     <string name="at_list_one_build_load_type">Mindst én type byggecyklus, der skal indlæses, skal være aktiveret</string>
-    <string name="load_finished_build_cycle">Indlæs færdig byggecyklus</string>
-    <string name="load_running_build_cycle">Indlæsning, der kører byggecyklus</string>
     <string name="show_unknown_favourite_builds">Vis favoritter uden opbygningsstatus</string>
     <string name="buildRunTypeIcon">Type af byggekørsel</string>
-    <string name="build_status_head_build">Byggecyklus:</string>
     <string name="build_status_failed">Mislykket:</string>
     <string name="build_status_successful">Succesfuldt:</string>
     <string name="build_status_last_modified">Ændret:</string>
@@ -67,10 +58,9 @@
     <string name="notify_favourites_summary_off">Giv besked om alle opdateringer af byggestatus</string>
     <string name="load_build_type">Opbygningscyklustype, der skal indlæses i hovedvisningen</string>
     <string name="add_not_found_app_as_favourite">App med id \"%s\" ikke fundet. Er du sikker på, at du ønsker at tilføje den som favorit\?</string>
-    <string name="build_error">Opbygningsfejl: %1s</string>
     <string name="about_version">Version:</string>
-    <string name="about_info">Denne app læser <b> <a href="https://f-droid.org">F-Droid</a></b> build-status fra <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> og / eller <b> <a href="https: //f-droid.org/repo/status/running.json">Kører</a></b> build-cyklusser. <br/>
-        Den er licenseret under <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a> </b>. <br/>
+    <string name="about_info">Denne app læser <b> <a href="https://f-droid.org">F-Droid</a></b> build-status fra <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> og / eller <b> <a href="https: //f-droid.org/repo/status/running.json">Kører</a></b> build-cyklusser. <br />
+        Den er licenseret under <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a> </b>. <br />
         Appudvikling og problemer på Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.
     </string>
     <string name="about_last_update_build_label">Sidste opdatering build.json:</string>
@@ -79,8 +69,6 @@
     <string name="disabled_icon">Appen er deaktiveret</string>
     <string name="needs_update_icon">App skal opdateres</string>
     <string name="build_log">Opbygningslog:</string>
-    <string name="builds_label">Bygger:</string>
-    <string name="cancel">Annuller</string>
     <string name="load_index_failed">Indlæsning af repo-indeks mislykkedes: %s</string>
     <string name="load_index_success">Indlæses %d apps fra indekset for lageret.</string>
     <string name="load_index_question">For at forbedre søgeresultaterne og app-visningsnavnene kan du downloade F-Droid-repo-indekset (&gt; 5 MB). Dette kan gøres senere via menuen.</string>

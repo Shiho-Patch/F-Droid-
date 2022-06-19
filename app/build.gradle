@@ -41,6 +41,11 @@ android {
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
+
+    lintOptions {
+        disable 'MissingTranslation'
+    }
+
     signingConfigs {
         nightly {
             if (System.getProperty("nightly_store_file") != null) {

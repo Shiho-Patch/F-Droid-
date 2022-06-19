@@ -10,7 +10,7 @@ public enum BuildStatus {
     private final int iconRes;
     private final int versionPrefixResId;
 
-    BuildStatus(final int iconRes, final int versionPrefixResId) {
+    BuildStatus(int iconRes, int versionPrefixResId) {
         this.iconRes = iconRes;
         this.versionPrefixResId = versionPrefixResId;
     }

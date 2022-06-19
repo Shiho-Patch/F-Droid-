@@ -2,7 +2,6 @@ package de.storchp.fdroidbuildstatus.model;
 
 import android.content.Context;
 
-import java.util.Comparator;
 import java.util.Objects;
 
 import de.storchp.fdroidbuildstatus.utils.FormatUtils;
@@ -20,7 +19,7 @@ public class AppBuild implements Comparable<AppBuild> {
         super();
     }
 
-    public String getFullVersion(final Context context) {
+    public String getFullVersion(Context context) {
         return context.getString(status.getVersionPrefixResId())
                 + FormatUtils.formatVersion(versionCode, version);
     }
@@ -29,7 +28,7 @@ public class AppBuild implements Comparable<AppBuild> {
         return status;
     }
 
-    public void setStatus(final BuildStatus status) {
+    public void setStatus(BuildStatus status) {
         this.status = status;
     }
 
@@ -37,11 +36,11 @@ public class AppBuild implements Comparable<AppBuild> {
         return buildRunType;
     }
 
-    public void setBuildRunType(final BuildRunType buildRunType) {
+    public void setBuildRunType(BuildRunType buildRunType) {
         this.buildRunType = buildRunType;
     }
 
-    public void setDataCommitId(final String dataCommitId) {
+    public void setDataCommitId(String dataCommitId) {
         this.dataCommitId = dataCommitId;
     }
 
@@ -49,11 +48,11 @@ public class AppBuild implements Comparable<AppBuild> {
         return metadatapath;
     }
 
-    public void setMetadatapath(final String metadatapath) {
+    public void setMetadatapath(String metadatapath) {
         this.metadatapath = metadatapath;
     }
 
-    public String getMetadataUri(final MetadataLinkType metadataLinkType, final String id) {
+    public String getMetadataUri(MetadataLinkType metadataLinkType, String id) {
         String metadataUri = metadataLinkType.getMetadataBaseUri() + (dataCommitId == null ? "master" : dataCommitId);
         metadataUri += metadatapath == null ? "/metadata/" + id + ".yml" : metadatapath;
         return metadataUri;
@@ -63,7 +62,7 @@ public class AppBuild implements Comparable<AppBuild> {
         return version;
     }
 
-    public void setVersion(final String version) {
+    public void setVersion(String version) {
         this.version = version;
     }
 
@@ -71,15 +70,15 @@ public class AppBuild implements Comparable<AppBuild> {
         return versionCode;
     }
 
-    public void setVersionCode(final String versionCode) {
+    public void setVersionCode(String versionCode) {
         this.versionCode = versionCode;
     }
 
     @Override
-    public boolean equals(final Object o) {
+    public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        final AppBuild appBuild = (AppBuild) o;
+        AppBuild appBuild = (AppBuild) o;
         return Objects.equals(versionCode, appBuild.versionCode) &&
                 buildRunType == appBuild.buildRunType;
     }
@@ -90,8 +89,8 @@ public class AppBuild implements Comparable<AppBuild> {
     }
 
     @Override
-    public int compareTo(final AppBuild o) {
-        final int buildRunTypeCompare = buildRunType.compareTo(o.getBuildRunType());
+    public int compareTo(AppBuild o) {
+        int buildRunTypeCompare = buildRunType.compareTo(o.getBuildRunType());
         if (buildRunTypeCompare != 0) {
             return buildRunTypeCompare;
         }

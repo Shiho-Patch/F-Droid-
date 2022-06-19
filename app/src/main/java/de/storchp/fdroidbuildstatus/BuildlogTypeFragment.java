@@ -2,8 +2,6 @@ package de.storchp.fdroidbuildstatus;
 
 import android.app.Dialog;
 import android.os.Bundle;
-import android.view.LayoutInflater;
-import android.view.View;
 import android.widget.CheckBox;
 import android.widget.ImageButton;
 
@@ -23,16 +21,16 @@ public class BuildlogTypeFragment extends DialogFragment {
 
     @NonNull
     @Override
-    public Dialog onCreateDialog(final Bundle savedInstanceState) {
-        final var fragmentActivity = requireActivity();
-        final var view = requireActivity().getLayoutInflater().inflate(R.layout.dialog_buildlog_type, null);
-        final CheckBox always = view.findViewById(R.id.always);
+    public Dialog onCreateDialog(Bundle savedInstanceState) {
+        var fragmentActivity = requireActivity();
+        var view = requireActivity().getLayoutInflater().inflate(R.layout.dialog_buildlog_type, null);
+        CheckBox always = view.findViewById(R.id.always);
 
-        final ImageButton log = view.findViewById(R.id.log);
+        ImageButton log = view.findViewById(R.id.log);
         log.setOnClickListener(view1 -> sendResult(fragmentActivity, always, BuildlogType.LOG));
         log.setImageDrawable(DrawableUtils.getTintedDrawable(fragmentActivity, R.drawable.ic_log, always.getCurrentTextColor()));
 
-        final ImageButton gz = view.findViewById(R.id.gz);
+        ImageButton gz = view.findViewById(R.id.gz);
         gz.setOnClickListener(view1 -> sendResult(fragmentActivity, always, BuildlogType.GZ));
         gz.setImageDrawable(DrawableUtils.getTintedDrawable(fragmentActivity, R.drawable.ic_gz, always.getCurrentTextColor()));
 
@@ -43,11 +41,11 @@ public class BuildlogTypeFragment extends DialogFragment {
                 .create();
     }
 
-    private void sendResult(final FragmentActivity fragmentActivity, final CheckBox always, final BuildlogType buildlogType) {
+    private void sendResult(FragmentActivity fragmentActivity, CheckBox always, BuildlogType buildlogType) {
         if (always.isChecked()) {
             PreferenceUtils.setBuildlogType(fragmentActivity, buildlogType);
         }
-        final var result = new Bundle();
+        var result = new Bundle();
         result.putString(BUILDLOG_TYPE_RESULT, buildlogType.name());
         getParentFragmentManager().setFragmentResult(BUILDLOG_TYPE_REQUEST, result);
         dismiss();

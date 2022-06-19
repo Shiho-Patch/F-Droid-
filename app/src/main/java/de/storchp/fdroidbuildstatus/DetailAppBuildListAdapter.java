@@ -1,7 +1,6 @@
 package de.storchp.fdroidbuildstatus;
 
 import android.app.Activity;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
@@ -22,14 +21,14 @@ public class DetailAppBuildListAdapter extends BaseAdapter {
     private final Activity context;
     private final List<AppBuild> appBuilds;
 
-    public DetailAppBuildListAdapter(final Activity context, final Set<AppBuild> appBuilds) {
+    public DetailAppBuildListAdapter(Activity context, Set<AppBuild> appBuilds) {
         super();
         this.appBuilds = new ArrayList<>(appBuilds);
         Collections.sort(this.appBuilds);
         this.context = context;
     }
 
-    public AppBuild getItemForPosition(final int position) {
+    public AppBuild getItemForPosition(int position) {
         if (appBuilds == null) {
             return null;
         }
@@ -41,19 +40,19 @@ public class DetailAppBuildListAdapter extends BaseAdapter {
         return appBuilds != null ? appBuilds.size() : 0;
     }
 
-    public Object getItem(final int position) {
+    public Object getItem(int position) {
         return position;
     }
 
-    public long getItemId(final int position) {
+    public long getItemId(int position) {
         return position;
     }
 
     @Override
-    public View getView(final int position, final View convertView, @NonNull final ViewGroup parent) {
+    public View getView(int position, View convertView, @NonNull ViewGroup parent) {
         var rowView = convertView;
         // reuse views
-        final ItemDetailAppbuildBinding binding;
+        ItemDetailAppbuildBinding binding;
         if (rowView == null) {
             binding = ItemDetailAppbuildBinding.inflate(context.getLayoutInflater(), parent, false);
             rowView = binding.getRoot();
@@ -62,7 +61,7 @@ public class DetailAppBuildListAdapter extends BaseAdapter {
             binding = (ItemDetailAppbuildBinding) rowView.getTag();
         }
 
-        final var item = appBuilds.get(position);
+        var item = appBuilds.get(position);
         binding.version.setText(item.getFullVersion(context));
         DrawableUtils.setIconWithTint(context, binding.statusIcon, item.getStatus().getIconRes(), binding.version.getCurrentTextColor());
         if (item.getBuildRunType().isUpdatable()) {
@@ -74,7 +73,7 @@ public class DetailAppBuildListAdapter extends BaseAdapter {
         return rowView;
     }
 
-    public int findPosBy(final String versionCode, final BuildRunType buildRunType) {
+    public int findPosBy(String versionCode, BuildRunType buildRunType) {
         return appBuilds.stream()
                 .filter(a -> a.getVersionCode().equals(versionCode)
                         && a.getBuildRunType() == buildRunType)

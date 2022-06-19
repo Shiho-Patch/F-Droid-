@@ -3,7 +3,6 @@
     <string name="action_about">Tietoja</string>
     <string name="channel_description">F-Droid in rakentamisen tilan ilmoituskanava</string>
     <string name="channel_name">Yleistä</string>
-    <string name="new_build_notification_fav">Uusi F-Droid-rakennus suosikkisovelluksesta</string>
     <string name="new_build_notification">Uusi F-Droid-rakennus saatavilla</string>
     <string name="search_hint">Etsi sovelluksia</string>
     <string name="unknown_build_version">Tuntematon versio</string>
@@ -11,7 +10,6 @@
     <string name="success_build_version">"Menestys: "</string>
     <string name="action_refresh">Päivitä</string>
     <string name="favourite_icon">Suosikki indikaattori</string>
-    <string name="build_error">Rakennusvirhe: %1s</string>
     <string name="action_search">Etsi sovellus</string>
     <string name="action_open">Avaa sovelluksen tiedot</string>
     <string name="status_icon">Tilan kuvake</string>
@@ -25,11 +23,6 @@
     <string name="update_interval_48_hours">48 tuntia</string>
     <string name="ok">OK</string>
     <string name="title_activity_settings">Asetukset</string>
-    <string name="build_status">Aloitus: %s
-\nLoppu: %s
-\nViimeksi muokattu: %s
-\nSuccess: %d
-\nEpäonnistui: %d</string>
     <string name="not_found_build_item_name">Sovellusta ei löydy</string>
     <string name="add_not_found_app_as_favourite">Sovellusta tunnuksella \"%s\" ei löydy. Haluatko varmasti lisätä sen suosikiksi\?</string>
     <string name="title_activity_details">Rakenna tiedot</string>
@@ -51,10 +44,7 @@
     <string name="build_status_last_modified">Muutettu:</string>
     <string name="build_status_successful">Onnistunut:</string>
     <string name="build_status_failed">Epäonnistui:</string>
-    <string name="build_status_head_build">Rakennussykli:</string>
     <string name="buildRunTypeIcon">Rakennusajon tyyppi</string>
-    <string name="load_running_build_cycle">Lataa käynnissä oleva rakennussykli</string>
-    <string name="load_finished_build_cycle">Lataa valmis rakennussykli</string>
     <string name="published_versions">Julkaistut versiot:</string>
     <string name="published_versions_unknown">Julkaistut versiot: \?</string>
     <string name="build_run_type_running">Käynnissä olevat rakennukset (running.json)</string>
@@ -65,15 +55,14 @@
     <string name="loading_build_log_failed">Rakennuslokin lataaminen epäonnistui: %s</string>
     <string name="loading_published_versions_failed">F-Droid in julkaistuja versioita ei voitu ladata: %s</string>
     <string name="published_versions_none">Julkaistut versiot: ei löydy</string>
-    <string name="builds_label">Rakentaa:</string>
     <string name="build_log">Rakennusloki:</string>
     <string name="needs_update_icon">App tarvitsee päivitystä</string>
     <string name="disabled_icon">Sovellus on pois käytöstä</string>
     <string name="build_run_type_merged">Yhdistä molemmat (build ja running.json)</string>
     <string name="load_update_failed">update.json in lataaminen epäonnistui: %s</string>
     <string name="about_version">Versio:</string>
-    <string name="about_info">Tämä sovellus lukee <b><a href="https://f-droid.org">F-Droid</a></b> build-statuksen <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> ja/tai <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> build cycles.<br/>
-        Se on lisensoitu <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>:n alaisuudessa.<br/>
+    <string name="about_info">Tämä sovellus lukee <b><a href="https://f-droid.org">F-Droid</a></b> build-statuksen <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> ja/tai <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> build cycles.<br />
+        Se on lisensoitu <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>:n alaisuudessa.<br />
         Sovelluksen kehitys ja ongelmat Codebergissä: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.
     </string>
     <string name="about_last_update_build_label">Viimeisin päivitys build.json:</string>
@@ -82,7 +71,6 @@
     <string name="at_list_one_build_load_type">Ainakin yhden ladattavan rakennussyklin tyypin on oltava käytössä</string>
     <string name="load_index_success">Ladattu %d sovellusta arkiston indeksistä.</string>
     <string name="load_index_failed">Repo-indeksin lataaminen epäonnistui: %s</string>
-    <string name="cancel">Peruuta</string>
     <string name="download">Lataa</string>
     <string name="not_now">Ei nyt</string>
     <string name="new_build_notification_fav_names">Uusi F-Droid-build: %s</string>

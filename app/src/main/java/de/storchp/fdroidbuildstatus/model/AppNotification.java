@@ -8,7 +8,7 @@ public class AppNotification {
 
     private String versionCode;
 
-    public AppNotification(final String id, final String versionCode) {
+    public AppNotification(String id, String versionCode) {
         this.id = id;
         this.versionCode = versionCode;
     }
@@ -17,7 +17,7 @@ public class AppNotification {
         return versionCode;
     }
 
-    public void setVersionCode(final String versionCode) {
+    public void setVersionCode(String versionCode) {
         this.versionCode = versionCode;
     }
 
@@ -25,15 +25,15 @@ public class AppNotification {
         return id;
     }
 
-    public void setId(final String id) {
+    public void setId(String id) {
         this.id = id;
     }
 
     @Override
-    public boolean equals(final Object o) {
+    public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        final AppNotification that = (AppNotification) o;
+        AppNotification that = (AppNotification) o;
         return Objects.equals(id, that.id) &&
                 Objects.equals(versionCode, that.versionCode);
     }

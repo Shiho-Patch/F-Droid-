@@ -11,20 +11,20 @@ import java.util.Locale;
 
 public class FormatUtils {
 
-    public static String formatShortDateTime(final long millis) {
+    public static String formatShortDateTime(long millis) {
         return new SimpleDateFormat("dd/MM HH:mm", Locale.getDefault()).format(new Date(millis));
     }
 
-    public static String formatVersion(final String versionCode, final String version) {
+    public static String formatVersion(String versionCode, String version) {
         return (TextUtils.isEmpty(versionCode) ? "" : versionCode)
                 + (TextUtils.isEmpty(version) ? "" : " - " + version);
     }
 
     @NonNull
-    public static String getNameFromSource(final String sourceCode) {
+    public static String getNameFromSource(String sourceCode) {
         try {
             return Uri.parse(sourceCode).getLastPathSegment();
-        } catch (final Exception ignored) {
+        } catch (Exception ignored) {
         }
         return "";
     }

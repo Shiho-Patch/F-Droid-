@@ -2,7 +2,6 @@
 <resources>
     <string name="success_build_version">"Siker: "</string>
     <string name="action_refresh">Frissítés</string>
-    <string name="build_error">Build hiba: %1s</string>
     <string name="action_search">Keresés alkalmazás</string>
     <string name="action_open">App részletek megnyitása</string>
     <string name="update_failed">Az építési állapot frissítése sikertelen: %1s</string>
@@ -14,11 +13,6 @@
     <string name="app_info_title">A címről</string>
     <string name="ok">OK</string>
     <string name="title_activity_settings">Beállítások</string>
-    <string name="build_status">Kezdet: %s
-\nVége: %s
-\nUtoljára módosítva: %s
-\nSiker: %d
-\nSikertelen: %d</string>
     <string name="not_found_build_item_name">App nem található</string>
     <string name="title_activity_details">Építés részletei</string>
     <string name="build_check_type">Építési ciklus típusa a háttérben történő ellenőrzéshez</string>
@@ -44,10 +38,7 @@
     <string name="build_status_last_modified">Módosítva:</string>
     <string name="build_status_successful">Sikeres:</string>
     <string name="build_status_failed">Elbukott:</string>
-    <string name="build_status_head_build">Építési ciklus:</string>
     <string name="buildRunTypeIcon">Építési futtatás típusa</string>
-    <string name="load_running_build_cycle">Betöltés futó build ciklus</string>
-    <string name="load_finished_build_cycle">Befejezett építési ciklus betöltése</string>
     <string name="published_versions">Megjelent változatok:</string>
     <string name="published_versions_unknown">Megjelent változatok: \?</string>
     <string name="published_versions_none">Megjelent változatok: nem található</string>
@@ -64,8 +55,6 @@
     <string name="loading_build_log_failed">Az építési napló betöltése sikertelen: %s</string>
     <string name="loading_metadata_versions_failed">Nem sikerült betölteni a metaadatok verzióit a Gitlabból: %s</string>
     <string name="load_index_failed">A repo index betöltése sikertelen: %s</string>
-    <string name="cancel">Törlés</string>
-    <string name="builds_label">Épít:</string>
     <string name="build_log">Építési napló:</string>
     <string name="needs_update_icon">App frissítésre szorul</string>
     <string name="disabled_icon">Az alkalmazás letiltva</string>
@@ -78,8 +67,8 @@
     <string name="load_index_success">Betöltött %d alkalmazás az adattár indexéből.</string>
     <string name="channel_name">Általános</string>
     <string name="about_version">Változat:</string>
-    <string name="about_info">Ez az alkalmazás a <b><a href="https://f-droid.org">F-Droid</a></b> build státuszt a <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> és/vagy <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> építési ciklusokból.<br/>
-         A <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b> licenc alatt áll.<br/>
+    <string name="about_info">Ez az alkalmazás a <b><a href="https://f-droid.org">F-Droid</a></b> build státuszt a <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> és/vagy <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> építési ciklusokból.<br />
+         A <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b> licenc alatt áll.<br />
          Az alkalmazás fejlesztése és a problémák a Codeberg-en: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.
     </string>
     <string name="about_last_update_build_label">Utolsó frissítés build.json:</string>
@@ -89,7 +78,6 @@
     <string name="at_list_one_build_load_type">Legalább egy betöltendő építési ciklus típusnak engedélyezve kell lennie</string>
     <string name="new_build_notification_favs">Új F-Droid build %d kedvenc alkalmazásokból</string>
     <string name="new_build_notification_fav_names">Új F-Droid build: %s</string>
-    <string name="new_build_notification_fav">Egy kedvenc alkalmazás új F-Droid buildje</string>
     <string name="new_build_notification">Új F-Droid build elérhető</string>
     <string name="failed_build_version">"Elbukott: "</string>
     <string name="favourite_icon">Kedvenc mutató</string>

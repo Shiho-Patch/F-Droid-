@@ -4,7 +4,6 @@
     <string name="status_icon">Icona di stato</string>
     <string name="action_open">Apri Dettagli App</string>
     <string name="action_search">Cerca App</string>
-    <string name="build_error">Errore di compilazione: %1s</string>
     <string name="favourite_icon">Indicatore preferito</string>
     <string name="action_refresh">Aggiorna</string>
     <string name="unknown_build_version">Versione sconosciuta</string>
@@ -12,14 +11,8 @@
     <string name="failed_build_version">"Fallimento: "</string>
     <string name="success_build_version">"Successo: "</string>
     <string name="new_build_notification">Nuova build di F-Droid disponibile</string>
-    <string name="new_build_notification_fav">Nuova build F-Droid di un\'app preferita</string>
     <string name="channel_name">Generale</string>
     <string name="action_about">Informazioni</string>
-    <string name="build_status">Inizio: %s
-\nFine: %s
-\nUltimaModifica: %s
-\nSuccesso: %d
-\nFallito: %d</string>
     <string name="add_not_found_app_as_favourite">App con id \"%s\" non trovata. Sei sicuro di volerla aggiungere come preferito\?</string>
     <string name="not_found_build_item_name">App non trovata</string>
     <string name="title_activity_details">Dettagli Compilazione</string>
@@ -28,7 +21,6 @@
     <string name="app_info_title">Informazioni</string>
     <string name="ok">OK</string>
     <string name="title_activity_settings">Impostazioni</string>
-    <string name="load_finished_build_cycle">Carica il ciclo di costruzione terminato</string>
     <string name="at_list_one_build_load_type">Deve essere abilitato il caricamento di almeno un tipo di ciclo di costruzione</string>
     <string name="published_versions">Versioni pubblicate:</string>
     <string name="published_versions_unknown">Versioni pubblicate: \?</string>
@@ -45,10 +37,8 @@
     <string name="needs_update_icon">L\'app deve essere aggiornata</string>
     <string name="build_status_successful">Successo:</string>
     <string name="build_status_failed">Fallito:</string>
-    <string name="build_status_head_build">Ciclo di compilazione:</string>
     <string name="buildRunTypeIcon">Tipo di ciclo di costruzione</string>
     <string name="show_unknown_favourite_builds">Mostra i preferiti senza stato di costruzione</string>
-    <string name="load_running_build_cycle">Carica il ciclo di costruzione in corso</string>
     <string name="build_status_start">Inizio:</string>
     <string name="build_status_end">Fine:</string>
     <string name="build_status_last_modified">Modificato:</string>
@@ -69,18 +59,16 @@
     <string name="notify_favourites_title">Notifica solo i preferiti</string>
     <string name="notify_favourites_summary_off">Notifica tutti gli aggiornamenti dello stato di compilazione</string>
     <string name="build_run_type_merged">Unisci entrambi (build e running.json)</string>
-    <string name="builds_label">Compilazioni:</string>
     <string name="build_log">Registro di compilazione:</string>
     <string name="action_settings">Impostazioni</string>
     <string name="channel_description">Canale di notifica dello stato di compilazione di F-Droid</string>
     <string name="about_version">Versione:</string>
-    <string name="about_info">Questa applicazione legge lo stato di compilazione di <b><a href="https://f-droid.org">F-Droid</a></b> dai cicli di costruzione <b><a href="https://f-droid.org/repo/status/build.json">Terminati</a></b> e/o <b><a href="https://f-droid.org/repo/status/running.json">In Corso</a></b>.<br/> È concesso in <b><a href="http://choosealicense.com/licenses/mit/">Licenza MIT</a></b>.<br/> Sviluppo dell\'applicazione e problemi su Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Questa applicazione legge lo stato di compilazione di <b><a href="https://f-droid.org">F-Droid</a></b> dai cicli di costruzione <b><a href="https://f-droid.org/repo/status/build.json">Terminati</a></b> e/o <b><a href="https://f-droid.org/repo/status/running.json">In Corso</a></b>.<br /> È concesso in <b><a href="http://choosealicense.com/licenses/mit/">Licenza MIT</a></b>.<br /> Sviluppo dell\'applicazione e problemi su Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="about_last_update_build_label">Ultimo aggiornamento build.json:</string>
     <string name="about_last_update_running_label">Ultimo aggiornamento running.json:</string>
     <string name="load_index_question">Per migliorare i risultati della ricerca e i nomi delle app, puoi scaricare l\'indice del repo di F-Droid (&gt; 5MB). Questo può essere fatto in seguito tramite il menu.</string>
     <string name="load_index_success">Caricate %d applicazioni dall\'indice del repository.</string>
     <string name="load_index_failed">Caricamento indice repo fallito: %s</string>
-    <string name="cancel">Annulla</string>
     <string name="not_now">Non ora</string>
     <string name="new_build_notification_favs">Nuova build F-Droid delle %d app preferite</string>
     <string name="new_build_notification_fav_names">Nuova build F-Droid di: %s</string>

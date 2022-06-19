@@ -2,7 +2,6 @@
 <resources>
     <string name="status_icon">Statuspictogram</string>
     <string name="action_search">App Zoeken</string>
-    <string name="build_error">Bouwfout: %1s</string>
     <string name="action_refresh">Vernieuwen</string>
     <string name="favourite_icon">Favoriete indicator</string>
     <string name="action_open">App details openen</string>
@@ -18,11 +17,6 @@
     <string name="load_build_type">Bouw cyclustype om te laden in de hoofdweergave</string>
     <string name="general_settings_category_title">Algemene instellingen</string>
     <string name="title_activity_settings">Instelling</string>
-    <string name="build_status">Start: %s 
-\nEinde: %s 
-\nLaatst gewijzigd: %s 
-\nSucces: %d 
-\nMislukt: %d</string>
     <string name="update_check_title">Controleer de bouwstatus periodiek</string>
     <string name="update_background_check_category_title">Achtergrond controle</string>
     <string name="update_interval_title">Bijwerk interval</string>
@@ -36,9 +30,7 @@
     <string name="build_status_end">Einde:</string>
     <string name="build_status_last_modified">Gewijzigd:</string>
     <string name="build_status_failed">Mislukt:</string>
-    <string name="build_status_head_build">Bouwcyclus:</string>
     <string name="show_unknown_favourite_builds">Favorieten tonen zonder bouwstatus</string>
-    <string name="load_running_build_cycle">Laad lopende bouwcyclus</string>
     <string name="at_list_one_build_load_type">Er moet ten minste één type bouwcyclus zijn ingeschakeld om te laden</string>
     <string name="published_versions">Gepubliceerde versies:</string>
     <string name="loading_build_log_failed">Laden van bouwlog mislukt: %s</string>
@@ -60,18 +52,16 @@
     <string name="update_failed">Het bijwerken van de bouwstatus is mislukt: %1s</string>
     <string name="success_build_version">"Succesvol: "</string>
     <string name="unknown_build_version">Onbekende bouwversie</string>
-    <string name="new_build_notification_fav">Nieuwe F-Droid bouwen van een favoriete app</string>
     <string name="channel_description">F-Droid build status kennisgeving kanaal</string>
     <string name="about_version">Versie:</string>
-    <string name="about_info">Deze app leest de <b><a href="https://f-droid.org">F-Droid</a></b> bouwstatus van de <b><a href="https://f-droid.org/repo/status/build.json">Voltooid</a></b> en / of <b><a href="https://f-droid.org/repo/status/running.json">Draaiende</a></b> build-cycli. <br/>
-        Het is gelicentieerd onder <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>. <br/>
+    <string name="about_info">Deze app leest de <b><a href="https://f-droid.org">F-Droid</a></b> bouwstatus van de <b><a href="https://f-droid.org/repo/status/build.json">Voltooid</a></b> en / of <b><a href="https://f-droid.org/repo/status/running.json">Draaiende</a></b> build-cycli. <br />
+        Het is gelicentieerd onder <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>. <br />
         App-ontwikkeling en problemen op Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.
     </string>
     <string name="about_last_update_build_label">Laatste update build.json:</string>
     <string name="about_last_update_running_label">Laatste update running.json:</string>
     <string name="update_interval_1_hour">1 uur</string>
     <string name="update_interval_48_hours">48 uur</string>
-    <string name="load_finished_build_cycle">Laad voltooide bouwcyclus</string>
     <string name="loading_published_versions_failed">Kon gepubliceerde versies van F-Droid niet laden: %s</string>
     <string name="not_found_build_item_name">App niet gevonden</string>
     <string name="add_not_found_app_as_favourite">App op id \'%s \' niet gevonden. Weet u zeker dat u het als favoriet wilt toevoegen\?</string>
@@ -79,9 +69,7 @@
     <string name="disabled_icon">App is uitgeschakeld</string>
     <string name="needs_update_icon">App heeft update nodig</string>
     <string name="build_log">Bouwlog:</string>
-    <string name="builds_label">Gebouwd:</string>
     <string name="load_index_failed">Laden repo index mislukt: %s</string>
-    <string name="cancel">Annuleren</string>
     <string name="load_index_question">Om de zoekresultaten en app-weergaven te verbeteren, kunt u de F-Droid repo index downloaden (&gt; 5MB). Dit kan later worden gedaan via het menu.</string>
     <string name="new_build_notification_favs">Nieuwe F-Droid build van %d favoriete apps</string>
     <string name="new_build_notification_fav_names">Nieuwe F-Droid build van: %s</string>

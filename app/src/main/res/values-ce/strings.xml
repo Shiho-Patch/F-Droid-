@@ -2,8 +2,8 @@
 <resources>
     <string name="action_about">O</string>
     <string name="about_version">Verze:</string>
-    <string name="about_info">Tato aplikace čte stav sestavení <b><a href="https://f-droid.org">F-Droid</a></b> z cyklů <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> a/nebo <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b>. <br/>
-        Je licencována pod <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/>
+    <string name="about_info">Tato aplikace čte stav sestavení <b><a href="https://f-droid.org">F-Droid</a></b> z cyklů <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> a/nebo <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b>. <br />
+        Je licencována pod <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br />
         Vývoj aplikací a problémy na Codebergu: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.
     </string>
     <string name="about_last_update_build_label">Poslední aktualizace build.json:</string>
@@ -13,7 +13,6 @@
     <string name="status_icon">Ikona stavu</string>
     <string name="action_open">Otevřít podrobnosti aplikace</string>
     <string name="action_search">Vyhledávací aplikace</string>
-    <string name="build_error">Chyba sestavení: %1s</string>
     <string name="favourite_icon">Oblíbený indikátor</string>
     <string name="action_refresh">Obnovit</string>
     <string name="success_build_version">"Úspěch: "</string>
@@ -30,11 +29,6 @@
     <string name="notify_favourites_summary_off">Upozornit na všechny aktualizace stavu sestavení</string>
     <string name="notify_favourites_title">Upozornit pouze na oblíbené položky</string>
     <string name="update_interval_title">Interval aktualizace</string>
-    <string name="build_status">Začátek: %s
-\nKonec: %s
-\nLastModified: %s
-\nÚspěch: %d
-\nNeúspěšný: %d</string>
     <string name="update_check_title">Pravidelně kontrolujte stav sestavení</string>
     <string name="update_background_check_category_title">Kontrola minulosti</string>
     <string name="general_settings_category_title">Obecná nastavení</string>
@@ -49,7 +43,6 @@
     <string name="channel_name">Obecné</string>
     <string name="new_build_notification_favs">Nové sestavení F-Droid %d oblíbených aplikací</string>
     <string name="new_build_notification_fav_names">Nové sestavení F-Droid: %s</string>
-    <string name="new_build_notification_fav">Nové sestavení oblíbené aplikace pro F-Droid</string>
     <string name="new_build_notification">K dispozici je nové sestavení systému F-Droid</string>
     <string name="search_hint">Hledat aplikace</string>
     <string name="build_status_start">Začněte:</string>
@@ -58,7 +51,6 @@
     <string name="show_unknown_favourite_builds">Zobrazit oblíbené položky bez stavu sestavení</string>
     <string name="buildRunTypeIcon">Typ sestavení běhu</string>
     <string name="build_status_head_finished">dokončil</string>
-    <string name="build_status_head_build">Cyklus sestavování:</string>
     <string name="build_status_failed">Neuspěl:</string>
     <string name="build_status_successful">Úspěšné:</string>
     <string name="build_status_last_modified">Upraveno:</string>
@@ -67,8 +59,6 @@
     <string name="load_update_failed">Nepodařilo se načíst update.json: %s</string>
     <string name="build_run_type_merged">Sloučení obou souborů (build a running.json)</string>
     <string name="build_run_type_running">Spuštěná sestavení (running.json)</string>
-    <string name="load_finished_build_cycle">Načtení dokončeného cyklu sestavení</string>
-    <string name="load_running_build_cycle">Načtení probíhajícího cyklu sestavení</string>
     <string name="loading_published_versions_failed">Nepodařilo se načíst publikované verze z F-Droid: %s</string>
     <string name="metadata_version_none">Nejvyšší verze metadat: nenalezena</string>
     <string name="metadata_version_unknown">Nejvyšší verze metadat: \?</string>
@@ -90,8 +80,6 @@
     <string name="load_index_question">Chcete-li zlepšit výsledky vyhledávání a zobrazování názvů aplikací, můžete si stáhnout index repozitáře F-Droid (&gt; 5 MB). To lze provést později prostřednictvím nabídky.</string>
     <string name="load_index_success">Načteno %d aplikací z indexu úložiště.</string>
     <string name="load_index_failed">Načítání indexu repozitáře se nezdařilo: %s</string>
-    <string name="cancel">Zrušit</string>
-    <string name="builds_label">Sestavy:</string>
     <string name="build_log">Protokol sestavení:</string>
     <string name="needs_update_icon">Aplikace vyžaduje aktualizaci</string>
     <string name="max_log_lines_to_load">Maximální počet logline</string>

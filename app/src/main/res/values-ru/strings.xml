@@ -5,7 +5,6 @@
     <string name="status_icon">Статус иконки</string>
     <string name="action_open">Открыть детали приложения</string>
     <string name="action_search">Поиск приложения</string>
-    <string name="build_error">Ошибка сборки: %1s</string>
     <string name="favourite_icon">Индикатор избранных</string>
     <string name="action_refresh">Обновить</string>
     <string name="success_build_version">"Успешно: "</string>
@@ -13,24 +12,18 @@
     <string name="unknown_build_version">Неизвестная версия сборки</string>
     <string name="search_hint">Поиск приложения</string>
     <string name="new_build_notification">Новая F-Droid сборка доступна</string>
-    <string name="new_build_notification_fav">Новые F-Droid сборки в избранных приложения</string>
     <string name="channel_name">Главное</string>
     <string name="channel_description">F-Droid статус сборки в уведомлениях</string>
     <string name="action_about">О F-Droid Build Status</string>
     <string name="about_version">Версия:</string>
-    <string name="about_info">Это приложение для чтения <b><a href="https://f-droid.org">F-Droid</a></b> статуса сборки из<b><a href="https://f-droid.org/repo/status/build.json">Готовых</a></b> и/или <b><a href="https://f-droid.org/repo/status/running.json">Запущенных</a></b> сборочных целей.<br/>
-        Она под лицензией <b><a href="http://choosealicense.com/licenses/mit/">MIT</a></b>.<br/>
+    <string name="about_info">Это приложение для чтения <b><a href="https://f-droid.org">F-Droid</a></b> статуса сборки из<b><a href="https://f-droid.org/repo/status/build.json">Готовых</a></b> и/или <b><a href="https://f-droid.org/repo/status/running.json">Запущенных</a></b> сборочных целей.<br />
+        Она под лицензией <b><a href="http://choosealicense.com/licenses/mit/">MIT</a></b>.<br />
         Разработка приложения и вопросы на Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.
     </string>
     <string name="about_last_update_build_label">Последнее обновление build.json:</string>
     <string name="about_last_update_running_label">Последнее обновление running.json:</string>
     <string name="app_info_title">О F-Droid Build Status</string>
     <string name="title_activity_settings">Настройки</string>
-    <string name="build_status">Старт: %s\n
-          Конец: %s\n
-          Последние изменение: %s\n
-          Успешно: %d\n
-          Неудачно: %d</string>
     <string name="not_found_build_item_name">Приложение не обнаружено</string>
     <string name="add_not_found_app_as_favourite">Приложения индификатор \"%s\" не обнаружен. Вы уверены что хотите добавить это в избранные?</string>
     <string name="title_activity_details">Детали сборки</string>
@@ -58,11 +51,8 @@
     <string name="build_status_last_modified">Изменился:</string>
     <string name="build_status_successful">Успешный:</string>
     <string name="build_status_failed">Неудачно:</string>
-    <string name="build_status_head_build">Сборочный цикл:</string>
     <string name="buildRunTypeIcon">Сборка запускного типа</string>
     <string name="show_unknown_favourite_builds">Просмотр избранных без статуса сборки</string>
-    <string name="load_running_build_cycle">Загрузка запущенных сборочных циклов</string>
-    <string name="load_finished_build_cycle">Загрузка завершённых сборочных циклов</string>
     <string name="at_list_one_build_load_type">В менее чем в одной сборочной цели типа загрузки должно быть включённым</string>
     <string name="published_versions">Опубликованая версия:</string>
     <string name="published_versions_unknown">Опубликованые версии: ?</string>
@@ -80,8 +70,6 @@
     <string name="disabled_icon">App отключен</string>
     <string name="needs_update_icon">Обновление приложения</string>
     <string name="build_log">Билдлог:</string>
-    <string name="builds_label">Строит:</string>
-    <string name="cancel">Отмена</string>
     <string name="new_build_notification_fav_names">Новая сборка F-Droid от: %s</string>
     <string name="download">Скачать</string>
     <string name="not_now">Не сейчас</string>

@@ -34,15 +34,15 @@ public interface FDroidAPI {
     Call<Update> getUpdate();
 
     @GET("/repo/{id}_{versionCode}.log.gz")
-    Call<ResponseBody> getBuildLog(@Path("id") final String id, @Path("versionCode") final String versionCode);
+    Call<ResponseBody> getBuildLog(@Path("id") String id, @Path("versionCode") String versionCode);
 
     @GET("/api/v1/packages/{id}")
-    Call<PublishedVersions> getPublishedVersions(@Path("id") final String id);
+    Call<PublishedVersions> getPublishedVersions(@Path("id") String id);
 
     @GET("/repo/index-v1.jar")
     Call<ResponseBody> getIndex();
 
-    static Date getLastModified(final retrofit2.Response<FDroidBuildRun> response) {
+    static Date getLastModified(retrofit2.Response<FDroidBuildRun> response) {
         var date = response.headers().getDate("Last-Modified");
         if (date == null) {
             date = new Date(); // fallback
@@ -50,24 +50,24 @@ public interface FDroidAPI {
         return date;
     }
 
-    static Uri logUri(final String id, final String versionCode) {
+    static Uri logUri(String id, String versionCode) {
         return Uri.parse(String.format("%s/repo/%s_%s.log.gz", FDroidAPI.FDROID_BASE_URL, id, versionCode));
     }
 
     static FDroidAPI create() {
-        final var gson = new GsonBuilder().registerTypeAdapter(FailedBuildItem.class, new FailedBuildItem.Deserializer());
+        var gson = new GsonBuilder().registerTypeAdapter(FailedBuildItem.class, new FailedBuildItem.Deserializer());
 
-        final var loggingInterceptor = new HttpLoggingInterceptor();
+        var loggingInterceptor = new HttpLoggingInterceptor();
         loggingInterceptor.setLevel(HttpLoggingInterceptor.Level.BASIC);
 
-        final var builder = new OkHttpClient.Builder()
+        var builder = new OkHttpClient.Builder()
                 .addInterceptor(new UserAgentInterceptor());
 
         if (BuildConfig.DEBUG) {
             builder.addInterceptor(loggingInterceptor);
         }
 
-        final var retrofit = new Retrofit.Builder()
+        var retrofit = new Retrofit.Builder()
                 .baseUrl(FDROID_BASE_URL)
                 .client(builder.build())
                 .addConverterFactory(GsonConverterFactory.create(gson.create()))

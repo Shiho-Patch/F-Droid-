@@ -84,7 +84,7 @@ public class MainActivity extends AppCompatActivity {
             });
 
     @Override
-    protected void onCreate(final Bundle savedInstanceState) {
+    protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
         binding = ActivityMainBinding.inflate(getLayoutInflater());
@@ -96,13 +96,13 @@ public class MainActivity extends AppCompatActivity {
         baseApplication = (BaseApplication) getApplication();
 
         binding.buildList.setOnItemClickListener((parent, view, position, id) -> {
-            final var detailIntent = new Intent(this, DetailActivity.class);
+            var detailIntent = new Intent(this, DetailActivity.class);
             detailIntent.putExtra(EXTRA_BUILD_ITEM_ID, adapter.getItemForPosition(position).getId());
             detailActivityResultLauncher.launch(detailIntent);
         });
 
         binding.buildList.setOnItemLongClickListener((parent, view, position, id) -> {
-            final var item = adapter.getItemForPosition(position);
+            var item = adapter.getItemForPosition(position);
             if (getString(R.string.not_found_build_item_name).equals(item.getName())) {
                 new AlertDialog.Builder(MainActivity.this)
                         .setIcon(R.mipmap.ic_launcher)
@@ -116,7 +116,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         headerBinding.buildStatusHeadFinished.setOnClickListener((buttonView) -> {
-            final var buildRunTypes = PreferenceUtils.getBuildLoadType(this).getBuildRunTypes();
+            var buildRunTypes = PreferenceUtils.getBuildLoadType(this).getBuildRunTypes();
 
             if (!buildRunTypes.contains(BuildRunType.FINISHED)) {
                 changeBuildLoadType(BuildLoadType.MERGED);
@@ -130,7 +130,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         headerBinding.buildStatusHeadRunning.setOnClickListener((buttonView) -> {
-            final var buildRunTypes = PreferenceUtils.getBuildLoadType(this).getBuildRunTypes();
+            var buildRunTypes = PreferenceUtils.getBuildLoadType(this).getBuildRunTypes();
             if (!buildRunTypes.contains(BuildRunType.RUNNING)) {
                 changeBuildLoadType(BuildLoadType.MERGED);
             } else if (buildRunTypes.contains(BuildRunType.FINISHED)) {
@@ -162,11 +162,11 @@ public class MainActivity extends AppCompatActivity {
         }
 
         startProgress();
-        final var updateCall = baseApplication.getFDroidAPI().getUpdate();
+        var updateCall = baseApplication.getFDroidAPI().getUpdate();
         updateCall.enqueue(new Callback<>() {
             @Override
-            public void onResponse(@NotNull final Call<Update> call, @NotNull final Response<Update> response) {
-                final var update = response.body();
+            public void onResponse(@NotNull Call<Update> call, @NotNull Response<Update> response) {
+                var update = response.body();
                 if (response.isSuccessful() && update != null) {
                     baseApplication.getDbAdapter().saveUpdate(update);
                     PreferenceUtils.setLastUpdateLoaded(MainActivity.this, System.currentTimeMillis());
@@ -179,7 +179,7 @@ public class MainActivity extends AppCompatActivity {
             }
 
             @Override
-            public void onFailure(@NotNull final Call<Update> call, @NotNull final Throwable t) {
+            public void onFailure(@NotNull Call<Update> call, @NotNull Throwable t) {
                 Log.e(TAG, "Error loading update", t);
                 stopProgress();
                 Toast.makeText(getBaseContext(), getString(R.string.load_update_failed, t.getMessage()), Toast.LENGTH_LONG).show();
@@ -200,14 +200,14 @@ public class MainActivity extends AppCompatActivity {
 
     private void fetchIndex() {
         startProgress();
-        final var indexCall = baseApplication.getFDroidAPI().getIndex();
+        var indexCall = baseApplication.getFDroidAPI().getIndex();
         indexCall.enqueue(new Callback<>() {
             @Override
-            public void onResponse(@NotNull final Call<ResponseBody> call, @NotNull final Response<ResponseBody> response) {
-                final var body = response.body();
+            public void onResponse(@NotNull Call<ResponseBody> call, @NotNull Response<ResponseBody> response) {
+                var body = response.body();
                 if (response.isSuccessful() && body != null) {
                     try {
-                        try (final var jarFile = new JarInputStream(body.byteStream(), true)) {
+                        try (var jarFile = new JarInputStream(body.byteStream(), true)) {
                             JarEntry indexEntry = null;
                             var entry = jarFile.getNextJarEntry();
                             do {
@@ -219,14 +219,14 @@ public class MainActivity extends AppCompatActivity {
                             } while (indexEntry == null && entry != null);
 
                             if (indexEntry != null) {
-                                final var index = new GsonBuilder().create().fromJson(new InputStreamReader(jarFile), Index.class);
+                                var index = new GsonBuilder().create().fromJson(new InputStreamReader(jarFile), Index.class);
                                 baseApplication.getDbAdapter().updateApps(index.getApps());
                                 PreferenceUtils.setRepoIndexLoaded(MainActivity.this);
                                 refreshList();
                                 Toast.makeText(getBaseContext(), getString(R.string.load_index_success, index.getApps().size()), Toast.LENGTH_LONG).show();
                             }
                         }
-                    } catch (final Exception e) {
+                    } catch (Exception e) {
                         Log.e(TAG, "Error loading repo index", e);
                         Toast.makeText(getBaseContext(), getString(R.string.load_index_failed, e.getMessage()), Toast.LENGTH_LONG).show();
                     }
@@ -238,7 +238,7 @@ public class MainActivity extends AppCompatActivity {
             }
 
             @Override
-            public void onFailure(@NotNull final Call<ResponseBody> call, @NotNull final Throwable t) {
+            public void onFailure(@NotNull Call<ResponseBody> call, @NotNull Throwable t) {
                 Log.e(TAG, "Error loading repo index", t);
                 stopProgress();
                 Toast.makeText(getBaseContext(), getString(R.string.load_index_failed, t.getMessage()), Toast.LENGTH_LONG).show();
@@ -256,46 +256,46 @@ public class MainActivity extends AppCompatActivity {
         initBuildLoadTypeButtons(PreferenceUtils.getBuildLoadType(this));
     }
 
-    private void changeBuildLoadType(final BuildLoadType buildLoadType) {
+    private void changeBuildLoadType(BuildLoadType buildLoadType) {
         PreferenceUtils.setBuildLoadType(this, buildLoadType);
         initBuildLoadTypeButtons(buildLoadType);
         loadData(buildLoadType, false);
     }
 
-    private void initBuildLoadTypeButtons(final BuildLoadType buildLoadType) {
-        final var buildRunTypes = buildLoadType.getBuildRunTypes();
-        final int colorPrimary = ContextCompat.getColor(this, R.color.colorPrimary);
-        final int colorDisabled = ContextCompat.getColor(this, R.color.disabled);
+    private void initBuildLoadTypeButtons(BuildLoadType buildLoadType) {
+        var buildRunTypes = buildLoadType.getBuildRunTypes();
+        int colorPrimary = ContextCompat.getColor(this, R.color.colorPrimary);
+        int colorDisabled = ContextCompat.getColor(this, R.color.disabled);
         headerBinding.buildStatusHeadFinished.setBackgroundColor(buildRunTypes.contains(BuildRunType.FINISHED) ? colorPrimary : colorDisabled);
         headerBinding.buildStatusHeadRunning.setBackgroundColor(buildRunTypes.contains(BuildRunType.RUNNING) ? colorPrimary : colorDisabled);
     }
 
-    private void toggleFavourite(final App item) {
+    private void toggleFavourite(App item) {
         item.setFavourite(!item.isFavourite());
         baseApplication.getDbAdapter().toggleFavourite(item.getId());
         adapter.notifyDataSetChanged();
     }
 
     @Override
-    protected void onNewIntent(final Intent intent) {
+    protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
 
         if (Intent.ACTION_SEARCH.equals(intent.getAction())) {
             lastSearch = intent.getStringExtra(SearchManager.QUERY);
         } else if (Intent.ACTION_SEND.equals(intent.getAction())) {
-            final var text = intent.getStringExtra(Intent.EXTRA_TEXT);
+            var text = intent.getStringExtra(Intent.EXTRA_TEXT);
             if (text != null) {
-                final int pos = text.indexOf(F_DROID_ORG_PACKAGES);
+                int pos = text.indexOf(F_DROID_ORG_PACKAGES);
                 if (pos > 0) {
                     lastSearch = text.substring(pos + F_DROID_ORG_PACKAGES.length());
                 }
             }
         } else if (intent.getData() != null && Intent.ACTION_VIEW.equals(intent.getAction())) {
-            final var data = intent.getData();
-            final var path = data.getPath();
+            var data = intent.getData();
+            var path = data.getPath();
             String packageName = null;
             if (data.isHierarchical()) {
-                final var host = data.getHost();
+                var host = data.getHost();
                 if (host == null) {
                     return;
                 }
@@ -326,27 +326,27 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    private void loadData(final BuildLoadType buildLoadType, final boolean forceUpdate) {
-        final var buildRuns = baseApplication.getDbAdapter().loadBuildRuns(buildLoadType.getBuildRunTypes());
+    private void loadData(BuildLoadType buildLoadType, boolean forceUpdate) {
+        var buildRuns = baseApplication.getDbAdapter().loadBuildRuns(buildLoadType.getBuildRunTypes());
         reloadList(buildLoadType, buildRuns);
 
         buildLoadType.getBuildRunTypes().stream()
                 .filter(BuildRunType::isUpdatable)
                 .filter(b -> {
-                    final BuildRun buildRun = buildRuns.get(b);
+                    BuildRun buildRun = buildRuns.get(b);
                     return forceUpdate || buildRun == null || buildRun.needsUpdate();
                 })
                 .forEach(this::fetchData);
     }
 
-    private void fetchData(final BuildRunType buildRunType) {
-        final var buildStatusCall = buildRunType.getBuildRun(baseApplication.getFDroidAPI());
+    private void fetchData(BuildRunType buildRunType) {
+        var buildStatusCall = buildRunType.getBuildRun(baseApplication.getFDroidAPI());
         startProgress();
 
         buildStatusCall.enqueue(new Callback<>() {
             @Override
-            public void onResponse(@NotNull final Call<FDroidBuildRun> call, @NotNull final Response<FDroidBuildRun> response) {
-                final var buildRun = response.body();
+            public void onResponse(@NotNull Call<FDroidBuildRun> call, @NotNull Response<FDroidBuildRun> response) {
+                var buildRun = response.body();
                 if (response.isSuccessful() && buildRun != null) {
                     buildRun.setLastModified(FDroidAPI.getLastModified(response));
                     buildRun.setLastUpdated(new Date());
@@ -358,7 +358,7 @@ public class MainActivity extends AppCompatActivity {
             }
 
             @Override
-            public void onFailure(@NotNull final Call<FDroidBuildRun> call, @NotNull final Throwable t) {
+            public void onFailure(@NotNull Call<FDroidBuildRun> call, @NotNull Throwable t) {
                 Log.e(TAG, "Error loading build status", t);
                 stopProgress();
                 Toast.makeText(getBaseContext(), getString(R.string.update_failed, t.getMessage()), Toast.LENGTH_LONG).show();
@@ -366,7 +366,7 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    private void reloadList(final BuildLoadType buildLoadType, final Map<BuildRunType, BuildRun> cachedBuildRuns) {
+    private void reloadList(BuildLoadType buildLoadType, Map<BuildRunType, BuildRun> cachedBuildRuns) {
         setBuildStatusText(cachedBuildRuns != null ? cachedBuildRuns : baseApplication.getDbAdapter().loadBuildRuns(buildLoadType.getBuildRunTypes()));
 
         adapter = new MainAppListAdapter(MainActivity.this, baseApplication.getDbAdapter(), buildLoadType.getBuildRunTypes());
@@ -388,8 +388,8 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    private void setBuildStatusText(final Map<BuildRunType, BuildRun> buildRuns) {
-        final var buildRunRunning = buildRuns.get(BuildRunType.RUNNING);
+    private void setBuildStatusText(Map<BuildRunType, BuildRun> buildRuns) {
+        var buildRunRunning = buildRuns.get(BuildRunType.RUNNING);
         if (buildRunRunning != null) {
             if (!"build".equals(buildRunRunning.getSubcommand())) {
                 headerBinding.buildStatusHeadRunning.setText(getString(R.string.build_status_head_running_with_subcommand, buildRunRunning.getSubcommand()));
@@ -409,7 +409,7 @@ public class MainActivity extends AppCompatActivity {
             headerBinding.buildStatusSuccessfulRunning.setText("");
             headerBinding.buildStatusFailedRunning.setText("");
         }
-        final var buildRunFinished = buildRuns.get(BuildRunType.FINISHED);
+        var buildRunFinished = buildRuns.get(BuildRunType.FINISHED);
         if (buildRunFinished != null) {
             headerBinding.buildStatusStartFinished.setText(FormatUtils.formatShortDateTime(buildRunFinished.getStartTimestamp()));
             headerBinding.buildStatusEndFinished.setText(FormatUtils.formatShortDateTime(buildRunFinished.getEndTimestamp()));
@@ -434,40 +434,40 @@ public class MainActivity extends AppCompatActivity {
     }
 
     @Override
-    public boolean onCreateOptionsMenu(final Menu menu) {
+    public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_main, menu);
 
         setMenuIconTint(this, menu, R.id.action_search, R.color.design_default_color_on_primary);
         setMenuIconTint(this, menu, R.id.action_refresh, R.color.design_default_color_on_primary);
 
-        final var searchMenu = menu.findItem(R.id.action_search);
+        var searchMenu = menu.findItem(R.id.action_search);
         searchMenu.setOnActionExpandListener(new MenuItem.OnActionExpandListener() {
             @Override
-            public boolean onMenuItemActionExpand(final MenuItem arg0) {
+            public boolean onMenuItemActionExpand(MenuItem arg0) {
                 return true;
             }
 
             @Override
-            public boolean onMenuItemActionCollapse(final MenuItem arg0) {
+            public boolean onMenuItemActionCollapse(MenuItem arg0) {
                 // fix #17
                 invalidateOptionsMenu();
                 return true;
             }
         });
 
-        final var searchView = (SearchView) searchMenu.getActionView();
+        var searchView = (SearchView) searchMenu.getActionView();
         searchView.setSearchableInfo(((SearchManager) getSystemService(Context.SEARCH_SERVICE)).getSearchableInfo(getComponentName()));
         searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
 
             @Override
-            public boolean onQueryTextSubmit(final String s) {
+            public boolean onQueryTextSubmit(String s) {
                 Log.d(TAG, "onQueryTextSubmit: " + s);
                 searchList(s);
                 return false;
             }
 
             @Override
-            public boolean onQueryTextChange(final String s) {
+            public boolean onQueryTextChange(String s) {
                 Log.d(TAG, "onQueryTextChange: " + s);
                 searchList(s);
                 return false;
@@ -478,12 +478,12 @@ public class MainActivity extends AppCompatActivity {
         return true;
     }
 
-    private void searchList(final String search) {
+    private void searchList(String search) {
         this.lastSearch = search;
         adapter.getFilter().filter(search);
     }
 
-    final ActivityResultLauncher<Intent> settingsActivityResultLauncher = registerForActivityResult(
+    ActivityResultLauncher<Intent> settingsActivityResultLauncher = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
             result -> {
                 if (result.getResultCode() == Activity.RESULT_OK) {
@@ -494,8 +494,8 @@ public class MainActivity extends AppCompatActivity {
             });
 
     @Override
-    public boolean onOptionsItemSelected(final MenuItem item) {
-        final int id = item.getItemId();
+    public boolean onOptionsItemSelected(MenuItem item) {
+        int id = item.getItemId();
 
         if (id == R.id.action_settings) {
             settingsActivityResultLauncher.launch(new Intent(this, SettingsActivity.class));
@@ -504,11 +504,11 @@ public class MainActivity extends AppCompatActivity {
             loadData(PreferenceUtils.getBuildLoadType(this), true);
             return true;
         } else if (id == R.id.action_legend) {
-            final LegendFragment legendFragment = new LegendFragment();
+            LegendFragment legendFragment = new LegendFragment();
             legendFragment.show(getSupportFragmentManager(), "LEGEND");
             return true;
         } else if (id == R.id.action_about) {
-            final AppInfoFragment appInfoFragment = new AppInfoFragment();
+            AppInfoFragment appInfoFragment = new AppInfoFragment();
             appInfoFragment.show(getSupportFragmentManager(), "APP_INFO");
             return true;
         } else if (id == R.id.action_load_index) {
@@ -518,13 +518,13 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void refreshList() {
-        final var buildLoadType = PreferenceUtils.getBuildLoadType(this);
+        var buildLoadType = PreferenceUtils.getBuildLoadType(this);
         initBuildLoadTypeButtons(buildLoadType);
         loadData(buildLoadType, false);
     }
 
     @Override
-    public void onSaveInstanceState(@NonNull final Bundle outState) {
+    public void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.putParcelable(LIST_INSTANCE_STATE, binding.buildList.onSaveInstanceState());
     }

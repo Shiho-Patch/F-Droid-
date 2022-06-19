@@ -10,7 +10,6 @@
     <string name="update_failed">Celtnes statusa atjaunināšana neizdevās: %1s</string>
     <string name="status_icon">Statusa ikona</string>
     <string name="action_open">Atvērt lietotnes detaļas</string>
-    <string name="build_error">Būvniecības kļūda: %1s</string>
     <string name="favourite_icon">Iemīļotākais rādītājs</string>
     <string name="action_refresh">Atsvaidzināt</string>
     <string name="success_build_version">"Veiksme: "</string>
@@ -22,11 +21,6 @@
     <string name="notify_favourites_title">Paziņot tikai par izlasi</string>
     <string name="notify_favourites_summary_off">Paziņot visus būves statusa atjauninājumus</string>
     <string name="notify_favourites_summary_on">Paziņošana tikai par iecienītāko lietotņu statusa atjauninājumiem</string>
-    <string name="build_status">Sākums: %s
-\nBeigu datums: %s
-\nPēdējo reizi rediģēts: %s
-\nPanākumi: %d
-\nNeizdevās: %d</string>
     <string name="not_found_build_item_name">Programma nav atrasta</string>
     <string name="add_not_found_app_as_favourite">Programma pēc id \"%s\" nav atrasta. Vai esat pārliecināts, ka vēlaties to pievienot kā iecienītāko\?</string>
     <string name="title_activity_details">Būvniecības detaļas</string>
@@ -36,7 +30,6 @@
     <string name="update_background_check_category_title">Priekšvēstures pārbaude</string>
     <string name="update_check_title">Periodiski pārbaudiet būves statusu</string>
     <string name="action_search">Meklēšanas lietotne</string>
-    <string name="new_build_notification_fav">Jauna iecienītas lietotnes F-Droid jaunbūve</string>
     <string name="new_build_notification_fav_names">Jauna F-Droid būve: %s</string>
     <string name="new_build_notification_favs">Jauna F-Droid būve ar %d iecienītākajām lietotnēm</string>
     <string name="channel_name">Vispārīgi</string>
@@ -53,11 +46,8 @@
     <string name="build_status_last_modified">Modificēts:</string>
     <string name="build_status_successful">Veiksmīgi:</string>
     <string name="build_status_failed">Neveiksmīgi:</string>
-    <string name="build_status_head_build">Būvniecības cikls:</string>
     <string name="buildRunTypeIcon">Build run tips</string>
     <string name="show_unknown_favourite_builds">Rādīt izlasi bez būves statusa</string>
-    <string name="load_running_build_cycle">Ielādēt darbojošos izveides ciklu</string>
-    <string name="load_finished_build_cycle">Ielādēt pabeigtu izveides ciklu</string>
     <string name="published_versions">Publicētās versijas:</string>
     <string name="published_versions_unknown">Publicētās versijas: \?</string>
     <string name="published_versions_none">Publicētās versijas: nav atrasts</string>
@@ -70,8 +60,6 @@
     <string name="version_code_none">Nav</string>
     <string name="action_metadata">Metadati</string>
     <string name="build_run_type_finished">Pabeigtās būves (build.json)</string>
-    <string name="cancel">Atcelt</string>
-    <string name="builds_label">Uzbūvē:</string>
     <string name="build_log">Būvdarbu žurnāls:</string>
     <string name="needs_update_icon">Programmai ir nepieciešams atjauninājums</string>
     <string name="disabled_icon">Lietotne ir atspējota</string>
@@ -80,8 +68,8 @@
     <string name="load_index_success">Ielādētas %d lietotnes no repozitorija indeksa.</string>
     <string name="action_load_index">Lejupielādēt repo indeksu</string>
     <string name="about_version">Versija:</string>
-    <string name="about_info">Šī lietotne lasa <b><a href="https://f-droid.org">F-Droid</a></b> būvēšanas statuss no <b><a href="https://f-droid.org/repo/status/build.json">Pabeigts</a></b> un / vai <b><a href="https://f-droid.org/repo/status/running.json">Darbojas</a></b> būvēšanas cikli. <br/>
-        Tas ir licencēts ar <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>. <br/>
+    <string name="about_info">Šī lietotne lasa <b><a href="https://f-droid.org">F-Droid</a></b> būvēšanas statuss no <b><a href="https://f-droid.org/repo/status/build.json">Pabeigts</a></b> un / vai <b><a href="https://f-droid.org/repo/status/running.json">Darbojas</a></b> būvēšanas cikli. <br />
+        Tas ir licencēts ar <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>. <br />
         Lietotņu izstrāde un Codeberg problēmas: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.
     </string>
     <string name="about_last_update_build_label">Pēdējā atjauninājuma build.json:</string>

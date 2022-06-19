@@ -7,7 +7,7 @@ public enum BuildlogType {
 
     private final String extension;
 
-    BuildlogType(final String extension) {
+    BuildlogType(String extension) {
         this.extension = extension;
     }
 

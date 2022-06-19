@@ -16,7 +16,7 @@ public class BaseApplication extends Application {
     private DbAdapter dbAdapter;
 
     @Override
-    protected void attachBaseContext(final Context base) {
+    protected void attachBaseContext(Context base) {
         super.attachBaseContext(base);
 
         // handle crashes only outside the crash reporter activity/process
@@ -32,10 +32,10 @@ public class BaseApplication extends Application {
             // Using the same technique as Application.getProcessName() for older devices
             // Using reflection since ActivityThread is an internal API
             try {
-                @SuppressLint("PrivateApi") final var activityThread = Class.forName("android.app.ActivityThread");
-                @SuppressLint("DiscouragedPrivateApi") final var getProcessName = activityThread.getDeclaredMethod("currentProcessName");
+                @SuppressLint("PrivateApi") var activityThread = Class.forName("android.app.ActivityThread");
+                @SuppressLint("DiscouragedPrivateApi") var getProcessName = activityThread.getDeclaredMethod("currentProcessName");
                 processName = (String) getProcessName.invoke(null);
-            } catch (final Exception ignored) {
+            } catch (Exception ignored) {
             }
         } else {
             processName = Application.getProcessName();

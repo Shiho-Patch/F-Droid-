@@ -21,13 +21,13 @@ public class Index {
         private String name;
         private String packageName;
         private String sourceCode;
-        private final Map<String, LocalizedName> localized = new HashMap<>();
+        private Map<String, LocalizedName> localized = new HashMap<>();
 
         public String getName() {
             return name;
         }
 
-        public void setName(final String name) {
+        public void setName(String name) {
             this.name = name;
         }
 
@@ -52,10 +52,10 @@ public class Index {
                     .filter(e -> e.getKey().startsWith("en"))
                     .map(e -> e.getValue().getName())
                     .findFirst()
-                        .orElseGet(() -> localized.values().stream()
-                        .map(LocalizedName::getName)
-                        .filter(n -> !TextUtils.isEmpty(n))
-                        .findAny()
+                    .orElseGet(() -> localized.values().stream()
+                            .map(LocalizedName::getName)
+                            .filter(n -> !TextUtils.isEmpty(n))
+                            .findAny()
                             .orElseGet(() -> getNameFromSource(getSourceCode())));
         }
     }
@@ -67,7 +67,7 @@ public class Index {
             return name;
         }
 
-        public void setName(final String name) {
+        public void setName(String name) {
             this.name = name;
         }
     }

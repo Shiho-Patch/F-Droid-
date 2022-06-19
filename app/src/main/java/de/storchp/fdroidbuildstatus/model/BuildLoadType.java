@@ -12,7 +12,7 @@ public enum BuildLoadType {
 
     private final BuildRunType[] buildRunTypes;
 
-    BuildLoadType(final BuildRunType ... buildRunTypes) {
+    BuildLoadType(BuildRunType... buildRunTypes) {
         this.buildRunTypes = buildRunTypes;
     }
 

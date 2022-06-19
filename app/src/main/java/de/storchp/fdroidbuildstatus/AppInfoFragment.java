@@ -7,7 +7,6 @@ import android.text.method.LinkMovementMethod;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.DialogFragment;
-import androidx.fragment.app.FragmentActivity;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -26,9 +25,9 @@ public class AppInfoFragment extends DialogFragment {
 
     @NonNull
     @Override
-    public Dialog onCreateDialog(final Bundle savedInstanceState) {
-        final var fragmentActivity = requireActivity();
-        final var builder = new AlertDialog.Builder(fragmentActivity);
+    public Dialog onCreateDialog(Bundle savedInstanceState) {
+        var fragmentActivity = requireActivity();
+        var builder = new AlertDialog.Builder(fragmentActivity);
         builder.setIcon(R.mipmap.ic_launcher)
                 .setTitle(R.string.app_info_title)
                 .setPositiveButton(R.string.ok, null);
@@ -38,7 +37,7 @@ public class AppInfoFragment extends DialogFragment {
         binding.aboutVersionText.setText(String.format("%s (%s)", BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE));
         binding.aboutInfo.setMovementMethod(LinkMovementMethod.getInstance());
 
-        final var buildRuns = ((BaseApplication) fragmentActivity.getApplication()).getDbAdapter().loadBuildRuns(BuildLoadType.MERGED.getBuildRunTypes());
+        var buildRuns = ((BaseApplication) fragmentActivity.getApplication()).getDbAdapter().loadBuildRuns(BuildLoadType.MERGED.getBuildRunTypes());
         binding.aboutLastUpdateBuildText.setText(getLastUpdate(buildRuns, BuildRunType.FINISHED));
         binding.aboutLastUpdateRunningText.setText(getLastUpdate(buildRuns, BuildRunType.RUNNING));
 
@@ -54,7 +53,7 @@ public class AppInfoFragment extends DialogFragment {
     }
 
     @NotNull
-    private String getLastUpdate(final Map<BuildRunType, BuildRun> buildRuns, final BuildRunType runType) {
+    private String getLastUpdate(Map<BuildRunType, BuildRun> buildRuns, BuildRunType runType) {
         return buildRuns.containsKey(runType) ? FormatUtils.formatShortDateTime(Objects.requireNonNull(buildRuns.get(runType)).getLastUpdated().getTime()) : "";
     }
 

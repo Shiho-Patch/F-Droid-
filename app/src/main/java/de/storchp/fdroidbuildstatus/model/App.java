@@ -24,7 +24,7 @@ public class App {
     public App() {
     }
 
-    public App(final String id, final String name) {
+    public App(String id, String name) {
         this.id = id;
         this.name = name;
     }
@@ -33,7 +33,7 @@ public class App {
         return id;
     }
 
-    public void setId(final String id) {
+    public void setId(String id) {
         this.id = id;
     }
 
@@ -41,15 +41,15 @@ public class App {
         return favourite;
     }
 
-    public void setFavourite(final boolean favourite) {
+    public void setFavourite(boolean favourite) {
         this.favourite = favourite;
     }
 
     @Override
-    public boolean equals(final Object o) {
+    public boolean equals(Object o) {
         if (this == o) return true;
         if (!(o instanceof App)) return false;
-        final App app = (App) o;
+        App app = (App) o;
         return Objects.equals(id, app.id);
     }
 
@@ -58,7 +58,7 @@ public class App {
         return Objects.hash(id);
     }
 
-    public void setName(final String name) {
+    public void setName(String name) {
         this.name = name;
     }
 
@@ -88,11 +88,11 @@ public class App {
         return sourceCode;
     }
 
-    public void setSourceCode(final String sourceCode) {
+    public void setSourceCode(String sourceCode) {
         this.sourceCode = sourceCode;
     }
 
-    public void setDisabled(final boolean disabled) {
+    public void setDisabled(boolean disabled) {
         this.disabled = disabled;
     }
 
@@ -100,7 +100,7 @@ public class App {
         return disabled;
     }
 
-    public void setNeedsUpdate(final boolean needsUpdate) {
+    public void setNeedsUpdate(boolean needsUpdate) {
         this.needsUpdate = needsUpdate;
     }
 
@@ -112,7 +112,7 @@ public class App {
         return appBuilds;
     }
 
-    public String getMetadataUri(final MetadataLinkType metadataLinkType) {
+    public String getMetadataUri(MetadataLinkType metadataLinkType) {
         return metadataLinkType.getMetadataBaseUri() + "master/metadata/" + getId() + ".yml";
     }
 

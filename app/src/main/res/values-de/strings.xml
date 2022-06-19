@@ -5,7 +5,6 @@
     <string name="status_icon">Status icon</string>
     <string name="action_open">Öffne App Details</string>
     <string name="action_search">Suche App</string>
-    <string name="build_error">Build Fehler: %1s</string>
     <string name="favourite_icon">Favoritindikator</string>
     <string name="action_refresh">Aktualisieren</string>
     <string name="success_build_version">"Erfolgreich: "</string>
@@ -13,13 +12,12 @@
     <string name="unknown_build_version">Unbekannte Build Version</string>
     <string name="search_hint">Suche Apps</string>
     <string name="new_build_notification">Neuer F-Droid Build verfügbar</string>
-    <string name="new_build_notification_fav">Neuer F-Droid Build einer favorisierten App</string>
     <string name="channel_name">Allgemein</string>
     <string name="channel_description">F-Droid Build Status Benachrichtigungskanal</string>
     <string name="action_about">Über</string>
     <string name="about_version">Version:</string>
-    <string name="about_info">Diese App liest den <b><a href="https://f-droid.org">F-Droid</a></b> Build Status von dem <b><a href="https://f-droid.org/repo/status/build.json">abgeschlossenen</a></b> und/oder <b><a href="https://f-droid.org/repo/status/running.json">laufenden</a></b> Buildzyklus.<br/>
-        Sie ist lizenziert unter <b><a href="http://choosealicense.com/licenses/mit/">MIT-Lizenz</a></b>.<br/>
+    <string name="about_info">Diese App liest den <b><a href="https://f-droid.org">F-Droid</a></b> Build Status von dem <b><a href="https://f-droid.org/repo/status/build.json">abgeschlossenen</a></b> und/oder <b><a href="https://f-droid.org/repo/status/running.json">laufenden</a></b> Buildzyklus.<br />
+        Sie ist lizenziert unter <b><a href="http://choosealicense.com/licenses/mit/">MIT-Lizenz</a></b>.<br />
         App Entwicklung und Issues auf Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.
     </string>
     <string name="about_last_update_build_label">Letzte Aktualisierung build.json:</string>
@@ -27,7 +25,6 @@
     <string name="app_info_title">Über</string>
     <string name="ok">OK</string>
     <string name="title_activity_settings">Einstellungen</string>
-    <string name="build_status">Start: %s\nEnde: %s\nLetzte Änderung: %s\nErfolgreich: %d\nFehlerhaft: %d</string>
     <string name="not_found_build_item_name">App nicht gefunden</string>
     <string name="add_not_found_app_as_favourite">App über ID \"%s\" nicht gefunden. Bist Du sicher, dass Du sie als Favorit hinzufügen möchtest?</string>
     <string name="title_activity_details">Build Details</string>
@@ -54,11 +51,8 @@
     <string name="build_status_last_modified">Änderung:</string>
     <string name="build_status_successful">Erfolgreich:</string>
     <string name="build_status_failed">Fehlerhaft:</string>
-    <string name="build_status_head_build">Buildzyklus:</string>
     <string name="buildRunTypeIcon">Buildzyklustyp</string>
     <string name="show_unknown_favourite_builds">Favoriten ohne Build Status anzeigen</string>
-    <string name="load_running_build_cycle">Lade laufenden Buildzyklus</string>
-    <string name="load_finished_build_cycle">Lade abgeschlossenen Buildzyklus</string>
     <string name="at_list_one_build_load_type">Mindestens ein Buildzyklustyp muss ausgewählt sein</string>
     <string name="published_versions">Veröffentlichte Versionen:</string>
     <string name="published_versions_unknown">Veröffentlichte Versionen: ?</string>
@@ -75,8 +69,6 @@
     <string name="disabled_icon">App ist deaktiviert</string>
     <string name="needs_update_icon">App benötigt Update</string>
     <string name="build_log">Build log:</string>
-    <string name="builds_label">Builds:</string>
-    <string name="cancel">Abbrechen</string>
     <string name="load_index_failed">Laden des Repository index fehlgeschlagen: %s</string>
     <string name="load_index_success">%d Apps vom Repository index geladen.</string>
     <string name="metadata_version">Höchste Version der Metadaten:

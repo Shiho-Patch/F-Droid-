@@ -60,13 +60,13 @@ public class DetailActivity extends AppCompatActivity {
     private String metadataVersionText;
 
     @Override
-    protected void onCreate(final Bundle savedInstanceState) {
+    protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding = ActivityDetailBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
         baseApplication = (BaseApplication) getApplication();
-        final var actionBar = getSupportActionBar();
+        var actionBar = getSupportActionBar();
         if (actionBar != null) {
             actionBar.setDisplayHomeAsUpEnabled(true);
         }
@@ -74,13 +74,13 @@ public class DetailActivity extends AppCompatActivity {
         binding.favouriteIcon.setOnClickListener(this::toggleFavourite);
 
         getSupportFragmentManager().setFragmentResultListener(MetadataLinkTypeFragment.METADATA_LINK_TYPE_REQUEST, this, (requestKey, bundle) -> {
-            final var metadataLinkType = MetadataLinkType.valueOf(bundle.getString(MetadataLinkTypeFragment.METADATA_LINK_TYPE_RESULT));
+            var metadataLinkType = MetadataLinkType.valueOf(bundle.getString(MetadataLinkTypeFragment.METADATA_LINK_TYPE_RESULT));
             if (metadataLinkType.getMetadataBaseUri() != null) {
                 openMetadataLink(metadataLinkType);
             }
         });
         getSupportFragmentManager().setFragmentResultListener(BuildlogTypeFragment.BUILDLOG_TYPE_REQUEST, this, (requestKey, bundle) -> {
-            final var buildlogType = BuildlogType.valueOf(bundle.getString(BuildlogTypeFragment.BUILDLOG_TYPE_RESULT));
+            var buildlogType = BuildlogType.valueOf(bundle.getString(BuildlogTypeFragment.BUILDLOG_TYPE_RESULT));
             if (buildlogType.getExtension() != null) {
                 onBuildlogDownload(buildlogType);
             }
@@ -88,14 +88,14 @@ public class DetailActivity extends AppCompatActivity {
     }
 
     @Override
-    protected void onSaveInstanceState(@NonNull final Bundle outState) {
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
         outState.putString(BUNDLE_PUBLISHED_VERSION, publishedVersionText);
         outState.putString(BUNDLE_METADATA_VERSION, metadataVersionText);
         super.onSaveInstanceState(outState);
     }
 
     @Override
-    protected void onRestoreInstanceState(@NonNull final Bundle savedInstanceState) {
+    protected void onRestoreInstanceState(@NonNull Bundle savedInstanceState) {
         super.onRestoreInstanceState(savedInstanceState);
         publishedVersionText = savedInstanceState.getString(BUNDLE_PUBLISHED_VERSION);
         metadataVersionText = savedInstanceState.getString(BUNDLE_METADATA_VERSION);
@@ -105,11 +105,11 @@ public class DetailActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
 
-        final Intent intent = getIntent();
+        Intent intent = getIntent();
         if (intent != null) {
-            final var id = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_ID);
-            final var versionCode = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_VERSION_CODE);
-            final var buildRunType = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_RUN_TYPE);
+            var id = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_ID);
+            var versionCode = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_VERSION_CODE);
+            var buildRunType = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_RUN_TYPE);
             app = baseApplication.getDbAdapter().loadAppBuilds(id, PreferenceUtils.getBuildLoadType(this).getBuildRunTypes());
 
             if (app == null) {
@@ -130,7 +130,7 @@ public class DetailActivity extends AppCompatActivity {
             binding.disabledIcon.setVisibility(app.isDisabled() ? View.VISIBLE : View.GONE);
             binding.needsUpdateIcon.setVisibility(app.isNeedsUpdate() ? View.VISIBLE : View.GONE);
 
-            final var detailAppBuildListAdapter = new DetailAppBuildListAdapter(this, app.getAppBuilds());
+            var detailAppBuildListAdapter = new DetailAppBuildListAdapter(this, app.getAppBuilds());
             binding.builds.setAdapter(detailAppBuildListAdapter);
             int selectedPos = 0;
             if (versionCode != null) {
@@ -147,20 +147,20 @@ public class DetailActivity extends AppCompatActivity {
         }
     }
 
-    private void fetchMetadataVersion(final String id) {
+    private void fetchMetadataVersion(String id) {
         if (metadataVersionText != null) {
             binding.metadataVersion.setText(metadataVersionText);
             return;
         }
         startProgress();
-        final var call = GitlabAPI.create().getFdroidDataMetadata(id);
+        var call = GitlabAPI.create().getFdroidDataMetadata(id);
 
         call.enqueue(new Callback<>() {
             @Override
-            public void onResponse(@NotNull final Call<Metadata> call, @NotNull final Response<Metadata> response) {
+            public void onResponse(@NotNull Call<Metadata> call, @NotNull Response<Metadata> response) {
                 if (response.isSuccessful()) {
                     Log.d(TAG, "loaded metadata versions");
-                    final var metadata = response.body();
+                    var metadata = response.body();
                     if (metadata != null) {
                         metadata.getHighestVersion().ifPresent(
                                 highestVersion -> {
@@ -179,7 +179,7 @@ public class DetailActivity extends AppCompatActivity {
             }
 
             @Override
-            public void onFailure(@NotNull final Call<Metadata> call, @NotNull final Throwable t) {
+            public void onFailure(@NotNull Call<Metadata> call, @NotNull Throwable t) {
                 Log.e(TAG, "error", t);
                 Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_metadata_versions_failed, t.getMessage()), Toast.LENGTH_LONG).show();
                 stopProgress();
@@ -187,7 +187,7 @@ public class DetailActivity extends AppCompatActivity {
         });
     }
 
-    private void onBuildSelected(final AppBuild selectedAppBuild) {
+    private void onBuildSelected(AppBuild selectedAppBuild) {
         this.appBuild = selectedAppBuild;
         if (appBuild.getBuildRunType().isUpdatable()) {
             binding.logLabel.setVisibility(View.VISIBLE);
@@ -198,8 +198,8 @@ public class DetailActivity extends AppCompatActivity {
             String log = null;
             try {
                 log = baseApplication.getDbAdapter().getBuildLog(app.getId(), appBuild.getVersionCode(), appBuild.getBuildRunType());
-            } catch (final Exception e) {
-                Log.e(TAG,"Error downloading logfile from database", e);
+            } catch (Exception e) {
+                Log.e(TAG, "Error downloading logfile from database", e);
                 Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_build_log_failed, e.getMessage()), Toast.LENGTH_LONG).show();
             }
             if (log != null) {
@@ -213,57 +213,57 @@ public class DetailActivity extends AppCompatActivity {
         }
     }
 
-    final ActivityResultLauncher<String> downloadLogResultLauncher = registerForActivityResult(
+    ActivityResultLauncher<String> downloadLogResultLauncher = registerForActivityResult(
             new ActivityResultContracts.CreateDocument(),
             result -> {
                 try {
                     fetchBuildLog(app.getId(), appBuild.getVersionCode(), appBuild.getBuildRunType(), (id, versionCode, buildRunType, reader) -> {
-                        final var writer = new BufferedWriter(new FileWriter(getContentResolver().openFileDescriptor(result, "w").getFileDescriptor()));
+                        var writer = new BufferedWriter(new FileWriter(getContentResolver().openFileDescriptor(result, "w").getFileDescriptor()));
                         reader.lines().forEach(line -> {
                             try {
                                 writer.write(line);
                                 writer.newLine();
-                            } catch (final IOException exception) {
+                            } catch (IOException exception) {
                                 throw new RuntimeException(exception);
                             }
                         });
                         writer.close();
                     });
                 } catch (Exception e) {
-                    Log.e(TAG,"Error downloading logfile to Document URI", e);
+                    Log.e(TAG, "Error downloading logfile to Document URI", e);
                     Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_build_log_failed, e.getMessage()), Toast.LENGTH_LONG).show();
                 }
             });
 
 
-    private void onBuildlogDownload(final BuildlogType buildlogType) {
+    private void onBuildlogDownload(BuildlogType buildlogType) {
         switch (buildlogType) {
-            case GZ :
+            case GZ:
                 startActivity(new Intent(Intent.ACTION_VIEW, FDroidAPI.logUri(app.getId(), appBuild.getVersionCode())));
                 break;
-            case LOG :
+            case LOG:
                 downloadLogResultLauncher.launch(String.format("%s_%s.log", app.getId(), appBuild.getVersionCode()));
                 break;
-            default :
-                final BuildlogTypeFragment buildlogTypeFragment = new BuildlogTypeFragment();
+            default:
+                BuildlogTypeFragment buildlogTypeFragment = new BuildlogTypeFragment();
                 buildlogTypeFragment.show(getSupportFragmentManager(), BuildlogTypeFragment.BUILDLOG_TYPE_REQUEST);
         }
     }
 
-    private void fetchPublishedVersions(final String id) {
+    private void fetchPublishedVersions(String id) {
         if (publishedVersionText != null) {
             binding.publishedVersions.setText(publishedVersionText);
             return;
         }
         startProgress();
-        final var call = baseApplication.getFDroidAPI().getPublishedVersions(id);
+        var call = baseApplication.getFDroidAPI().getPublishedVersions(id);
 
         call.enqueue(new Callback<>() {
             @Override
-            public void onResponse(@NotNull final Call<PublishedVersions> call, @NotNull final Response<PublishedVersions> response) {
+            public void onResponse(@NotNull Call<PublishedVersions> call, @NotNull Response<PublishedVersions> response) {
                 if (response.isSuccessful()) {
                     Log.d(TAG, "loaded published versions");
-                    final var publishedVersions = response.body();
+                    var publishedVersions = response.body();
                     if (publishedVersions != null) {
                         publishedVersionText = getResources().getString(R.string.published_versions) +
                                 publishedVersions.getPackages().stream()
@@ -282,7 +282,7 @@ public class DetailActivity extends AppCompatActivity {
             }
 
             @Override
-            public void onFailure(@NotNull final Call<PublishedVersions> call, @NotNull final Throwable t) {
+            public void onFailure(@NotNull Call<PublishedVersions> call, @NotNull Throwable t) {
                 Log.e(TAG, "error", t);
                 Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_published_versions_failed, t.getMessage()), Toast.LENGTH_LONG).show();
                 stopProgress();
@@ -291,36 +291,36 @@ public class DetailActivity extends AppCompatActivity {
     }
 
     private interface LogConsumer {
-        void consume(final String id, final String versionCode, final BuildRunType buildRunType, final BufferedReader reader) throws IOException;
+        void consume(String id, String versionCode, BuildRunType buildRunType, BufferedReader reader) throws IOException;
     }
 
     private class UILogConsumer implements LogConsumer {
 
         @Override
-        public void consume(final String id, final String versionCode, final BuildRunType buildRunType, final BufferedReader reader) {
-            final var buffer = new LoglinesBuffer(PreferenceUtils.getMaxLogLines(DetailActivity.this));
+        public void consume(String id, String versionCode, BuildRunType buildRunType, BufferedReader reader) {
+            var buffer = new LoglinesBuffer(PreferenceUtils.getMaxLogLines(DetailActivity.this));
             reader.lines().forEach(buffer::add);
-            final var log = buffer.toString();
+            var log = buffer.toString();
             setBuildLog(log, null, null, buildRunType, new UILogConsumer());
             baseApplication.getDbAdapter().updateBuildLog(id, versionCode, buildRunType, log);
         }
     }
 
-    private void fetchBuildLog(final String id, final String versionCode, final BuildRunType buildRunType, final LogConsumer consumer) {
+    private void fetchBuildLog(String id, String versionCode, BuildRunType buildRunType, LogConsumer consumer) {
         startProgress();
-        final var call = baseApplication.getFDroidAPI().getBuildLog(id, versionCode);
+        var call = baseApplication.getFDroidAPI().getBuildLog(id, versionCode);
 
         call.enqueue(new Callback<>() {
             @Override
-            public void onResponse(@NotNull final Call<ResponseBody> call, @NotNull final Response<ResponseBody> response) {
+            public void onResponse(@NotNull Call<ResponseBody> call, @NotNull Response<ResponseBody> response) {
                 if (response.isSuccessful()) {
                     Log.d(TAG, "loaded logfile: " + call.request().url());
                     try {
-                        final var body = response.body();
+                        var body = response.body();
                         if (body != null) {
                             consumer.consume(id, versionCode, buildRunType, new BufferedReader(body.charStream()));
                         }
-                    } catch (final Exception e) {
+                    } catch (Exception e) {
                         Log.d(TAG, "get response body failed", e);
                         Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_build_log_failed, response), Toast.LENGTH_LONG).show();
                     }
@@ -332,7 +332,7 @@ public class DetailActivity extends AppCompatActivity {
             }
 
             @Override
-            public void onFailure(@NotNull final Call<ResponseBody> call, @NotNull final Throwable t) {
+            public void onFailure(@NotNull Call<ResponseBody> call, @NotNull Throwable t) {
                 Log.e(TAG, "Error fetching build log", t);
                 Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_build_log_failed, t.getMessage()), Toast.LENGTH_LONG).show();
                 stopProgress();
@@ -340,9 +340,9 @@ public class DetailActivity extends AppCompatActivity {
         });
     }
 
-    private void setBuildLog(final String log, final String id, final String versionCode, final BuildRunType buildRunType, final LogConsumer logConsumer) {
+    private void setBuildLog(String log, String id, String versionCode, BuildRunType buildRunType, LogConsumer logConsumer) {
         Log.d(TAG, "Log.size: " + log.length());
-        final var lines = log.split("\n");
+        var lines = log.split("\n");
         binding.buildLog.setAdapter(new ArrayAdapter<>(this, R.layout.item_logline, lines));
         if (lines.length == 1 && id != null && versionCode != null) {
             // we might have an incomplete build log with only 1 line, fetch again
@@ -351,7 +351,7 @@ public class DetailActivity extends AppCompatActivity {
     }
 
     @Override
-    public boolean onCreateOptionsMenu(final Menu menu) {
+    public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_detail, menu);
         setMenuIconTint(this, menu, R.id.action_open, R.color.design_default_color_on_primary);
         setMenuIconTint(this, menu, R.id.action_metadata, R.color.design_default_color_on_primary);
@@ -360,18 +360,18 @@ public class DetailActivity extends AppCompatActivity {
     }
 
     @Override
-    public boolean onOptionsItemSelected(final MenuItem item) {
-        final int id = item.getItemId();
+    public boolean onOptionsItemSelected(MenuItem item) {
+        int id = item.getItemId();
 
         if (id == R.id.action_open) {
             startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(app.getFdroidUri())));
             return true;
         } else if (id == R.id.action_metadata) {
-            final var metadataLinkType = PreferenceUtils.getMetadataLinkType(this);
+            var metadataLinkType = PreferenceUtils.getMetadataLinkType(this);
             if (metadataLinkType.getMetadataBaseUri() != null) {
                 openMetadataLink(metadataLinkType);
             } else {
-                final var metadataLinkTypeFragment = new MetadataLinkTypeFragment();
+                var metadataLinkTypeFragment = new MetadataLinkTypeFragment();
                 metadataLinkTypeFragment.show(getSupportFragmentManager(), MetadataLinkTypeFragment.METADATA_LINK_TYPE_REQUEST);
             }
             return true;
@@ -379,15 +379,15 @@ public class DetailActivity extends AppCompatActivity {
             try {
                 startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(app.getSourceCode())));
                 return true;
-            } catch (final Exception e) {
+            } catch (Exception e) {
                 Log.e(TAG, "Failed to start activity for SourceCode: " + app.getSourceCode());
             }
         }
         return super.onOptionsItemSelected(item);
     }
 
-    private void openMetadataLink(final MetadataLinkType metadataLinkType) {
-        final var appBuild = (AppBuild) binding.builds.getSelectedItem();
+    private void openMetadataLink(MetadataLinkType metadataLinkType) {
+        var appBuild = (AppBuild) binding.builds.getSelectedItem();
         var metadataUri = app.getMetadataUri(metadataLinkType);
         if (appBuild != null) {
             metadataUri = appBuild.getMetadataUri(metadataLinkType, app.getId());
@@ -395,7 +395,7 @@ public class DetailActivity extends AppCompatActivity {
         startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(metadataUri)));
     }
 
-    public void toggleFavourite(final View view) {
+    public void toggleFavourite(View view) {
         app.setFavourite(!app.isFavourite());
         baseApplication.getDbAdapter().toggleFavourite(app.getId());
         DrawableUtils.setIconWithTint(this, binding.favouriteIcon, app.getFavouriteIcon(), binding.appName.getCurrentTextColor());
