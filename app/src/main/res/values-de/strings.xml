@@ -107,4 +107,7 @@
     <string name="metadata_link_ask">Frag immer</string>
     <string name="metadata_link_yaml">Öffne raw yaml Datei</string>
     <string name="buildlog_type">Buildlog-Typ</string>
+    <string name="error_crash_title">%1$s abgestürzt</string>
+    <string name="share">Teilen</string>
+    <string name="bug_report">Fehler melden</string>
 </resources>
