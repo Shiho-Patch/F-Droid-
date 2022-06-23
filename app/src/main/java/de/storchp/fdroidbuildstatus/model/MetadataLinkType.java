@@ -5,13 +5,13 @@ public enum MetadataLinkType {
     YAML("raw/"),
     GITLAB("blob/");
 
+    public static final String GITLAB_FDROIDDATA_BASE_URI = "https://gitlab.com/fdroid/fdroiddata/-/";
+
     private final String path;
 
-    MetadataLinkType(final String path) {
+    MetadataLinkType(String path) {
         this.path = path;
     }
-
-    public static final String GITLAB_FDROIDDATA_BASE_URI = "https://gitlab.com/fdroid/fdroiddata/-/";
 
     public String getMetadataBaseUri() {
         return path != null ? GITLAB_FDROIDDATA_BASE_URI + path : null;

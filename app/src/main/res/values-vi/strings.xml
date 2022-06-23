@@ -4,13 +4,11 @@
     <string name="status_icon">Biểu tượng trạng thái</string>
     <string name="action_open">Mở chi tiết ứng dụng</string>
     <string name="action_search">Tìm kiếm ứng dụng</string>
-    <string name="build_error">Lỗi xây dựng: %1s</string>
     <string name="action_refresh">Làm mới</string>
     <string name="success_build_version">"Thành công: "</string>
     <string name="failed_build_version">"Thất bại: "</string>
     <string name="unknown_build_version">Không rõ xây dựng bản</string>
     <string name="search_hint">Tìm kiếm ứng dụng</string>
-    <string name="new_build_notification_fav">Bản dựng F-Droid mới của một ứng dụng yêu thích</string>
     <string name="channel_name">Chung</string>
     <string name="channel_description">Kênh thông báo trạng thái xây dựng của F-Droid</string>
     <string name="action_about">Giới thiệu</string>
@@ -40,11 +38,8 @@
     <string name="build_status_last_modified">Đã sửa đổi:</string>
     <string name="build_status_successful">Thành công:</string>
     <string name="build_status_failed">Thất bại:</string>
-    <string name="build_status_head_build">Chu kỳ xây dựng:</string>
     <string name="buildRunTypeIcon">Loại chạy xây dựng</string>
     <string name="show_unknown_favourite_builds">Hiện mục yêu thích không có trạng thái xây dựng</string>
-    <string name="load_running_build_cycle">Tải chu kỳ xây dựng đang chạy</string>
-    <string name="load_finished_build_cycle">Tải chu kỳ xây dựng đã hoàn thành</string>
     <string name="at_list_one_build_load_type">Ít nhất một loại chu kỳ xây dựng để tải phải được bật</string>
     <string name="published_versions">Phiên bản đã xuất bản:</string>
     <string name="published_versions_unknown">Phiên bản đã xuất bản: \?</string>
@@ -61,21 +56,15 @@
     <string name="disabled_icon">Ứng dụng đã bị tắt</string>
     <string name="needs_update_icon">Ứng dụng cần cập nhật</string>
     <string name="build_log">Nhật ký xây dựng:</string>
-    <string name="builds_label">Bản dựng:</string>
     <string name="update_failed">Cập nhật trạng thái xây dựng thất bại: %1s</string>
     <string name="favourite_icon">Dấu hiệu yêu thích</string>
     <string name="add_not_found_app_as_favourite">Không tìm thấy ứng dụng có id \"%s\". Bạn có chắc bạn muốn thêm nó làm yêu thích không\?</string>
     <string name="new_build_notification">Có bản dựng F-Droid mới</string>
     <string name="notify_favourites_title">Chỉ thông báo về các mục yêu thích</string>
-    <string name="build_status">Bắt đầu: %s
-\nKết thúc: %s
-\nLần sửa đổi cuối: %s
-\nThành công: %d
-\nThất bại: %d</string>
     <string name="notify_favourites_summary_on">Chỉ thông báo về cập nhật trạng thái xây dựng của các ứng dụng yêu thích</string>
     <string name="about_version">Phiên bản:</string>
-    <string name="about_info">Ứng dụng này đọc trạng thái xây dựng của <b><a href="https://f-droid.org">F-Droid</a></b> từ các chu kỳ <b><a href="https://f-droid.org/repo/status/build.json">Đã hoàn thành</a></b> và/hoặc <b><a href="https://f-droid.org/repo/status/running.json">Đang chạy</a></b>.<br/>
-        Nó được cấp phép dưới giấy phép <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/>
+    <string name="about_info">Ứng dụng này đọc trạng thái xây dựng của <b><a href="https://f-droid.org">F-Droid</a></b> từ các chu kỳ <b><a href="https://f-droid.org/repo/status/build.json">Đã hoàn thành</a></b> và/hoặc <b><a href="https://f-droid.org/repo/status/running.json">Đang chạy</a></b>.<br />
+        Nó được cấp phép dưới giấy phép <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br />
         Sự phát triển ứng dụng và Vấn đề trên Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.
     </string>
     <string name="about_last_update_build_label">Lần cập nhật cuối build.json:</string>
@@ -86,7 +75,6 @@
     <string name="load_index_question">Để cải thiện kết quả tìm kiếm và tên hiển thị của ứng dụng, bạn có thể tải xuống mục lục kho của F-Droid (&gt; 5MB). Việc này có thể được làm vào lúc sau qua menu.</string>
     <string name="load_index_success">Đã tải %d ứng dụng từ mục lục kho.</string>
     <string name="load_index_failed">Tải mục lục kho thất bại: %s</string>
-    <string name="cancel">Hủy</string>
     <string name="new_build_notification_fav_names">Bản dựng F-Droid mới của: %s</string>
     <string name="new_build_notification_favs">Bản dựng F-Droid mới của %d ứng dụng yêu thích</string>
     <string name="metadata_version">Phiên bản siêu dữ liệu cao nhất:
@@ -119,4 +107,7 @@
     <string name="buildlog_type_ask">Luôn hỏi</string>
     <string name="buildlog_type_always">Luôn luôn</string>
     <string name="buildlog_type">Loại nhật ký xây dựng</string>
+    <string name="error_crash_title">%1$s đã dừng đột ngột</string>
+    <string name="share">Chia sẻ</string>
+    <string name="bug_report">Báo cáo lỗi</string>
 </resources>

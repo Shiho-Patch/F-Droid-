@@ -8,7 +8,6 @@ import java.io.IOException;
 
 import de.storchp.fdroidbuildstatus.BuildConfig;
 import okhttp3.Interceptor;
-import okhttp3.Request;
 import okhttp3.Response;
 
 /* This interceptor adds a custom User-Agent. */
@@ -23,7 +22,7 @@ public class UserAgentInterceptor implements Interceptor {
 
     @NotNull
     @Override
-    public Response intercept(final Chain chain) throws IOException {
+    public Response intercept(Chain chain) throws IOException {
         return chain.proceed(chain.request().newBuilder()
                 .header("User-Agent", userAgent)
                 .build());

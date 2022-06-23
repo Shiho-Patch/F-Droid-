@@ -1,6 +1,6 @@
 package de.storchp.fdroidbuildstatus.model;
 
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertEquals;
 
 import android.content.Context;
 
@@ -14,7 +14,7 @@ public class AppBuildAndroidTest {
 
     @Test
     public void getFullVersion() {
-        final AppBuild appBuild = new AppBuild();
+        var appBuild = new AppBuild();
         appBuild.setStatus(BuildStatus.SUCCESS);
         appBuild.setVersion("1.2.3");
         appBuild.setVersionCode("123");

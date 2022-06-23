@@ -5,7 +5,6 @@
     <string name="status_icon">Ikona stanja</string>
     <string name="action_open">Odpri podrobnosti o aplikaciji</string>
     <string name="action_search">Iskalna aplikacija</string>
-    <string name="build_error">Napaka pri gradnji: %1s</string>
     <string name="favourite_icon">Najljubši kazalnik</string>
     <string name="action_refresh">Osvežitev</string>
     <string name="success_build_version">"Uspešno: "</string>
@@ -13,7 +12,6 @@
     <string name="unknown_build_version">Neznana različica zbirke</string>
     <string name="search_hint">Iskanje aplikacij</string>
     <string name="new_build_notification">Nova gradnja F-Droid je na voljo</string>
-    <string name="new_build_notification_fav">Nova sestava priljubljene aplikacije za F-Droid</string>
     <string name="new_build_notification_fav_names">Nova sestava F-Droid: %s</string>
     <string name="new_build_notification_favs">Nova sestava F-Droid z %d najljubših aplikacij</string>
     <string name="channel_name">Splošno</string>
@@ -25,11 +23,6 @@
     <string name="app_info_title">O</string>
     <string name="ok">OK</string>
     <string name="title_activity_settings">Nastavitve</string>
-    <string name="build_status">Začetek: %s
-\nKonec: %s
-\nLastModified: %s
-\nUspeh: %d
-\nneuspešno: %d</string>
     <string name="not_found_build_item_name">Aplikacija ni najdena</string>
     <string name="add_not_found_app_as_favourite">Aplikacija z id \"%s\" ni bila najdena. Ste prepričani, da jo želite dodati med priljubljene\?</string>
     <string name="title_activity_details">Podrobnosti o gradnji</string>
@@ -39,7 +32,6 @@
     <string name="update_background_check_category_title">Preverjanje preteklosti</string>
     <string name="update_check_title">Redno preverjajte stanje gradnje</string>
     <string name="update_interval_title">Interval posodabljanja</string>
-    <string name="build_status_head_build">Cikel gradnje:</string>
     <string name="build_status_failed">Neuspešno:</string>
     <string name="build_status_successful">Uspešno:</string>
     <string name="build_status_last_modified">Spremenjeno:</string>
@@ -55,10 +47,8 @@
     <string name="notify_favourites_summary_off">Obveščanje o vseh posodobitvah stanja gradnje</string>
     <string name="notify_favourites_title">Obvesti samo priljubljene</string>
     <string name="buildRunTypeIcon">Vrsta izvedbe gradnje</string>
-    <string name="load_running_build_cycle">Nalaganje tekočega cikla gradnje</string>
     <string name="published_versions_none">Objavljene različice: niso bile najdene</string>
     <string name="published_versions">Objavljene različice:</string>
-    <string name="load_finished_build_cycle">Nalaganje zaključenega cikla gradnje</string>
     <string name="metadata_version_unknown">Najvišja različica metapodatkov: \?</string>
     <string name="action_metadata">Metapodatki</string>
     <string name="version_code_none">Ni</string>
@@ -70,12 +60,10 @@
     <string name="needs_update_icon">App potrebuje posodobitev</string>
     <string name="load_index_success">Nalaganje %d aplikacij iz indeksa skladišča.</string>
     <string name="load_index_failed">Nalaganje indeksa repozitorija ni uspelo: %s</string>
-    <string name="cancel">Prekliči</string>
-    <string name="builds_label">Gradi:</string>
     <string name="action_load_index">Prenos repo indeks</string>
     <string name="about_version">Različica:</string>
-    <string name="about_info">Ta aplikacija prebere <b><a href="https://f-droid.org">F-Droid</a></b> stanje zgradbe iz <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> in/ali <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> ciklov gradnje.<br/>
-        Licencirana je pod <b><a href="http://choosealicense.com/licenses/mit/">Licenco MIT</a></b>.<br/>
+    <string name="about_info">Ta aplikacija prebere <b><a href="https://f-droid.org">F-Droid</a></b> stanje zgradbe iz <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> in/ali <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> ciklov gradnje.<br />
+        Licencirana je pod <b><a href="http://choosealicense.com/licenses/mit/">Licenco MIT</a></b>.<br />
         Razvoj aplikacije in vprašanja na Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.
     </string>
     <string name="about_last_update_build_label">Zadnja posodobljena build.json:</string>

@@ -13,6 +13,7 @@ import androidx.annotation.NonNull;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 
 import de.storchp.fdroidbuildstatus.databinding.ItemMainAppBinding;
@@ -31,7 +32,7 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
     private List<App> appList;
     private ArrayFilter filter;
 
-    public MainAppListAdapter(final MainActivity context, final DbAdapter dbAdapter, final Set<BuildRunType> buildRunTypes) {
+    public MainAppListAdapter(MainActivity context, DbAdapter dbAdapter, Set<BuildRunType> buildRunTypes) {
         super();
         this.allAppList = dbAdapter.loadAppBuilds(buildRunTypes, PreferenceUtils.isShowFavouritesWithoutBuildStatus(context));
         this.appList = new ArrayList<>(allAppList);
@@ -40,7 +41,7 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
         sort();
     }
 
-    public App getItemForPosition(final int position) {
+    public App getItemForPosition(int position) {
         if (appList == null) {
             return null;
         }
@@ -52,20 +53,20 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
         return appList != null ? appList.size() : 0;
     }
 
-    public Object getItem(final int position) {
+    public Object getItem(int position) {
         return position;
     }
 
-    public long getItemId(final int position) {
+    public long getItemId(int position) {
         return position;
     }
 
     @Override
-    public View getView(final int position, final View convertView, @NonNull final ViewGroup parent) {
+    public View getView(int position, View convertView, @NonNull ViewGroup parent) {
         View rowView = convertView;
         // reuse views
-        final ItemMainAppBinding binding;
-        final var inflater = context.getLayoutInflater();
+        ItemMainAppBinding binding;
+        var inflater = context.getLayoutInflater();
         if (rowView == null) {
             binding = ItemMainAppBinding.inflate(inflater, parent, false);
             rowView = binding.getRoot();
@@ -74,7 +75,7 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
             binding = (ItemMainAppBinding) rowView.getTag();
         }
 
-        final var item = appList.get(position);
+        var item = appList.get(position);
         binding.appName.setText(item.getName());
         binding.appId.setText(item.getId());
         DrawableUtils.setIconWithTint(context, binding.disabledIcon, R.drawable.ic_disabled_by_default_black_24dp, binding.appName.getCurrentTextColor());
@@ -91,8 +92,8 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
         return rowView;
     }
 
-    private void addAppBuild(final @NonNull ViewGroup parent, final ItemMainAppBinding binding, final LayoutInflater inflater, final AppBuild build) {
-        @NonNull final var bindingBuild = ItemMainAppbuildBinding.inflate(inflater, parent, false);
+    private void addAppBuild(@NonNull ViewGroup parent, ItemMainAppBinding binding, LayoutInflater inflater, AppBuild build) {
+        @NonNull var bindingBuild = ItemMainAppbuildBinding.inflate(inflater, parent, false);
         bindingBuild.version.setText(build.getFullVersion(context));
         if (build.getBuildRunType().isUpdatable()) {
             DrawableUtils.setIconWithTint(context, bindingBuild.buildRunType, build.getBuildRunType().getIconRes(), bindingBuild.version.getCurrentTextColor());
@@ -116,8 +117,8 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
      */
     private class ArrayFilter extends Filter {
         @Override
-        protected FilterResults performFiltering(final CharSequence search) {
-            final var results = new FilterResults();
+        protected FilterResults performFiltering(CharSequence search) {
+            var results = new FilterResults();
 
             if (search == null || search.length() == 0) {
                 synchronized (lock) {
@@ -125,16 +126,16 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
                     results.count = allAppList.size();
                 }
             } else {
-                final var searchString = search.toString().toLowerCase();
-                final var newValues = new ArrayList<>(allAppList.size());
+                var searchString = search.toString().toLowerCase(Locale.getDefault());
+                var newValues = new ArrayList<>(allAppList.size());
 
                 allAppList.stream()
-                        .filter(app -> (app.getName() != null && app.getName().toLowerCase().contains(searchString))
-                                || (app.getId() != null && app.getId().toLowerCase().contains(searchString)))
+                        .filter(app -> (app.getName() != null && app.getName().toLowerCase(Locale.getDefault()).contains(searchString))
+                                || (app.getId() != null && app.getId().toLowerCase(Locale.getDefault()).contains(searchString)))
                         .forEach(newValues::add);
 
                 if (newValues.isEmpty()) {
-                    final var apps = dbAdapter.findApps(search.toString());
+                    var apps = dbAdapter.findApps(search.toString());
                     if (apps.isEmpty()) {
                         newValues.add(new App(search.toString(), context.getString(R.string.not_found_build_item_name)));
                     } else {
@@ -151,7 +152,7 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
 
         @Override
         @SuppressWarnings("unchecked")
-        protected void publishResults(final CharSequence constraint, final FilterResults results) {
+        protected void publishResults(CharSequence constraint, FilterResults results) {
             appList = (List<App>) results.values;
             if (results.count > 0) {
                 notifyDataSetChanged();

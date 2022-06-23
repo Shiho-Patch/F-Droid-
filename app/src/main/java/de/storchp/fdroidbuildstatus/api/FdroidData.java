@@ -8,7 +8,7 @@ public class FdroidData {
         return commitId;
     }
 
-    public void setCommitId(final String commitId) {
+    public void setCommitId(String commitId) {
         this.commitId = commitId;
     }
 

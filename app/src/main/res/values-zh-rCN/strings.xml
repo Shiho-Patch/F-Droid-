@@ -3,7 +3,6 @@
     <string name="action_settings">设置</string>
     <string name="status_icon">状态图标</string>
     <string name="action_search">搜索应用</string>
-    <string name="build_error">构建错误： %1s</string>
     <string name="action_refresh">刷新</string>
     <string name="failed_build_version">"失败： "</string>
     <string name="action_open">打开应用详细信息</string>
@@ -14,17 +13,11 @@
     <string name="action_about">关于</string>
     <string name="app_info_title">关于</string>
     <string name="ok">好的</string>
-    <string name="build_status">开始：%s
-\n结束：%s
-\n上次更改：%s
-\n成功：%d
-\n失败：%d</string>
     <string name="not_found_build_item_name">没有找到应用</string>
     <string name="success_build_version">"成功： "</string>
     <string name="title_activity_settings">设置</string>
     <string name="update_failed">更新构建状态失败：%1s</string>
     <string name="favourite_icon">收藏指示器</string>
-    <string name="new_build_notification_fav">收藏应用的新 F-Droid 构建</string>
     <string name="new_build_notification_favs">%d 个收藏应用的新 F-Droid 构建</string>
     <string name="new_build_notification_fav_names">新的 F-Droid 构建：%s</string>
     <string name="channel_description">F-Droid 构建状态通知通道</string>
@@ -46,8 +39,6 @@
     <string name="update_interval_12_hours">12 小时</string>
     <string name="update_interval_5_hours">5 小时</string>
     <string name="buildRunTypeIcon">构建运行类型</string>
-    <string name="load_running_build_cycle">加载运行构建周期</string>
-    <string name="load_finished_build_cycle">加载已完成的构建周期</string>
     <string name="published_versions">已发布版本：</string>
     <string name="at_list_one_build_load_type">必须至少启用一种要加载的构建周期类型</string>
     <string name="build_status_failed">失败：</string>
@@ -65,8 +56,6 @@
     <string name="not_now">稍后</string>
     <string name="load_index_success">从 repo 索引中加载了 %d 个应用。</string>
     <string name="load_index_failed">加载 repo 索引失败：%s</string>
-    <string name="cancel">取消</string>
-    <string name="builds_label">构建：</string>
     <string name="build_log">构建日志：</string>
     <string name="needs_update_icon">应用需要更新</string>
     <string name="disabled_icon">应用被禁用</string>
@@ -78,7 +67,6 @@
     <string name="action_metadata">元数据</string>
     <string name="notify_favourites_title">只通知收藏应用</string>
     <string name="notify_favourites_summary_on">只通知收藏应用的构建状态更新</string>
-    <string name="build_status_head_build">构建周期：</string>
     <string name="show_unknown_favourite_builds">显示没有建立状态的收藏夹</string>
     <string name="load_index_question">为了改善搜索结果和应用显示名称，你可以下载 F-Droid repo 索引 (&gt;5MB)。这可以稍后通过菜单设置。</string>
     <string name="metadata_version">最高元数据版本：
@@ -88,7 +76,7 @@
     <string name="loading_published_versions_failed">无法从 F-Droid 加载已发布的版本：%s</string>
     <string name="build_status_head_running_with_subcommand">正在运行 (%s)</string>
     <string name="about_version">版本：</string>
-    <string name="about_info">本应用从 <b><a href="https://f-droid.org">F-Droid</a></b> <b><a href="https://f-droid.org/repo/status/build.json">完成</a></b>和/或<b><a href="https://f-droid.org/repo/status/running.json">正在运行</a></b> 构建周期中读取构建状态。<br/>它遵循 <b><a href="http://choosealicense.com/licenses/mit/">MIT 许可证</a></b>。<br/>应用开发和问题报告托管于 Codeberg：<b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>。 </string>
+    <string name="about_info">本应用从 <b><a href="https://f-droid.org">F-Droid</a></b> <b><a href="https://f-droid.org/repo/status/build.json">完成</a></b>和/或<b><a href="https://f-droid.org/repo/status/running.json">正在运行</a></b> 构建周期中读取构建状态。<br />它遵循 <b><a href="http://choosealicense.com/licenses/mit/">MIT 许可证</a></b>。<br />应用开发和问题报告托管于 Codeberg：<b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>。 </string>
     <string name="about_last_update_build_label">最后更新 build.json：</string>
     <string name="about_last_update_running_label">最后更新 running.json：</string>
     <string name="ic_disabled_by_default_black_24dp_label">已禁用应用</string>

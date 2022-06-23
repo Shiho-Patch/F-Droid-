@@ -39,8 +39,8 @@ public class MonitorJobService extends JobService {
 
     private static final int JOB_ID = 1000;
 
-    public static void schedule(final Context context) {
-        final var jobScheduler = ContextCompat.getSystemService(context, JobScheduler.class);
+    public static void schedule(Context context) {
+        var jobScheduler = ContextCompat.getSystemService(context, JobScheduler.class);
         assert jobScheduler != null;
         jobScheduler.cancel(JOB_ID); // cancel previous scheduled job
 
@@ -49,10 +49,10 @@ public class MonitorJobService extends JobService {
             return;
         }
 
-        final var builder = new JobInfo.Builder(JOB_ID, new ComponentName(context, MonitorJobService.class));
-        final var updateInterval = PreferenceUtils.getUpdateInterval(context);
+        var builder = new JobInfo.Builder(JOB_ID, new ComponentName(context, MonitorJobService.class));
+        var updateInterval = PreferenceUtils.getUpdateInterval(context);
         builder.setPeriodic(updateInterval)
-               .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY);
+                .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY);
         if (VERSION.SDK_INT >= VERSION_CODES.O) {
             builder.setRequiresBatteryNotLow(true);
         }
@@ -61,16 +61,16 @@ public class MonitorJobService extends JobService {
     }
 
     @Override
-    public boolean onStartJob(final JobParameters params) {
+    public boolean onStartJob(JobParameters params) {
         Log.i(TAG, "MonitorService job started");
-        final var baseApplication = (BaseApplication) getApplication();
+        var baseApplication = (BaseApplication) getApplication();
 
-        final var buildRunType = PreferenceUtils.getBuildCheckType(this);
-        final var buildStatusCall = buildRunType.getBuildRun(baseApplication.getFDroidAPI());
+        var buildRunType = PreferenceUtils.getBuildCheckType(this);
+        var buildStatusCall = buildRunType.getBuildRun(baseApplication.getFDroidAPI());
 
         buildStatusCall.enqueue(new Callback<>() {
             @Override
-            public void onResponse(@NotNull final Call<FDroidBuildRun> call, @NotNull final Response<FDroidBuildRun> response) {
+            public void onResponse(@NotNull Call<FDroidBuildRun> call, @NotNull Response<FDroidBuildRun> response) {
                 Log.d(TAG, "build status response: " + response.isSuccessful());
                 if (response.isSuccessful()) {
                     assert response.body() != null;
@@ -82,7 +82,7 @@ public class MonitorJobService extends JobService {
             }
 
             @Override
-            public void onFailure(@NotNull final Call<FDroidBuildRun> call, @NotNull final Throwable t) {
+            public void onFailure(@NotNull Call<FDroidBuildRun> call, @NotNull Throwable t) {
                 Log.e(TAG, "MonitorService failed", t);
                 jobFinished(params, false);
             }
@@ -90,8 +90,8 @@ public class MonitorJobService extends JobService {
         return true;
     }
 
-    private void processBuildRun(final FDroidBuildRun buildRun, final Date lastModified, final BaseApplication baseApplication, final de.storchp.fdroidbuildstatus.model.BuildRunType buildRunType) {
-        final var oldBuildRun = baseApplication.getDbAdapter().loadBuildRuns(Collections.singleton(buildRunType)).get(buildRunType);
+    private void processBuildRun(FDroidBuildRun buildRun, Date lastModified, BaseApplication baseApplication, de.storchp.fdroidbuildstatus.model.BuildRunType buildRunType) {
+        var oldBuildRun = baseApplication.getDbAdapter().loadBuildRuns(Collections.singleton(buildRunType)).get(buildRunType);
         buildRun.setLastModified(lastModified);
         buildRun.setBuildRunType(buildRunType);
         buildRun.setLastUpdated(new Date());
@@ -99,16 +99,16 @@ public class MonitorJobService extends JobService {
         if (oldBuildRun == null || !oldBuildRun.getLastModified().equals(buildRun.getLastModified())) {
             Log.d(TAG, "New build detected " + buildRun.getLastModified());
             baseApplication.getDbAdapter().saveBuildRun(buildRun);
-            final var favourites = baseApplication.getDbAdapter().getFavourites();
+            var favourites = baseApplication.getDbAdapter().getFavourites();
             if (PreferenceUtils.isNotifyFavouritesOnly(MonitorJobService.this)) {
-                final var notifiedApps = baseApplication.getDbAdapter().getNotificationsFor(buildRunType, buildRun.getStartTimestamp());
-                final var newFavoriteApps = buildRun.getAllBuilds().stream()
+                var notifiedApps = baseApplication.getDbAdapter().getNotificationsFor(buildRunType, buildRun.getStartTimestamp());
+                var newFavoriteApps = buildRun.getAllBuilds().stream()
                         .map(i -> new AppNotification(i.getId(), i.getCurrentVersionCode()))
                         .filter(a -> favourites.containsKey(a.getId()) && !notifiedApps.contains(a))
                         .collect(toSet());
                 if (!newFavoriteApps.isEmpty()) {
                     if (newFavoriteApps.size() <= 3) {
-                        final var names = newFavoriteApps.stream()
+                        var names = newFavoriteApps.stream()
                                 .map(a -> favourites.get(a.getId()))
                                 .filter(Objects::nonNull)
                                 .map(App::getDisplayName)
@@ -127,7 +127,7 @@ public class MonitorJobService extends JobService {
     }
 
     @Override
-    public boolean onStopJob(final JobParameters params) {
+    public boolean onStopJob(JobParameters params) {
         return true;
     }
 }

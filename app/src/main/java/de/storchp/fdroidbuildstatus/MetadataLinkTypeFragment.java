@@ -2,8 +2,6 @@ package de.storchp.fdroidbuildstatus;
 
 import android.app.Dialog;
 import android.os.Bundle;
-import android.view.LayoutInflater;
-import android.view.View;
 import android.widget.CheckBox;
 import android.widget.ImageButton;
 
@@ -23,14 +21,14 @@ public class MetadataLinkTypeFragment extends DialogFragment {
 
     @NonNull
     @Override
-    public Dialog onCreateDialog(final Bundle savedInstanceState) {
-        final var fragmentActivity = requireActivity();
-        final var view = requireActivity().getLayoutInflater().inflate(R.layout.dialog_metadata_link_type, null);
-        final CheckBox always = view.findViewById(R.id.always);
-        final ImageButton yaml = view.findViewById(R.id.yaml);
+    public Dialog onCreateDialog(Bundle savedInstanceState) {
+        var fragmentActivity = requireActivity();
+        var view = requireActivity().getLayoutInflater().inflate(R.layout.dialog_metadata_link_type, null);
+        CheckBox always = view.findViewById(R.id.always);
+        ImageButton yaml = view.findViewById(R.id.yaml);
         yaml.setOnClickListener(view1 -> sendResult(fragmentActivity, always, MetadataLinkType.YAML));
         yaml.setImageDrawable(DrawableUtils.getTintedDrawable(fragmentActivity, R.drawable.ic_yaml, always.getCurrentTextColor()));
-        final ImageButton gitlab = view.findViewById(R.id.gitlab);
+        ImageButton gitlab = view.findViewById(R.id.gitlab);
         gitlab.setOnClickListener(view1 -> sendResult(fragmentActivity, always, MetadataLinkType.GITLAB));
         gitlab.setImageDrawable(DrawableUtils.getTintedDrawable(fragmentActivity, R.drawable.ic_gitlab, always.getCurrentTextColor()));
 
@@ -41,11 +39,11 @@ public class MetadataLinkTypeFragment extends DialogFragment {
                 .create();
     }
 
-    private void sendResult(final FragmentActivity fragmentActivity, final CheckBox always, final MetadataLinkType metadataLinkType) {
+    private void sendResult(FragmentActivity fragmentActivity, CheckBox always, MetadataLinkType metadataLinkType) {
         if (always.isChecked()) {
             PreferenceUtils.setMetadataLinkType(fragmentActivity, metadataLinkType);
         }
-        final var result = new Bundle();
+        var result = new Bundle();
         result.putString(METADATA_LINK_TYPE_RESULT, metadataLinkType.name());
         getParentFragmentManager().setFragmentResult(METADATA_LINK_TYPE_REQUEST, result);
         dismiss();

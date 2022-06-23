@@ -2,7 +2,6 @@ package de.storchp.fdroidbuildstatus.api;
 
 import android.content.Context;
 
-import com.google.gson.JsonArray;
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
@@ -21,23 +20,23 @@ public class SuccessBuildIdItem extends BuildItem {
         setStatus(BuildStatus.SUCCESS);
     }
 
-    public String getFullVersion(final Context context) {
+    public String getFullVersion(Context context) {
         return context.getString(R.string.success_build_version) + getCurrentVersionCode();
     }
 
     public static class Deserializer implements JsonDeserializer<SuccessBuildIdItem> {
 
         @Override
-        public SuccessBuildIdItem deserialize(final JsonElement json, final Type typeOfT, final JsonDeserializationContext context) {
+        public SuccessBuildIdItem deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) {
             try {
-                final var item = new SuccessBuildIdItem();
+                var item = new SuccessBuildIdItem();
                 if (json.isJsonArray()) {
-                    final var elements = json.getAsJsonArray();
+                    var elements = json.getAsJsonArray();
                     item.setId(elements.get(0).getAsString());
                     item.setCurrentVersionCode(elements.get(1).getAsString());
                 }
                 return item;
-            } catch (final Exception e) {
+            } catch (Exception e) {
                 return null;
             }
         }

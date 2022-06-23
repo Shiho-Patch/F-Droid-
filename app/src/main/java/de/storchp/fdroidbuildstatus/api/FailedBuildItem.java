@@ -20,16 +20,16 @@ public class FailedBuildItem extends BuildItem {
     public static class Deserializer implements JsonDeserializer<FailedBuildItem> {
 
         @Override
-        public FailedBuildItem deserialize(final JsonElement json, final Type typeOfT, final JsonDeserializationContext context) {
+        public FailedBuildItem deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) {
             try {
-                final FailedBuildItem item = new FailedBuildItem();
+                FailedBuildItem item = new FailedBuildItem();
                 if (json.isJsonArray()) {
-                    final var elements = json.getAsJsonArray();
+                    var elements = json.getAsJsonArray();
                     item.setId(elements.get(0).getAsString());
                     item.setCurrentVersionCode(elements.get(1).getAsString());
                 }
                 return item;
-            } catch (final Exception e) {
+            } catch (Exception e) {
                 return null;
             }
         }

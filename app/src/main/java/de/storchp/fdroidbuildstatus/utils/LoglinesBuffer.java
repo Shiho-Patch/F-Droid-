@@ -12,12 +12,12 @@ public class LoglinesBuffer implements Iterable<String> {
     private int startPos = -1;
     private int lastPos = -1;
 
-    public LoglinesBuffer(final int size) {
+    public LoglinesBuffer(int size) {
         this.loglines = new String[size];
     }
 
-    public void add(final String line) {
-        final int nextPos = (lastPos + 1) % loglines.length;
+    public void add(String line) {
+        int nextPos = (lastPos + 1) % loglines.length;
         loglines[nextPos] = line;
         lastPos = nextPos;
         if (startPos < 0) {
@@ -52,10 +52,10 @@ public class LoglinesBuffer implements Iterable<String> {
             if (!hasNext()) {
                 return null;
             }
-            final String nextLine = loglines[nextPos];
+            var nextLine = loglines[nextPos];
             if (nextPos == lastPos) {
                 nextPos = -1;
-            } else if (nextPos == loglines.length -1) {
+            } else if (nextPos == loglines.length - 1) {
                 nextPos = 0;
             } else {
                 nextPos++;

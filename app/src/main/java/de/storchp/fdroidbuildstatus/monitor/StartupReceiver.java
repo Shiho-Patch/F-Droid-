@@ -9,7 +9,7 @@ public class StartupReceiver extends BroadcastReceiver {
     private static final String TAG = "StartupReceiver";
 
     @Override
-    public void onReceive(final Context context, final Intent intent) {
+    public void onReceive(Context context, Intent intent) {
         if (Intent.ACTION_BOOT_COMPLETED.equals(intent.getAction())) {
             MonitorJobService.schedule(context);
         } else {

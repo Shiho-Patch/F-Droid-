@@ -16,15 +16,21 @@ import de.storchp.fdroidbuildstatus.model.BuildStatus;
 public class BuildItem {
 
     private String id;
-    @SerializedName("AutoName") private String autoName;
-    @SerializedName("Name") private String name;
-    @SerializedName("CurrentVersion") private String currentVersion;
-    @SerializedName("CurrentVersionCode") private String currentVersionCode;
+    @SerializedName("AutoName")
+    private String autoName;
+    @SerializedName("Name")
+    private String name;
+    @SerializedName("CurrentVersion")
+    private String currentVersion;
+    @SerializedName("CurrentVersionCode")
+    private String currentVersionCode;
     private BuildStatus status = BuildStatus.UNKNOWN;
     private BuildRunType buildRunType = BuildRunType.NONE;
     private String metadatapath;
-    @SerializedName("SourceCode") private String sourceCode;
-    @SerializedName("Builds") private final Set<Build> builds = new HashSet<>();
+    @SerializedName("SourceCode")
+    private String sourceCode;
+    @SerializedName("Builds")
+    private final Set<Build> builds = new HashSet<>();
 
     public BuildItem() {
         super();
@@ -48,11 +54,11 @@ public class BuildItem {
         return id;
     }
 
-    public void setId(final String id) {
+    public void setId(String id) {
         this.id = id;
     }
 
-    public void setCurrentVersion(final String currentVersion) {
+    public void setCurrentVersion(String currentVersion) {
         this.currentVersion = currentVersion;
     }
 
@@ -60,7 +66,7 @@ public class BuildItem {
         return this.currentVersion;
     }
 
-    public void setCurrentVersionCode(final String currentVersionCode) {
+    public void setCurrentVersionCode(String currentVersionCode) {
         this.currentVersionCode = currentVersionCode;
     }
 
@@ -72,7 +78,7 @@ public class BuildItem {
         return status;
     }
 
-    public void setStatus(final BuildStatus status) {
+    public void setStatus(BuildStatus status) {
         this.status = status;
     }
 
@@ -80,7 +86,7 @@ public class BuildItem {
         return name;
     }
 
-    public void setName(final String name) {
+    public void setName(String name) {
         this.name = name;
     }
 
@@ -88,15 +94,15 @@ public class BuildItem {
         return buildRunType;
     }
 
-    public void setBuildRunType(final BuildRunType buildRunType) {
+    public void setBuildRunType(BuildRunType buildRunType) {
         this.buildRunType = buildRunType;
     }
 
     @Override
-    public boolean equals(final Object o) {
+    public boolean equals(Object o) {
         if (this == o) return true;
         if (!(o instanceof BuildItem)) return false;
-        final BuildItem buildItem = (BuildItem) o;
+        BuildItem buildItem = (BuildItem) o;
         return Objects.equals(id, buildItem.id) &&
                 Objects.equals(currentVersionCode, buildItem.currentVersionCode);
     }
@@ -110,7 +116,7 @@ public class BuildItem {
         return metadatapath;
     }
 
-    public void setMetadatapath(final String metadatapath) {
+    public void setMetadatapath(String metadatapath) {
         this.metadatapath = metadatapath;
     }
 
@@ -118,7 +124,7 @@ public class BuildItem {
         return sourceCode;
     }
 
-    public void setSourceCode(final String sourceCode) {
+    public void setSourceCode(String sourceCode) {
         this.sourceCode = sourceCode;
     }
 

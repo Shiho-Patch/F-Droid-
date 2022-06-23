@@ -9,9 +9,9 @@ public class LoglinesBufferTest {
 
     @Test
     public void testBufferEmpty() {
-        final LoglinesBuffer buffer = new LoglinesBuffer(5);
+        var buffer = new LoglinesBuffer(5);
 
-        for (final String line : buffer) {
+        for (var line : buffer) {
             fail();
         }
         assertEquals("", buffer.toString());
@@ -19,13 +19,13 @@ public class LoglinesBufferTest {
 
     @Test
     public void testBufferLessLines() {
-        final LoglinesBuffer buffer = new LoglinesBuffer(5);
+        var buffer = new LoglinesBuffer(5);
         buffer.add("line1");
         buffer.add("line2");
         buffer.add("line3");
 
         int lineNr = 1;
-        for (final String line : buffer) {
+        for (var line : buffer) {
             assertEquals("line" + lineNr, line);
             lineNr++;
         }
@@ -35,7 +35,7 @@ public class LoglinesBufferTest {
 
     @Test
     public void testBufferExactLines() {
-        final LoglinesBuffer buffer = new LoglinesBuffer(5);
+        var buffer = new LoglinesBuffer(5);
         buffer.add("line1");
         buffer.add("line2");
         buffer.add("line3");
@@ -43,7 +43,7 @@ public class LoglinesBufferTest {
         buffer.add("line5");
 
         int lineNr = 1;
-        for (final String line : buffer) {
+        for (var line : buffer) {
             assertEquals("line" + lineNr, line);
             lineNr++;
         }
@@ -53,7 +53,7 @@ public class LoglinesBufferTest {
 
     @Test
     public void testBufferMoreLines() {
-        final LoglinesBuffer buffer = new LoglinesBuffer(5);
+        var buffer = new LoglinesBuffer(5);
         buffer.add("line1");
         buffer.add("line2");
         buffer.add("line3");
@@ -63,8 +63,8 @@ public class LoglinesBufferTest {
         buffer.add("line7");
 
         int lineNr = 1;
-        for (final String line : buffer) {
-            assertEquals("line" + (lineNr+2), line);
+        for (var line : buffer) {
+            assertEquals("line" + (lineNr + 2), line);
             lineNr++;
         }
         assertEquals("line3\nline4\nline5\nline6\nline7", buffer.toString());

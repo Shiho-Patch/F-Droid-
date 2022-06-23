@@ -16,22 +16,22 @@ import retrofit2.http.Path;
 public interface GitlabAPI {
 
     @GET("/fdroid/fdroiddata/-/raw/master/metadata/{id}.yml")
-    Call<Metadata> getFdroidDataMetadata(@Path("id") final String id);
+    Call<Metadata> getFdroidDataMetadata(@Path("id") String id);
 
     static GitlabAPI create() {
-        final var mapper = new ObjectMapper(new YAMLFactory());
+        var mapper = new ObjectMapper(new YAMLFactory());
 
-        final var loggingInterceptor = new HttpLoggingInterceptor();
+        var loggingInterceptor = new HttpLoggingInterceptor();
         loggingInterceptor.setLevel(HttpLoggingInterceptor.Level.BASIC);
 
-        final var builder = new OkHttpClient.Builder()
+        var builder = new OkHttpClient.Builder()
                 .addInterceptor(new UserAgentInterceptor());
 
         if (BuildConfig.DEBUG) {
             builder.addInterceptor(loggingInterceptor);
         }
 
-        final var retrofit = new Retrofit.Builder()
+        var retrofit = new Retrofit.Builder()
                 .baseUrl("https://gitlab.com")
                 .client(builder.build())
                 .addConverterFactory(JacksonConverterFactory.create(mapper))

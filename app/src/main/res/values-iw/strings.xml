@@ -2,7 +2,6 @@
 <resources>
     <string name="status_icon">סמל מצב</string>
     <string name="action_search">חיפוש יישומון</string>
-    <string name="build_error">שגיאת בנייה: %1s</string>
     <string name="favourite_icon">מחוון מועדפים</string>
     <string name="action_refresh">רענון</string>
     <string name="search_hint">חיפוש יישומונים</string>
@@ -15,11 +14,6 @@
     <string name="app_info_title">על אודות</string>
     <string name="ok">אישור</string>
     <string name="title_activity_settings">הגדרות</string>
-    <string name="build_status">התחלה: %s
-\nסיום: %s
-\nשינוי אחרון: %s
-\nהצליח: %d
-\nנכשל: %d</string>
     <string name="not_found_build_item_name">לא נמצא יישומון</string>
     <string name="add_not_found_app_as_favourite">לא נמצא יישומון עם המזהה „%s”. להוסיף אותו כמועדף\?</string>
     <string name="title_activity_details">פרטי בנייה</string>
@@ -40,9 +34,7 @@
     <string name="build_status_last_modified">מועד שינוי:</string>
     <string name="build_status_successful">הצליח:</string>
     <string name="build_status_failed">נכשל:</string>
-    <string name="build_status_head_build">סבב בנייה:</string>
     <string name="buildRunTypeIcon">סוג הפעלת בנייה</string>
-    <string name="load_running_build_cycle">לטעון סבב בנייה פעיל</string>
     <string name="at_list_one_build_load_type">יש להפעיל לפחות סוג סבב בנייה אחד</string>
     <string name="published_versions">גירסאות שפורסמו:</string>
     <string name="published_versions_unknown">גירסאות שפורסמו: \?</string>
@@ -55,7 +47,6 @@
     <string name="build_run_type_running">בניות פעילות (running.json)</string>
     <string name="build_run_type_merged">למזג את שניהם (build ו־running.json)</string>
     <string name="load_update_failed">הטעינה של update.json נכשלה: %s</string>
-    <string name="builds_label">בניות:</string>
     <string name="load_index_success">נטענו %d יישומונים ממפתח המאגר.</string>
     <string name="load_index_question">כדי לשפר את תוצאות החיפוש ואת שמות תצוגת היישומונים, ניתן להוריד את מפתח המאגר של F-Droid (&gt; 5 מ״ב). אפשר לעשות זאת בהמשך דרך התפריט.</string>
     <string name="not_now">לא עכשיו</string>
@@ -89,10 +80,9 @@
     <string name="failed_build_version">"נכשל: "</string>
     <string name="unknown_build_version">גירסת הבנייה לא ידועה</string>
     <string name="new_build_notification">קיימת בנייה חדשה של F-Droid</string>
-    <string name="new_build_notification_fav">בניית F-Droid חדשה של יישומון מועדף</string>
     <string name="new_build_notification_favs">בניית F-Droid חדשה של %d יישומונים מועדפים</string>
     <string name="about_version">גירסה:</string>
-    <string name="about_info">יישומון זה קורא את מצב הבנייה ל־<b><a href="https://f-droid.org">F-Droid</a></b> מסבבי הבנייה <b><a href="https://f-droid.org/repo/status/build.json">הסתיים</a></b> ו/או <b><a href="https://f-droid.org/repo/status/running.json">פעיל</a></b>.<br/> הוא כפוף ל<b><a href="http://choosealicense.com/licenses/mit/">רישיון MIT</a></b>.<br/> פיתוח היישומון והתקלות מתנהלים ב־Codeberg:‏ <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">יישומון זה קורא את מצב הבנייה ל־<b><a href="https://f-droid.org">F-Droid</a></b> מסבבי הבנייה <b><a href="https://f-droid.org/repo/status/build.json">הסתיים</a></b> ו/או <b><a href="https://f-droid.org/repo/status/running.json">פעיל</a></b>.<br /> הוא כפוף ל<b><a href="http://choosealicense.com/licenses/mit/">רישיון MIT</a></b>.<br /> פיתוח היישומון והתקלות מתנהלים ב־Codeberg:‏ <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="update_check_title">לבדוק את מצב הבנייה באופן תדיר</string>
     <string name="update_interval_title">הפרשים בין בניות</string>
     <string name="notify_favourites_summary_on">להודיע רק על עדכוני מצבי בנייה של יישומונים מועדפים</string>
@@ -100,7 +90,6 @@
     <string name="update_interval_48_hours">48 שעות</string>
     <string name="build_status_head_running_with_subcommand">פעיל (%s)</string>
     <string name="show_unknown_favourite_builds">הצגת מועדפים ללא מצב בנייה</string>
-    <string name="load_finished_build_cycle">לטעון סבב בנייה שהסתיים</string>
     <string name="published_versions_none">גירסאות שפורסמו: לא נמצאו</string>
     <string name="metadata_version">גירסת נתוני העל המתקדמת ביותר:
 \n· %s</string>
@@ -110,7 +99,6 @@
     <string name="disabled_icon">היישומון מושבת</string>
     <string name="needs_update_icon">היישומון צריך עדכון</string>
     <string name="build_log">יומן בנייה:</string>
-    <string name="cancel">ביטול</string>
     <string name="load_index_failed">טעינת מפתח המאגר נכשלה: %s</string>
     <string name="ic_error_outline_24px_label">הבנייה נכשלה, סבב הבנייה לא הושלם</string>
     <string name="ic_share_black_24dp_label">פתיחת יישומון ב־F-Droid</string>

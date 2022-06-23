@@ -14,7 +14,7 @@ public class PublishedVersions {
         return packageName;
     }
 
-    public void setPackageName(final String packageName) {
+    public void setPackageName(String packageName) {
         this.packageName = packageName;
     }
 
@@ -22,7 +22,7 @@ public class PublishedVersions {
         return suggestedVersionCode;
     }
 
-    public void setSuggestedVersionCode(final String suggestedVersionCode) {
+    public void setSuggestedVersionCode(String suggestedVersionCode) {
         this.suggestedVersionCode = suggestedVersionCode;
     }
 
@@ -39,7 +39,7 @@ public class PublishedVersions {
             return versionName;
         }
 
-        public void setVersionName(final String versionName) {
+        public void setVersionName(String versionName) {
             this.versionName = versionName;
         }
 
@@ -47,15 +47,15 @@ public class PublishedVersions {
             return versionCode;
         }
 
-        public void setVersionCode(final String versionCode) {
+        public void setVersionCode(String versionCode) {
             this.versionCode = versionCode;
         }
 
         @Override
-        public boolean equals(final Object o) {
+        public boolean equals(Object o) {
             if (this == o) return true;
             if (!(o instanceof PublishedPackage)) return false;
-            final PublishedPackage that = (PublishedPackage) o;
+            PublishedPackage that = (PublishedPackage) o;
             return Objects.equals(versionName, that.versionName) &&
                     Objects.equals(versionCode, that.versionCode);
         }

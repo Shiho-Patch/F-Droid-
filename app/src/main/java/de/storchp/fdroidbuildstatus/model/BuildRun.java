@@ -19,7 +19,7 @@ public class BuildRun {
         return endTimestamp;
     }
 
-    public void setEndTimestamp(final long endTimestamp) {
+    public void setEndTimestamp(long endTimestamp) {
         this.endTimestamp = endTimestamp;
     }
 
@@ -27,11 +27,11 @@ public class BuildRun {
         return startTimestamp;
     }
 
-    public void setStartTimestamp(final long startTimestamp) {
+    public void setStartTimestamp(long startTimestamp) {
         this.startTimestamp = startTimestamp;
     }
 
-    public void setLastModified(final Date lastModified) {
+    public void setLastModified(Date lastModified) {
         this.lastModified = lastModified;
     }
 
@@ -39,7 +39,7 @@ public class BuildRun {
         return lastModified;
     }
 
-    public void setBuildRunType(final BuildRunType buildRunType) {
+    public void setBuildRunType(BuildRunType buildRunType) {
         this.buildRunType = buildRunType;
     }
 
@@ -47,7 +47,7 @@ public class BuildRun {
         return buildRunType;
     }
 
-    public void setLastUpdated(final Date lastUpdated) {
+    public void setLastUpdated(Date lastUpdated) {
         this.lastUpdated = lastUpdated;
     }
 
@@ -63,7 +63,7 @@ public class BuildRun {
         return maxBuildTimeReached;
     }
 
-    public void setMaxBuildTimeReached(final boolean maxBuildTimeReached) {
+    public void setMaxBuildTimeReached(boolean maxBuildTimeReached) {
         this.maxBuildTimeReached = maxBuildTimeReached;
     }
 
@@ -71,7 +71,7 @@ public class BuildRun {
         return subcommand;
     }
 
-    public void setSubcommand(final String subcommand) {
+    public void setSubcommand(String subcommand) {
         this.subcommand = subcommand;
     }
 
@@ -79,7 +79,7 @@ public class BuildRun {
         return successCount;
     }
 
-    public void setSuccessCount(final int successCount) {
+    public void setSuccessCount(int successCount) {
         this.successCount = successCount;
     }
 
@@ -87,7 +87,7 @@ public class BuildRun {
         return failedCount;
     }
 
-    public void setFailedCount(final int failedCount) {
+    public void setFailedCount(int failedCount) {
         this.failedCount = failedCount;
     }
 
@@ -95,7 +95,7 @@ public class BuildRun {
         return commitId;
     }
 
-    public void setCommitId(final String commitId) {
+    public void setCommitId(String commitId) {
         this.commitId = commitId;
     }
 

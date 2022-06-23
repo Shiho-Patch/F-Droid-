@@ -27,18 +27,18 @@ public class FDroidBuildRun extends BuildRun {
     }
 
     public List<BuildItem> getAllBuilds() {
-        final List<BuildItem> allBuilds = new ArrayList<>(failedBuilds);
+        List<BuildItem> allBuilds = new ArrayList<>(failedBuilds);
         allBuilds.addAll(successfulBuildIds);
         return allBuilds;
     }
 
-    public void setBuildRunType(final BuildRunType buildRunType) {
+    public void setBuildRunType(BuildRunType buildRunType) {
         super.setBuildRunType(buildRunType);
         failedBuilds.forEach(i -> i.setBuildRunType(buildRunType));
         successfulBuildIds.forEach(i -> i.setBuildRunType(buildRunType));
     }
 
-    public void merge(final FDroidBuildRun buildRun) {
+    public void merge(FDroidBuildRun buildRun) {
         successfulBuilds.addAll(buildRun.successfulBuilds);
         failedBuilds.addAll(buildRun.failedBuilds);
     }
@@ -55,7 +55,7 @@ public class FDroidBuildRun extends BuildRun {
         return successfulBuildIds.size();
     }
 
-    public void setSuccessCount(final int successCount) {
+    public void setSuccessCount(int successCount) {
         // ignored
     }
 
@@ -63,7 +63,7 @@ public class FDroidBuildRun extends BuildRun {
         return failedBuilds.size();
     }
 
-    public void setFailedCount(final int failedCount) {
+    public void setFailedCount(int failedCount) {
         // ignored
     }
 
@@ -71,11 +71,11 @@ public class FDroidBuildRun extends BuildRun {
         return fdroiddata.getCommitId();
     }
 
-    public void setCommitId(final String commitId) {
+    public void setCommitId(String commitId) {
         this.fdroiddata.setCommitId(commitId);
     }
 
-    public String findVersionFor(final String id, final String versionCode) {
+    public String findVersionFor(String id, String versionCode) {
         return successfulBuilds.stream()
                 .filter(i -> i.getId().equals(id))
                 .flatMap(i -> i.getBuilds().stream())

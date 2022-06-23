@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="builds_label">Eraikitzen:</string>
     <string name="needs_update_icon">Aplikazioa eguneratu behar</string>
     <string name="disabled_icon">App desgaituta dago</string>
     <string name="load_update_failed">Huts egin karga eguneratzea.json: %s</string>
@@ -18,7 +17,6 @@
     <string name="published_versions_unknown">Bertsioak argitaratu: \?</string>
     <string name="published_versions">Argitaratutako bertsio:</string>
     <string name="at_list_one_build_load_type">Gutxienez bat eraikitzeko ziklo mota karga gaituta egon behar du</string>
-    <string name="load_finished_build_cycle">Karga amaitu eraikitzeko zikloa</string>
     <string name="build_status_failed">Huts egin du:</string>
     <string name="build_status_successful">Arrakasta:</string>
     <string name="build_status_last_modified">Aldaketa:</string>
@@ -35,17 +33,12 @@
     <string name="update_background_check_category_title">Atzeko txeke</string>
     <string name="general_settings_category_title">Ezarpen orokorrak</string>
     <string name="not_found_build_item_name">Aplikazioa ez da aurkitu</string>
-    <string name="build_status">Hasi: %s
-\nAmaiera: %s
-\nLastModified: %s
-\nArrakasta: %d
-\nHuts egin du: %d</string>
     <string name="title_activity_settings">Ezarpenak</string>
     <string name="ok">OK</string>
     <string name="app_info_title">Buruz</string>
     <string name="about_version">Bertsioa:</string>
-    <string name="about_info">Aplikazio Hau irakurtzen <b><a href="http://f-droid.org">F-Droid</a></b> eraikitzeko egoera batetik <b><a href="http://f-droid.org/repo/status/build.json">Amaitu</a></b> eta/edo <b><a href="http://f-droid.org/repo/status/running.json">Exekutatzen</a></b> eraikitzeko zikloak.<br/>
-        Da lizentziapean <b><a href="http://choosealicense.com/licenses/mit/">MIT-Lizentzia</a></b>.<br/>
+    <string name="about_info">Aplikazio Hau irakurtzen <b><a href="http://f-droid.org">F-Droid</a></b> eraikitzeko egoera batetik <b><a href="http://f-droid.org/repo/status/build.json">Amaitu</a></b> eta/edo <b><a href="http://f-droid.org/repo/status/running.json">Exekutatzen</a></b> eraikitzeko zikloak.<br />
+        Da lizentziapean <b><a href="http://choosealicense.com/licenses/mit/">MIT-Lizentzia</a></b>.<br />
         App garapena eta Gai Codeberg: <b><a href="http://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.
     </string>
     <string name="about_last_update_build_label">Azken eguneratzea build.json:</string>
@@ -54,7 +47,6 @@
     <string name="load_index_success">Kargatu %d aplikazioak biltegi indizea.</string>
     <string name="not_now">Ez orain</string>
     <string name="load_index_failed">Kargatzen repo indizea huts egin du: %s</string>
-    <string name="cancel">Utzi</string>
     <string name="action_load_index">Deskargatu repo indizea</string>
     <string name="download">Deskargatu</string>
     <string name="metadata_version_none">Altuena metadata bertsioa: ez da aurkitu</string>
@@ -77,19 +69,15 @@
     <string name="notify_favourites_summary_on">Jakinarazi bakarrik eraiki egoera eguneratzeak gogoko apps</string>
     <string name="build_status_head_running">korrika egiten</string>
     <string name="build_status_head_running_with_subcommand">exekutatzen (%s)</string>
-    <string name="load_running_build_cycle">Karga exekutatzen eraikitzeko zikloa</string>
     <string name="show_unknown_favourite_builds">Erakutsi gogokoen gabe eraikitzeko egoera</string>
     <string name="buildRunTypeIcon">Eraikitzeko exekutatu mota</string>
-    <string name="build_status_head_build">Eraikitzeko zikloa:</string>
     <string name="loading_published_versions_failed">Ezin karga argitaratutako bertsio-tik F-Droid: %s</string>
     <string name="update_failed">Eguneratzeko eraikitzeko status huts egin du: %1s</string>
     <string name="status_icon">Egoera ikonoa</string>
     <string name="action_open">Ireki Aplikazio Xehetasunak</string>
-    <string name="build_error">Eraikitzeko errorea: %1s</string>
     <string name="unknown_build_version">Generoa eraiki bertsioa</string>
     <string name="channel_description">F-Droid eraikitzeko egoera jakinarazpen channel</string>
     <string name="new_build_notification">New F-Droid eraikitzeko eskuragarri</string>
-    <string name="new_build_notification_fav">New F-Droid eraikitzeko baten gogoko app</string>
     <string name="load_build_type">Eraikitzeko ziklo mota karga ikuspegi nagusian</string>
     <string name="build_check_type">Eraikitzeko ziklo-mota egiaztatu planoan</string>
     <string name="title_activity_details">Eraikitzeko Xehetasunak</string>

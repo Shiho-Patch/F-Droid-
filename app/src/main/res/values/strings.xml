@@ -5,7 +5,6 @@
     <string name="status_icon">Status icon</string>
     <string name="action_open">Open App Details</string>
     <string name="action_search">Search App</string>
-    <string name="build_error">Build error: %1s</string>
     <string name="favourite_icon">Favourite indicator</string>
     <string name="action_refresh">Refresh</string>
     <string name="success_build_version">"Success: "</string>
@@ -13,15 +12,14 @@
     <string name="unknown_build_version">Unknown build version</string>
     <string name="search_hint">Search apps</string>
     <string name="new_build_notification">New F-Droid build available</string>
-    <string name="new_build_notification_fav">New F-Droid build of a favourite app</string>
     <string name="new_build_notification_fav_names">New F-Droid build of: %s</string>
     <string name="new_build_notification_favs">New F-Droid build of %d favourite apps</string>
     <string name="channel_name">General</string>
     <string name="channel_description">F-Droid build status notification channel</string>
     <string name="action_about">About</string>
     <string name="about_version">Version:</string>
-    <string name="about_info">This App reads the <b><a href="https://f-droid.org">F-Droid</a></b> build status from the <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> and/or <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> build cycles.<br/>
-        It is licensed under <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/>
+    <string name="about_info">This App reads the <b><a href="https://f-droid.org">F-Droid</a></b> build status from the <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> and/or <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> build cycles.<br />
+        It is licensed under <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br />
         App development and Issues on Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.
     </string>
     <string name="about_last_update_build_label">Last update build.json:</string>
@@ -30,7 +28,6 @@
     <string name="ok">OK</string>
     <string name="title_activity_settings">Settings</string>
 
-    <string name="build_status">Start: %s\nEnd: %s\nLastModified: %s\nSuccess: %d\nFailed: %d</string>
     <string name="not_found_build_item_name">App not found</string>
     <string name="add_not_found_app_as_favourite">App by id \"%s\" not found. Are you sure you want to add it as favourite?</string>
     <string name="title_activity_details">Build Details</string>
@@ -61,11 +58,8 @@
     <string name="build_status_last_modified">Modified:</string>
     <string name="build_status_successful">Successful:</string>
     <string name="build_status_failed">Failed:</string>
-    <string name="build_status_head_build">Build cycle:</string>
     <string name="buildRunTypeIcon">Build run type</string>
     <string name="show_unknown_favourite_builds">Show favourites without build status</string>
-    <string name="load_running_build_cycle">Load running build cycle</string>
-    <string name="load_finished_build_cycle">Load finished build cycle</string>
     <string name="at_list_one_build_load_type">At least one build cycle type to load must be enabled</string>
     <string name="published_versions">Published versions:</string>
     <string name="published_versions_unknown">Published versions: ?</string>
@@ -87,8 +81,6 @@
     <string name="disabled_icon">App is disabled</string>
     <string name="needs_update_icon">App needs update</string>
     <string name="build_log">Buildlog:</string>
-    <string name="builds_label">Builds:</string>
-    <string name="cancel">Cancel</string>
     <string name="load_index_failed">Loading repo index failed: %s</string>
     <string name="load_index_success">Loaded %d apps from repository index.</string>
     <string name="load_index_question">To improve search results and app display names, you can download the F-Droid repo index (> 5MB). This can be done later via the menu.</string>

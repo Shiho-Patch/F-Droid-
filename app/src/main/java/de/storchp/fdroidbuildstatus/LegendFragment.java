@@ -22,7 +22,7 @@ public class LegendFragment extends DialogFragment {
 
     @NonNull
     @Override
-    public Dialog onCreateDialog(final Bundle savedInstanceState) {
+    public Dialog onCreateDialog(Bundle savedInstanceState) {
         binding = ActivityLegendBinding.inflate(getLayoutInflater(), null, false);
         binding.iconsList.setAdapter(new LegendAdapter(
                 getContext(), getResources().getStringArray(R.array.icons), getResources().getStringArray(R.array.icon_labels)));
@@ -47,7 +47,7 @@ public class LegendFragment extends DialogFragment {
         private final String[] labels;
         private final Context context;
 
-        public LegendAdapter(final Context context, final String[] icons, final String[] labels) {
+        public LegendAdapter(Context context, String[] icons, String[] labels) {
             super();
             this.icons = icons;
             this.labels = labels;
@@ -60,20 +60,20 @@ public class LegendFragment extends DialogFragment {
         }
 
         @Override
-        public Object getItem(final int position) {
+        public Object getItem(int position) {
             return icons[position];
         }
 
         @Override
-        public long getItemId(final int position) {
+        public long getItemId(int position) {
             return position;
         }
 
         @Override
-        public View getView(final int position, final View convertView, final ViewGroup parent) {
+        public View getView(int position, View convertView, ViewGroup parent) {
             var rowView = convertView;
             // reuse views
-            final ItemLegendBinding binding;
+            ItemLegendBinding binding;
             if (rowView == null) {
                 binding = ItemLegendBinding.inflate(LayoutInflater.from(context), parent, false);
                 rowView = binding.getRoot();
