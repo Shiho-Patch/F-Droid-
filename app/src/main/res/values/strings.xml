@@ -117,4 +117,10 @@
     <string name="share">Share</string>
     <string name="bug_report">Report bug</string>
 
+    <string name="bottom_bar_running">running</string>
+    <string name="bottom_bar_finished">finished</string>
+    <string name="bottom_bar_success">success</string>
+    <string name="bottom_bar_failure">failure</string>
+    <string name="bottom_bar_favorite">favorite</string>
+
 </resources>

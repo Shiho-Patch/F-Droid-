@@ -6,6 +6,8 @@
     <string name="PREF_UPDATE_CHECK" translatable="false">PREF_UPDATE_CHECK</string>
     <string name="PREF_NOTIFY_FAVOURITES_ONLY" translatable="false">PREF_NOTIFY_FAVOURITES_ONLY</string>
     <string name="PREF_SHOW_UNKNWON_FAVOURITE_BUILDS" translatable="false">PREF_SHOW_UNKNWON_FAVOURITE_BUILDS</string>
+    <string name="PREF_SHOW_SUCCESSFUL_BUILDS" translatable="false">PREF_SHOW_SUCCESSFUL_BUILDS</string>
+    <string name="PREF_SHOW_FAILED_BUILDS" translatable="false">PREF_SHOW_FAILED_BUILDS</string>
     <string name="PREF_LOAD_BUILD_RUN_TYPE" translatable="false">PREF_LOAD_BUILD_RUN_TYPE</string>
     <string name="PREF_BUILD_RUN_TYPE" translatable="false">PREF_BUILD_RUN_TYPE</string>
     <string name="PREF_LAST_UPDATE_LOADED" translatable="false">PREF_LAST_UPDATE_LOADED</string>

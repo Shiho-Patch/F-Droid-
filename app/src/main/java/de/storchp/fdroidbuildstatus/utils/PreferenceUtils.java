@@ -2,12 +2,8 @@ package de.storchp.fdroidbuildstatus.utils;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.net.Uri;
-import android.util.Log;
 
 import androidx.preference.PreferenceManager;
-
-import java.util.Set;
 
 import de.storchp.fdroidbuildstatus.Constants;
 import de.storchp.fdroidbuildstatus.R;
@@ -34,6 +30,26 @@ public class PreferenceUtils {
 
     public static boolean isShowFavouritesWithoutBuildStatus(Context context) {
         return getSharedPreferences(context).getBoolean(context.getString(R.string.PREF_SHOW_UNKNWON_FAVOURITE_BUILDS), true);
+    }
+
+    public static void setShowFavouritesWithoutBuildStatus(Context context, boolean show) {
+        putBoolean(context, R.string.PREF_SHOW_UNKNWON_FAVOURITE_BUILDS, show);
+    }
+
+    public static boolean isShowSuccessfulBuilds(Context context) {
+        return getSharedPreferences(context).getBoolean(context.getString(R.string.PREF_SHOW_SUCCESSFUL_BUILDS), true);
+    }
+
+    public static void setShowSuccessfulBuilds(Context context, boolean show) {
+        putBoolean(context, R.string.PREF_SHOW_SUCCESSFUL_BUILDS, show);
+    }
+
+    public static boolean isShowFailedBuilds(Context context) {
+        return getSharedPreferences(context).getBoolean(context.getString(R.string.PREF_SHOW_FAILED_BUILDS), true);
+    }
+
+    public static void setShowFailedBuilds(Context context, boolean show) {
+        putBoolean(context, R.string.PREF_SHOW_FAILED_BUILDS, show);
     }
 
     public static BuildLoadType getBuildLoadType(Context context) {

@@ -1,1 +1,2 @@
 - Update dependencies
+- Introduce Bottom Bar to filter builds

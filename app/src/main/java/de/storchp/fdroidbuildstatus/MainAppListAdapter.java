@@ -34,7 +34,7 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
 
     public MainAppListAdapter(MainActivity context, DbAdapter dbAdapter, Set<BuildRunType> buildRunTypes) {
         super();
-        this.allAppList = dbAdapter.loadAppBuilds(buildRunTypes, PreferenceUtils.isShowFavouritesWithoutBuildStatus(context));
+        this.allAppList = dbAdapter.loadAppBuilds(buildRunTypes, PreferenceUtils.isShowFavouritesWithoutBuildStatus(context), PreferenceUtils.isShowSuccessfulBuilds(context), PreferenceUtils.isShowFailedBuilds(context));
         this.appList = new ArrayList<>(allAppList);
         this.context = context;
         this.dbAdapter = dbAdapter;

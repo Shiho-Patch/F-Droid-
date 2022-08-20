@@ -3,20 +3,6 @@
     <PreferenceCategory app:title="@string/general_settings_category_title">
 
         <ListPreference
-            app:defaultValue="MERGED"
-            app:entries="@array/load_build_run_type"
-            app:entryValues="@array/load_build_run_type_values"
-            app:key="PREF_LOAD_BUILD_RUN_TYPE"
-            app:title="@string/load_build_type"
-            app:useSimpleSummaryProvider="true" />
-
-        <SwitchPreferenceCompat
-            app:key="PREF_SHOW_UNKNWON_FAVOURITE_BUILDS"
-            app:defaultValue="true"
-            app:singleLineTitle="false"
-            app:title="@string/show_unknown_favourite_builds" />
-
-        <ListPreference
             app:defaultValue="1000"
             app:entries="@array/max_log_lines"
             app:entryValues="@array/max_log_lines"

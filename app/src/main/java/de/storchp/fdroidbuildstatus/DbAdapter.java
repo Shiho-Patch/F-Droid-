@@ -244,6 +244,9 @@ public class DbAdapter {
     @NonNull
     public Map<BuildRunType, BuildRun> loadBuildRuns(Set<BuildRunType> buildRunTypes) {
         var buildRuns = new HashMap<BuildRunType, BuildRun>();
+        if (buildRunTypes.isEmpty()) {
+            return buildRuns;
+        }
 
         try (Cursor cursorBuildRuns = db.rawQuery("SELECT * FROM " + DATABASE_TABLE_BUILD_RUNS + " WHERE " + Constants.BUILD_RUNS.BUILD_RUN_TYPE + " IN (" + makePlaceholders(buildRunTypes.size()) + ")", toArray(buildRunTypes))) {
             while (cursorBuildRuns.moveToNext()) {
@@ -267,39 +270,45 @@ public class DbAdapter {
         return buildRuns;
     }
 
-    public List<de.storchp.fdroidbuildstatus.model.App> loadAppBuilds(Set<BuildRunType> buildRunTypes, boolean includeFavoritesWithoutBuilds) {
+    public List<de.storchp.fdroidbuildstatus.model.App> loadAppBuilds(Set<BuildRunType> buildRunTypes, boolean includeFavoritesWithoutBuilds, boolean includeSuccessful, boolean includeFailed) {
         Map<String, de.storchp.fdroidbuildstatus.model.App> favourites = includeFavoritesWithoutBuilds ? getFavourites() : Collections.emptyMap();
         var apps = new ArrayList<de.storchp.fdroidbuildstatus.model.App>();
-        de.storchp.fdroidbuildstatus.model.App app = null;
-        try (Cursor cursor = db.rawQuery("SELECT b." + Constants.BUILDS.BUILD_RUN_TYPE
-                + ", b." + Constants.BUILDS.ID
-                + ", b." + Constants.BUILDS.STATUS
-                + ", b." + Constants.BUILDS.VERSION
-                + ", b." + Constants.BUILDS.VERSION_CODE
-                + ", b." + Constants.BUILDS.METADATA_PATH
-                + ", a." + Constants.APPS.SOURCE_CODE
-                + ", a." + Constants.APPS.NAME
-                + ", a." + Constants.APPS.FAVOURITE
-                + ", r." + Constants.BUILD_RUNS.DATA_COMMIT_ID
-                + ", a." + Constants.APPS.DISABLED
-                + ", a." + Constants.APPS.NEEDS_UPDATE
-                + " FROM " + DATABASE_TABLE_BUILDS + " b "
-                + " LEFT JOIN " + DATABASE_TABLE_APPS + " a ON b." + Constants.BUILDS.ID + " = a." + Constants.APPS.ID
-                + " LEFT JOIN " + DATABASE_TABLE_BUILD_RUNS + " r ON r." + Constants.BUILD_RUNS.BUILD_RUN_TYPE + " = b." + Constants.BUILD_RUNS.BUILD_RUN_TYPE
-                + " WHERE b." + Constants.BUILDS.BUILD_RUN_TYPE + " IN (" + makePlaceholders(buildRunTypes.size()) + ")"
-                + " ORDER BY b." + Constants.BUILDS.ID, toArray(buildRunTypes))) {
-            while (cursor.moveToNext()) {
-                var id = cursor.getString(cursor.getColumnIndexOrThrow(Constants.BUILDS.ID));
-                if (app == null || !app.getId().equals(id)) {
-                    app = new de.storchp.fdroidbuildstatus.model.App(id, cursor.getString(cursor.getColumnIndexOrThrow(Constants.APPS.NAME)));
-                    app.setFavourite(cursor.getInt(cursor.getColumnIndexOrThrow(Constants.APPS.FAVOURITE)) == 1);
-                    app.setDisabled(cursor.getInt(cursor.getColumnIndexOrThrow(Constants.APPS.DISABLED)) == 1);
-                    app.setNeedsUpdate(cursor.getInt(cursor.getColumnIndexOrThrow(Constants.APPS.NEEDS_UPDATE)) == 1);
-                    app.setSourceCode(cursor.getString(cursor.getColumnIndexOrThrow(Constants.APPS.SOURCE_CODE)));
-                    apps.add(app);
-                    favourites.remove(id);
+        if (!buildRunTypes.isEmpty()) {
+            try (Cursor cursor = db.rawQuery("SELECT b." + Constants.BUILDS.BUILD_RUN_TYPE
+                    + ", b." + Constants.BUILDS.ID
+                    + ", b." + Constants.BUILDS.STATUS
+                    + ", b." + Constants.BUILDS.VERSION
+                    + ", b." + Constants.BUILDS.VERSION_CODE
+                    + ", b." + Constants.BUILDS.METADATA_PATH
+                    + ", a." + Constants.APPS.SOURCE_CODE
+                    + ", a." + Constants.APPS.NAME
+                    + ", a." + Constants.APPS.FAVOURITE
+                    + ", r." + Constants.BUILD_RUNS.DATA_COMMIT_ID
+                    + ", a." + Constants.APPS.DISABLED
+                    + ", a." + Constants.APPS.NEEDS_UPDATE
+                    + " FROM " + DATABASE_TABLE_BUILDS + " b "
+                    + " LEFT JOIN " + DATABASE_TABLE_APPS + " a ON b." + Constants.BUILDS.ID + " = a." + Constants.APPS.ID
+                    + " LEFT JOIN " + DATABASE_TABLE_BUILD_RUNS + " r ON r." + Constants.BUILD_RUNS.BUILD_RUN_TYPE + " = b." + Constants.BUILD_RUNS.BUILD_RUN_TYPE
+                    + " WHERE b." + Constants.BUILDS.BUILD_RUN_TYPE + " IN (" + makePlaceholders(buildRunTypes.size()) + ")"
+                    + " ORDER BY b." + Constants.BUILDS.ID, toArray(buildRunTypes))) {
+                de.storchp.fdroidbuildstatus.model.App app = null;
+                while (cursor.moveToNext()) {
+                    var appBuild = createAppBuildFromCursor(cursor);
+                    if ((includeSuccessful && appBuild.getStatus() == BuildStatus.SUCCESS)
+                            || (includeFailed && appBuild.getStatus() == BuildStatus.FAILED)) {
+                        var id = cursor.getString(cursor.getColumnIndexOrThrow(Constants.BUILDS.ID));
+                        if (app == null || !app.getId().equals(id)) {
+                            app = new de.storchp.fdroidbuildstatus.model.App(id, cursor.getString(cursor.getColumnIndexOrThrow(Constants.APPS.NAME)));
+                            app.setFavourite(cursor.getInt(cursor.getColumnIndexOrThrow(Constants.APPS.FAVOURITE)) == 1);
+                            app.setDisabled(cursor.getInt(cursor.getColumnIndexOrThrow(Constants.APPS.DISABLED)) == 1);
+                            app.setNeedsUpdate(cursor.getInt(cursor.getColumnIndexOrThrow(Constants.APPS.NEEDS_UPDATE)) == 1);
+                            app.setSourceCode(cursor.getString(cursor.getColumnIndexOrThrow(Constants.APPS.SOURCE_CODE)));
+                            apps.add(app);
+                            favourites.remove(id);
+                        }
+                        app.getAppBuilds().add(appBuild);
+                    }
                 }
-                app.getAppBuilds().add(createAppBuildFromCursor(cursor));
             }
         }
 

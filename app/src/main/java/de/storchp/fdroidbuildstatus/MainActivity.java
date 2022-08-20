@@ -21,7 +21,6 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SearchView;
-import androidx.core.content.ContextCompat;
 
 import com.google.gson.GsonBuilder;
 
@@ -54,7 +53,7 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends AppCompatActivity implements MainBottomBar.OnChangeListener {
 
     public static final String EXTRA_BUILD_ITEM_ID = "EXTRA_BUILD_ITEM_ID";
     public static final String EXTRA_BUILD_ITEM_VERSION_CODE = "EXTRA_BUILD_ITEM_VERSION_CODE";
@@ -113,31 +112,6 @@ public class MainActivity extends AppCompatActivity {
                 toggleFavourite(item);
             }
             return true;
-        });
-
-        headerBinding.buildStatusHeadFinished.setOnClickListener((buttonView) -> {
-            var buildRunTypes = PreferenceUtils.getBuildLoadType(this).getBuildRunTypes();
-
-            if (!buildRunTypes.contains(BuildRunType.FINISHED)) {
-                changeBuildLoadType(BuildLoadType.MERGED);
-            } else {
-                if (buildRunTypes.contains(BuildRunType.RUNNING)) {
-                    changeBuildLoadType(BuildLoadType.RUNNING);
-                } else {
-                    Toast.makeText(MainActivity.this, R.string.at_list_one_build_load_type, Toast.LENGTH_LONG).show();
-                }
-            }
-        });
-
-        headerBinding.buildStatusHeadRunning.setOnClickListener((buttonView) -> {
-            var buildRunTypes = PreferenceUtils.getBuildLoadType(this).getBuildRunTypes();
-            if (!buildRunTypes.contains(BuildRunType.RUNNING)) {
-                changeBuildLoadType(BuildLoadType.MERGED);
-            } else if (buildRunTypes.contains(BuildRunType.FINISHED)) {
-                changeBuildLoadType(BuildLoadType.FINISHED);
-            } else {
-                Toast.makeText(MainActivity.this, R.string.at_list_one_build_load_type, Toast.LENGTH_LONG).show();
-            }
         });
 
         NotificationUtils.cancelNotification(this);
@@ -249,25 +223,14 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+
+        binding.mainBottomBar.init();
+        binding.mainBottomBar.setOnChangeListener(this);
+
         refreshList();
         if (listInstanceState != null) {
             binding.buildList.onRestoreInstanceState(listInstanceState);
         }
-        initBuildLoadTypeButtons(PreferenceUtils.getBuildLoadType(this));
-    }
-
-    private void changeBuildLoadType(BuildLoadType buildLoadType) {
-        PreferenceUtils.setBuildLoadType(this, buildLoadType);
-        initBuildLoadTypeButtons(buildLoadType);
-        loadData(buildLoadType, false);
-    }
-
-    private void initBuildLoadTypeButtons(BuildLoadType buildLoadType) {
-        var buildRunTypes = buildLoadType.getBuildRunTypes();
-        int colorPrimary = ContextCompat.getColor(this, R.color.colorPrimary);
-        int colorDisabled = ContextCompat.getColor(this, R.color.disabled);
-        headerBinding.buildStatusHeadFinished.setBackgroundColor(buildRunTypes.contains(BuildRunType.FINISHED) ? colorPrimary : colorDisabled);
-        headerBinding.buildStatusHeadRunning.setBackgroundColor(buildRunTypes.contains(BuildRunType.RUNNING) ? colorPrimary : colorDisabled);
     }
 
     private void toggleFavourite(App item) {
@@ -333,7 +296,7 @@ public class MainActivity extends AppCompatActivity {
         buildLoadType.getBuildRunTypes().stream()
                 .filter(BuildRunType::isUpdatable)
                 .filter(b -> {
-                    BuildRun buildRun = buildRuns.get(b);
+                    var buildRun = buildRuns.get(b);
                     return forceUpdate || buildRun == null || buildRun.needsUpdate();
                 })
                 .forEach(this::fetchData);
@@ -434,7 +397,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
+    public boolean onCreateOptionsMenu(@NonNull Menu menu) {
         getMenuInflater().inflate(R.menu.menu_main, menu);
 
         setMenuIconTint(this, menu, R.id.action_search, R.color.design_default_color_on_primary);
@@ -519,7 +482,6 @@ public class MainActivity extends AppCompatActivity {
 
     private void refreshList() {
         var buildLoadType = PreferenceUtils.getBuildLoadType(this);
-        initBuildLoadTypeButtons(buildLoadType);
         loadData(buildLoadType, false);
     }
 
@@ -535,4 +497,8 @@ public class MainActivity extends AppCompatActivity {
         listInstanceState = binding.buildList.onSaveInstanceState();
     }
 
+    @Override
+    public void filterChanged() {
+        refreshList();
+    }
 }

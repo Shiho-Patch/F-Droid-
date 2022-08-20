@@ -214,7 +214,7 @@ public class DetailActivity extends AppCompatActivity {
     }
 
     ActivityResultLauncher<String> downloadLogResultLauncher = registerForActivityResult(
-            new ActivityResultContracts.CreateDocument(),
+            new ActivityResultContracts.CreateDocument("text/plain"),
             result -> {
                 try {
                     fetchBuildLog(app.getId(), appBuild.getVersionCode(), appBuild.getBuildRunType(), (id, versionCode, buildRunType, reader) -> {
@@ -351,7 +351,7 @@ public class DetailActivity extends AppCompatActivity {
     }
 
     @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
+    public boolean onCreateOptionsMenu(@NonNull Menu menu) {
         getMenuInflater().inflate(R.menu.menu_detail, menu);
         setMenuIconTint(this, menu, R.id.action_open, R.color.design_default_color_on_primary);
         setMenuIconTint(this, menu, R.id.action_metadata, R.color.design_default_color_on_primary);
