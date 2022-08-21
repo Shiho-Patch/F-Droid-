@@ -42,7 +42,7 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
     }
 
     public App getItemForPosition(int position) {
-        if (appList == null) {
+        if (appList == null || position == 0) {
             return null;
         }
 

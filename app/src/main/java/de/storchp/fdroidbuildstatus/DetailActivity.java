@@ -33,6 +33,7 @@ import de.storchp.fdroidbuildstatus.api.PublishedVersions;
 import de.storchp.fdroidbuildstatus.databinding.ActivityDetailBinding;
 import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.AppBuild;
+import de.storchp.fdroidbuildstatus.model.BuildLoadType;
 import de.storchp.fdroidbuildstatus.model.BuildRunType;
 import de.storchp.fdroidbuildstatus.model.BuildlogType;
 import de.storchp.fdroidbuildstatus.model.MetadataLinkType;
@@ -105,12 +106,12 @@ public class DetailActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
 
-        Intent intent = getIntent();
+        var intent = getIntent();
         if (intent != null) {
             var id = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_ID);
             var versionCode = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_VERSION_CODE);
             var buildRunType = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_RUN_TYPE);
-            app = baseApplication.getDbAdapter().loadAppBuilds(id, PreferenceUtils.getBuildLoadType(this).getBuildRunTypes());
+            app = baseApplication.getDbAdapter().loadAppBuilds(id, BuildLoadType.MERGED.getBuildRunTypes());
 
             if (app == null) {
                 app = baseApplication.getDbAdapter().loadApp(id);
@@ -133,7 +134,7 @@ public class DetailActivity extends AppCompatActivity {
             var detailAppBuildListAdapter = new DetailAppBuildListAdapter(this, app.getAppBuilds());
             binding.builds.setAdapter(detailAppBuildListAdapter);
             int selectedPos = 0;
-            if (versionCode != null) {
+            if (versionCode != null && buildRunType != null) {
                 selectedPos = detailAppBuildListAdapter.findPosBy(versionCode, BuildRunType.valueOf(buildRunType));
             }
             binding.builds.setItemChecked(selectedPos, true);
