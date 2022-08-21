@@ -95,7 +95,7 @@ public class MainActivity extends AppCompatActivity implements MainBottomBar.OnC
         baseApplication = (BaseApplication) getApplication();
 
         binding.buildList.setOnItemClickListener((parent, view, position, id) -> {
-            App app = adapter.getItemForPosition(position);
+            var app = adapter.getItemForPosition(position);
             if (app != null) {
                 var detailIntent = new Intent(this, DetailActivity.class);
                 detailIntent.putExtra(EXTRA_BUILD_ITEM_ID, app.getId());
@@ -104,16 +104,16 @@ public class MainActivity extends AppCompatActivity implements MainBottomBar.OnC
         });
 
         binding.buildList.setOnItemLongClickListener((parent, view, position, id) -> {
-            var item = adapter.getItemForPosition(position);
-            if (item != null) {
-                if (getString(R.string.not_found_build_item_name).equals(item.getName())) {
+            var app = adapter.getItemForPosition(position);
+            if (app != null) {
+                if (getString(R.string.not_found_build_item_name).equals(app.getName())) {
                     new AlertDialog.Builder(MainActivity.this)
                             .setIcon(R.mipmap.ic_launcher)
                             .setTitle(R.string.app_name)
-                            .setMessage(getApplicationContext().getString(R.string.add_not_found_app_as_favourite, item.getId()))
-                            .setNeutralButton(R.string.ok, (dialog, which) -> toggleFavourite(item)).create().show();
+                            .setMessage(getApplicationContext().getString(R.string.add_not_found_app_as_favourite, app.getId()))
+                            .setNeutralButton(R.string.ok, (dialog, which) -> toggleFavourite(app)).create().show();
                 } else {
-                    toggleFavourite(item);
+                    toggleFavourite(app);
                 }
             }
             return true;
