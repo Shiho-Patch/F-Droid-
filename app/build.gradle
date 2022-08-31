@@ -36,8 +36,8 @@ android {
         applicationId "de.storchp.fdroidbuildstatus"
         minSdkVersion 24
         targetSdkVersion 33
-        versionCode 35
-        versionName "2.12.0"
+        versionCode 36
+        versionName "2.13.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -102,7 +102,7 @@ ext {
 
 dependencies {
 
-    coreLibraryDesugaring "com.android.tools:desugar_jdk_libs:1.2.0"
+    coreLibraryDesugaring "com.android.tools:desugar_jdk_libs:1.2.2"
 
     implementation "com.squareup.retrofit2:retrofit:$retrofitVersion"
     implementation "com.squareup.retrofit2:converter-gson:$retrofitVersion"
