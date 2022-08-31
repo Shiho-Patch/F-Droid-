@@ -113,6 +113,6 @@
     <string name="bottom_bar_finished">abgeschlossen</string>
     <string name="bottom_bar_success">erfolgreich</string>
     <string name="bottom_bar_favorite">favorisieren</string>
-    <string name="bottom_bar_running">läuft</string>
+    <string name="bottom_bar_running">laufend</string>
     <string name="bottom_bar_failure">fehlgeschlagen</string>
 </resources>
