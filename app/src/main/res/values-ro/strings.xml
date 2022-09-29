@@ -110,4 +110,9 @@
     <string name="share">Distribuie</string>
     <string name="error_crash_title">%1$s a eșuat</string>
     <string name="bug_report">Raportează o eroare</string>
+    <string name="bottom_bar_favorite">preferat</string>
+    <string name="bottom_bar_failure">eșec</string>
+    <string name="bottom_bar_success">succesul</string>
+    <string name="bottom_bar_finished">terminat</string>
+    <string name="bottom_bar_running">rulează</string>
 </resources>
