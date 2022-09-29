@@ -2,8 +2,8 @@
 <resources>
     <string name="action_about">O</string>
     <string name="about_version">Verze:</string>
-    <string name="about_info">Tato aplikace čte stav sestavení <b><a href="https://f-droid.org">F-Droid</a></b> z cyklů <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> a/nebo <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b>. <br />
-        Je licencována pod <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br />
+    <string name="about_info">Tato aplikace čte stav sestavení <b><a href="https://f-droid.org">F-Droid</a></b> z cyklů <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> a/nebo <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b>. <br/>
+        Je licencována pod <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/>
         Vývoj aplikací a problémy na Codebergu: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.
     </string>
     <string name="about_last_update_build_label">Poslední aktualizace build.json:</string>
@@ -107,4 +107,12 @@
     <string name="buildlog_type">Typ sestavení</string>
     <string name="buildlog_type_always">Vždy</string>
     <string name="buildlog_type_ask">Vždy se zeptejte</string>
+    <string name="bug_report">Nahlásit chybu</string>
+    <string name="error_crash_title">%1$s havaroval</string>
+    <string name="share">Sdílet</string>
+    <string name="bottom_bar_running">běh</string>
+    <string name="bottom_bar_finished">dokončeno</string>
+    <string name="bottom_bar_success">úspěch</string>
+    <string name="bottom_bar_failure">selhání</string>
+    <string name="bottom_bar_favorite">oblíbený</string>
 </resources>
