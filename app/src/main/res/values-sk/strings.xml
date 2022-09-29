@@ -72,8 +72,8 @@
     <string name="unknown_build_version">Neznáma verzia zostavenia</string>
     <string name="search_hint">Hľadanie aplikácií</string>
     <string name="about_version">Verzia:</string>
-    <string name="about_info">Táto aplikácia číta stav zostavenia <b><a href="https://f-droid.org">F-Droid</a></b> z <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> a/alebo <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> cyklov zostavenia.<br />
-        Je licencovaná pod <b><a href="http://choosealicense.com/licenses/mit/">Licenciou MIT</a></b>.<br />
+    <string name="about_info">Táto aplikácia číta stav zostavenia <b><a href="https://f-droid.org">F-Droid</a></b> z <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> a/alebo <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> cyklov zostavenia.<br/>
+        Je licencovaná pod <b><a href="http://choosealicense.com/licenses/mit/">Licenciou MIT</a></b>.<br/>
         Vývoj aplikácie a problémy na Codebergu: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.
     </string>
     <string name="about_last_update_build_label">Posledná aktualizácia build.json:</string>
@@ -107,4 +107,12 @@
     <string name="metadata_link_gitlab">Otvorte stránku Gitlab</string>
     <string name="metadata_link_yaml">Otvoriť surový súbor yaml</string>
     <string name="metadata_link_ask">Vždy sa spýtajte</string>
+    <string name="error_crash_title">%1$s havaroval</string>
+    <string name="share">Zdieľať</string>
+    <string name="bug_report">Nahlásiť chybu</string>
+    <string name="bottom_bar_running">bežiaci</string>
+    <string name="bottom_bar_finished">hotové</string>
+    <string name="bottom_bar_success">úspech</string>
+    <string name="bottom_bar_failure">zlyhanie</string>
+    <string name="bottom_bar_favorite">obľúbený</string>
 </resources>
