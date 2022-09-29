@@ -37,8 +37,8 @@
     <string name="ok">OK</string>
     <string name="app_info_title">Buruz</string>
     <string name="about_version">Bertsioa:</string>
-    <string name="about_info">Aplikazio Hau irakurtzen <b><a href="http://f-droid.org">F-Droid</a></b> eraikitzeko egoera batetik <b><a href="http://f-droid.org/repo/status/build.json">Amaitu</a></b> eta/edo <b><a href="http://f-droid.org/repo/status/running.json">Exekutatzen</a></b> eraikitzeko zikloak.<br />
-        Da lizentziapean <b><a href="http://choosealicense.com/licenses/mit/">MIT-Lizentzia</a></b>.<br />
+    <string name="about_info">Aplikazio Hau irakurtzen <b><a href="http://f-droid.org">F-Droid</a></b> eraikitzeko egoera batetik <b><a href="http://f-droid.org/repo/status/build.json">Amaitu</a></b> eta/edo <b><a href="http://f-droid.org/repo/status/running.json">Exekutatzen</a></b> eraikitzeko zikloak.<br/>
+        Da lizentziapean <b><a href="http://choosealicense.com/licenses/mit/">MIT-Lizentzia</a></b>.<br/>
         App garapena eta Gai Codeberg: <b><a href="http://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.
     </string>
     <string name="about_last_update_build_label">Azken eguneratzea build.json:</string>
@@ -107,4 +107,12 @@
     <string name="buildlog_type">Eraikitzeko saioa mota</string>
     <string name="buildlog_type_ask">Beti galdetu</string>
     <string name="buildlog_type_always">Beti</string>
+    <string name="error_crash_title">%1$s kraskatuta</string>
+    <string name="share">Partekatu</string>
+    <string name="bug_report">Eman errorearen berri</string>
+    <string name="bottom_bar_running">exekutatzen</string>
+    <string name="bottom_bar_failure">hutsegitea</string>
+    <string name="bottom_bar_finished">amaituta</string>
+    <string name="bottom_bar_success">ongi burutu da</string>
+    <string name="bottom_bar_favorite">gogokoa</string>
 </resources>
