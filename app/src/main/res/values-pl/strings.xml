@@ -52,8 +52,8 @@
     <string name="loading_build_log_failed">Ładowanie dziennika budowy nie powiodło się: %s</string>
     <string name="loading_published_versions_failed">Nie można załadować opublikowanych wersji z F-Droid: %s</string>
     <string name="about_version">Wersja:</string>
-    <string name="about_info">Ta aplikacja odczytuje status kompilacji <b><a href="https://f-droid.org">F-Droid</a></b> z <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> i/lub <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> cykli budowania.<br />
-        Jest on licencjonowany na mocy <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br />
+    <string name="about_info">Ta aplikacja odczytuje status kompilacji <b><a href="https://f-droid.org">F-Droid</a></b> z <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> i/lub <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> cykli budowania.<br/>
+        Jest on licencjonowany na mocy <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/>
         Rozwój aplikacji i problemy na Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.
     </string>
     <string name="about_last_update_build_label">Ostatnia aktualizacja build.json:</string>
@@ -107,4 +107,12 @@
     <string name="metadata_link_gitlab">Otworzyć stronę Gitlab</string>
     <string name="metadata_link_yaml">Otwórz plik raw yaml</string>
     <string name="metadata_link_ask">Zawsze pytaj</string>
+    <string name="error_crash_title">%1$s się zepsuł</string>
+    <string name="share">Udostępnij</string>
+    <string name="bug_report">Zgłoś błąd</string>
+    <string name="bottom_bar_running">prowadzenie</string>
+    <string name="bottom_bar_finished">zakończony</string>
+    <string name="bottom_bar_success">sukces</string>
+    <string name="bottom_bar_failure">awaria</string>
+    <string name="bottom_bar_favorite">ulubiona</string>
 </resources>

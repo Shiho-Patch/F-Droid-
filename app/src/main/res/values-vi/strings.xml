@@ -63,8 +63,8 @@
     <string name="notify_favourites_title">Chỉ thông báo về các mục yêu thích</string>
     <string name="notify_favourites_summary_on">Chỉ thông báo về cập nhật trạng thái xây dựng của các ứng dụng yêu thích</string>
     <string name="about_version">Phiên bản:</string>
-    <string name="about_info">Ứng dụng này đọc trạng thái xây dựng của <b><a href="https://f-droid.org">F-Droid</a></b> từ các chu kỳ <b><a href="https://f-droid.org/repo/status/build.json">Đã hoàn thành</a></b> và/hoặc <b><a href="https://f-droid.org/repo/status/running.json">Đang chạy</a></b>.<br />
-        Nó được cấp phép dưới giấy phép <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br />
+    <string name="about_info">Ứng dụng này đọc trạng thái xây dựng của <b><a href="https://f-droid.org">F-Droid</a></b> từ các chu kỳ <b><a href="https://f-droid.org/repo/status/build.json">Đã hoàn thành</a></b> và/hoặc <b><a href="https://f-droid.org/repo/status/running.json">Đang chạy</a></b>.<br/>
+        Nó được cấp phép dưới giấy phép <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/>
         Sự phát triển ứng dụng và Vấn đề trên Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.
     </string>
     <string name="about_last_update_build_label">Lần cập nhật cuối build.json:</string>
@@ -110,4 +110,9 @@
     <string name="error_crash_title">%1$s đã dừng đột ngột</string>
     <string name="share">Chia sẻ</string>
     <string name="bug_report">Báo cáo lỗi</string>
+    <string name="bottom_bar_running">chạy</string>
+    <string name="bottom_bar_finished">đã hoàn thành</string>
+    <string name="bottom_bar_success">thành công</string>
+    <string name="bottom_bar_failure">thất bại</string>
+    <string name="bottom_bar_favorite">yêu thích</string>
 </resources>

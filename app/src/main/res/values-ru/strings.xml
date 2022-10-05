@@ -16,8 +16,8 @@
     <string name="channel_description">F-Droid статус сборки в уведомлениях</string>
     <string name="action_about">О F-Droid Build Status</string>
     <string name="about_version">Версия:</string>
-    <string name="about_info">Это приложение для чтения <b><a href="https://f-droid.org">F-Droid</a></b> статуса сборки из<b><a href="https://f-droid.org/repo/status/build.json">Готовых</a></b> и/или <b><a href="https://f-droid.org/repo/status/running.json">Запущенных</a></b> сборочных целей.<br />
-        Она под лицензией <b><a href="http://choosealicense.com/licenses/mit/">MIT</a></b>.<br />
+    <string name="about_info">Это приложение для чтения <b><a href="https://f-droid.org">F-Droid</a></b> статуса сборки из<b><a href="https://f-droid.org/repo/status/build.json">Готовых</a></b> и/или <b><a href="https://f-droid.org/repo/status/running.json">Запущенных</a></b> сборочных целей.<br/>
+        Она под лицензией <b><a href="http://choosealicense.com/licenses/mit/">MIT</a></b>.<br/>
         Разработка приложения и вопросы на Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.
     </string>
     <string name="about_last_update_build_label">Последнее обновление build.json:</string>
@@ -108,4 +108,12 @@
     <string name="metadata_link_ask">Всегда просите</string>
     <string name="buildlog_type_ask">Всегда просите</string>
     <string name="buildlog_type_always">Всегда</string>
+    <string name="share">Поделитесь</string>
+    <string name="bug_report">Сообщить о ошибке</string>
+    <string name="error_crash_title">%1$s разбилось</string>
+    <string name="bottom_bar_running">работает</string>
+    <string name="bottom_bar_finished">готово</string>
+    <string name="bottom_bar_success">успех</string>
+    <string name="bottom_bar_failure">отказ</string>
+    <string name="bottom_bar_favorite">любимый</string>
 </resources>

@@ -59,8 +59,8 @@
     <string name="load_build_type">Opbygningscyklustype, der skal indlæses i hovedvisningen</string>
     <string name="add_not_found_app_as_favourite">App med id \"%s\" ikke fundet. Er du sikker på, at du ønsker at tilføje den som favorit\?</string>
     <string name="about_version">Version:</string>
-    <string name="about_info">Denne app læser <b> <a href="https://f-droid.org">F-Droid</a></b> build-status fra <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> og / eller <b> <a href="https: //f-droid.org/repo/status/running.json">Kører</a></b> build-cyklusser. <br />
-        Den er licenseret under <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a> </b>. <br />
+    <string name="about_info">Denne app læser <b> <a href="https://f-droid.org">F-Droid</a></b> build-status fra <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> og / eller <b> <a href="https: //f-droid.org/repo/status/running.json">Kører</a></b> build-cyklusser. <br/>
+        Den er licenseret under <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a> </b>. <br/>
         Appudvikling og problemer på Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.
     </string>
     <string name="about_last_update_build_label">Sidste opdatering build.json:</string>
@@ -107,4 +107,12 @@
     <string name="buildlog_type_ask">Spørg altid</string>
     <string name="metadata_link_ask">Spørg altid</string>
     <string name="buildlog_type_always">Altid</string>
+    <string name="error_crash_title">%1$s gik ned</string>
+    <string name="share">Del</string>
+    <string name="bug_report">Rapportere fejl</string>
+    <string name="bottom_bar_running">kører</string>
+    <string name="bottom_bar_finished">færdig</string>
+    <string name="bottom_bar_success">succes</string>
+    <string name="bottom_bar_failure">fejl</string>
+    <string name="bottom_bar_favorite">favorit</string>
 </resources>
