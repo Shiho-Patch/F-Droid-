@@ -12,7 +12,7 @@ public class FDroidBuildRun extends BuildRun {
 
     private final Set<SuccessBuildItem> successfulBuilds = new HashSet<>();
 
-    private final Set<FailedBuildItem> failedBuilds = new HashSet<>();
+    private FailedBuilds failedBuilds;
 
     private final Set<SuccessBuildIdItem> successfulBuildIds = new HashSet<>();
 
@@ -22,25 +22,25 @@ public class FDroidBuildRun extends BuildRun {
         return successfulBuilds;
     }
 
-    public Set<FailedBuildItem> getFailedBuilds() {
-        return failedBuilds;
+    public Set<FailedBuildItem> getFailedBuildItems() {
+        return failedBuilds.getFailedBuildItems();
     }
 
     public List<BuildItem> getAllBuilds() {
-        List<BuildItem> allBuilds = new ArrayList<>(failedBuilds);
+        List<BuildItem> allBuilds = new ArrayList<>(failedBuilds.getFailedBuildItems());
         allBuilds.addAll(successfulBuildIds);
         return allBuilds;
     }
 
     public void setBuildRunType(BuildRunType buildRunType) {
         super.setBuildRunType(buildRunType);
-        failedBuilds.forEach(i -> i.setBuildRunType(buildRunType));
+        failedBuilds.getFailedBuildItems().forEach(i -> i.setBuildRunType(buildRunType));
         successfulBuildIds.forEach(i -> i.setBuildRunType(buildRunType));
     }
 
     public void merge(FDroidBuildRun buildRun) {
         successfulBuilds.addAll(buildRun.successfulBuilds);
-        failedBuilds.addAll(buildRun.failedBuilds);
+        failedBuilds.getFailedBuildItems().addAll(buildRun.failedBuilds.getFailedBuildItems());
     }
 
     public FdroidData getFdroiddata() {
@@ -60,7 +60,7 @@ public class FDroidBuildRun extends BuildRun {
     }
 
     public int getFailedCount() {
-        return failedBuilds.size();
+        return failedBuilds.getFailedBuildItems().size();
     }
 
     public void setFailedCount(int failedCount) {

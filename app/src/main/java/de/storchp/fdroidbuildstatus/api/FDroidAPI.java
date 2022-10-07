@@ -55,7 +55,7 @@ public interface FDroidAPI {
     }
 
     static FDroidAPI create() {
-        var gson = new GsonBuilder().registerTypeAdapter(FailedBuildItem.class, new FailedBuildItem.Deserializer());
+        var gson = new GsonBuilder().registerTypeAdapter(FailedBuilds.class, new FailedBuilds.Deserializer());
 
         var loggingInterceptor = new HttpLoggingInterceptor();
         loggingInterceptor.setLevel(HttpLoggingInterceptor.Level.BASIC);

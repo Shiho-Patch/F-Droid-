@@ -208,7 +208,7 @@ public class DbAdapter {
         db.insert(DATABASE_TABLE_BUILD_RUNS, null, valuesBuildRun);
 
         db.delete(DATABASE_TABLE_BUILDS, Constants.BUILDS.BUILD_RUN_TYPE + "=?", new String[]{buildRun.getBuildRunType().name()});
-        Set<BuildItem> mergedBuildItems = new HashSet<>(buildRun.getFailedBuilds());
+        Set<BuildItem> mergedBuildItems = new HashSet<>(buildRun.getFailedBuildItems());
         mergedBuildItems.addAll(buildRun.getSuccessfulBuildIds()); // add successful builds if not already contained with same versionCode
         for (BuildItem item : mergedBuildItems) {
             if (item.getId() == null) {
