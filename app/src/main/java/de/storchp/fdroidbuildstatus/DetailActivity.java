@@ -144,11 +144,11 @@ public class DetailActivity extends AppCompatActivity {
             binding.builds.setOnItemClickListener((parent, view, position, itemId) -> onBuildSelected(detailAppBuildListAdapter.getItemForPosition(position)));
 
             fetchPublishedVersions(app.getId());
-            fetchMetadataVersion(app.getId());
+            fetchMetadata(app.getId());
         }
     }
 
-    private void fetchMetadataVersion(String id) {
+    private void fetchMetadata(String id) {
         if (metadataVersionText != null) {
             binding.metadataVersion.setText(metadataVersionText);
             return;
@@ -168,6 +168,12 @@ public class DetailActivity extends AppCompatActivity {
                                     metadataVersionText = getString(R.string.metadata_version, FormatUtils.formatVersion(highestVersion.getVersionCode(), highestVersion.getVersionName()));
                                     binding.metadataVersion.setText(metadataVersionText);
                                 });
+
+                        app.setName(metadata.getAppName());
+                        binding.appName.setText(app.getName());
+                        app.setSourceCode(metadata.getSourceCode());
+
+                        baseApplication.getDbAdapter().updateApp(id, metadata);
                     }
                 } else if (response.code() == 404) {
                     metadataVersionText = getString(R.string.metadata_version_none);

@@ -23,6 +23,7 @@ import java.util.Set;
 import de.storchp.fdroidbuildstatus.api.BuildItem;
 import de.storchp.fdroidbuildstatus.api.FDroidBuildRun;
 import de.storchp.fdroidbuildstatus.api.Index;
+import de.storchp.fdroidbuildstatus.api.Metadata;
 import de.storchp.fdroidbuildstatus.api.SuccessBuildItem;
 import de.storchp.fdroidbuildstatus.api.Update;
 import de.storchp.fdroidbuildstatus.model.App;
@@ -188,7 +189,25 @@ public class DbAdapter {
                 }
             }
         }
+    }
 
+    public void updateApp(String id, Metadata metadata) {
+        try (Cursor cursor = db.query(DATABASE_TABLE_APPS, null, Constants.APPS.ID + "=?",
+                new String[]{id}, null, null, null)) {
+            var values = new ContentValues();
+            if (cursor.moveToFirst()) {
+                values.put(Constants.APPS.NAME, metadata.getAppName());
+                if (metadata.getSourceCode() != null) {
+                    values.put(Constants.APPS.SOURCE_CODE, metadata.getSourceCode());
+                }
+                db.update(DATABASE_TABLE_APPS, values, Constants.APPS.ID + " = ?", new String[]{id});
+            } else {
+                values.put(Constants.APPS.ID, id);
+                values.put(Constants.APPS.NAME, metadata.getAppName());
+                values.put(Constants.APPS.SOURCE_CODE, metadata.getSourceCode());
+                db.insert(DATABASE_TABLE_APPS, null, values);
+            }
+        }
     }
 
     public void saveBuildRun(FDroidBuildRun buildRun) {
