@@ -1,6 +1,6 @@
 [![status-badge](https://ci.codeberg.org/api/badges/pstorch/F-Droid_Build_Status/status.svg)](https://ci.codeberg.org/pstorch/F-Droid_Build_Status)
-<a href="https://weblate.bubu1.eu/engage/f-droid_build_status/">
-<img src="https://weblate.bubu1.eu/widgets/f-droid_build_status/-/strings-xml/svg-badge.svg" alt="Translation state">
+<a href="https://translate.codeberg.org/engage/f-droid_build_status/">
+<img src="https://translate.codeberg.org/widgets/f-droid_build_status/-/strings-xml/svg-badge.svg" alt="Translation state">
 </a>
 
 # <img src="app/src/main/ic_launcher-playstore.png" alt="F-Droid Build Status" height="40"></img> F-Droid Build Status
