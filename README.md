@@ -71,8 +71,8 @@ maxBuildTimeReached)
 
 ## Translations
 
-This app is translated at: <a href="https://weblate.bubu1.eu/projects/f-droid_build_status/">
-Weblate.bubu1.eu</a>.
+This app is translated at: <a href="https://translate.codeberg.org/projects/f-droid_build_status/">
+translate.codeberg.org</a>.
 
 ## Usefull information
 
