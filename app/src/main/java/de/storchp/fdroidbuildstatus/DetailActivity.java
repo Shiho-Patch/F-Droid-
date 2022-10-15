@@ -26,6 +26,7 @@ import java.io.IOException;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
+import de.storchp.fdroidbuildstatus.api.Build;
 import de.storchp.fdroidbuildstatus.api.FDroidAPI;
 import de.storchp.fdroidbuildstatus.api.GitlabAPI;
 import de.storchp.fdroidbuildstatus.api.Metadata;
@@ -59,6 +60,7 @@ public class DetailActivity extends AppCompatActivity {
     private AppBuild appBuild;
     private String publishedVersionText;
     private String metadataVersionText;
+    private DetailAppBuildListAdapter detailAppBuildListAdapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -131,7 +133,7 @@ public class DetailActivity extends AppCompatActivity {
             binding.disabledIcon.setVisibility(app.isDisabled() ? View.VISIBLE : View.GONE);
             binding.needsUpdateIcon.setVisibility(app.isNeedsUpdate() ? View.VISIBLE : View.GONE);
 
-            var detailAppBuildListAdapter = new DetailAppBuildListAdapter(this, app.getAppBuilds());
+            detailAppBuildListAdapter = new DetailAppBuildListAdapter(this, app.getAppBuilds());
             binding.builds.setAdapter(detailAppBuildListAdapter);
             int selectedPos = 0;
             if (versionCode != null && buildRunType != null) {
@@ -174,6 +176,16 @@ public class DetailActivity extends AppCompatActivity {
                         app.setSourceCode(metadata.getSourceCode());
 
                         baseApplication.getDbAdapter().updateApp(id, metadata);
+                        
+                        for (int i = 0; i < detailAppBuildListAdapter.getCount(); i++) {
+                            var appBuild = detailAppBuildListAdapter.getItemForPosition(i);
+                            if (appBuild.getVersion() == null) {
+                                appBuild.setVersion(metadata.getBuilds().stream()
+                                        .filter(build -> build.getVersionCode().equals(appBuild.getVersionCode())).findAny()
+                                        .map(Build::getVersionName).orElse(null));
+                            }
+                        }
+                        detailAppBuildListAdapter.notifyDataSetChanged();
                     }
                 } else if (response.code() == 404) {
                     metadataVersionText = getString(R.string.metadata_version_none);
