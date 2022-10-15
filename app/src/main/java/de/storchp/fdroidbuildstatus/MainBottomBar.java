@@ -74,7 +74,6 @@ public class MainBottomBar extends LinearLayout {
         assert drawable != null;
         drawable.setTint(color);
         button.setCompoundDrawablesWithIntrinsicBounds(null, drawable, null, null);
-        button.setTextColor(color);
         button.setText(textRes);
     }
 
