@@ -1,9 +1,9 @@
 package de.storchp.fdroidbuildstatus.utils;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.fail;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.fail;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class LoglinesBufferTest {
 
@@ -14,7 +14,7 @@ public class LoglinesBufferTest {
         for (var line : buffer) {
             fail();
         }
-        assertEquals("", buffer.toString());
+        assertThat(buffer.toString()).isEmpty();
     }
 
     @Test
@@ -26,11 +26,11 @@ public class LoglinesBufferTest {
 
         int lineNr = 1;
         for (var line : buffer) {
-            assertEquals("line" + lineNr, line);
+            assertThat(line).isEqualTo("line" + lineNr);
             lineNr++;
         }
-        assertEquals(4, lineNr);
-        assertEquals("line1\nline2\nline3", buffer.toString());
+        assertThat(lineNr).isEqualTo(4);
+        assertThat(buffer.toString()).isEqualTo("line1\nline2\nline3");
     }
 
     @Test
@@ -44,11 +44,11 @@ public class LoglinesBufferTest {
 
         int lineNr = 1;
         for (var line : buffer) {
-            assertEquals("line" + lineNr, line);
+            assertThat(line).isEqualTo("line" + lineNr);
             lineNr++;
         }
-        assertEquals(6, lineNr);
-        assertEquals("line1\nline2\nline3\nline4\nline5", buffer.toString());
+        assertThat(lineNr).isEqualTo(6);
+        assertThat(buffer.toString()).isEqualTo("line1\nline2\nline3\nline4\nline5");
     }
 
     @Test
@@ -64,10 +64,10 @@ public class LoglinesBufferTest {
 
         int lineNr = 1;
         for (var line : buffer) {
-            assertEquals("line" + (lineNr + 2), line);
+            assertThat(line).isEqualTo("line" + (lineNr + 2));
             lineNr++;
         }
-        assertEquals("line3\nline4\nline5\nline6\nline7", buffer.toString());
+        assertThat(buffer.toString()).isEqualTo("line3\nline4\nline5\nline6\nline7");
     }
 
 }
