@@ -12,24 +12,30 @@ import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Metadata {
 
     @JsonProperty("SourceCode")
-    private String sourceCode;
+    String sourceCode;
 
     @JsonProperty("AutoName")
-    private String autoName;
+    String autoName;
 
     @JsonProperty("Name")
-    private String name;
+    String name;
 
     @JsonProperty("Builds")
-    private final Set<Build> builds = new HashSet<>();
-
-    public Set<Build> getBuilds() {
-        return builds;
-    }
+    @Builder.Default
+    Set<Build> builds = new HashSet<>();
 
     public Optional<Build> getHighestVersion() {
         return builds.stream().max(comparing(Build::getVersionCodeAsLong));
@@ -45,7 +51,4 @@ public class Metadata {
         return getNameFromSource(sourceCode);
     }
 
-    public String getSourceCode() {
-        return sourceCode;
-    }
 }

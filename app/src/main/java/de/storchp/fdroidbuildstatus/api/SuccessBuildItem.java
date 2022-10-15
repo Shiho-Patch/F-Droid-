@@ -9,4 +9,10 @@ public class SuccessBuildItem extends BuildItem {
         setStatus(BuildStatus.SUCCESS);
     }
 
+    public SuccessBuildItem(String id, String currentVersionCode) {
+        this();
+        setId(id);
+        setCurrentVersionCode(currentVersionCode);
+    }
+
 }

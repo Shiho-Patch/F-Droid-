@@ -13,7 +13,6 @@ public class BuildRun {
     private String subcommand;
     private int successCount = 0;
     private int failedCount = 0;
-    private String commitId;
 
     public long getEndTimestamp() {
         return endTimestamp;
@@ -89,14 +88,6 @@ public class BuildRun {
 
     public void setFailedCount(int failedCount) {
         this.failedCount = failedCount;
-    }
-
-    public String getCommitId() {
-        return commitId;
-    }
-
-    public void setCommitId(String commitId) {
-        this.commitId = commitId;
     }
 
 }

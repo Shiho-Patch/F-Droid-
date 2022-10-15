@@ -55,26 +55,10 @@ public class FDroidBuildRun extends BuildRun {
         return successfulBuildIds.size();
     }
 
-    public void setSuccessCount(int successCount) {
-        // ignored
-    }
-
     public int getFailedCount() {
         return failedBuilds.getFailedBuildItems().size();
     }
-
-    public void setFailedCount(int failedCount) {
-        // ignored
-    }
-
-    public String getCommitId() {
-        return fdroiddata.getCommitId();
-    }
-
-    public void setCommitId(String commitId) {
-        this.fdroiddata.setCommitId(commitId);
-    }
-
+    
     public String findVersionFor(String id, String versionCode) {
         return successfulBuilds.stream()
                 .filter(i -> i.getId().equals(id))

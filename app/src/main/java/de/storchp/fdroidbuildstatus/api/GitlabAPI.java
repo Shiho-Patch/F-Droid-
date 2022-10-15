@@ -19,6 +19,10 @@ public interface GitlabAPI {
     Call<Metadata> getFdroidDataMetadata(@Path("id") String id);
 
     static GitlabAPI create() {
+        return create("https://gitlab.com");
+    }
+
+    static GitlabAPI create(String baseUrl) {
         var mapper = new ObjectMapper(new YAMLFactory());
 
         var loggingInterceptor = new HttpLoggingInterceptor();
@@ -32,7 +36,7 @@ public interface GitlabAPI {
         }
 
         var retrofit = new Retrofit.Builder()
-                .baseUrl("https://gitlab.com")
+                .baseUrl(baseUrl)
                 .client(builder.build())
                 .addConverterFactory(JacksonConverterFactory.create(mapper))
                 .build();

@@ -9,4 +9,10 @@ public class FailedBuildItem extends BuildItem {
         setStatus(BuildStatus.FAILED);
     }
 
+    public FailedBuildItem(String id, String currentVersionCode) {
+        this();
+        setId(id);
+        setCurrentVersionCode(currentVersionCode);
+    }
+
 }

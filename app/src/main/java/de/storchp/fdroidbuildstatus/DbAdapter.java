@@ -236,6 +236,7 @@ public class DbAdapter {
             var valuesBuild = new ContentValues();
             valuesBuild.put(Constants.BUILDS.BUILD_RUN_TYPE, item.getBuildRunType().name());
             valuesBuild.put(Constants.BUILDS.ID, item.getId());
+            valuesBuild.put(Constants.BUILDS.VERSION_CODE, item.getCurrentVersionCode());
             valuesBuild.put(Constants.BUILDS.VERSION, item.getCurrentVersion());
             if (item.getCurrentVersion() == null) {
                 valuesBuild.put(Constants.BUILDS.VERSION, buildRun.findVersionFor(item.getId(), item.getCurrentVersionCode()));
@@ -249,7 +250,6 @@ public class DbAdapter {
                     }
                 }
             }
-            valuesBuild.put(Constants.BUILDS.VERSION_CODE, item.getCurrentVersionCode());
             valuesBuild.put(Constants.BUILDS.METADATA_PATH, item.getMetadatapath());
             db.insert(DATABASE_TABLE_BUILDS, null, valuesBuild);
         }
@@ -415,7 +415,6 @@ public class DbAdapter {
         buildRun.setLastUpdated(new Date(cursor.getLong(cursor.getColumnIndexOrThrow(Constants.BUILD_RUNS.LAST_UPDATED))));
         buildRun.setMaxBuildTimeReached(cursor.getInt(cursor.getColumnIndexOrThrow(Constants.BUILD_RUNS.MAX_BUILD_TIME_REACHED)) == 1);
         buildRun.setSubcommand(cursor.getString(cursor.getColumnIndexOrThrow(Constants.BUILD_RUNS.SUBCOMMAND)));
-        buildRun.setCommitId(cursor.getString(cursor.getColumnIndexOrThrow(Constants.BUILD_RUNS.DATA_COMMIT_ID)));
         return buildRun;
     }
 

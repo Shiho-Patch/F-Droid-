@@ -55,6 +55,10 @@ public interface FDroidAPI {
     }
 
     static FDroidAPI create() {
+        return create(FDROID_BASE_URL);
+    }
+
+    static FDroidAPI create(String baseUrl) {
         var gson = new GsonBuilder().registerTypeAdapter(FailedBuilds.class, new FailedBuilds.Deserializer());
 
         var loggingInterceptor = new HttpLoggingInterceptor();
@@ -68,7 +72,7 @@ public interface FDroidAPI {
         }
 
         var retrofit = new Retrofit.Builder()
-                .baseUrl(FDROID_BASE_URL)
+                .baseUrl(baseUrl)
                 .client(builder.build())
                 .addConverterFactory(GsonConverterFactory.create(gson.create()))
                 .build();
