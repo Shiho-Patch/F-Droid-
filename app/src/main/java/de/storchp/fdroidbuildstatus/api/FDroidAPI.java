@@ -3,8 +3,6 @@ package de.storchp.fdroidbuildstatus.api;
 import android.net.Uri;
 import android.util.Log;
 
-import androidx.annotation.NonNull;
-
 import com.google.gson.GsonBuilder;
 
 import java.io.InputStreamReader;
@@ -89,7 +87,6 @@ public interface FDroidAPI {
         return retrofit.create(FDroidAPI.class);
     }
 
-    @NonNull
     static Index readIndex(Response<ResponseBody> response) throws Exception {
         var body = response.body();
         if (response.isSuccessful() && body != null) {

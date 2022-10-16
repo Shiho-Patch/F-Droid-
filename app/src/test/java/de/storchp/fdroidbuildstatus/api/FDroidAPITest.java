@@ -163,8 +163,30 @@ class FDroidAPITest {
     }
 
     @Test
-    void getPublishedVersions() {
-        // TODO
+    void getPublishedVersions() throws Exception {
+        server.enqueue(new MockResponse().setBody(fromFile("published_versions.json")));
+
+        var response = client.getPublishedVersions("de.bahnhoefe.deutschlands.bahnhofsfotos").execute();
+
+        assertThat(server.takeRequest().getPath()).isEqualTo("/api/v1/packages/de.bahnhoefe.deutschlands.bahnhofsfotos");
+        PublishedVersions publishedVersions = response.body();
+        assertThat(publishedVersions).isNotNull();
+        assertThat(publishedVersions.getPackageName()).isEqualTo("de.bahnhoefe.deutschlands.bahnhofsfotos");
+        assertThat(publishedVersions.getSuggestedVersionCode()).isEqualTo("67");
+        assertThat(publishedVersions.getPackages()).containsExactlyInAnyOrder(
+                PublishedVersions.PublishedPackage.builder()
+                        .versionName("13.4.0")
+                        .versionCode("67")
+                        .build(),
+                PublishedVersions.PublishedPackage.builder()
+                        .versionName("13.3.0")
+                        .versionCode("66")
+                        .build(),
+                PublishedVersions.PublishedPackage.builder()
+                        .versionName("13.2.0")
+                        .versionCode("65")
+                        .build()
+        );
     }
 
 }
