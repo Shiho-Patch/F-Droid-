@@ -53,13 +53,75 @@ class FDroidAPITest {
     }
 
     @Test
-    void getRunningBuildRun() {
-        // TODO
+    void getRunningBuildRunWithEmptyBuild() throws Exception {
+        server.enqueue(new MockResponse().setBody(fromFile("running_build_empty.json")));
+
+        var response = client.getRunningBuildRun().execute();
+
+        assertThat(server.takeRequest().getPath()).isEqualTo("/repo/status/running.json");
+        FDroidBuildRun buildRun = response.body();
+        assertThat(buildRun).isNotNull();
+        assertThat(buildRun.getStartTimestamp()).isEqualTo(1665901087000L);
+        assertThat(buildRun.getEndTimestamp()).isEqualTo(0L);
+        assertThat(buildRun.getSubcommand()).isEqualTo("build");
+        assertThat(buildRun.getFdroiddata().getCommitId()).isEqualTo("74a44c1596872bb898ae0f1fb865776006616dd3");
+        assertThat(buildRun.getFailedBuildItems()).isEmpty();
+        assertThat(buildRun.getSuccessfulBuilds()).isEmpty();
+        assertThat(buildRun.getSuccessfulBuildIds()).isEmpty();
+        assertThat(buildRun.getAllBuilds()).isEmpty();
     }
 
     @Test
-    void getUpdate() {
-        // TODO
+    void getRunningBuildRunWithDeployCommand() throws Exception {
+        server.enqueue(new MockResponse().setBody(fromFile("running_deploy.json")));
+
+        var response = client.getRunningBuildRun().execute();
+
+        assertThat(server.takeRequest().getPath()).isEqualTo("/repo/status/running.json");
+        FDroidBuildRun buildRun = response.body();
+        assertThat(buildRun).isNotNull();
+        assertThat(buildRun.getStartTimestamp()).isEqualTo(1665894966000L);
+        assertThat(buildRun.getEndTimestamp()).isEqualTo(1665895914221L);
+        assertThat(buildRun.getSubcommand()).isEqualTo("deploy");
+        assertThat(buildRun.getFdroiddata().getCommitId()).isEqualTo("49c4a127bb64e8f22ec35dc7b6006586e6a25786");
+        assertThat(buildRun.getFailedBuildItems()).isEmpty();
+        assertThat(buildRun.getSuccessfulBuilds()).isEmpty();
+        assertThat(buildRun.getSuccessfulBuildIds()).isEmpty();
+        assertThat(buildRun.getAllBuilds()).isEmpty();
+    }
+
+    @Test
+    void getRunningBuildRunWithUpdateCommand() throws Exception {
+        server.enqueue(new MockResponse().setBody(fromFile("running_update.json")));
+
+        var response = client.getRunningBuildRun().execute();
+
+        assertThat(server.takeRequest().getPath()).isEqualTo("/repo/status/running.json");
+        FDroidBuildRun buildRun = response.body();
+        assertThat(buildRun).isNotNull();
+        assertThat(buildRun.getStartTimestamp()).isEqualTo(1664958843000L);
+        assertThat(buildRun.getEndTimestamp()).isEqualTo(1664979743515L);
+        assertThat(buildRun.getSubcommand()).isEqualTo("update");
+        assertThat(buildRun.getFdroiddata().getCommitId()).isEqualTo("5af8169594303c3c9ca30b672ee12d5b3933250a");
+        assertThat(buildRun.getAllBuilds()).containsExactlyInAnyOrder(
+                new FailedBuildItem("com.espruino.gadgetbridge.banglejs", "216"),
+                new FailedBuildItem("com.standardnotes", "3000518"));
+        assertThat(buildRun.getSuccessfulBuilds()).isEmpty();
+        assertThat(buildRun.getSuccessfulBuildIds()).isEmpty();
+        assertThat(buildRun.getAllBuilds()).hasSize(2);
+    }
+
+    @Test
+    void getUpdate() throws Exception {
+        server.enqueue(new MockResponse().setBody(fromFile("update.json")));
+
+        var response = client.getUpdate().execute();
+
+        assertThat(server.takeRequest().getPath()).isEqualTo("/repo/status/update.json");
+        Update update = response.body();
+        assertThat(update).isNotNull();
+        assertThat(update.getNeedsUpdate()).containsExactlyInAnyOrder("wb.receiptspro", "xyz.zedler.patrick.grocy");
+        assertThat(update.getDisabled()).containsExactlyInAnyOrder("me.lucky.catcher", "me.lucky.reactor");
     }
 
     @Test

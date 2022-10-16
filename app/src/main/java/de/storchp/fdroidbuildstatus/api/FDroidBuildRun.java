@@ -12,7 +12,7 @@ public class FDroidBuildRun extends BuildRun {
 
     private final Set<SuccessBuildItem> successfulBuilds = new HashSet<>();
 
-    private FailedBuilds failedBuilds;
+    private final FailedBuilds failedBuilds = new FailedBuilds();
 
     private final Set<SuccessBuildIdItem> successfulBuildIds = new HashSet<>();
 
@@ -58,7 +58,7 @@ public class FDroidBuildRun extends BuildRun {
     public int getFailedCount() {
         return failedBuilds.getFailedBuildItems().size();
     }
-    
+
     public String findVersionFor(String id, String versionCode) {
         return successfulBuilds.stream()
                 .filter(i -> i.getId().equals(id))
