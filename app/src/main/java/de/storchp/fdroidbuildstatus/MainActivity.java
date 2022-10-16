@@ -39,7 +39,7 @@ import de.storchp.fdroidbuildstatus.utils.FormatUtils;
 import de.storchp.fdroidbuildstatus.utils.NotificationUtils;
 import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
 
-public class MainActivity extends AppCompatActivity implements MainBottomBar.OnChangeListener {
+public class MainActivity extends AppCompatActivity {
 
     public static final String EXTRA_BUILD_ITEM_ID = "EXTRA_BUILD_ITEM_ID";
     public static final String EXTRA_BUILD_ITEM_VERSION_CODE = "EXTRA_BUILD_ITEM_VERSION_CODE";
@@ -169,13 +169,51 @@ public class MainActivity extends AppCompatActivity implements MainBottomBar.OnC
     protected void onResume() {
         super.onResume();
 
-        binding.mainBottomBar.init();
-        binding.mainBottomBar.setOnChangeListener(this);
+        binding.chipRunning.setChecked(PreferenceUtils.getBuildLoadType(this).getBuildRunTypes().contains(BuildRunType.RUNNING));
+        binding.chipRunning.setOnCheckedChangeListener((buttonView, isChecked) -> toggleRunningFilter());
+        binding.chipFinished.setChecked(PreferenceUtils.getBuildLoadType(this).getBuildRunTypes().contains(BuildRunType.FINISHED));
+        binding.chipFinished.setOnCheckedChangeListener((buttonView, isChecked) -> toggleFinishedFilter());
+        binding.chipSuccess.setChecked(PreferenceUtils.isShowSuccessfulBuilds(this));
+        binding.chipSuccess.setOnCheckedChangeListener((buttonView, isChecked) -> toggleSuccessFilter());
+        binding.chipFailed.setChecked(PreferenceUtils.isShowFailedBuilds(this));
+        binding.chipFailed.setOnCheckedChangeListener((buttonView, isChecked) -> toggleFailedFilter());
+        binding.chipFavourite.setChecked(PreferenceUtils.isShowFavouritesWithoutBuildStatus(this));
+        binding.chipFavourite.setOnCheckedChangeListener((buttonView, isChecked) -> toggleFavouriteFilter());
 
         refreshList();
         if (listInstanceState != null) {
             binding.buildList.onRestoreInstanceState(listInstanceState);
         }
+    }
+
+    public void toggleRunningFilter() {
+        var buildLoadType = PreferenceUtils.getBuildLoadType(this).toggleRunning();
+        PreferenceUtils.setBuildLoadType(this, buildLoadType);
+        refreshList();
+    }
+
+    public void toggleFinishedFilter() {
+        var buildLoadType = PreferenceUtils.getBuildLoadType(this).toggleFinished();
+        PreferenceUtils.setBuildLoadType(this, buildLoadType);
+        refreshList();
+    }
+
+    public void toggleSuccessFilter() {
+        var active = !PreferenceUtils.isShowSuccessfulBuilds(this);
+        PreferenceUtils.setShowSuccessfulBuilds(this, active);
+        refreshList();
+    }
+
+    public void toggleFailedFilter() {
+        var active = !PreferenceUtils.isShowFailedBuilds(this);
+        PreferenceUtils.setShowFailedBuilds(this, active);
+        refreshList();
+    }
+
+    public void toggleFavouriteFilter() {
+        var active = !PreferenceUtils.isShowFavouritesWithoutBuildStatus(this);
+        PreferenceUtils.setShowFavouritesWithoutBuildStatus(this, active);
+        refreshList();
     }
 
     private void toggleFavourite(App item) {
@@ -428,8 +466,4 @@ public class MainActivity extends AppCompatActivity implements MainBottomBar.OnC
         listInstanceState = binding.buildList.onSaveInstanceState();
     }
 
-    @Override
-    public void filterChanged() {
-        refreshList();
-    }
 }
