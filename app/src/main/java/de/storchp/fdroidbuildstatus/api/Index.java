@@ -9,39 +9,23 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import lombok.Builder;
+import lombok.Value;
+
+@Value
+@Builder
 public class Index {
 
-    private final List<App> apps = new ArrayList<>();
+    List<App> apps = new ArrayList<>();
 
-    public List<App> getApps() {
-        return apps;
-    }
-
+    @Value
+    @Builder
     public static class App {
-        private String name;
-        private String packageName;
-        private String sourceCode;
-        private Map<String, LocalizedName> localized = new HashMap<>();
-
-        public String getName() {
-            return name;
-        }
-
-        public void setName(String name) {
-            this.name = name;
-        }
-
-        public String getPackageName() {
-            return packageName;
-        }
-
-        public String getSourceCode() {
-            return sourceCode;
-        }
-
-        public Map<String, LocalizedName> getLocalized() {
-            return localized;
-        }
+        String name;
+        String packageName;
+        String sourceCode;
+        @Builder.Default
+        Map<String, LocalizedName> localized = new HashMap<>();
 
         public String getAppName() {
             if (!TextUtils.isEmpty(name)) {
@@ -60,15 +44,10 @@ public class Index {
         }
     }
 
+    @Value
+    @Builder
     public static class LocalizedName {
-        private String name;
-
-        public String getName() {
-            return name;
-        }
-
-        public void setName(String name) {
-            this.name = name;
-        }
+        String name;
     }
+
 }

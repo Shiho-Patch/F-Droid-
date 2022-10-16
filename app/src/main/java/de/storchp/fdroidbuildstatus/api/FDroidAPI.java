@@ -1,10 +1,16 @@
 package de.storchp.fdroidbuildstatus.api;
 
 import android.net.Uri;
+import android.util.Log;
+
+import androidx.annotation.NonNull;
 
 import com.google.gson.GsonBuilder;
 
+import java.io.InputStreamReader;
 import java.util.Date;
+import java.util.jar.JarEntry;
+import java.util.jar.JarInputStream;
 
 import de.storchp.fdroidbuildstatus.BuildConfig;
 import de.storchp.fdroidbuildstatus.utils.UserAgentInterceptor;
@@ -12,6 +18,7 @@ import okhttp3.OkHttpClient;
 import okhttp3.ResponseBody;
 import okhttp3.logging.HttpLoggingInterceptor;
 import retrofit2.Call;
+import retrofit2.Response;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 import retrofit2.http.GET;
@@ -20,7 +27,9 @@ import retrofit2.http.Path;
 
 public interface FDroidAPI {
 
+    String TAG = FDroidAPI.class.getSimpleName();
     String FDROID_BASE_URL = "https://f-droid.org";
+    String DATA_FILE_NAME = "index-v1.json";
 
     @Headers("Cache-Control: no-cache")
     @GET("/repo/status/build.json")
@@ -78,6 +87,29 @@ public interface FDroidAPI {
                 .build();
 
         return retrofit.create(FDroidAPI.class);
+    }
+
+    @NonNull
+    static Index readIndex(Response<ResponseBody> response) throws Exception {
+        var body = response.body();
+        if (response.isSuccessful() && body != null) {
+            try (var jarFile = new JarInputStream(body.byteStream(), true)) {
+                JarEntry indexEntry = null;
+                var entry = jarFile.getNextJarEntry();
+                do {
+                    if (entry.getName().equals(DATA_FILE_NAME)) {
+                        indexEntry = entry;
+                    } else {
+                        entry = jarFile.getNextJarEntry();
+                    }
+                } while (indexEntry == null && entry != null);
+
+                return new GsonBuilder().create().fromJson(new InputStreamReader(jarFile), Index.class);
+            }
+        } else {
+            Log.e(TAG, "Error loading repo index: " + response.message());
+            throw new RuntimeException(response.message());
+        }
     }
 
 }

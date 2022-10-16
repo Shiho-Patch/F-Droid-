@@ -22,20 +22,14 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SearchView;
 
-import com.google.gson.GsonBuilder;
-
 import org.jetbrains.annotations.NotNull;
 
-import java.io.InputStreamReader;
 import java.util.Date;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
-import java.util.jar.JarEntry;
-import java.util.jar.JarInputStream;
 
 import de.storchp.fdroidbuildstatus.api.FDroidAPI;
 import de.storchp.fdroidbuildstatus.api.FDroidBuildRun;
-import de.storchp.fdroidbuildstatus.api.Index;
 import de.storchp.fdroidbuildstatus.api.Update;
 import de.storchp.fdroidbuildstatus.databinding.ActivityMainBinding;
 import de.storchp.fdroidbuildstatus.databinding.MainListHeaderBinding;
@@ -59,7 +53,6 @@ public class MainActivity extends AppCompatActivity implements MainBottomBar.OnC
     public static final String EXTRA_BUILD_ITEM_VERSION_CODE = "EXTRA_BUILD_ITEM_VERSION_CODE";
     public static final String EXTRA_BUILD_ITEM_RUN_TYPE = "EXTRA_BUILD_ITEM_RUN_TYPE";
 
-    private static final String DATA_FILE_NAME = "index-v1.json";
     private static final String TAG = MainActivity.class.getSimpleName();
     private static final String F_DROID_ORG_PACKAGES = "://f-droid.org/packages/";
     private static final String LIST_INSTANCE_STATE = "LIST_INSTANCE_STATE";
@@ -183,35 +176,14 @@ public class MainActivity extends AppCompatActivity implements MainBottomBar.OnC
         indexCall.enqueue(new Callback<>() {
             @Override
             public void onResponse(@NotNull Call<ResponseBody> call, @NotNull Response<ResponseBody> response) {
-                var body = response.body();
-                if (response.isSuccessful() && body != null) {
-                    try {
-                        try (var jarFile = new JarInputStream(body.byteStream(), true)) {
-                            JarEntry indexEntry = null;
-                            var entry = jarFile.getNextJarEntry();
-                            do {
-                                if (entry.getName().equals(DATA_FILE_NAME)) {
-                                    indexEntry = entry;
-                                } else {
-                                    entry = jarFile.getNextJarEntry();
-                                }
-                            } while (indexEntry == null && entry != null);
-
-                            if (indexEntry != null) {
-                                var index = new GsonBuilder().create().fromJson(new InputStreamReader(jarFile), Index.class);
-                                baseApplication.getDbAdapter().updateApps(index.getApps());
-                                PreferenceUtils.setRepoIndexLoaded(MainActivity.this);
-                                refreshList();
-                                Toast.makeText(getBaseContext(), getString(R.string.load_index_success, index.getApps().size()), Toast.LENGTH_LONG).show();
-                            }
-                        }
-                    } catch (Exception e) {
-                        Log.e(TAG, "Error loading repo index", e);
-                        Toast.makeText(getBaseContext(), getString(R.string.load_index_failed, e.getMessage()), Toast.LENGTH_LONG).show();
-                    }
-                } else {
-                    Log.e(TAG, "Error loading repo index: " + response.message());
-                    Toast.makeText(getBaseContext(), getString(R.string.load_index_failed, response.message()), Toast.LENGTH_LONG).show();
+                try {
+                    var index = FDroidAPI.readIndex(response);
+                    baseApplication.getDbAdapter().updateApps(index.getApps());
+                    PreferenceUtils.setRepoIndexLoaded(MainActivity.this);
+                    refreshList();
+                    Toast.makeText(getBaseContext(), getString(R.string.load_index_success, index.getApps().size()), Toast.LENGTH_LONG).show();
+                } catch (Exception e) {
+                    Toast.makeText(getBaseContext(), e.getMessage(), Toast.LENGTH_LONG).show();
                 }
                 stopProgress();
             }

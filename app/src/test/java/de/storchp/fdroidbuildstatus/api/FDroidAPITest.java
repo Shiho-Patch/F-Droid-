@@ -8,6 +8,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
+import java.util.Map;
 
 import okhttp3.mockwebserver.MockResponse;
 import okhttp3.mockwebserver.MockWebServer;
@@ -122,6 +123,38 @@ class FDroidAPITest {
         assertThat(update).isNotNull();
         assertThat(update.getNeedsUpdate()).containsExactlyInAnyOrder("wb.receiptspro", "xyz.zedler.patrick.grocy");
         assertThat(update.getDisabled()).containsExactlyInAnyOrder("me.lucky.catcher", "me.lucky.reactor");
+    }
+
+    @Test
+    void getIndex() throws Exception {
+        server.enqueue(new MockResponse().setBody(fromFile("index-v1.jar")));
+
+        var index = FDroidAPI.readIndex(client.getIndex().execute());
+
+        assertThat(server.takeRequest().getPath()).isEqualTo("/repo/index-v1.jar");
+        assertThat(index).isNotNull();
+        assertThat(index.getApps()).contains(
+                Index.App.builder()
+                        .packageName("de.storchp.fdroidbuildstatus.nightly")
+                        .sourceCode("https://codeberg.org/pstorch/F-Droid_Build_Status")
+                        .localized(Map.of(
+                                "de", Index.LocalizedName.builder().build(),
+                                "en-US", Index.LocalizedName.builder().name("F-Droid Build Status (Nightly)").build(),
+                                "fr", Index.LocalizedName.builder().build(),
+                                "he", Index.LocalizedName.builder().build(),
+                                "it", Index.LocalizedName.builder().build(),
+                                "tr", Index.LocalizedName.builder().build(),
+                                "zh-CN", Index.LocalizedName.builder().build()
+                        ))
+                        .build(),
+                Index.App.builder()
+                        .packageName("de.bahnhoefe.deutschlands.bahnhofsfotos.nightly")
+                        .sourceCode("https://github.com/RailwayStations/RSAndroidApp")
+                        .localized(Map.of(
+                                "de-DE", Index.LocalizedName.builder().build(),
+                                "en-US", Index.LocalizedName.builder().name("Railway station photos (Nightly)").build()
+                        ))
+                        .build());
     }
 
     @Test
