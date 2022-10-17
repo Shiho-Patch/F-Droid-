@@ -7,6 +7,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.io.BufferedReader;
 import java.io.IOException;
 import java.util.Map;
 
@@ -158,8 +159,16 @@ class FDroidAPITest {
     }
 
     @Test
-    void getBuildLog() {
-        // TODO
+    void getBuildLog() throws Exception {
+        server.enqueue(new MockResponse().setBody(fromFile("de.storchp.fdroidbuildstatus_36.log.gz")).setHeader("content-encoding", "gzip"));
+
+        var response = client.getBuildLog("de.storchp.fdroidbuildstatus", "36").execute();
+
+        assertThat(server.takeRequest().getPath()).isEqualTo("/repo/de.storchp.fdroidbuildstatus_36.log.gz");
+        var body = response.body();
+        assertThat(body).isNotNull();
+        var reader = new BufferedReader(body.charStream());
+        assertThat(reader.lines()).hasSize(179);
     }
 
     @Test
