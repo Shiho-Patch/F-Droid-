@@ -3,7 +3,7 @@ package de.storchp.fdroidbuildstatus.model;
 import java.util.Date;
 
 public class BuildRun {
-
+    
     private long endTimestamp = 0;
     private long startTimestamp = 0;
     private Date lastModified = new Date();

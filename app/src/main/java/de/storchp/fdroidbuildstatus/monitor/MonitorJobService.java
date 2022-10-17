@@ -103,7 +103,7 @@ public class MonitorJobService extends JobService {
             if (PreferenceUtils.isNotifyFavouritesOnly(MonitorJobService.this)) {
                 var notifiedApps = baseApplication.getDbAdapter().getNotificationsFor(buildRunType, buildRun.getStartTimestamp());
                 var newFavoriteApps = buildRun.getAllBuilds().stream()
-                        .map(i -> new AppNotification(i.getId(), i.getCurrentVersionCode()))
+                        .map(i -> AppNotification.builder().id(i.getId()).versionCode(i.getCurrentVersionCode()).build())
                         .filter(a -> favourites.containsKey(a.getId()) && !notifiedApps.contains(a))
                         .collect(toSet());
                 if (!newFavoriteApps.isEmpty()) {

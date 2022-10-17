@@ -14,10 +14,11 @@ public class AppBuildAndroidTest {
 
     @Test
     public void getFullVersion() {
-        var appBuild = new AppBuild();
-        appBuild.setStatus(BuildStatus.SUCCESS);
-        appBuild.setVersion("1.2.3");
-        appBuild.setVersionCode("123");
+        var appBuild = AppBuild.builder()
+                .status(BuildStatus.SUCCESS)
+                .version("1.2.3")
+                .versionCode("123")
+                .build();
         assertThat(appBuild.getFullVersion(context)).isEqualTo(context.getString(BuildStatus.SUCCESS.getVersionPrefixResId()) + "123 - 1.2.3");
     }
 

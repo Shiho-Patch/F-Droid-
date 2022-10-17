@@ -137,7 +137,7 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
                 if (newValues.isEmpty()) {
                     var apps = dbAdapter.findApps(search.toString());
                     if (apps.isEmpty()) {
-                        newValues.add(new App(search.toString(), context.getString(R.string.not_found_build_item_name)));
+                        newValues.add(App.builder().id(search.toString()).name(context.getString(R.string.not_found_build_item_name)).build());
                     } else {
                         newValues.addAll(apps);
                     }

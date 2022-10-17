@@ -118,9 +118,9 @@ public class DetailActivity extends AppCompatActivity {
             if (app == null) {
                 app = baseApplication.getDbAdapter().loadApp(id);
                 if (app == null) {
-                    app = new App(id, getString(R.string.not_found_build_item_name));
+                    app = App.builder().id(id).name(getString(R.string.not_found_build_item_name)).build();
                 }
-                app.getAppBuilds().add(new AppBuild());
+                app.getAppBuilds().add(AppBuild.builder().build());
             }
 
             binding.appName.setText(app.getName());
@@ -176,7 +176,7 @@ public class DetailActivity extends AppCompatActivity {
                         app.setSourceCode(metadata.getSourceCode());
 
                         baseApplication.getDbAdapter().updateApp(id, metadata);
-                        
+
                         for (int i = 0; i < detailAppBuildListAdapter.getCount(); i++) {
                             var appBuild = detailAppBuildListAdapter.getItemForPosition(i);
                             if (appBuild.getVersion() == null) {

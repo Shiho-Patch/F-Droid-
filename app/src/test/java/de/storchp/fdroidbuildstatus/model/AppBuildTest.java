@@ -8,27 +8,29 @@ public class AppBuildTest {
 
     @Test
     public void getMetadataUriMasterNoMetadataPath() {
-        var appBuild = new AppBuild();
+        var appBuild = AppBuild.builder().build();
         assertThat(appBuild.getMetadataUri(MetadataLinkType.GITLAB, "com.example.app-id")).isEqualTo("https://gitlab.com/fdroid/fdroiddata/-/blob/master/metadata/com.example.app-id.yml");
     }
 
     @Test
     public void getMetadataUriMasterNoMetadataPathRawYaml() {
-        var appBuild = new AppBuild();
+        var appBuild = AppBuild.builder().build();
         assertThat(appBuild.getMetadataUri(MetadataLinkType.YAML, "com.example.app-id")).isEqualTo("https://gitlab.com/fdroid/fdroiddata/-/raw/master/metadata/com.example.app-id.yml");
     }
 
     @Test
     public void getMetadataUriCommitIdNoMetadataPath() {
-        var appBuild = new AppBuild();
-        appBuild.setDataCommitId("commitId");
+        var appBuild = AppBuild.builder()
+                .dataCommitId("commitId")
+                .build();
         assertThat(appBuild.getMetadataUri(MetadataLinkType.GITLAB, "com.example.app-id")).isEqualTo("https://gitlab.com/fdroid/fdroiddata/-/blob/commitId/metadata/com.example.app-id.yml");
     }
 
     @Test
     public void getMetadataUriMasterWithMetadataPath() {
-        var appBuild = new AppBuild();
-        appBuild.setMetadatapath("/metadataPath.yml");
+        var appBuild = AppBuild.builder()
+                .metadatapath("/metadataPath.yml")
+                .build();
         assertThat(appBuild.getMetadataUri(MetadataLinkType.GITLAB, "com.example.app-id")).isEqualTo("https://gitlab.com/fdroid/fdroiddata/-/blob/master/metadataPath.yml");
     }
 
