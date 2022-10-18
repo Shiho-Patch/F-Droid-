@@ -5,21 +5,23 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import de.storchp.fdroidbuildstatus.model.BuildRun;
-import de.storchp.fdroidbuildstatus.model.BuildRunType;
-
-public class FDroidBuildRun extends BuildRun {
+public class FDroidBuildRun {
 
     private final Set<SuccessBuildItem> successfulBuilds = new HashSet<>();
-
     private final FailedBuilds failedBuilds = new FailedBuilds();
-
     private final Set<SuccessBuildIdItem> successfulBuildIds = new HashSet<>();
-
     private final FdroidData fdroiddata = new FdroidData();
+    private long endTimestamp;
+    private long startTimestamp;
+    private boolean maxBuildTimeReached;
+    private String subcommand;
 
     public Set<SuccessBuildItem> getSuccessfulBuilds() {
         return successfulBuilds;
+    }
+
+    public Set<SuccessBuildIdItem> getSuccessfulBuildIds() {
+        return successfulBuildIds;
     }
 
     public Set<FailedBuildItem> getFailedBuildItems() {
@@ -32,33 +34,6 @@ public class FDroidBuildRun extends BuildRun {
         return allBuilds;
     }
 
-    public void setBuildRunType(BuildRunType buildRunType) {
-        super.setBuildRunType(buildRunType);
-        failedBuilds.getFailedBuildItems().forEach(i -> i.setBuildRunType(buildRunType));
-        successfulBuildIds.forEach(i -> i.setBuildRunType(buildRunType));
-    }
-
-    public void merge(FDroidBuildRun buildRun) {
-        successfulBuilds.addAll(buildRun.successfulBuilds);
-        failedBuilds.getFailedBuildItems().addAll(buildRun.failedBuilds.getFailedBuildItems());
-    }
-
-    public FdroidData getFdroiddata() {
-        return fdroiddata;
-    }
-
-    public Set<SuccessBuildIdItem> getSuccessfulBuildIds() {
-        return successfulBuildIds;
-    }
-
-    public int getSuccessCount() {
-        return successfulBuildIds.size();
-    }
-
-    public int getFailedCount() {
-        return failedBuilds.getFailedBuildItems().size();
-    }
-
     public String findVersionFor(String id, String versionCode) {
         return successfulBuilds.stream()
                 .filter(i -> i.getId().equals(id))
@@ -68,4 +43,23 @@ public class FDroidBuildRun extends BuildRun {
                 .findFirst().orElse(null);
     }
 
+    public FdroidData getFdroiddata() {
+        return fdroiddata;
+    }
+
+    public long getEndTimestamp() {
+        return endTimestamp;
+    }
+
+    public long getStartTimestamp() {
+        return startTimestamp;
+    }
+
+    public boolean isMaxBuildTimeReached() {
+        return maxBuildTimeReached;
+    }
+
+    public String getSubcommand() {
+        return subcommand;
+    }
 }

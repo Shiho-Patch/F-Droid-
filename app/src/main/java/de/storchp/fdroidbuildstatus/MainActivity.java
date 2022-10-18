@@ -24,7 +24,6 @@ import androidx.appcompat.widget.SearchView;
 
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Date;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -288,10 +287,7 @@ public class MainActivity extends AppCompatActivity implements MainBottomBar.OnC
             public void onResponse(@NotNull Call<FDroidBuildRun> call, @NotNull Response<FDroidBuildRun> response) {
                 var buildRun = response.body();
                 if (response.isSuccessful() && buildRun != null) {
-                    buildRun.setLastModified(FDroidAPI.getLastModified(response));
-                    buildRun.setLastUpdated(new Date());
-                    buildRun.setBuildRunType(buildRunType);
-                    baseApplication.getDbAdapter().saveBuildRun(buildRun);
+                    baseApplication.getDbAdapter().saveBuildRun(buildRun, buildRunType, FDroidAPI.getLastModified(response));
                     reloadList(PreferenceUtils.getBuildLoadType(MainActivity.this), null);
                     stopProgress();
                 }

@@ -215,23 +215,23 @@ public class DbAdapter {
         });
     }
 
-    public void saveBuildRun(FDroidBuildRun buildRun) {
-        Log.i(TAG, "Save new buildRun " + buildRun.getBuildRunType() + " " + buildRun.getLastModified());
+    public void saveBuildRun(FDroidBuildRun buildRun, BuildRunType buildRunType, Date lastModified) {
+        Log.i(TAG, "Save new buildRun " + buildRunType + " " + lastModified);
         db.beginTransaction();
 
-        db.delete(DATABASE_TABLE_BUILD_RUNS, Constants.BUILD_RUNS.BUILD_RUN_TYPE + " = ?", new String[]{buildRun.getBuildRunType().name()});
+        db.delete(DATABASE_TABLE_BUILD_RUNS, Constants.BUILD_RUNS.BUILD_RUN_TYPE + " = ?", new String[]{buildRunType.name()});
         var valuesBuildRun = new ContentValues();
-        valuesBuildRun.put(Constants.BUILD_RUNS.BUILD_RUN_TYPE, buildRun.getBuildRunType().name());
+        valuesBuildRun.put(Constants.BUILD_RUNS.BUILD_RUN_TYPE, buildRunType.name());
         valuesBuildRun.put(Constants.BUILD_RUNS.START, buildRun.getStartTimestamp());
         valuesBuildRun.put(Constants.BUILD_RUNS.END, buildRun.getEndTimestamp());
-        valuesBuildRun.put(Constants.BUILD_RUNS.LAST_MODIFIED, buildRun.getLastModified().getTime());
+        valuesBuildRun.put(Constants.BUILD_RUNS.LAST_MODIFIED, lastModified.getTime());
         valuesBuildRun.put(Constants.BUILD_RUNS.LAST_UPDATED, System.currentTimeMillis());
         valuesBuildRun.put(Constants.BUILD_RUNS.MAX_BUILD_TIME_REACHED, buildRun.isMaxBuildTimeReached() ? 1 : 0);
         valuesBuildRun.put(Constants.BUILD_RUNS.SUBCOMMAND, buildRun.getSubcommand());
         valuesBuildRun.put(Constants.BUILD_RUNS.DATA_COMMIT_ID, buildRun.getFdroiddata().getCommitId());
         db.insert(DATABASE_TABLE_BUILD_RUNS, null, valuesBuildRun);
 
-        db.delete(DATABASE_TABLE_BUILDS, Constants.BUILDS.BUILD_RUN_TYPE + " = ?", new String[]{buildRun.getBuildRunType().name()});
+        db.delete(DATABASE_TABLE_BUILDS, Constants.BUILDS.BUILD_RUN_TYPE + " = ?", new String[]{buildRunType.name()});
         Set<BuildItem> mergedBuildItems = new HashSet<>(buildRun.getFailedBuildItems());
         mergedBuildItems.addAll(buildRun.getSuccessfulBuildIds()); // add successful builds if not already contained with same versionCode
         for (BuildItem item : mergedBuildItems) {
@@ -239,7 +239,7 @@ public class DbAdapter {
                 continue;
             }
             var valuesBuild = new ContentValues();
-            valuesBuild.put(Constants.BUILDS.BUILD_RUN_TYPE, item.getBuildRunType().name());
+            valuesBuild.put(Constants.BUILDS.BUILD_RUN_TYPE, buildRunType.name());
             valuesBuild.put(Constants.BUILDS.ID, item.getId());
             valuesBuild.put(Constants.BUILDS.VERSION_CODE, item.getCurrentVersionCode());
             valuesBuild.put(Constants.BUILDS.VERSION, item.getCurrentVersion());

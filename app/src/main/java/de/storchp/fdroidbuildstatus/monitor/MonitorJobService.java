@@ -19,14 +19,17 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Collections;
 import java.util.Date;
+import java.util.Map;
 import java.util.Objects;
 
 import de.storchp.fdroidbuildstatus.BaseApplication;
+import de.storchp.fdroidbuildstatus.DbAdapter;
 import de.storchp.fdroidbuildstatus.R;
 import de.storchp.fdroidbuildstatus.api.FDroidAPI;
 import de.storchp.fdroidbuildstatus.api.FDroidBuildRun;
 import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.AppNotification;
+import de.storchp.fdroidbuildstatus.model.BuildRunType;
 import de.storchp.fdroidbuildstatus.utils.NotificationUtils;
 import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
 import retrofit2.Call;
@@ -74,7 +77,7 @@ public class MonitorJobService extends JobService {
                 Log.d(TAG, "build status response: " + response.isSuccessful());
                 if (response.isSuccessful()) {
                     assert response.body() != null;
-                    processBuildRun(response.body(), FDroidAPI.getLastModified(response), baseApplication, buildRunType);
+                    processBuildRun(response.body(), FDroidAPI.getLastModified(response), baseApplication.getDbAdapter(), buildRunType);
                 } else {
                     Log.e(TAG, "MonitorService failed with " + response.errorBody());
                 }
@@ -90,39 +93,39 @@ public class MonitorJobService extends JobService {
         return true;
     }
 
-    private void processBuildRun(FDroidBuildRun buildRun, Date lastModified, BaseApplication baseApplication, de.storchp.fdroidbuildstatus.model.BuildRunType buildRunType) {
-        var oldBuildRun = baseApplication.getDbAdapter().loadBuildRuns(Collections.singleton(buildRunType)).get(buildRunType);
-        buildRun.setLastModified(lastModified);
-        buildRun.setBuildRunType(buildRunType);
-        buildRun.setLastUpdated(new Date());
-        Log.d(TAG, "oldBuild Last-Modified: " + (oldBuildRun != null ? oldBuildRun.getLastModified() : "") + ", newBuildRun Last-Modified: " + buildRun.getLastModified());
-        if (oldBuildRun == null || !oldBuildRun.getLastModified().equals(buildRun.getLastModified())) {
-            Log.d(TAG, "New build detected " + buildRun.getLastModified());
-            baseApplication.getDbAdapter().saveBuildRun(buildRun);
-            var favourites = baseApplication.getDbAdapter().getFavourites();
+    private void processBuildRun(FDroidBuildRun buildRun, Date lastModified, DbAdapter dbAdapter, BuildRunType buildRunType) {
+        var oldBuildRun = dbAdapter.loadBuildRuns(Collections.singleton(buildRunType)).get(buildRunType);
+        Log.d(TAG, "oldBuild Last-Modified: " + (oldBuildRun != null ? oldBuildRun.getLastModified() : "") + ", newBuildRun Last-Modified: " + lastModified);
+        if (oldBuildRun == null || !oldBuildRun.getLastModified().equals(lastModified)) {
+            dbAdapter.saveBuildRun(buildRun, buildRunType, lastModified);
+            var favourites = dbAdapter.getFavourites();
             if (PreferenceUtils.isNotifyFavouritesOnly(MonitorJobService.this)) {
-                var notifiedApps = baseApplication.getDbAdapter().getNotificationsFor(buildRunType, buildRun.getStartTimestamp());
-                var newFavoriteApps = buildRun.getAllBuilds().stream()
-                        .map(i -> AppNotification.builder().id(i.getId()).versionCode(i.getCurrentVersionCode()).build())
-                        .filter(a -> favourites.containsKey(a.getId()) && !notifiedApps.contains(a))
-                        .collect(toSet());
-                if (!newFavoriteApps.isEmpty()) {
-                    if (newFavoriteApps.size() <= 3) {
-                        var names = newFavoriteApps.stream()
-                                .map(a -> favourites.get(a.getId()))
-                                .filter(Objects::nonNull)
-                                .map(App::getDisplayName)
-                                .collect(joining(", "));
-                        NotificationUtils.createNewBuildNotification(MonitorJobService.this, getString(R.string.new_build_notification_fav_names, names));
-                    } else {
-                        NotificationUtils.createNewBuildNotification(MonitorJobService.this, getString(R.string.new_build_notification_favs, newFavoriteApps.size()));
-                    }
-                    notifiedApps.addAll(newFavoriteApps);
-                    baseApplication.getDbAdapter().saveNotifications(buildRunType, buildRun.getStartTimestamp(), notifiedApps);
-                }
+                notifyFavourites(buildRun, dbAdapter, buildRunType, favourites);
             } else {
                 NotificationUtils.createNewBuildNotification(MonitorJobService.this, getString(R.string.new_build_notification));
             }
+        }
+    }
+
+    private void notifyFavourites(final FDroidBuildRun buildRun, final DbAdapter dbAdapter, final BuildRunType buildRunType, final Map<String, App> favourites) {
+        var notifiedApps = dbAdapter.getNotificationsFor(buildRunType, buildRun.getStartTimestamp());
+        var newFavoriteApps = buildRun.getAllBuilds().stream()
+                .map(i -> AppNotification.builder().id(i.getId()).versionCode(i.getCurrentVersionCode()).build())
+                .filter(a -> favourites.containsKey(a.getId()) && !notifiedApps.contains(a))
+                .collect(toSet());
+        if (!newFavoriteApps.isEmpty()) {
+            if (newFavoriteApps.size() <= 3) {
+                var names = newFavoriteApps.stream()
+                        .map(a -> favourites.get(a.getId()))
+                        .filter(Objects::nonNull)
+                        .map(App::getDisplayName)
+                        .collect(joining(", "));
+                NotificationUtils.createNewBuildNotification(MonitorJobService.this, getString(R.string.new_build_notification_fav_names, names));
+            } else {
+                NotificationUtils.createNewBuildNotification(MonitorJobService.this, getString(R.string.new_build_notification_favs, newFavoriteApps.size()));
+            }
+            notifiedApps.addAll(newFavoriteApps);
+            dbAdapter.saveNotifications(buildRunType, buildRun.getStartTimestamp(), notifiedApps);
         }
     }
 
