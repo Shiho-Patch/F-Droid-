@@ -1,4 +1,4 @@
-package de.storchp.fdroidbuildstatus.api;
+package de.storchp.fdroidbuildstatus.fdroidapi;
 
 import android.net.Uri;
 import android.util.Log;

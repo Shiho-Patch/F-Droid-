@@ -1,4 +1,4 @@
-package de.storchp.fdroidbuildstatus.api;
+package de.storchp.fdroidbuildstatus.fdroidapi;
 
 import java.util.HashSet;
 import java.util.Set;

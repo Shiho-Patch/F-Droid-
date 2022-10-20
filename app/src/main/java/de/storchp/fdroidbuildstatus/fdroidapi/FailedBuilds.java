@@ -1,4 +1,4 @@
-package de.storchp.fdroidbuildstatus.api;
+package de.storchp.fdroidbuildstatus.fdroidapi;
 
 import static java.util.stream.Collectors.toList;
 

@@ -27,9 +27,9 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import de.storchp.fdroidbuildstatus.api.FDroidAPI;
-import de.storchp.fdroidbuildstatus.api.FDroidBuildRun;
-import de.storchp.fdroidbuildstatus.api.Update;
+import de.storchp.fdroidbuildstatus.fdroidapi.FDroidAPI;
+import de.storchp.fdroidbuildstatus.fdroidapi.FDroidBuildRun;
+import de.storchp.fdroidbuildstatus.fdroidapi.Update;
 import de.storchp.fdroidbuildstatus.databinding.ActivityMainBinding;
 import de.storchp.fdroidbuildstatus.databinding.MainListHeaderBinding;
 import de.storchp.fdroidbuildstatus.model.App;

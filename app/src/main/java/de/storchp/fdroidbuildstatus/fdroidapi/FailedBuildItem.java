@@ -1,4 +1,4 @@
-package de.storchp.fdroidbuildstatus.api;
+package de.storchp.fdroidbuildstatus.fdroidapi;
 
 import de.storchp.fdroidbuildstatus.model.BuildStatus;
 

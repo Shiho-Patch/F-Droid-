@@ -4,8 +4,8 @@ import java.util.Date;
 
 import de.storchp.fdroidbuildstatus.Constants;
 import de.storchp.fdroidbuildstatus.R;
-import de.storchp.fdroidbuildstatus.api.FDroidAPI;
-import de.storchp.fdroidbuildstatus.api.FDroidBuildRun;
+import de.storchp.fdroidbuildstatus.fdroidapi.FDroidAPI;
+import de.storchp.fdroidbuildstatus.fdroidapi.FDroidBuildRun;
 import retrofit2.Call;
 
 public enum BuildRunType {

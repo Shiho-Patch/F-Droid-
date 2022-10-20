@@ -1,4 +1,4 @@
-package de.storchp.fdroidbuildstatus.api;
+package de.storchp.fdroidbuildstatus.gitlabapi;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static de.storchp.fdroidbuildstatus.utils.TestUtils.fromFile;
@@ -10,6 +10,8 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.util.Set;
 
+import de.storchp.fdroidbuildstatus.gitlabapi.GitlabAPI;
+import de.storchp.fdroidbuildstatus.gitlabapi.Metadata;
 import okhttp3.mockwebserver.MockResponse;
 import okhttp3.mockwebserver.MockWebServer;
 
@@ -43,11 +45,11 @@ class GitlabAPITest {
                 .autoName("My App")
                 .sourceCode("https://example.com/maxmuster/MyApp")
                 .builds(Set.of(
-                                Build.builder()
+                                Metadata.Build.builder()
                                         .versionCode("1")
                                         .versionName("1.0")
                                         .build(),
-                                Build.builder()
+                                Metadata.Build.builder()
                                         .versionCode("2")
                                         .versionName("1.1")
                                         .build()

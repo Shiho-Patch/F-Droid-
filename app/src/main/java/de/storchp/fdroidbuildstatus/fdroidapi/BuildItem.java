@@ -1,4 +1,4 @@
-package de.storchp.fdroidbuildstatus.api;
+package de.storchp.fdroidbuildstatus.fdroidapi;
 
 import static de.storchp.fdroidbuildstatus.utils.FormatUtils.getNameFromSource;
 
@@ -10,7 +10,6 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
-import de.storchp.fdroidbuildstatus.model.BuildRunType;
 import de.storchp.fdroidbuildstatus.model.BuildStatus;
 
 public class BuildItem {
@@ -25,7 +24,6 @@ public class BuildItem {
     @SerializedName("CurrentVersionCode")
     private String currentVersionCode;
     private BuildStatus status = BuildStatus.UNKNOWN;
-    private BuildRunType buildRunType = BuildRunType.NONE;
     private String metadatapath;
     @SerializedName("SourceCode")
     private String sourceCode;
@@ -88,14 +86,6 @@ public class BuildItem {
 
     public void setName(String name) {
         this.name = name;
-    }
-
-    public BuildRunType getBuildRunType() {
-        return buildRunType;
-    }
-
-    public void setBuildRunType(BuildRunType buildRunType) {
-        this.buildRunType = buildRunType;
     }
 
     @Override

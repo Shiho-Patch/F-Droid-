@@ -20,12 +20,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import de.storchp.fdroidbuildstatus.api.BuildItem;
-import de.storchp.fdroidbuildstatus.api.FDroidBuildRun;
-import de.storchp.fdroidbuildstatus.api.Index;
-import de.storchp.fdroidbuildstatus.api.Metadata;
-import de.storchp.fdroidbuildstatus.api.SuccessBuildItem;
-import de.storchp.fdroidbuildstatus.api.Update;
+import de.storchp.fdroidbuildstatus.fdroidapi.BuildItem;
+import de.storchp.fdroidbuildstatus.fdroidapi.FDroidBuildRun;
+import de.storchp.fdroidbuildstatus.fdroidapi.Index;
+import de.storchp.fdroidbuildstatus.gitlabapi.Metadata;
+import de.storchp.fdroidbuildstatus.fdroidapi.SuccessBuildItem;
+import de.storchp.fdroidbuildstatus.fdroidapi.Update;
 import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.AppBuild;
 import de.storchp.fdroidbuildstatus.model.AppNotification;

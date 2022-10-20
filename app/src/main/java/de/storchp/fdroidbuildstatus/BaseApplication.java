@@ -5,7 +5,7 @@ import android.app.Application;
 import android.content.Context;
 import android.os.Build;
 
-import de.storchp.fdroidbuildstatus.api.FDroidAPI;
+import de.storchp.fdroidbuildstatus.fdroidapi.FDroidAPI;
 import de.storchp.fdroidbuildstatus.monitor.MonitorJobService;
 import de.storchp.fdroidbuildstatus.utils.ExceptionHandler;
 import de.storchp.fdroidbuildstatus.utils.NotificationUtils;

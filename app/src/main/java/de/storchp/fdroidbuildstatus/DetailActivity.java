@@ -26,11 +26,10 @@ import java.io.IOException;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
-import de.storchp.fdroidbuildstatus.api.Build;
-import de.storchp.fdroidbuildstatus.api.FDroidAPI;
-import de.storchp.fdroidbuildstatus.api.GitlabAPI;
-import de.storchp.fdroidbuildstatus.api.Metadata;
-import de.storchp.fdroidbuildstatus.api.PublishedVersions;
+import de.storchp.fdroidbuildstatus.fdroidapi.FDroidAPI;
+import de.storchp.fdroidbuildstatus.gitlabapi.GitlabAPI;
+import de.storchp.fdroidbuildstatus.gitlabapi.Metadata;
+import de.storchp.fdroidbuildstatus.fdroidapi.PublishedVersions;
 import de.storchp.fdroidbuildstatus.databinding.ActivityDetailBinding;
 import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.AppBuild;
@@ -182,7 +181,7 @@ public class DetailActivity extends AppCompatActivity {
                             if (appBuild.getVersion() == null) {
                                 appBuild.setVersion(metadata.getBuilds().stream()
                                         .filter(build -> build.getVersionCode().equals(appBuild.getVersionCode())).findAny()
-                                        .map(Build::getVersionName).orElse(null));
+                                        .map(Metadata.Build::getVersionName).orElse(null));
                             }
                         }
                         detailAppBuildListAdapter.notifyDataSetChanged();

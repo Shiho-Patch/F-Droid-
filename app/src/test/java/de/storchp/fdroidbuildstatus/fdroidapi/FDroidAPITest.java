@@ -1,4 +1,4 @@
-package de.storchp.fdroidbuildstatus.api;
+package de.storchp.fdroidbuildstatus.fdroidapi;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static de.storchp.fdroidbuildstatus.utils.TestUtils.fromFile;

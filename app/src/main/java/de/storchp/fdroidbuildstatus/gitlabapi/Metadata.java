@@ -1,4 +1,4 @@
-package de.storchp.fdroidbuildstatus.api;
+package de.storchp.fdroidbuildstatus.gitlabapi;
 
 import static java.util.Comparator.comparing;
 import static de.storchp.fdroidbuildstatus.utils.FormatUtils.getNameFromSource;
@@ -15,6 +15,7 @@ import java.util.Set;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 
 @Data
@@ -49,6 +50,29 @@ public class Metadata {
             return autoName;
         }
         return getNameFromSource(sourceCode);
+    }
+
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    @EqualsAndHashCode(onlyExplicitlyIncluded = true)
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class Build {
+
+        @EqualsAndHashCode.Include
+        String versionCode;
+
+        String versionName;
+
+        public long getVersionCodeAsLong() {
+            try {
+                return Long.parseLong(versionCode);
+            } catch (Exception ignored) {
+                // ignore
+            }
+            return -1;
+        }
     }
 
 }
