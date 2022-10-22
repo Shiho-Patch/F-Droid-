@@ -109,4 +109,7 @@
     <string name="channel_description">F-Droid a thógáil cainéal fógartha stádais</string>
     <string name="buildRunTypeIcon">Tóg cineál reatha</string>
     <string name="loading_metadata_versions_failed">Níorbh fhéidir leaganacha meiteashonraí a luchtú ó Gitlab: %s</string>
+    <string name="build_status_head_running"></string>
+    <string name="build_status_head_running_with_subcommand"></string>
+    <string name="about_info"></string>
 </resources>
