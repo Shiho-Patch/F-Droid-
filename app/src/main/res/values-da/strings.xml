@@ -41,7 +41,7 @@
     <string name="loading_build_log_failed">Indlæsning af build log mislykkedes: %s</string>
     <string name="loading_published_versions_failed">Kunne ikke indlæse offentliggjorte versioner fra F-Droid: %s</string>
     <string name="published_versions_none">Udgivne versioner: ikke fundet</string>
-    <string name="published_versions_unknown">Offentliggjorte versioner: ?</string>
+    <string name="published_versions_unknown">Offentliggjorte versioner: \?</string>
     <string name="published_versions">Offentliggjorte versioner:</string>
     <string name="at_list_one_build_load_type">Mindst én type byggecyklus, der skal indlæses, skal være aktiveret</string>
     <string name="show_unknown_favourite_builds">Vis favoritter uden opbygningsstatus</string>
@@ -59,10 +59,7 @@
     <string name="load_build_type">Opbygningscyklustype, der skal indlæses i hovedvisningen</string>
     <string name="add_not_found_app_as_favourite">App med id \"%s\" ikke fundet. Er du sikker på, at du ønsker at tilføje den som favorit\?</string>
     <string name="about_version">Version:</string>
-    <string name="about_info">Denne app læser <b> <a href="https://f-droid.org">F-Droid</a></b> build-status fra <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> og / eller <b> <a href="https: //f-droid.org/repo/status/running.json">Kører</a></b> build-cyklusser. <br/>
-        Den er licenseret under <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a> </b>. <br/>
-        Appudvikling og problemer på Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.
-    </string>
+    <string name="about_info">Denne app læser <b> <a href="https://f-droid.org">F-Droid</a></b> build-status fra <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> og / eller <b> <a href="https: //f-droid.org/repo/status/running.json">Kører</a></b> build-cyklusser. <br/> Den er licenseret under <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a> </b>. <br/> Appudvikling og problemer på Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="about_last_update_build_label">Sidste opdatering build.json:</string>
     <string name="about_last_update_running_label">Sidste opdatering running.json:</string>
     <string name="load_update_failed">Det lykkedes ikke at indlæse update.json: %s</string>
