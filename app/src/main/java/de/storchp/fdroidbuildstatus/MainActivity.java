@@ -287,11 +287,7 @@ public class MainActivity extends AppCompatActivity implements MainBottomBar.OnC
     private void setBuildStatusText(Map<BuildRunType, BuildRun> buildRuns) {
         var buildRunRunning = buildRuns.get(BuildRunType.RUNNING);
         if (buildRunRunning != null) {
-            if (!"build".equals(buildRunRunning.getSubcommand())) {
-                headerBinding.buildStatusHeadRunning.setText(getString(R.string.build_status_head_running_with_subcommand, buildRunRunning.getSubcommand()));
-            } else {
-                headerBinding.buildStatusHeadRunning.setText(R.string.build_status_head_running);
-            }
+            headerBinding.buildStatusHeadRunning.setText(getString(R.string.build_status_head_running_command, buildRunRunning.getSubcommand()));
             headerBinding.buildStatusStartRunning.setText(FormatUtils.formatShortDateTime(buildRunRunning.getStartTimestamp()));
             headerBinding.buildStatusEndRunning.setText(buildRunRunning.getEndTimestamp() > 0 ? FormatUtils.formatShortDateTime(buildRunRunning.getEndTimestamp()) : "");
             headerBinding.buildStatusLastModifiedRunning.setText(FormatUtils.formatShortDateTime(buildRunRunning.getLastModified().getTime()));
@@ -307,6 +303,7 @@ public class MainActivity extends AppCompatActivity implements MainBottomBar.OnC
         }
         var buildRunFinished = buildRuns.get(BuildRunType.FINISHED);
         if (buildRunFinished != null) {
+            headerBinding.buildStatusHeadFinished.setText(getString(R.string.build_status_head_finished_command, buildRunFinished.getSubcommand()));
             headerBinding.buildStatusStartFinished.setText(FormatUtils.formatShortDateTime(buildRunFinished.getStartTimestamp()));
             headerBinding.buildStatusEndFinished.setText(FormatUtils.formatShortDateTime(buildRunFinished.getEndTimestamp()));
             headerBinding.buildStatusLastModifiedFinished.setText(FormatUtils.formatShortDateTime(buildRunFinished.getLastModified().getTime()));
