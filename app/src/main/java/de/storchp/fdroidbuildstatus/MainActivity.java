@@ -22,14 +22,10 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SearchView;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import de.storchp.fdroidbuildstatus.adapter.fdroid.FDroidBuildRun;
-import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidApi;
-import de.storchp.fdroidbuildstatus.adapter.fdroid.Update;
+import de.storchp.fdroidbuildstatus.adapter.ApiResponse;
 import de.storchp.fdroidbuildstatus.databinding.ActivityMainBinding;
 import de.storchp.fdroidbuildstatus.databinding.MainListHeaderBinding;
 import de.storchp.fdroidbuildstatus.model.App;
@@ -41,10 +37,6 @@ import de.storchp.fdroidbuildstatus.utils.DrawableUtils;
 import de.storchp.fdroidbuildstatus.utils.FormatUtils;
 import de.storchp.fdroidbuildstatus.utils.NotificationUtils;
 import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
-import okhttp3.ResponseBody;
-import retrofit2.Call;
-import retrofit2.Callback;
-import retrofit2.Response;
 
 public class MainActivity extends AppCompatActivity implements MainBottomBar.OnChangeListener {
 
@@ -133,27 +125,14 @@ public class MainActivity extends AppCompatActivity implements MainBottomBar.OnC
         }
 
         startProgress();
-        var updateCall = baseApplication.getFdroidApi().getUpdate();
-        updateCall.enqueue(new Callback<>() {
-            @Override
-            public void onResponse(@NotNull Call<Update> call, @NotNull Response<Update> response) {
-                var update = response.body();
-                if (response.isSuccessful() && update != null) {
-                    baseApplication.getDbAdapter().saveUpdate(update);
-                    PreferenceUtils.setLastUpdateLoaded(MainActivity.this, System.currentTimeMillis());
-                    reloadList(PreferenceUtils.getBuildLoadType(MainActivity.this), null);
-                } else {
-                    Log.e(TAG, "Error loading update: " + response.message());
-                    Toast.makeText(getBaseContext(), getString(R.string.load_update_failed, response.message()), Toast.LENGTH_LONG).show();
-                }
-                stopProgress();
-            }
-
-            @Override
-            public void onFailure(@NotNull Call<Update> call, @NotNull Throwable t) {
-                Log.e(TAG, "Error loading update", t);
-                stopProgress();
-                Toast.makeText(getBaseContext(), getString(R.string.load_update_failed, t.getMessage()), Toast.LENGTH_LONG).show();
+        baseApplication.getFdroidClient().getUpdate(response -> {
+            stopProgress();
+            if (response.isSuccess()) {
+                baseApplication.getDbAdapter().saveUpdate(response.value());
+                PreferenceUtils.setLastUpdateLoaded(MainActivity.this, System.currentTimeMillis());
+                reloadList(PreferenceUtils.getBuildLoadType(MainActivity.this), null);
+            } else {
+                Toast.makeText(getBaseContext(), getString(R.string.load_update_failed, response.errorMessage()), Toast.LENGTH_LONG).show();
             }
         });
     }
@@ -171,27 +150,16 @@ public class MainActivity extends AppCompatActivity implements MainBottomBar.OnC
 
     private void fetchIndex() {
         startProgress();
-        var indexCall = baseApplication.getFdroidApi().getIndex();
-        indexCall.enqueue(new Callback<>() {
-            @Override
-            public void onResponse(@NotNull Call<ResponseBody> call, @NotNull Response<ResponseBody> response) {
-                try {
-                    var index = FdroidApi.readIndex(response);
-                    baseApplication.getDbAdapter().updateApps(index.getApps());
-                    PreferenceUtils.setRepoIndexLoaded(MainActivity.this);
-                    refreshList();
-                    Toast.makeText(getBaseContext(), getString(R.string.load_index_success, index.getApps().size()), Toast.LENGTH_LONG).show();
-                } catch (Exception e) {
-                    Toast.makeText(getBaseContext(), e.getMessage(), Toast.LENGTH_LONG).show();
-                }
-                stopProgress();
-            }
-
-            @Override
-            public void onFailure(@NotNull Call<ResponseBody> call, @NotNull Throwable t) {
-                Log.e(TAG, "Error loading repo index", t);
-                stopProgress();
-                Toast.makeText(getBaseContext(), getString(R.string.load_index_failed, t.getMessage()), Toast.LENGTH_LONG).show();
+        baseApplication.getFdroidClient().getIndex(response -> {
+            stopProgress();
+            if (response.status() == ApiResponse.Status.SUCCESS) {
+                var index = response.value();
+                baseApplication.getDbAdapter().updateApps(index.getApps());
+                PreferenceUtils.setRepoIndexLoaded(MainActivity.this);
+                refreshList();
+                Toast.makeText(getBaseContext(), getString(R.string.load_index_success, index.getApps().size()), Toast.LENGTH_LONG).show();
+            } else {
+                Toast.makeText(getBaseContext(), getString(R.string.load_index_failed, response.errorMessage()), Toast.LENGTH_LONG).show();
             }
         });
     }
@@ -279,27 +247,19 @@ public class MainActivity extends AppCompatActivity implements MainBottomBar.OnC
     }
 
     private void fetchData(BuildRunType buildRunType) {
-        var buildStatusCall = buildRunType.getBuildRun(baseApplication.getFdroidApi());
         startProgress();
 
-        buildStatusCall.enqueue(new Callback<>() {
-            @Override
-            public void onResponse(@NotNull Call<FDroidBuildRun> call, @NotNull Response<FDroidBuildRun> response) {
-                var buildRun = response.body();
-                if (response.isSuccessful() && buildRun != null) {
-                    baseApplication.getDbAdapter().saveBuildRun(buildRun, buildRunType, FdroidApi.getLastModified(response));
-                    reloadList(PreferenceUtils.getBuildLoadType(MainActivity.this), null);
-                    stopProgress();
-                }
+        buildRunType.getBuildRun(baseApplication.getFdroidClient(), response -> {
+            var buildRun = response.value();
+            if (response.status() == ApiResponse.Status.SUCCESS) {
+                baseApplication.getDbAdapter().saveBuildRun(buildRun, buildRunType);
+                reloadList(PreferenceUtils.getBuildLoadType(MainActivity.this), null);
+            } else {
+                Toast.makeText(getBaseContext(), getString(R.string.update_failed, response.errorMessage()), Toast.LENGTH_LONG).show();
             }
-
-            @Override
-            public void onFailure(@NotNull Call<FDroidBuildRun> call, @NotNull Throwable t) {
-                Log.e(TAG, "Error loading build status", t);
-                stopProgress();
-                Toast.makeText(getBaseContext(), getString(R.string.update_failed, t.getMessage()), Toast.LENGTH_LONG).show();
-            }
+            stopProgress();
         });
+
     }
 
     private void reloadList(BuildLoadType buildLoadType, Map<BuildRunType, BuildRun> cachedBuildRuns) {

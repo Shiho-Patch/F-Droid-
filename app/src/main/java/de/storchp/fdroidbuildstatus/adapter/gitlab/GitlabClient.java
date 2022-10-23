@@ -57,19 +57,19 @@ public class GitlabClient {
                 Log.d(TAG, "loaded metadata versions for " + id);
                 var metadata = response.body();
                 if (response.isSuccessful() && metadata != null) {
-                    callback.onResponse(new ApiResponse<>(metadata, ApiResponse.Status.SUCCESS, null));
+                    callback.onResponse(ApiResponse.success(metadata));
                 } else if (response.code() == 404 || metadata == null) {
-                    callback.onResponse(new ApiResponse<>(null, ApiResponse.Status.NOT_FOUND, response.message()));
+                    callback.onResponse(ApiResponse.error(ApiResponse.Status.NOT_FOUND, response.message()));
                 } else {
                     Log.e(TAG, "error loading metadata for " + id + ": " + response.message());
-                    callback.onResponse(new ApiResponse<>(null, ApiResponse.Status.NOT_FOUND, response.message()));
+                    callback.onResponse(ApiResponse.error(response.message()));
                 }
             }
 
             @Override
             public void onFailure(@NotNull Call<Metadata> call, @NotNull Throwable t) {
                 Log.e(TAG, "error loading metadata for " + id, t);
-                callback.onResponse(new ApiResponse<>(null, ApiResponse.Status.NOT_FOUND, t.getMessage()));
+                callback.onResponse(ApiResponse.error(t.getMessage()));
             }
         });
     }

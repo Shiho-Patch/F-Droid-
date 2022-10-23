@@ -4,16 +4,16 @@ import java.util.Date;
 
 import de.storchp.fdroidbuildstatus.Constants;
 import de.storchp.fdroidbuildstatus.R;
-import de.storchp.fdroidbuildstatus.adapter.fdroid.FDroidBuildRun;
-import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidApi;
-import retrofit2.Call;
+import de.storchp.fdroidbuildstatus.adapter.ApiCallback;
+import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidBuildRun;
+import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidClient;
 
 public enum BuildRunType {
 
     RUNNING(true, R.drawable.ic_directions_run_24px) {
         @Override
-        public Call<FDroidBuildRun> getBuildRun(FdroidApi api) {
-            return api.getRunningBuildRun();
+        public void getBuildRun(FdroidClient fdroidClient, ApiCallback<FdroidBuildRun> callback) {
+            fdroidClient.getRunningBuildRun(callback);
         }
 
         @Override
@@ -25,8 +25,8 @@ public enum BuildRunType {
     },
     FINISHED(true, R.drawable.ic_history_24px) {
         @Override
-        public Call<FDroidBuildRun> getBuildRun(FdroidApi api) {
-            return api.getFinishedBuildRun();
+        public void getBuildRun(FdroidClient fdroidClient, ApiCallback<FdroidBuildRun> callback) {
+            fdroidClient.getFinishedBuildRun(callback);
         }
 
         @Override
@@ -37,7 +37,7 @@ public enum BuildRunType {
     },
     NONE(false, 0) {
         @Override
-        public Call<FDroidBuildRun> getBuildRun(FdroidApi api) {
+        public void getBuildRun(FdroidClient fdroidClient, ApiCallback<FdroidBuildRun> callback) {
             throw new IllegalStateException("");
         }
 
@@ -55,7 +55,7 @@ public enum BuildRunType {
         this.iconRes = iconRes;
     }
 
-    public abstract Call<FDroidBuildRun> getBuildRun(FdroidApi api);
+    public abstract void getBuildRun(FdroidClient fdroidClient, ApiCallback<FdroidBuildRun> callback);
 
     public abstract boolean needsUpdate(long lastModifiedTime, Date lastUpdated);
 

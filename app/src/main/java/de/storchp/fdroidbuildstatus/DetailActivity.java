@@ -17,8 +17,6 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
@@ -27,8 +25,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
 import de.storchp.fdroidbuildstatus.adapter.ApiResponse;
-import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidApi;
-import de.storchp.fdroidbuildstatus.adapter.fdroid.PublishedVersions;
 import de.storchp.fdroidbuildstatus.adapter.gitlab.Metadata;
 import de.storchp.fdroidbuildstatus.databinding.ActivityDetailBinding;
 import de.storchp.fdroidbuildstatus.model.App;
@@ -41,10 +37,6 @@ import de.storchp.fdroidbuildstatus.utils.DrawableUtils;
 import de.storchp.fdroidbuildstatus.utils.FormatUtils;
 import de.storchp.fdroidbuildstatus.utils.LoglinesBuffer;
 import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
-import okhttp3.ResponseBody;
-import retrofit2.Call;
-import retrofit2.Callback;
-import retrofit2.Response;
 
 public class DetailActivity extends AppCompatActivity {
 
@@ -241,7 +233,7 @@ public class DetailActivity extends AppCompatActivity {
     private void onBuildlogDownload(BuildlogType buildlogType) {
         switch (buildlogType) {
             case GZ:
-                startActivity(new Intent(Intent.ACTION_VIEW, FdroidApi.logUri(app.getId(), appBuild.getVersionCode())));
+                startActivity(new Intent(Intent.ACTION_VIEW, baseApplication.getFdroidClient().logUri(app.getId(), appBuild.getVersionCode())));
                 break;
             case LOG:
                 downloadLogResultLauncher.launch(String.format("%s_%s.log", app.getId(), appBuild.getVersionCode()));
@@ -258,36 +250,20 @@ public class DetailActivity extends AppCompatActivity {
             return;
         }
         startProgress();
-        var call = baseApplication.getFdroidApi().getPublishedVersions(id);
-
-        call.enqueue(new Callback<>() {
-            @Override
-            public void onResponse(@NotNull Call<PublishedVersions> call, @NotNull Response<PublishedVersions> response) {
-                if (response.isSuccessful()) {
-                    Log.d(TAG, "loaded published versions");
-                    var publishedVersions = response.body();
-                    if (publishedVersions != null) {
-                        publishedVersionText = getResources().getString(R.string.published_versions) +
-                                publishedVersions.getPackages().stream()
-                                        .map(version -> "\n\u00B7 " + FormatUtils.formatVersion(version.getVersionCode(), version.getVersionName()))
-                                        .collect(Collectors.joining());
-                        binding.publishedVersions.setText(publishedVersionText);
-                    }
-                } else if (response.code() == 404) {
-                    publishedVersionText = getString(R.string.published_versions_none);
-                    binding.publishedVersions.setText(publishedVersionText);
-                } else {
-                    Log.d(TAG, "server contact failed");
-                    Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_published_versions_failed, response), Toast.LENGTH_LONG).show();
-                }
-                stopProgress();
-            }
-
-            @Override
-            public void onFailure(@NotNull Call<PublishedVersions> call, @NotNull Throwable t) {
-                Log.e(TAG, "error", t);
-                Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_published_versions_failed, t.getMessage()), Toast.LENGTH_LONG).show();
-                stopProgress();
+        baseApplication.getFdroidClient().getPublishedVersions(id, response -> {
+            stopProgress();
+            if (response.isSuccess()) {
+                var publishedVersions = response.value();
+                publishedVersionText = getResources().getString(R.string.published_versions) +
+                        publishedVersions.getPackages().stream()
+                                .map(version -> "\n\u00B7 " + FormatUtils.formatVersion(version.getVersionCode(), version.getVersionName()))
+                                .collect(Collectors.joining());
+                binding.publishedVersions.setText(publishedVersionText);
+            } else if (response.status() == ApiResponse.Status.NOT_FOUND) {
+                publishedVersionText = getString(R.string.published_versions_none);
+                binding.publishedVersions.setText(publishedVersionText);
+            } else {
+                Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_published_versions_failed, response.errorMessage()), Toast.LENGTH_LONG).show();
             }
         });
     }
@@ -310,34 +286,18 @@ public class DetailActivity extends AppCompatActivity {
 
     private void fetchBuildLog(String id, String versionCode, BuildRunType buildRunType, LogConsumer consumer) {
         startProgress();
-        var call = baseApplication.getFdroidApi().getBuildLog(id, versionCode);
-
-        call.enqueue(new Callback<>() {
-            @Override
-            public void onResponse(@NotNull Call<ResponseBody> call, @NotNull Response<ResponseBody> response) {
-                if (response.isSuccessful()) {
-                    Log.d(TAG, "loaded logfile: " + call.request().url());
-                    try {
-                        var body = response.body();
-                        if (body != null) {
-                            consumer.consume(id, versionCode, buildRunType, new BufferedReader(body.charStream()));
-                        }
-                    } catch (Exception e) {
-                        Log.d(TAG, "get response body failed", e);
-                        Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_build_log_failed, response), Toast.LENGTH_LONG).show();
-                    }
-                } else {
-                    Log.d(TAG, "server contact failed");
-                    Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_build_log_failed, response), Toast.LENGTH_LONG).show();
+        baseApplication.getFdroidClient().getBuildLog(id, versionCode, response -> {
+            stopProgress();
+            if (response.isSuccess()) {
+                try {
+                    consumer.consume(id, versionCode, buildRunType, new BufferedReader(response.value()));
+                } catch (Exception e) {
+                    Log.d(TAG, "reading logfile failed", e);
+                    Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_build_log_failed, e.getMessage()), Toast.LENGTH_LONG).show();
                 }
-                stopProgress();
-            }
-
-            @Override
-            public void onFailure(@NotNull Call<ResponseBody> call, @NotNull Throwable t) {
-                Log.e(TAG, "Error fetching build log", t);
-                Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_build_log_failed, t.getMessage()), Toast.LENGTH_LONG).show();
-                stopProgress();
+            } else {
+                Log.d(TAG, "loading logfile failed: " + response.errorMessage());
+                Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_build_log_failed, response.errorMessage()), Toast.LENGTH_LONG).show();
             }
         });
     }

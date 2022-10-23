@@ -22,11 +22,11 @@ import java.util.Set;
 
 import de.storchp.fdroidbuildstatus.Constants;
 import de.storchp.fdroidbuildstatus.adapter.fdroid.BuildItem;
-import de.storchp.fdroidbuildstatus.adapter.fdroid.FDroidBuildRun;
+import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidBuildRun;
 import de.storchp.fdroidbuildstatus.adapter.fdroid.Index;
-import de.storchp.fdroidbuildstatus.adapter.gitlab.Metadata;
 import de.storchp.fdroidbuildstatus.adapter.fdroid.SuccessBuildItem;
 import de.storchp.fdroidbuildstatus.adapter.fdroid.Update;
+import de.storchp.fdroidbuildstatus.adapter.gitlab.Metadata;
 import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.AppBuild;
 import de.storchp.fdroidbuildstatus.model.AppNotification;
@@ -216,8 +216,8 @@ public class DbAdapter {
         });
     }
 
-    public void saveBuildRun(FDroidBuildRun buildRun, BuildRunType buildRunType, Date lastModified) {
-        Log.i(TAG, "Save new buildRun " + buildRunType + " " + lastModified);
+    public void saveBuildRun(FdroidBuildRun buildRun, BuildRunType buildRunType) {
+        Log.i(TAG, "Save new buildRun " + buildRunType + " " + buildRun.getLastModified());
         db.beginTransaction();
 
         db.delete(DATABASE_TABLE_BUILD_RUNS, Constants.BUILD_RUNS.BUILD_RUN_TYPE + " = ?", new String[]{buildRunType.name()});
@@ -225,7 +225,7 @@ public class DbAdapter {
         valuesBuildRun.put(Constants.BUILD_RUNS.BUILD_RUN_TYPE, buildRunType.name());
         valuesBuildRun.put(Constants.BUILD_RUNS.START, buildRun.getStartTimestamp());
         valuesBuildRun.put(Constants.BUILD_RUNS.END, buildRun.getEndTimestamp());
-        valuesBuildRun.put(Constants.BUILD_RUNS.LAST_MODIFIED, lastModified.getTime());
+        valuesBuildRun.put(Constants.BUILD_RUNS.LAST_MODIFIED, buildRun.getLastModified().getTime());
         valuesBuildRun.put(Constants.BUILD_RUNS.LAST_UPDATED, System.currentTimeMillis());
         valuesBuildRun.put(Constants.BUILD_RUNS.MAX_BUILD_TIME_REACHED, buildRun.isMaxBuildTimeReached() ? 1 : 0);
         valuesBuildRun.put(Constants.BUILD_RUNS.SUBCOMMAND, buildRun.getSubcommand());

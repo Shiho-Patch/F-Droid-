@@ -1,11 +1,12 @@
 package de.storchp.fdroidbuildstatus.adapter.fdroid;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-public class FDroidBuildRun {
+public class FdroidBuildRun {
 
     private final Set<SuccessBuildItem> successfulBuilds = new HashSet<>();
     private final FailedBuilds failedBuilds = new FailedBuilds();
@@ -13,6 +14,7 @@ public class FDroidBuildRun {
     private final FdroidData fdroiddata = new FdroidData();
     private long endTimestamp;
     private long startTimestamp;
+    private Date lastModified;
     private boolean maxBuildTimeReached;
     private String subcommand;
 
@@ -61,5 +63,13 @@ public class FDroidBuildRun {
 
     public String getSubcommand() {
         return subcommand;
+    }
+
+    public Date getLastModified() {
+        return lastModified;
+    }
+
+    public void setLastModified(final Date lastModified) {
+        this.lastModified = lastModified;
     }
 }

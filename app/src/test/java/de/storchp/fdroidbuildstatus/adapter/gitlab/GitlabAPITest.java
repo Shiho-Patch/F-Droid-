@@ -3,6 +3,7 @@ package de.storchp.fdroidbuildstatus.adapter.gitlab;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 import static java.util.concurrent.TimeUnit.SECONDS;
+import static de.storchp.fdroidbuildstatus.adapter.ApiResponse.Status.NOT_FOUND;
 import static de.storchp.fdroidbuildstatus.utils.TestUtils.fromFile;
 
 import org.junit.jupiter.api.AfterEach;
@@ -41,8 +42,8 @@ class GitlabAPITest {
         var response = new AtomicReference<ApiResponse<Metadata>>();
 
         client.getFdroidDataMetadata("my.app.id", response::set);
-
         await().atMost(1, SECONDS).until(() -> response.get() != null);
+
         assertThat(server.takeRequest().getPath()).isEqualTo("/fdroid/fdroiddata/-/raw/master/metadata/my.app.id.yml");
         assertThat(response.get().value()).isEqualTo(Metadata.builder()
                 .autoName("My App")
@@ -59,6 +60,19 @@ class GitlabAPITest {
                         )
                 )
                 .build());
+    }
+
+    @Test
+    void getFdroidDataMetadataNotFound() throws Exception {
+        server.enqueue(new MockResponse().setResponseCode(404));
+        var response = new AtomicReference<ApiResponse<Metadata>>();
+
+        client.getFdroidDataMetadata("my.app.id", response::set);
+        await().atMost(1, SECONDS).until(() -> response.get() != null);
+
+        assertThat(server.takeRequest().getPath()).isEqualTo("/fdroid/fdroiddata/-/raw/master/metadata/my.app.id.yml");
+        assertThat(response.get().status()).isEqualTo(NOT_FOUND);
+        assertThat(response.get().value()).isNull();
     }
 
 }

@@ -15,26 +15,19 @@ import android.util.Log;
 
 import androidx.core.content.ContextCompat;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.util.Collections;
-import java.util.Date;
 import java.util.Map;
 import java.util.Objects;
 
 import de.storchp.fdroidbuildstatus.BaseApplication;
 import de.storchp.fdroidbuildstatus.R;
 import de.storchp.fdroidbuildstatus.adapter.db.DbAdapter;
-import de.storchp.fdroidbuildstatus.adapter.fdroid.FDroidBuildRun;
-import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidApi;
+import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidBuildRun;
 import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.AppNotification;
 import de.storchp.fdroidbuildstatus.model.BuildRunType;
 import de.storchp.fdroidbuildstatus.utils.NotificationUtils;
 import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
-import retrofit2.Call;
-import retrofit2.Callback;
-import retrofit2.Response;
 
 public class MonitorJobService extends JobService {
 
@@ -69,35 +62,24 @@ public class MonitorJobService extends JobService {
         var baseApplication = (BaseApplication) getApplication();
 
         var buildRunType = PreferenceUtils.getBuildCheckType(this);
-        var buildStatusCall = buildRunType.getBuildRun(baseApplication.getFdroidApi());
-
-        buildStatusCall.enqueue(new Callback<>() {
-            @Override
-            public void onResponse(@NotNull Call<FDroidBuildRun> call, @NotNull Response<FDroidBuildRun> response) {
-                Log.d(TAG, "build status response: " + response.isSuccessful());
-                if (response.isSuccessful()) {
-                    assert response.body() != null;
-                    processBuildRun(response.body(), FdroidApi.getLastModified(response), baseApplication.getDbAdapter(), buildRunType);
-                } else {
-                    Log.e(TAG, "MonitorService failed with " + response.errorBody());
-                }
-                jobFinished(params, false);
+        buildRunType.getBuildRun(baseApplication.getFdroidClient(), response -> {
+            Log.d(TAG, "build status response: " + response.isSuccess());
+            if (response.isSuccess()) {
+                processBuildRun(response.value(), baseApplication.getDbAdapter(), buildRunType);
+            } else {
+                Log.e(TAG, "MonitorService failed: " + response.errorMessage());
             }
-
-            @Override
-            public void onFailure(@NotNull Call<FDroidBuildRun> call, @NotNull Throwable t) {
-                Log.e(TAG, "MonitorService failed", t);
-                jobFinished(params, false);
-            }
+            jobFinished(params, false);
         });
+
         return true;
     }
 
-    private void processBuildRun(FDroidBuildRun buildRun, Date lastModified, DbAdapter dbAdapter, BuildRunType buildRunType) {
+    private void processBuildRun(FdroidBuildRun buildRun, DbAdapter dbAdapter, BuildRunType buildRunType) {
         var oldBuildRun = dbAdapter.loadBuildRuns(Collections.singleton(buildRunType)).get(buildRunType);
-        Log.d(TAG, "oldBuild Last-Modified: " + (oldBuildRun != null ? oldBuildRun.getLastModified() : "") + ", newBuildRun Last-Modified: " + lastModified);
-        if (oldBuildRun == null || !oldBuildRun.getLastModified().equals(lastModified)) {
-            dbAdapter.saveBuildRun(buildRun, buildRunType, lastModified);
+        Log.d(TAG, "oldBuild Last-Modified: " + (oldBuildRun != null ? oldBuildRun.getLastModified() : "") + ", newBuildRun Last-Modified: " + buildRun.getLastModified());
+        if (oldBuildRun == null || !oldBuildRun.getLastModified().equals(buildRun.getLastModified())) {
+            dbAdapter.saveBuildRun(buildRun, buildRunType);
             var favourites = dbAdapter.getFavourites();
             if (PreferenceUtils.isNotifyFavouritesOnly(MonitorJobService.this)) {
                 notifyFavourites(buildRun, dbAdapter, buildRunType, favourites);
@@ -107,7 +89,7 @@ public class MonitorJobService extends JobService {
         }
     }
 
-    private void notifyFavourites(final FDroidBuildRun buildRun, final DbAdapter dbAdapter, final BuildRunType buildRunType, final Map<String, App> favourites) {
+    private void notifyFavourites(final FdroidBuildRun buildRun, final DbAdapter dbAdapter, final BuildRunType buildRunType, final Map<String, App> favourites) {
         var notifiedApps = dbAdapter.getNotificationsFor(buildRunType, buildRun.getStartTimestamp());
         var newFavoriteApps = buildRun.getAllBuilds().stream()
                 .map(i -> AppNotification.builder().id(i.getId()).versionCode(i.getCurrentVersionCode()).build())
