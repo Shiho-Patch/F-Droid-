@@ -20,7 +20,7 @@ import de.storchp.fdroidbuildstatus.adapter.ApiResponse;
 import okhttp3.mockwebserver.MockResponse;
 import okhttp3.mockwebserver.MockWebServer;
 
-class FdroidApiTest {
+class FdroidClientTest {
 
     private MockWebServer server;
     private FdroidClient client;
@@ -60,6 +60,30 @@ class FdroidApiTest {
                 new SuccessBuildIdItem("org.btcmap", "17"));
         assertThat(buildRun.findVersionFor("org.epstudios.epmobile", "77")).isEqualTo("1.2");
         assertThat(buildRun.findVersionFor("org.btcmap", "17")).isEqualTo("0.1.0");
+    }
+
+    @Test
+    void getFinishedBuildRunWithoutSuccessfullBuilds() throws Exception {
+        server.enqueue(new MockResponse().setBody(fromFile("build_wo_successfulBuilds.json")));
+        var response = new AtomicReference<ApiResponse<FdroidBuildRun>>();
+
+        client.getFinishedBuildRun(response::set);
+        await().atMost(1, SECONDS).until(() -> response.get() != null);
+
+        assertThat(server.takeRequest().getPath()).isEqualTo("/repo/status/build.json");
+        var buildRun = response.get().value();
+        assertThat(buildRun).isNotNull();
+        assertThat(buildRun.getStartTimestamp()).isEqualTo(1665726365000L);
+        assertThat(buildRun.getEndTimestamp()).isEqualTo(1665833139602L);
+        assertThat(buildRun.getSubcommand()).isEqualTo("build");
+        assertThat(buildRun.getFdroiddata().getCommitId()).isEqualTo("c9a65de6896e0f9320187a2aa1ead680bcc0f4c6");
+        assertThat(buildRun.getAllBuilds()).containsExactlyInAnyOrder(
+                new FailedBuildItem("org.epstudios.epmobile", "76"),
+                new FailedBuildItem("org.btcmap", "22"),
+                new SuccessBuildIdItem("org.epstudios.epmobile", "77"),
+                new SuccessBuildIdItem("org.btcmap", "17"));
+        assertThat(buildRun.findVersionFor("org.epstudios.epmobile", "77")).isNull();
+        assertThat(buildRun.findVersionFor("org.btcmap", "17")).isNull();
     }
 
     @Test

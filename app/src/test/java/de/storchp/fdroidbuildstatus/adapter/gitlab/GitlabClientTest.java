@@ -18,7 +18,7 @@ import de.storchp.fdroidbuildstatus.adapter.ApiResponse;
 import okhttp3.mockwebserver.MockResponse;
 import okhttp3.mockwebserver.MockWebServer;
 
-class GitlabAPITest {
+class GitlabClientTest {
 
     private MockWebServer server;
     private GitlabClient client;
