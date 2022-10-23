@@ -169,10 +169,10 @@ public class MainActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
 
-        binding.chipRunning.setChecked(PreferenceUtils.getBuildLoadType(this).getBuildRunTypes().contains(BuildRunType.RUNNING));
+        /*binding.chipRunning.setChecked(PreferenceUtils.getBuildLoadType(this).getBuildRunTypes().contains(BuildRunType.RUNNING));
         binding.chipRunning.setOnCheckedChangeListener((buttonView, isChecked) -> toggleRunningFilter());
         binding.chipFinished.setChecked(PreferenceUtils.getBuildLoadType(this).getBuildRunTypes().contains(BuildRunType.FINISHED));
-        binding.chipFinished.setOnCheckedChangeListener((buttonView, isChecked) -> toggleFinishedFilter());
+        binding.chipFinished.setOnCheckedChangeListener((buttonView, isChecked) -> toggleFinishedFilter());*/
         binding.chipSuccess.setChecked(PreferenceUtils.isShowSuccessfulBuilds(this));
         binding.chipSuccess.setOnCheckedChangeListener((buttonView, isChecked) -> toggleSuccessFilter());
         binding.chipFailed.setChecked(PreferenceUtils.isShowFailedBuilds(this));

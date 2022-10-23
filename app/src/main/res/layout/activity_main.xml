@@ -33,13 +33,15 @@
 
     <com.google.android.material.chip.ChipGroup
         android:id="@+id/chipGroup"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:padding="10dp"
-        android:layout_alignParentBottom="true"
-        android:layout_alignParentStart="true">
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:paddingBottom="10dp"
+        android:layout_centerHorizontal="true"
+        android:layout_alignParentBottom="true">
 
-        <com.google.android.material.chip.Chip
+        <!--com.google.android.material.chip.Chip
             android:id="@+id/chip_running"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -55,7 +57,7 @@
             android:theme="@style/Theme.MaterialComponents"
             app:chipBackgroundColor="@color/colorPrimary"
             android:checkable="true"
-            android:text="@string/bottom_bar_finished" />
+            android:text="@string/bottom_bar_finished" /-->
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chip_success"

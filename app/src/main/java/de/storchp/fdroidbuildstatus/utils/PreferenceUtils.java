@@ -52,11 +52,12 @@ public class PreferenceUtils {
     }
 
     public static BuildLoadType getBuildLoadType(Context context) {
-        try {
-            return BuildLoadType.valueOf(getSharedPreferences(context).getString(context.getString(R.string.PREF_LOAD_BUILD_RUN_TYPE), BuildLoadType.MERGED.toString()));
-        } catch (Exception ignored) {
-            return BuildLoadType.MERGED;
-        }
+        // TODO: temporarily fixed to MERGED
+//        try {
+//            return BuildLoadType.valueOf(getSharedPreferences(context).getString(context.getString(R.string.PREF_LOAD_BUILD_RUN_TYPE), BuildLoadType.MERGED.toString()));
+//        } catch (Exception ignored) {
+        return BuildLoadType.MERGED;
+//        }
     }
 
     public static void setBuildLoadType(Context context, BuildLoadType buildLoadType) {
