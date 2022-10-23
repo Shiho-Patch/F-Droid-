@@ -295,8 +295,9 @@ public class DetailActivity extends AppCompatActivity {
                     Log.d(TAG, "reading logfile failed", e);
                     Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_build_log_failed, e.getMessage()), Toast.LENGTH_LONG).show();
                 }
+            } else if (response.status() == ApiResponse.Status.NOT_FOUND) {
+                Toast.makeText(DetailActivity.this, getResources().getString(R.string.build_log_not_found), Toast.LENGTH_LONG).show();
             } else {
-                Log.d(TAG, "loading logfile failed: " + response.errorMessage());
                 Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_build_log_failed, response.errorMessage()), Toast.LENGTH_LONG).show();
             }
         });

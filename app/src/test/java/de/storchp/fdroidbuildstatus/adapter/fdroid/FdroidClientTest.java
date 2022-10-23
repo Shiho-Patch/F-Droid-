@@ -215,6 +215,19 @@ class FdroidClientTest {
     }
 
     @Test
+    void getBuildLogNotFound() throws Exception {
+        server.enqueue(new MockResponse().setResponseCode(404));
+        var response = new AtomicReference<ApiResponse<Reader>>();
+
+        client.getBuildLog("de.storchp.fdroidbuildstatus", "36", response::set);
+        await().atMost(1, SECONDS).until(() -> response.get() != null);
+
+        assertThat(server.takeRequest().getPath()).isEqualTo("/repo/de.storchp.fdroidbuildstatus_36.log.gz");
+        assertThat(response.get().status()).isEqualTo(NOT_FOUND);
+        assertThat(response.get().value()).isNull();
+    }
+
+    @Test
     void getPublishedVersions() throws Exception {
         server.enqueue(new MockResponse().setBody(fromFile("published_versions.json")));
         var response = new AtomicReference<ApiResponse<PublishedVersions>>();

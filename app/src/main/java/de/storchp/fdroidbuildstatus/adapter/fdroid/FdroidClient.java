@@ -212,6 +212,9 @@ public class FdroidClient {
                 if (response.isSuccessful() && body != null) {
                     Log.d(TAG, "loaded logfile: " + call.request().url());
                     callback.onResponse(ApiResponse.success(body.charStream()));
+                } else if (response.code() == 404 || response.body() == null) {
+                    Log.w(TAG, "logfile not found" + response.message());
+                    callback.onResponse(ApiResponse.error(ApiResponse.Status.NOT_FOUND, response.message()));
                 } else {
                     Log.e(TAG, "loading logfile failed: " + response.message());
                     callback.onResponse(ApiResponse.error(response.message()));
