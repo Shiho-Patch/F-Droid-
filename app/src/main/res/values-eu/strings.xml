@@ -2,7 +2,7 @@
 <resources>
     <string name="needs_update_icon">Aplikazioa eguneratu behar</string>
     <string name="disabled_icon">App desgaituta dago</string>
-    <string name="load_update_failed">Huts egin karga eguneratzea.json: %s</string>
+    <string name="load_update_failed">Huts egin karga update.json: %s</string>
     <string name="action_about">Buruz</string>
     <string name="success_build_version">"Arrakasta: "</string>
     <string name="action_search">Bilaketa Aplikazioa</string>
