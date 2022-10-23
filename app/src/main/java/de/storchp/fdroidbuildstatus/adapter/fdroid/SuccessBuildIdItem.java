@@ -1,4 +1,4 @@
-package de.storchp.fdroidbuildstatus.fdroidapi;
+package de.storchp.fdroidbuildstatus.adapter.fdroid;
 
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;

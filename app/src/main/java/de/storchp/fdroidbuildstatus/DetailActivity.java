@@ -26,10 +26,10 @@ import java.io.IOException;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
-import de.storchp.fdroidbuildstatus.fdroidapi.FDroidAPI;
-import de.storchp.fdroidbuildstatus.gitlabapi.GitlabAPI;
-import de.storchp.fdroidbuildstatus.gitlabapi.Metadata;
-import de.storchp.fdroidbuildstatus.fdroidapi.PublishedVersions;
+import de.storchp.fdroidbuildstatus.adapter.ApiResponse;
+import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidApi;
+import de.storchp.fdroidbuildstatus.adapter.fdroid.PublishedVersions;
+import de.storchp.fdroidbuildstatus.adapter.gitlab.Metadata;
 import de.storchp.fdroidbuildstatus.databinding.ActivityDetailBinding;
 import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.AppBuild;
@@ -155,52 +155,36 @@ public class DetailActivity extends AppCompatActivity {
             return;
         }
         startProgress();
-        var call = GitlabAPI.create().getFdroidDataMetadata(id);
+        baseApplication.getGitlabClient().getFdroidDataMetadata(id, response -> {
+            stopProgress();
+            if (response.status() == ApiResponse.Status.SUCCESS) {
+                var metadata = response.value();
+                metadata.getHighestVersion().ifPresent(
+                        highestVersion -> {
+                            metadataVersionText = getString(R.string.metadata_version, FormatUtils.formatVersion(highestVersion.getVersionCode(), highestVersion.getVersionName()));
+                            binding.metadataVersion.setText(metadataVersionText);
+                        });
 
-        call.enqueue(new Callback<>() {
-            @Override
-            public void onResponse(@NotNull Call<Metadata> call, @NotNull Response<Metadata> response) {
-                if (response.isSuccessful()) {
-                    Log.d(TAG, "loaded metadata versions");
-                    var metadata = response.body();
-                    if (metadata != null) {
-                        metadata.getHighestVersion().ifPresent(
-                                highestVersion -> {
-                                    metadataVersionText = getString(R.string.metadata_version, FormatUtils.formatVersion(highestVersion.getVersionCode(), highestVersion.getVersionName()));
-                                    binding.metadataVersion.setText(metadataVersionText);
-                                });
+                app.setName(metadata.getAppName());
+                binding.appName.setText(app.getName());
+                app.setSourceCode(metadata.getSourceCode());
 
-                        app.setName(metadata.getAppName());
-                        binding.appName.setText(app.getName());
-                        app.setSourceCode(metadata.getSourceCode());
+                baseApplication.getDbAdapter().updateApp(id, metadata);
 
-                        baseApplication.getDbAdapter().updateApp(id, metadata);
-
-                        for (int i = 0; i < detailAppBuildListAdapter.getCount(); i++) {
-                            var appBuild = detailAppBuildListAdapter.getItemForPosition(i);
-                            if (appBuild.getVersion() == null) {
-                                appBuild.setVersion(metadata.getBuilds().stream()
-                                        .filter(build -> build.getVersionCode().equals(appBuild.getVersionCode())).findAny()
-                                        .map(Metadata.Build::getVersionName).orElse(null));
-                            }
-                        }
-                        detailAppBuildListAdapter.notifyDataSetChanged();
+                for (int i = 0; i < detailAppBuildListAdapter.getCount(); i++) {
+                    var appBuild = detailAppBuildListAdapter.getItemForPosition(i);
+                    if (appBuild.getVersion() == null) {
+                        appBuild.setVersion(metadata.getBuilds().stream()
+                                .filter(build -> build.getVersionCode().equals(appBuild.getVersionCode())).findAny()
+                                .map(Metadata.Build::getVersionName).orElse(null));
                     }
-                } else if (response.code() == 404) {
-                    metadataVersionText = getString(R.string.metadata_version_none);
-                    binding.metadataVersion.setText(metadataVersionText);
-                } else {
-                    Log.d(TAG, "server contact failed");
-                    Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_metadata_versions_failed, response), Toast.LENGTH_LONG).show();
                 }
-                stopProgress();
-            }
-
-            @Override
-            public void onFailure(@NotNull Call<Metadata> call, @NotNull Throwable t) {
-                Log.e(TAG, "error", t);
-                Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_metadata_versions_failed, t.getMessage()), Toast.LENGTH_LONG).show();
-                stopProgress();
+                detailAppBuildListAdapter.notifyDataSetChanged();
+            } else if (response.status() == ApiResponse.Status.NOT_FOUND) {
+                metadataVersionText = getString(R.string.metadata_version_none);
+                binding.metadataVersion.setText(metadataVersionText);
+            } else {
+                Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_metadata_versions_failed, response.errorMessage()), Toast.LENGTH_LONG).show();
             }
         });
     }
@@ -257,7 +241,7 @@ public class DetailActivity extends AppCompatActivity {
     private void onBuildlogDownload(BuildlogType buildlogType) {
         switch (buildlogType) {
             case GZ:
-                startActivity(new Intent(Intent.ACTION_VIEW, FDroidAPI.logUri(app.getId(), appBuild.getVersionCode())));
+                startActivity(new Intent(Intent.ACTION_VIEW, FdroidApi.logUri(app.getId(), appBuild.getVersionCode())));
                 break;
             case LOG:
                 downloadLogResultLauncher.launch(String.format("%s_%s.log", app.getId(), appBuild.getVersionCode()));
@@ -274,7 +258,7 @@ public class DetailActivity extends AppCompatActivity {
             return;
         }
         startProgress();
-        var call = baseApplication.getFDroidAPI().getPublishedVersions(id);
+        var call = baseApplication.getFdroidApi().getPublishedVersions(id);
 
         call.enqueue(new Callback<>() {
             @Override
@@ -326,7 +310,7 @@ public class DetailActivity extends AppCompatActivity {
 
     private void fetchBuildLog(String id, String versionCode, BuildRunType buildRunType, LogConsumer consumer) {
         startProgress();
-        var call = baseApplication.getFDroidAPI().getBuildLog(id, versionCode);
+        var call = baseApplication.getFdroidApi().getBuildLog(id, versionCode);
 
         call.enqueue(new Callback<>() {
             @Override

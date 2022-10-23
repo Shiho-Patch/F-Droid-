@@ -23,10 +23,10 @@ import java.util.Map;
 import java.util.Objects;
 
 import de.storchp.fdroidbuildstatus.BaseApplication;
-import de.storchp.fdroidbuildstatus.DbAdapter;
 import de.storchp.fdroidbuildstatus.R;
-import de.storchp.fdroidbuildstatus.fdroidapi.FDroidAPI;
-import de.storchp.fdroidbuildstatus.fdroidapi.FDroidBuildRun;
+import de.storchp.fdroidbuildstatus.adapter.db.DbAdapter;
+import de.storchp.fdroidbuildstatus.adapter.fdroid.FDroidBuildRun;
+import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidApi;
 import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.AppNotification;
 import de.storchp.fdroidbuildstatus.model.BuildRunType;
@@ -69,7 +69,7 @@ public class MonitorJobService extends JobService {
         var baseApplication = (BaseApplication) getApplication();
 
         var buildRunType = PreferenceUtils.getBuildCheckType(this);
-        var buildStatusCall = buildRunType.getBuildRun(baseApplication.getFDroidAPI());
+        var buildStatusCall = buildRunType.getBuildRun(baseApplication.getFdroidApi());
 
         buildStatusCall.enqueue(new Callback<>() {
             @Override
@@ -77,7 +77,7 @@ public class MonitorJobService extends JobService {
                 Log.d(TAG, "build status response: " + response.isSuccessful());
                 if (response.isSuccessful()) {
                     assert response.body() != null;
-                    processBuildRun(response.body(), FDroidAPI.getLastModified(response), baseApplication.getDbAdapter(), buildRunType);
+                    processBuildRun(response.body(), FdroidApi.getLastModified(response), baseApplication.getDbAdapter(), buildRunType);
                 } else {
                     Log.e(TAG, "MonitorService failed with " + response.errorBody());
                 }

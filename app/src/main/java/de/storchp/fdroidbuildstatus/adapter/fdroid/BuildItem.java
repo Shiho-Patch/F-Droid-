@@ -1,4 +1,4 @@
-package de.storchp.fdroidbuildstatus.fdroidapi;
+package de.storchp.fdroidbuildstatus.adapter.fdroid;
 
 import static de.storchp.fdroidbuildstatus.utils.FormatUtils.getNameFromSource;
 

@@ -27,9 +27,9 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import de.storchp.fdroidbuildstatus.fdroidapi.FDroidAPI;
-import de.storchp.fdroidbuildstatus.fdroidapi.FDroidBuildRun;
-import de.storchp.fdroidbuildstatus.fdroidapi.Update;
+import de.storchp.fdroidbuildstatus.adapter.fdroid.FDroidBuildRun;
+import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidApi;
+import de.storchp.fdroidbuildstatus.adapter.fdroid.Update;
 import de.storchp.fdroidbuildstatus.databinding.ActivityMainBinding;
 import de.storchp.fdroidbuildstatus.databinding.MainListHeaderBinding;
 import de.storchp.fdroidbuildstatus.model.App;
@@ -133,7 +133,7 @@ public class MainActivity extends AppCompatActivity implements MainBottomBar.OnC
         }
 
         startProgress();
-        var updateCall = baseApplication.getFDroidAPI().getUpdate();
+        var updateCall = baseApplication.getFdroidApi().getUpdate();
         updateCall.enqueue(new Callback<>() {
             @Override
             public void onResponse(@NotNull Call<Update> call, @NotNull Response<Update> response) {
@@ -171,12 +171,12 @@ public class MainActivity extends AppCompatActivity implements MainBottomBar.OnC
 
     private void fetchIndex() {
         startProgress();
-        var indexCall = baseApplication.getFDroidAPI().getIndex();
+        var indexCall = baseApplication.getFdroidApi().getIndex();
         indexCall.enqueue(new Callback<>() {
             @Override
             public void onResponse(@NotNull Call<ResponseBody> call, @NotNull Response<ResponseBody> response) {
                 try {
-                    var index = FDroidAPI.readIndex(response);
+                    var index = FdroidApi.readIndex(response);
                     baseApplication.getDbAdapter().updateApps(index.getApps());
                     PreferenceUtils.setRepoIndexLoaded(MainActivity.this);
                     refreshList();
@@ -279,7 +279,7 @@ public class MainActivity extends AppCompatActivity implements MainBottomBar.OnC
     }
 
     private void fetchData(BuildRunType buildRunType) {
-        var buildStatusCall = buildRunType.getBuildRun(baseApplication.getFDroidAPI());
+        var buildStatusCall = buildRunType.getBuildRun(baseApplication.getFdroidApi());
         startProgress();
 
         buildStatusCall.enqueue(new Callback<>() {
@@ -287,7 +287,7 @@ public class MainActivity extends AppCompatActivity implements MainBottomBar.OnC
             public void onResponse(@NotNull Call<FDroidBuildRun> call, @NotNull Response<FDroidBuildRun> response) {
                 var buildRun = response.body();
                 if (response.isSuccessful() && buildRun != null) {
-                    baseApplication.getDbAdapter().saveBuildRun(buildRun, buildRunType, FDroidAPI.getLastModified(response));
+                    baseApplication.getDbAdapter().saveBuildRun(buildRun, buildRunType, FdroidApi.getLastModified(response));
                     reloadList(PreferenceUtils.getBuildLoadType(MainActivity.this), null);
                     stopProgress();
                 }

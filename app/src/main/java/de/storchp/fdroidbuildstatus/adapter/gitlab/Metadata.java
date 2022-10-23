@@ -1,4 +1,4 @@
-package de.storchp.fdroidbuildstatus.gitlabapi;
+package de.storchp.fdroidbuildstatus.adapter.gitlab;
 
 import static java.util.Comparator.comparing;
 import static de.storchp.fdroidbuildstatus.utils.FormatUtils.getNameFromSource;

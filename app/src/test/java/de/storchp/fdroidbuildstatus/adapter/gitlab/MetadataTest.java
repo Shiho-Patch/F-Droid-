@@ -1,12 +1,10 @@
-package de.storchp.fdroidbuildstatus.gitlabapi;
+package de.storchp.fdroidbuildstatus.adapter.gitlab;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
 
 import java.util.Set;
-
-import de.storchp.fdroidbuildstatus.gitlabapi.Metadata;
 
 public class MetadataTest {
 

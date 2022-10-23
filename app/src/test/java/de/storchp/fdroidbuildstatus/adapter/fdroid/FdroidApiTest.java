@@ -1,4 +1,4 @@
-package de.storchp.fdroidbuildstatus.fdroidapi;
+package de.storchp.fdroidbuildstatus.adapter.fdroid;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static de.storchp.fdroidbuildstatus.utils.TestUtils.fromFile;
@@ -14,17 +14,17 @@ import java.util.Map;
 import okhttp3.mockwebserver.MockResponse;
 import okhttp3.mockwebserver.MockWebServer;
 
-class FDroidAPITest {
+class FdroidApiTest {
 
     private MockWebServer server;
-    private FDroidAPI client;
+    private FdroidApi client;
 
     @BeforeEach
     void setUp() throws IOException {
         server = new MockWebServer();
         server.start();
         var baseUrl = server.url("/");
-        client = FDroidAPI.create(baseUrl.toString());
+        client = FdroidApi.create(baseUrl.toString());
     }
 
     @AfterEach
@@ -130,7 +130,7 @@ class FDroidAPITest {
     void getIndex() throws Exception {
         server.enqueue(new MockResponse().setBody(fromFile("index-v1.jar")));
 
-        var index = FDroidAPI.readIndex(client.getIndex().execute());
+        var index = FdroidApi.readIndex(client.getIndex().execute());
 
         assertThat(server.takeRequest().getPath()).isEqualTo("/repo/index-v1.jar");
         assertThat(index).isNotNull();

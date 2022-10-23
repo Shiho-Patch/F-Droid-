@@ -4,15 +4,15 @@ import java.util.Date;
 
 import de.storchp.fdroidbuildstatus.Constants;
 import de.storchp.fdroidbuildstatus.R;
-import de.storchp.fdroidbuildstatus.fdroidapi.FDroidAPI;
-import de.storchp.fdroidbuildstatus.fdroidapi.FDroidBuildRun;
+import de.storchp.fdroidbuildstatus.adapter.fdroid.FDroidBuildRun;
+import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidApi;
 import retrofit2.Call;
 
 public enum BuildRunType {
 
     RUNNING(true, R.drawable.ic_directions_run_24px) {
         @Override
-        public Call<FDroidBuildRun> getBuildRun(FDroidAPI api) {
+        public Call<FDroidBuildRun> getBuildRun(FdroidApi api) {
             return api.getRunningBuildRun();
         }
 
@@ -25,7 +25,7 @@ public enum BuildRunType {
     },
     FINISHED(true, R.drawable.ic_history_24px) {
         @Override
-        public Call<FDroidBuildRun> getBuildRun(FDroidAPI api) {
+        public Call<FDroidBuildRun> getBuildRun(FdroidApi api) {
             return api.getFinishedBuildRun();
         }
 
@@ -37,7 +37,7 @@ public enum BuildRunType {
     },
     NONE(false, 0) {
         @Override
-        public Call<FDroidBuildRun> getBuildRun(FDroidAPI api) {
+        public Call<FDroidBuildRun> getBuildRun(FdroidApi api) {
             throw new IllegalStateException("");
         }
 
@@ -55,7 +55,7 @@ public enum BuildRunType {
         this.iconRes = iconRes;
     }
 
-    public abstract Call<FDroidBuildRun> getBuildRun(FDroidAPI api);
+    public abstract Call<FDroidBuildRun> getBuildRun(FdroidApi api);
 
     public abstract boolean needsUpdate(long lastModifiedTime, Date lastUpdated);
 

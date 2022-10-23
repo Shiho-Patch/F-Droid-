@@ -1,6 +1,8 @@
-package de.storchp.fdroidbuildstatus.gitlabapi;
+package de.storchp.fdroidbuildstatus.adapter.gitlab;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.awaitility.Awaitility.await;
+import static java.util.concurrent.TimeUnit.SECONDS;
 import static de.storchp.fdroidbuildstatus.utils.TestUtils.fromFile;
 
 import org.junit.jupiter.api.AfterEach;
@@ -9,23 +11,23 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicReference;
 
-import de.storchp.fdroidbuildstatus.gitlabapi.GitlabAPI;
-import de.storchp.fdroidbuildstatus.gitlabapi.Metadata;
+import de.storchp.fdroidbuildstatus.adapter.ApiResponse;
 import okhttp3.mockwebserver.MockResponse;
 import okhttp3.mockwebserver.MockWebServer;
 
 class GitlabAPITest {
 
     private MockWebServer server;
-    private GitlabAPI client;
+    private GitlabClient client;
 
     @BeforeEach
     void setUp() throws IOException {
         server = new MockWebServer();
         server.start();
         var baseUrl = server.url("/");
-        client = GitlabAPI.create(baseUrl.toString());
+        client = new GitlabClient(baseUrl.toString());
     }
 
     @AfterEach
@@ -36,12 +38,13 @@ class GitlabAPITest {
     @Test
     void getFdroidDataMetadata() throws Exception {
         server.enqueue(new MockResponse().setBody(fromFile("my.app.id.yml")));
+        var response = new AtomicReference<ApiResponse<Metadata>>();
 
-        var response = client.getFdroidDataMetadata("my.app.id").execute();
+        client.getFdroidDataMetadata("my.app.id", response::set);
 
+        await().atMost(1, SECONDS).until(() -> response.get() != null);
         assertThat(server.takeRequest().getPath()).isEqualTo("/fdroid/fdroiddata/-/raw/master/metadata/my.app.id.yml");
-        assertThat(response.body()).isNotNull();
-        assertThat(response.body()).isEqualTo(Metadata.builder()
+        assertThat(response.get().value()).isEqualTo(Metadata.builder()
                 .autoName("My App")
                 .sourceCode("https://example.com/maxmuster/MyApp")
                 .builds(Set.of(

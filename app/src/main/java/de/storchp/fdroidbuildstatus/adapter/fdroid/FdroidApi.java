@@ -1,4 +1,4 @@
-package de.storchp.fdroidbuildstatus.fdroidapi;
+package de.storchp.fdroidbuildstatus.adapter.fdroid;
 
 import android.net.Uri;
 import android.util.Log;
@@ -23,9 +23,9 @@ import retrofit2.http.GET;
 import retrofit2.http.Headers;
 import retrofit2.http.Path;
 
-public interface FDroidAPI {
+public interface FdroidApi {
 
-    String TAG = FDroidAPI.class.getSimpleName();
+    String TAG = FdroidApi.class.getSimpleName();
     String FDROID_BASE_URL = "https://f-droid.org";
     String DATA_FILE_NAME = "index-v1.json";
 
@@ -58,14 +58,14 @@ public interface FDroidAPI {
     }
 
     static Uri logUri(String id, String versionCode) {
-        return Uri.parse(String.format("%s/repo/%s_%s.log.gz", FDroidAPI.FDROID_BASE_URL, id, versionCode));
+        return Uri.parse(String.format("%s/repo/%s_%s.log.gz", FdroidApi.FDROID_BASE_URL, id, versionCode));
     }
 
-    static FDroidAPI create() {
+    static FdroidApi create() {
         return create(FDROID_BASE_URL);
     }
 
-    static FDroidAPI create(String baseUrl) {
+    static FdroidApi create(String baseUrl) {
         var gson = new GsonBuilder().registerTypeAdapter(FailedBuilds.class, new FailedBuilds.Deserializer());
 
         var loggingInterceptor = new HttpLoggingInterceptor();
@@ -84,7 +84,7 @@ public interface FDroidAPI {
                 .addConverterFactory(GsonConverterFactory.create(gson.create()))
                 .build();
 
-        return retrofit.create(FDroidAPI.class);
+        return retrofit.create(FdroidApi.class);
     }
 
     static Index readIndex(Response<ResponseBody> response) throws Exception {

@@ -1,4 +1,4 @@
-package de.storchp.fdroidbuildstatus;
+package de.storchp.fdroidbuildstatus.adapter.db;
 
 import android.content.ContentValues;
 import android.content.Context;
@@ -20,12 +20,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import de.storchp.fdroidbuildstatus.fdroidapi.BuildItem;
-import de.storchp.fdroidbuildstatus.fdroidapi.FDroidBuildRun;
-import de.storchp.fdroidbuildstatus.fdroidapi.Index;
-import de.storchp.fdroidbuildstatus.gitlabapi.Metadata;
-import de.storchp.fdroidbuildstatus.fdroidapi.SuccessBuildItem;
-import de.storchp.fdroidbuildstatus.fdroidapi.Update;
+import de.storchp.fdroidbuildstatus.Constants;
+import de.storchp.fdroidbuildstatus.adapter.fdroid.BuildItem;
+import de.storchp.fdroidbuildstatus.adapter.fdroid.FDroidBuildRun;
+import de.storchp.fdroidbuildstatus.adapter.fdroid.Index;
+import de.storchp.fdroidbuildstatus.adapter.gitlab.Metadata;
+import de.storchp.fdroidbuildstatus.adapter.fdroid.SuccessBuildItem;
+import de.storchp.fdroidbuildstatus.adapter.fdroid.Update;
 import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.AppBuild;
 import de.storchp.fdroidbuildstatus.model.AppNotification;
@@ -35,7 +36,7 @@ import de.storchp.fdroidbuildstatus.model.BuildStatus;
 
 public class DbAdapter {
 
-    private static final String TAG = de.storchp.fdroidbuildstatus.DbAdapter.class.getSimpleName();
+    private static final String TAG = DbAdapter.class.getSimpleName();
 
     private static final String DATABASE_NAME = "fdroidbuildstatus.db";
 

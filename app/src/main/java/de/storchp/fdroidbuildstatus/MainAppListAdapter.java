@@ -16,6 +16,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
+import de.storchp.fdroidbuildstatus.adapter.db.DbAdapter;
 import de.storchp.fdroidbuildstatus.databinding.ItemMainAppBinding;
 import de.storchp.fdroidbuildstatus.databinding.ItemMainAppbuildBinding;
 import de.storchp.fdroidbuildstatus.model.App;

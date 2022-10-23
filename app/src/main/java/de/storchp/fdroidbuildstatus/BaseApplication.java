@@ -5,14 +5,17 @@ import android.app.Application;
 import android.content.Context;
 import android.os.Build;
 
-import de.storchp.fdroidbuildstatus.fdroidapi.FDroidAPI;
+import de.storchp.fdroidbuildstatus.adapter.db.DbAdapter;
+import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidApi;
+import de.storchp.fdroidbuildstatus.adapter.gitlab.GitlabClient;
 import de.storchp.fdroidbuildstatus.monitor.MonitorJobService;
 import de.storchp.fdroidbuildstatus.utils.ExceptionHandler;
 import de.storchp.fdroidbuildstatus.utils.NotificationUtils;
 
 public class BaseApplication extends Application {
 
-    private FDroidAPI api;
+    private FdroidApi fdroidAPI;
+    private GitlabClient gitlabClient;
     private DbAdapter dbAdapter;
 
     @Override
@@ -57,11 +60,18 @@ public class BaseApplication extends Application {
         return dbAdapter;
     }
 
-    public FDroidAPI getFDroidAPI() {
-        if (api == null) {
-            api = FDroidAPI.create();
+    public FdroidApi getFdroidApi() {
+        if (fdroidAPI == null) {
+            fdroidAPI = FdroidApi.create();
         }
-        return api;
+        return fdroidAPI;
+    }
+
+    public GitlabClient getGitlabClient() {
+        if (gitlabClient == null) {
+            gitlabClient = new GitlabClient("https://gitlab.com");
+        }
+        return gitlabClient;
     }
 
 }
