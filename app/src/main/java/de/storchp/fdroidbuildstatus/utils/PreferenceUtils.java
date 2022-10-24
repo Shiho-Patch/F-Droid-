@@ -5,7 +5,6 @@ import android.content.SharedPreferences;
 
 import androidx.preference.PreferenceManager;
 
-import de.storchp.fdroidbuildstatus.Constants;
 import de.storchp.fdroidbuildstatus.R;
 import de.storchp.fdroidbuildstatus.model.BuildLoadType;
 import de.storchp.fdroidbuildstatus.model.BuildRunType;

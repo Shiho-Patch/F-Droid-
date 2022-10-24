@@ -5,7 +5,6 @@ import android.text.TextUtils;
 import java.util.HashSet;
 import java.util.Set;
 
-import de.storchp.fdroidbuildstatus.Constants;
 import de.storchp.fdroidbuildstatus.R;
 import lombok.Builder;
 import lombok.Data;
@@ -44,7 +43,7 @@ public class App {
     }
 
     public String getFdroidUri() {
-        return Constants.FDROID_PACKAGES_URI + getId();
+        return "https://f-droid.org/packages/" + getId();
     }
 
     public String getMetadataUri(MetadataLinkType metadataLinkType) {

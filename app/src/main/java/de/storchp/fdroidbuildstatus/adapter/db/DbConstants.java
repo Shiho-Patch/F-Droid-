@@ -1,15 +1,17 @@
-package de.storchp.fdroidbuildstatus;
+package de.storchp.fdroidbuildstatus.adapter.db;
 
-public interface Constants {
+public interface DbConstants {
 
-    String FDROID_PACKAGES_URI = "https://f-droid.org/packages/";
+    String DATABASE_NAME = "fdroidbuildstatus.db";
+
+    String DATABASE_TABLE_APPS = "apps";
+    String DATABASE_TABLE_BUILD_RUNS = "build_runs";
+    String DATABASE_TABLE_BUILDS = "builds";
+    String DATABASE_TABLE_DISABLED = "disabled";
+    String DATABASE_TABLE_NEEDS_UPDATE = "needs_update";
+    String DATABASE_TABLE_NOTIFICATIONS = "notifications";
+
     String COUNTER = "COUNTER";
-
-    interface TIME {
-        long ONE_HOUR = 1000 * 60 * 60;
-        long TWO_HOURS = 1000 * 60 * 60 * 2;
-        long ONE_DAY = 1000 * 60 * 60 * 24;
-    }
 
     interface APPS {
         String ID = "id";

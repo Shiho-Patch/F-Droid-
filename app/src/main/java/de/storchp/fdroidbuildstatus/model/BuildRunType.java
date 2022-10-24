@@ -2,11 +2,11 @@ package de.storchp.fdroidbuildstatus.model;
 
 import java.util.Date;
 
-import de.storchp.fdroidbuildstatus.Constants;
 import de.storchp.fdroidbuildstatus.R;
 import de.storchp.fdroidbuildstatus.adapter.ApiCallback;
 import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidBuildRun;
 import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidClient;
+import de.storchp.fdroidbuildstatus.utils.Constants;
 
 public enum BuildRunType {
 
