@@ -36,7 +36,7 @@ public class FdroidBuildRun {
         return allBuilds;
     }
 
-    public String findVersionFor(String id, String versionCode) {
+    public String findVersionNameFor(String id, String versionCode) {
         return successfulBuilds.stream()
                 .filter(i -> i.getId().equals(id))
                 .flatMap(i -> i.getBuilds().stream())

@@ -7,6 +7,7 @@ public interface DbConstants {
     String DATABASE_TABLE_APPS = "apps";
     String DATABASE_TABLE_BUILD_RUNS = "build_runs";
     String DATABASE_TABLE_BUILDS = "builds";
+    String DATABASE_TABLE_VERSIONS = "versions";
     String DATABASE_TABLE_DISABLED = "disabled";
     String DATABASE_TABLE_NEEDS_UPDATE = "needs_update";
     String DATABASE_TABLE_NOTIFICATIONS = "notifications";
@@ -30,6 +31,12 @@ public interface DbConstants {
         String STATUS = "status";
         String LOG = "error"; // was previous only error log
         String METADATA_PATH = "metadatapath";
+    }
+
+    interface VERSIONS {
+        String ID = "id";
+        String VERSION_CODE = "versionCode";
+        String VERSION_NAME = "versionName";
     }
 
     interface BUILD_RUNS {

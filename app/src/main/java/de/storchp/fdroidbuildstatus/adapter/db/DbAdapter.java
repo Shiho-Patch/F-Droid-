@@ -4,6 +4,7 @@ import static de.storchp.fdroidbuildstatus.adapter.db.DbConstants.DATABASE_TABLE
 import static de.storchp.fdroidbuildstatus.adapter.db.DbConstants.DATABASE_TABLE_BUILDS;
 import static de.storchp.fdroidbuildstatus.adapter.db.DbConstants.DATABASE_TABLE_BUILD_RUNS;
 import static de.storchp.fdroidbuildstatus.adapter.db.DbConstants.DATABASE_TABLE_NOTIFICATIONS;
+import static de.storchp.fdroidbuildstatus.adapter.db.DbConstants.DATABASE_TABLE_VERSIONS;
 
 import android.content.ContentValues;
 import android.content.Context;
@@ -160,11 +161,24 @@ public class DbAdapter {
                 db.insert(DATABASE_TABLE_APPS, null, values);
             }
         }
-        metadata.getBuilds().forEach(build -> {
+        metadata.getBuilds().forEach(build -> upsertVersion(id, build.getVersionCode(), build.getVersionName()));
+    }
+
+    private void upsertVersion(String id, String versionCode, String versionName) {
+        try (Cursor cursor = db.query(DATABASE_TABLE_VERSIONS, null,
+                DbConstants.BUILDS.ID + " = ? AND " + DbConstants.BUILDS.VERSION_CODE + " = ?",
+                new String[]{id, versionCode}, null, null, null)) {
             var values = new ContentValues();
-            values.put(DbConstants.BUILDS.VERSION, build.getVersionName());
-            db.update(DATABASE_TABLE_BUILDS, values, DbConstants.BUILDS.ID + " = ? AND " + DbConstants.BUILDS.VERSION_CODE + " = ?", new String[]{id, build.getVersionCode()});
-        });
+            if (cursor.moveToFirst()) {
+                values.put(DbConstants.VERSIONS.VERSION_NAME, versionName);
+                db.update(DATABASE_TABLE_VERSIONS, values, DbConstants.BUILDS.ID + " = ? AND " + DbConstants.BUILDS.VERSION_CODE + " = ?", new String[]{id, versionCode});
+            } else {
+                values.put(DbConstants.VERSIONS.ID, id);
+                values.put(DbConstants.VERSIONS.VERSION_CODE, versionCode);
+                values.put(DbConstants.VERSIONS.VERSION_NAME, versionName);
+                db.insert(DATABASE_TABLE_VERSIONS, null, values);
+            }
+        }
     }
 
     public void saveBuildRun(FdroidBuildRun buildRun, BuildRunType buildRunType) {
@@ -194,10 +208,6 @@ public class DbAdapter {
             valuesBuild.put(DbConstants.BUILDS.BUILD_RUN_TYPE, buildRunType.name());
             valuesBuild.put(DbConstants.BUILDS.ID, item.getId());
             valuesBuild.put(DbConstants.BUILDS.VERSION_CODE, item.getCurrentVersionCode());
-            valuesBuild.put(DbConstants.BUILDS.VERSION, item.getCurrentVersion());
-            if (item.getCurrentVersion() == null) {
-                valuesBuild.put(DbConstants.BUILDS.VERSION, buildRun.findVersionFor(item.getId(), item.getCurrentVersionCode()));
-            }
             valuesBuild.put(DbConstants.BUILDS.STATUS, item.getStatus().name());
 
             if (item.getStatus() == BuildStatus.SUCCESS) {
@@ -209,6 +219,14 @@ public class DbAdapter {
             }
             valuesBuild.put(DbConstants.BUILDS.METADATA_PATH, item.getMetadatapath());
             db.insert(DATABASE_TABLE_BUILDS, null, valuesBuild);
+
+            var versionName = item.getCurrentVersion();
+            if (versionName == null) {
+                versionName = buildRun.findVersionNameFor(item.getId(), item.getCurrentVersionCode());
+            }
+            if (versionName != null) {
+                upsertVersion(item.getId(), item.getCurrentVersionCode(), versionName);
+            }
         }
 
         updateApps(buildRun.getSuccessfulBuilds());
@@ -253,7 +271,7 @@ public class DbAdapter {
             try (Cursor cursor = db.rawQuery("SELECT b." + DbConstants.BUILDS.BUILD_RUN_TYPE
                     + ", b." + DbConstants.BUILDS.ID
                     + ", b." + DbConstants.BUILDS.STATUS
-                    + ", b." + DbConstants.BUILDS.VERSION
+                    + ", v." + DbConstants.VERSIONS.VERSION_NAME
                     + ", b." + DbConstants.BUILDS.VERSION_CODE
                     + ", b." + DbConstants.BUILDS.METADATA_PATH
                     + ", a." + DbConstants.APPS.SOURCE_CODE
@@ -263,6 +281,7 @@ public class DbAdapter {
                     + ", a." + DbConstants.APPS.DISABLED
                     + ", a." + DbConstants.APPS.NEEDS_UPDATE
                     + " FROM " + DATABASE_TABLE_BUILDS + " b "
+                    + " LEFT JOIN " + DATABASE_TABLE_VERSIONS + " v ON b." + DbConstants.BUILDS.ID + " = v." + DbConstants.VERSIONS.ID + " AND b." + DbConstants.BUILDS.VERSION_CODE + " = v." + DbConstants.VERSIONS.VERSION_CODE
                     + " LEFT JOIN " + DATABASE_TABLE_APPS + " a ON b." + DbConstants.BUILDS.ID + " = a." + DbConstants.APPS.ID
                     + " LEFT JOIN " + DATABASE_TABLE_BUILD_RUNS + " r ON r." + DbConstants.BUILD_RUNS.BUILD_RUN_TYPE + " = b." + DbConstants.BUILD_RUNS.BUILD_RUN_TYPE
                     + " WHERE b." + DbConstants.BUILDS.BUILD_RUN_TYPE + " IN (" + makePlaceholders(buildRunTypes.size()) + ")"
@@ -308,7 +327,7 @@ public class DbAdapter {
         try (Cursor cursor = db.rawQuery("SELECT b." + DbConstants.BUILDS.BUILD_RUN_TYPE
                         + ", b." + DbConstants.BUILDS.ID
                         + ", b." + DbConstants.BUILDS.STATUS
-                        + ", b." + DbConstants.BUILDS.VERSION
+                        + ", v." + DbConstants.VERSIONS.VERSION_NAME
                         + ", b." + DbConstants.BUILDS.VERSION_CODE
                         + ", b." + DbConstants.BUILDS.METADATA_PATH
                         + ", a." + DbConstants.APPS.SOURCE_CODE
@@ -318,6 +337,7 @@ public class DbAdapter {
                         + ", a." + DbConstants.APPS.DISABLED
                         + ", a." + DbConstants.APPS.NEEDS_UPDATE
                         + " FROM " + DATABASE_TABLE_BUILDS + " b "
+                        + " LEFT JOIN " + DATABASE_TABLE_VERSIONS + " v ON b." + DbConstants.BUILDS.ID + " = v." + DbConstants.VERSIONS.ID + " AND b." + DbConstants.BUILDS.VERSION_CODE + " = v." + DbConstants.VERSIONS.VERSION_CODE
                         + " LEFT JOIN " + DATABASE_TABLE_APPS + " a ON b." + DbConstants.BUILDS.ID + " = a." + DbConstants.APPS.ID
                         + " LEFT JOIN " + DATABASE_TABLE_BUILD_RUNS + " r ON r." + DbConstants.BUILD_RUNS.BUILD_RUN_TYPE + " = b." + DbConstants.BUILD_RUNS.BUILD_RUN_TYPE
                         + " WHERE b." + DbConstants.BUILDS.ID + " = ? AND b." + DbConstants.BUILDS.BUILD_RUN_TYPE + " IN (" + makePlaceholders(buildRunTypes.size()) + ")"
@@ -360,7 +380,7 @@ public class DbAdapter {
         return AppBuild.builder()
                 .status(BuildStatus.valueOf(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.BUILDS.STATUS))))
                 .buildRunType(BuildRunType.valueOf(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.BUILDS.BUILD_RUN_TYPE))))
-                .version(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.BUILDS.VERSION)))
+                .version(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.VERSIONS.VERSION_NAME)))
                 .versionCode(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.BUILDS.VERSION_CODE)))
                 .metadatapath(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.BUILDS.METADATA_PATH)))
                 .dataCommitId(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.BUILD_RUNS.DATA_COMMIT_ID)))

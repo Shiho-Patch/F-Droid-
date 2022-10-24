@@ -58,8 +58,8 @@ class FdroidClientTest {
                 new FailedBuildItem("org.btcmap", "22"),
                 new SuccessBuildIdItem("org.epstudios.epmobile", "77"),
                 new SuccessBuildIdItem("org.btcmap", "17"));
-        assertThat(buildRun.findVersionFor("org.epstudios.epmobile", "77")).isEqualTo("1.2");
-        assertThat(buildRun.findVersionFor("org.btcmap", "17")).isEqualTo("0.1.0");
+        assertThat(buildRun.findVersionNameFor("org.epstudios.epmobile", "77")).isEqualTo("1.2");
+        assertThat(buildRun.findVersionNameFor("org.btcmap", "17")).isEqualTo("0.1.0");
     }
 
     @Test
@@ -82,8 +82,8 @@ class FdroidClientTest {
                 new FailedBuildItem("org.btcmap", "22"),
                 new SuccessBuildIdItem("org.epstudios.epmobile", "77"),
                 new SuccessBuildIdItem("org.btcmap", "17"));
-        assertThat(buildRun.findVersionFor("org.epstudios.epmobile", "77")).isNull();
-        assertThat(buildRun.findVersionFor("org.btcmap", "17")).isNull();
+        assertThat(buildRun.findVersionNameFor("org.epstudios.epmobile", "77")).isNull();
+        assertThat(buildRun.findVersionNameFor("org.btcmap", "17")).isNull();
     }
 
     @Test

@@ -7,6 +7,7 @@ import static de.storchp.fdroidbuildstatus.adapter.db.DbConstants.DATABASE_TABLE
 import static de.storchp.fdroidbuildstatus.adapter.db.DbConstants.DATABASE_TABLE_DISABLED;
 import static de.storchp.fdroidbuildstatus.adapter.db.DbConstants.DATABASE_TABLE_NEEDS_UPDATE;
 import static de.storchp.fdroidbuildstatus.adapter.db.DbConstants.DATABASE_TABLE_NOTIFICATIONS;
+import static de.storchp.fdroidbuildstatus.adapter.db.DbConstants.DATABASE_TABLE_VERSIONS;
 
 import android.content.Context;
 import android.database.Cursor;
@@ -17,7 +18,7 @@ import android.util.Log;
 class DbOpenHelper extends SQLiteOpenHelper {
 
     private static final String TAG = DbOpenHelper.class.getSimpleName();
-    private static final int DATABASE_VERSION = 12;
+    private static final int DATABASE_VERSION = 13;
 
     private static final String CREATE_STATEMENT_APPS = "CREATE TABLE " + DATABASE_TABLE_APPS + " ("
             + DbConstants.APPS.ID + " TEXT PRIMARY KEY,"
@@ -41,11 +42,16 @@ class DbOpenHelper extends SQLiteOpenHelper {
             + DbConstants.BUILDS.BUILD_RUN_TYPE + " TEXT,"
             + DbConstants.BUILDS.ID + " TEXT,"
             + DbConstants.BUILDS.VERSION_CODE + " TEXT,"
-            + DbConstants.BUILDS.VERSION + " TEXT,"
             + DbConstants.BUILDS.STATUS + " TEXT,"
             + DbConstants.BUILDS.LOG + " TEXT,"
             + DbConstants.BUILDS.METADATA_PATH + " TEXT,"
             + "PRIMARY KEY (" + DbConstants.BUILDS.BUILD_RUN_TYPE + ", " + DbConstants.BUILDS.ID + ", " + DbConstants.BUILDS.VERSION_CODE + "))";
+
+    private static final String CREATE_STATEMENT_VERSIONS = "CREATE TABLE " + DATABASE_TABLE_VERSIONS + " ("
+            + DbConstants.VERSIONS.ID + " TEXT,"
+            + DbConstants.VERSIONS.VERSION_CODE + " TEXT,"
+            + DbConstants.VERSIONS.VERSION_NAME + " TEXT,"
+            + "PRIMARY KEY (" + DbConstants.VERSIONS.ID + ", " + DbConstants.VERSIONS.VERSION_CODE + "))";
 
     private static final String CREATE_STATEMENT_DISABLED = "CREATE TABLE " + DATABASE_TABLE_DISABLED + " ("
             + DbConstants.APPS.ID + " TEXT PRIMARY KEY)";
@@ -70,6 +76,7 @@ class DbOpenHelper extends SQLiteOpenHelper {
         db.execSQL(CREATE_STATEMENT_APPS);
         db.execSQL(CREATE_STATEMENT_BUILD_RUNS);
         db.execSQL(CREATE_STATEMENT_BUILDS);
+        db.execSQL(CREATE_STATEMENT_VERSIONS);
         db.execSQL(CREATE_STATEMENT_NOTIFICATIONS);
         Log.i(TAG, "Database structure created.");
     }
@@ -124,6 +131,14 @@ class DbOpenHelper extends SQLiteOpenHelper {
         }
         if (oldVersion < 12) {
             db.execSQL("ALTER TABLE " + DATABASE_TABLE_APPS + " ADD COLUMN " + DbConstants.APPS.SOURCE_CODE + " TEXT");
+        }
+        if (oldVersion < 13) {
+            db.execSQL(CREATE_STATEMENT_VERSIONS);
+            db.execSQL("INSERT INTO " + DATABASE_TABLE_VERSIONS + " (" + DbConstants.VERSIONS.ID + ", " + DbConstants.VERSIONS.VERSION_CODE + ", " + DbConstants.VERSIONS.VERSION_NAME + ")" +
+                    " SELECT " + DbConstants.BUILDS.ID + ", " + DbConstants.BUILDS.VERSION_CODE + ", MAX(" + DbConstants.BUILDS.VERSION + ")" +
+                    " FROM " + DATABASE_TABLE_BUILDS +
+                    " WHERE " + DbConstants.BUILDS.VERSION + " IS NOT NULL" +
+                    " GROUP BY " + DbConstants.BUILDS.ID + ", " + DbConstants.BUILDS.VERSION_CODE);
         }
         db.setTransactionSuccessful();
         db.endTransaction();
