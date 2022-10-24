@@ -380,7 +380,7 @@ public class DbAdapter {
         return AppBuild.builder()
                 .status(BuildStatus.valueOf(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.BUILDS.STATUS))))
                 .buildRunType(BuildRunType.valueOf(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.BUILDS.BUILD_RUN_TYPE))))
-                .version(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.VERSIONS.VERSION_NAME)))
+                .versionName(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.VERSIONS.VERSION_NAME)))
                 .versionCode(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.BUILDS.VERSION_CODE)))
                 .metadatapath(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.BUILDS.METADATA_PATH)))
                 .dataCommitId(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.BUILD_RUNS.DATA_COMMIT_ID)))

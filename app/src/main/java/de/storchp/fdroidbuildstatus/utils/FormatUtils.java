@@ -1,7 +1,6 @@
 package de.storchp.fdroidbuildstatus.utils;
 
 import android.net.Uri;
-import android.text.TextUtils;
 
 import androidx.annotation.NonNull;
 
@@ -15,9 +14,13 @@ public class FormatUtils {
         return new SimpleDateFormat("dd/MM HH:mm", Locale.getDefault()).format(new Date(millis));
     }
 
-    public static String formatVersion(String versionCode, String version) {
-        return (TextUtils.isEmpty(versionCode) ? "" : versionCode)
-                + (TextUtils.isEmpty(version) ? "" : " - " + version);
+    public static String formatVersion(String versionCode, String versionName) {
+        return (isEmpty(versionCode) ? "" : versionCode)
+                + (isEmpty(versionName) ? "" : " - " + versionName);
+    }
+
+    public static boolean isEmpty(final String value) {
+        return value == null || value.trim().length() == 0;
     }
 
     @NonNull

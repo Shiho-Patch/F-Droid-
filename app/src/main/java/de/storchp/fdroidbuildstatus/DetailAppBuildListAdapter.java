@@ -62,7 +62,7 @@ public class DetailAppBuildListAdapter extends BaseAdapter {
         }
 
         var item = appBuilds.get(position);
-        binding.version.setText(item.getFullVersion(context));
+        binding.version.setText(item.getFullVersion());
         DrawableUtils.setIconWithTint(context, binding.statusIcon, item.getStatus().getIconRes(), binding.version.getCurrentTextColor());
         if (item.getBuildRunType().isUpdatable()) {
             DrawableUtils.setIconWithTint(context, binding.buildRunType, item.getBuildRunType().getIconRes(), binding.version.getCurrentTextColor());

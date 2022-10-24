@@ -7,6 +7,7 @@ import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.Filter;
 import android.widget.Filterable;
+import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 
@@ -15,6 +16,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import de.storchp.fdroidbuildstatus.adapter.db.DbAdapter;
 import de.storchp.fdroidbuildstatus.databinding.ItemMainAppBinding;
@@ -87,22 +89,25 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
 
         binding.appBuilds.removeAllViews();
         item.getAppBuilds().stream()
-                .sorted()
-                .forEach(build -> addAppBuild(parent, binding, inflater, build));
+                .collect(Collectors.groupingBy(AppBuild::getVersionCodeAndStatusKey))
+                .forEach((key, builds) -> addAppBuild(parent, binding, inflater, builds));
 
         return rowView;
     }
 
-    private void addAppBuild(@NonNull ViewGroup parent, ItemMainAppBinding binding, LayoutInflater inflater, AppBuild build) {
+    private void addAppBuild(@NonNull ViewGroup parent, ItemMainAppBinding binding, LayoutInflater inflater, List<AppBuild> builds) {
         @NonNull var bindingBuild = ItemMainAppbuildBinding.inflate(inflater, parent, false);
-        bindingBuild.version.setText(build.getFullVersion(context));
-        if (build.getBuildRunType().isUpdatable()) {
-            DrawableUtils.setIconWithTint(context, bindingBuild.buildRunType, build.getBuildRunType().getIconRes(), bindingBuild.version.getCurrentTextColor());
-        } else {
-            bindingBuild.buildRunType.setImageDrawable(null);
-        }
-        DrawableUtils.setIconWithTint(context, bindingBuild.statusIcon, build.getStatus().getIconRes(), bindingBuild.version.getCurrentTextColor());
+        AppBuild appBuild = builds.get(0);
+        bindingBuild.version.setText(appBuild.getFullVersion());
+        setBuildTypIcon(bindingBuild.buildRunTypeRunning, builds, BuildRunType.RUNNING, bindingBuild.version.getCurrentTextColor());
+        setBuildTypIcon(bindingBuild.buildRunTypeFinished, builds, BuildRunType.FINISHED, bindingBuild.version.getCurrentTextColor());
+        DrawableUtils.setIconWithTint(context, bindingBuild.statusIcon, appBuild.getStatus().getIconRes(), appBuild.getStatus().getIconColor(bindingBuild.version.getCurrentTextColor()));
         binding.appBuilds.addView(bindingBuild.getRoot());
+    }
+
+    private void setBuildTypIcon(ImageView bindingBuild, List<AppBuild> builds, BuildRunType running, int color) {
+        bindingBuild.setVisibility(builds.stream().anyMatch(a -> a.getBuildRunType() == running) ? View.VISIBLE : View.GONE);
+        DrawableUtils.setIconWithTint(context, bindingBuild, running.getIconRes(), color);
     }
 
     public Filter getFilter() {

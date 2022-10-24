@@ -1,7 +1,5 @@
 package de.storchp.fdroidbuildstatus.model;
 
-import android.content.Context;
-
 import de.storchp.fdroidbuildstatus.utils.FormatUtils;
 import lombok.Builder;
 import lombok.Data;
@@ -12,7 +10,7 @@ import lombok.EqualsAndHashCode;
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class AppBuild implements Comparable<AppBuild> {
 
-    String version;
+    String versionName;
 
     @EqualsAndHashCode.Include
     String versionCode;
@@ -27,9 +25,8 @@ public class AppBuild implements Comparable<AppBuild> {
     String metadatapath;
     String dataCommitId;
 
-    public String getFullVersion(Context context) {
-        return context.getString(status.getVersionPrefixResId())
-                + FormatUtils.formatVersion(versionCode, version);
+    public String getFullVersion() {
+        return FormatUtils.formatVersion(versionCode, versionName);
     }
 
     public String getMetadataUri(MetadataLinkType metadataLinkType, String id) {
@@ -46,6 +43,10 @@ public class AppBuild implements Comparable<AppBuild> {
         }
 
         return -Integer.compare(Integer.parseInt(versionCode), Integer.parseInt(o.getVersionCode()));
+    }
+
+    public String getVersionCodeAndStatusKey() {
+        return versionCode + status.name();
     }
 
 }

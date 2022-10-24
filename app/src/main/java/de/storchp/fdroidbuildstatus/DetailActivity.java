@@ -165,8 +165,8 @@ public class DetailActivity extends AppCompatActivity {
 
                 for (int i = 0; i < detailAppBuildListAdapter.getCount(); i++) {
                     var appBuild = detailAppBuildListAdapter.getItemForPosition(i);
-                    if (appBuild.getVersion() == null) {
-                        appBuild.setVersion(metadata.getBuilds().stream()
+                    if (appBuild.getVersionName() == null) {
+                        appBuild.setVersionName(metadata.getBuilds().stream()
                                 .filter(build -> build.getVersionCode().equals(appBuild.getVersionCode())).findAny()
                                 .map(Metadata.Build::getVersionName).orElse(null));
                     }
