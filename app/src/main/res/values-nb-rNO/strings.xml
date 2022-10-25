@@ -112,4 +112,7 @@
     <string name="bottom_bar_failure">feil</string>
     <string name="bottom_bar_favorite">favoritt</string>
     <string name="bug_report">Rapporter feil</string>
+    <string name="build_log_not_found">Loggen ble ikke funnet</string>
+    <string name="build_status_head_running_command">kjører %s</string>
+    <string name="build_status_head_finished_command">ferdig %s</string>
 </resources>
