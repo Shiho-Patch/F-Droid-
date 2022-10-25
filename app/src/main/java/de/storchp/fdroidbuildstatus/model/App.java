@@ -1,11 +1,13 @@
 package de.storchp.fdroidbuildstatus.model;
 
-import android.text.TextUtils;
-
 import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import de.storchp.fdroidbuildstatus.R;
+import de.storchp.fdroidbuildstatus.utils.FormatUtils;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -32,7 +34,7 @@ public class App {
      * Returns the name if given otherwise the id
      */
     public String getDisplayName() {
-        if (TextUtils.isEmpty(name)) {
+        if (FormatUtils.isEmpty(name)) {
             return id;
         }
         return name;
@@ -43,11 +45,16 @@ public class App {
     }
 
     public String getFdroidUri() {
-        return "https://f-droid.org/packages/" + getId();
+        return "https://f-droid.org/packages/" + id;
     }
 
     public String getMetadataUri(MetadataLinkType metadataLinkType) {
-        return metadataLinkType.getMetadataBaseUri() + "master/metadata/" + getId() + ".yml";
+        return metadataLinkType.getMetadataBaseUri() + "master/metadata/" + id + ".yml";
+    }
+
+    public Map<String, List<AppBuild>> getAppBuildsByVersionCodeAndStatus() {
+        return appBuilds.stream()
+                .collect(Collectors.groupingBy(AppBuild::getVersionCodeAndStatusKey));
     }
 
 }

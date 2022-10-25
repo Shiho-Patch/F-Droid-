@@ -41,6 +41,7 @@ import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
 public class DetailActivity extends AppCompatActivity {
 
     private static final String TAG = DetailActivity.class.getSimpleName();
+
     public static final String BUNDLE_PUBLISHED_VERSION = "PUBLISHED_VERSION";
     public static final String BUNDLE_METADATA_VERSION = "METADATA_VERSION";
 
@@ -124,7 +125,7 @@ public class DetailActivity extends AppCompatActivity {
             binding.disabledIcon.setVisibility(app.isDisabled() ? View.VISIBLE : View.GONE);
             binding.needsUpdateIcon.setVisibility(app.isNeedsUpdate() ? View.VISIBLE : View.GONE);
 
-            detailAppBuildListAdapter = new DetailAppBuildListAdapter(this, app.getAppBuilds());
+            detailAppBuildListAdapter = new DetailAppBuildListAdapter(this, app.getAppBuildsByVersionCodeAndStatus());
             binding.builds.setAdapter(detailAppBuildListAdapter);
             int selectedPos = 0;
             if (versionCode != null && buildRunType != null) {

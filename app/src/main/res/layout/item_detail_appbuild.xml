@@ -21,9 +21,19 @@
     <ImageView
         android:layout_width="24dp"
         android:layout_height="24dp"
-        android:id="@+id/buildRunType"
+        android:id="@+id/buildRunTypeFinished"
+        android:src="@drawable/ic_history_24px"
         android:layout_toStartOf="@+id/statusIcon"
-        android:contentDescription="@string/buildRunTypeIcon" />
+        android:contentDescription="@string/build_run_type_finished" />
+
+    <ImageView
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:id="@+id/buildRunTypeRunning"
+        android:src="@drawable/ic_directions_run_24px"
+        android:layout_toStartOf="@+id/buildRunTypeFinished"
+        android:contentDescription="@string/build_run_type_running" />
+
 
     <TextView
         android:id="@+id/version"
@@ -32,8 +42,8 @@
         android:textStyle="bold"
         android:textColor="@color/colorOnSecondary"
         android:layout_alignParentStart="true"
-        android:layout_toStartOf="@+id/buildRunType"
-        android:textAppearance="?android:attr/textAppearanceMedium"/>
+        android:layout_toStartOf="@+id/buildRunTypeRunning"
+        android:textAppearance="?android:attr/textAppearanceMedium" />
 
 </RelativeLayout>
 

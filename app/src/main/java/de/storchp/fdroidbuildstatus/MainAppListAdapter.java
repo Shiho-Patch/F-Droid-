@@ -16,7 +16,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 import de.storchp.fdroidbuildstatus.adapter.db.DbAdapter;
 import de.storchp.fdroidbuildstatus.databinding.ItemMainAppBinding;
@@ -28,6 +27,7 @@ import de.storchp.fdroidbuildstatus.utils.DrawableUtils;
 import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
 
 public class MainAppListAdapter extends BaseAdapter implements Filterable {
+
     private final Activity context;
     private final Object lock = new Object();
     private final List<App> allAppList;
@@ -88,8 +88,7 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
         binding.needsUpdateIcon.setVisibility(item.isNeedsUpdate() ? View.VISIBLE : View.GONE);
 
         binding.appBuilds.removeAllViews();
-        item.getAppBuilds().stream()
-                .collect(Collectors.groupingBy(AppBuild::getVersionCodeAndStatusKey))
+        item.getAppBuildsByVersionCodeAndStatus()
                 .forEach((key, builds) -> addAppBuild(parent, binding, inflater, builds));
 
         return rowView;
