@@ -112,4 +112,7 @@
     <string name="bottom_bar_success">thành công</string>
     <string name="bottom_bar_failure">thất bại</string>
     <string name="bottom_bar_favorite">yêu thích</string>
+    <string name="build_log_not_found">Xây dựng đăng nhập không tìm thấy</string>
+    <string name="build_status_head_running_command">chạy %s</string>
+    <string name="build_status_head_finished_command">đã hoàn thành %s</string>
 </resources>
