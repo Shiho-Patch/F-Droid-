@@ -112,4 +112,7 @@
     <string name="bottom_bar_success">sukces</string>
     <string name="bottom_bar_failure">awaria</string>
     <string name="bottom_bar_favorite">ulubiona</string>
+    <string name="build_log_not_found">Nie znaleziono dziennika budowy</string>
+    <string name="build_status_head_running_command">bieżący %s</string>
+    <string name="build_status_head_finished_command">zakończony %s</string>
 </resources>

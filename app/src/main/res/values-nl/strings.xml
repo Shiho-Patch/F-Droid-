@@ -112,4 +112,7 @@
     <string name="bottom_bar_success">succes</string>
     <string name="bottom_bar_failure">mislukking</string>
     <string name="bottom_bar_favorite">favoriete</string>
+    <string name="build_log_not_found">Build log niet gevonden</string>
+    <string name="build_status_head_running_command">met %s</string>
+    <string name="build_status_head_finished_command">klaar %s</string>
 </resources>
