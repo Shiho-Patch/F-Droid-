@@ -1,1 +1,1 @@
-F-Droid Build Status
+Stato di compilazione per F-Droid
