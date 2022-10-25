@@ -112,4 +112,7 @@
     <string name="bottom_bar_success">úspěch</string>
     <string name="bottom_bar_failure">selhání</string>
     <string name="bottom_bar_favorite">oblíbený</string>
+    <string name="build_log_not_found">Gradbeni dnevnik ni bil najden</string>
+    <string name="build_status_head_running_command">teče %s</string>
+    <string name="build_status_head_finished_command">končano %s</string>
 </resources>

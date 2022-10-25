@@ -112,4 +112,7 @@
     <string name="bottom_bar_success">uspeh</string>
     <string name="bottom_bar_failure">neuspeh</string>
     <string name="bottom_bar_favorite">najljubši</string>
+    <string name="build_status_head_running_command">teče %s</string>
+    <string name="build_status_head_finished_command">končano %s</string>
+    <string name="build_log_not_found">Dnevnik gradnje ni najden</string>
 </resources>

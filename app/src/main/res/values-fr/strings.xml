@@ -112,4 +112,7 @@
     <string name="bottom_bar_failure">échec</string>
     <string name="bottom_bar_running">en cours d\'exécution</string>
     <string name="bottom_bar_favorite">favori</string>
+    <string name="build_log_not_found">Journal de construction non trouvé</string>
+    <string name="build_status_head_running_command">en cours %s</string>
+    <string name="build_status_head_finished_command">terminé %s</string>
 </resources>

@@ -112,4 +112,7 @@
     <string name="bottom_bar_finished">amaituta</string>
     <string name="bottom_bar_success">ongi burutu da</string>
     <string name="bottom_bar_favorite">gogokoa</string>
+    <string name="build_log_not_found">Eraikitze-egunkaria ez da aurkitu</string>
+    <string name="build_status_head_running_command">exekutatzen %s</string>
+    <string name="build_status_head_finished_command">amaituta %s</string>
 </resources>

@@ -112,4 +112,7 @@
     <string name="bottom_bar_success">edukus</string>
     <string name="bottom_bar_failure">rike</string>
     <string name="bottom_bar_favorite">lemmik</string>
+    <string name="build_status_head_running_command">töötab %s</string>
+    <string name="build_status_head_finished_command">valmis %s</string>
+    <string name="build_log_not_found">Build logi ei leitud</string>
 </resources>

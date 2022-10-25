@@ -112,4 +112,7 @@
     <string name="bottom_bar_success">menestys</string>
     <string name="bottom_bar_failure">virhe</string>
     <string name="bottom_bar_favorite">suosikki</string>
+    <string name="build_log_not_found">Rakennuslokia ei löydy</string>
+    <string name="build_status_head_running_command">käynnissä %s</string>
+    <string name="build_status_head_finished_command">valmis %s</string>
 </resources>

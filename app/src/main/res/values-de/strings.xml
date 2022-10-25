@@ -112,4 +112,7 @@
     <string name="bottom_bar_favorite">favorisieren</string>
     <string name="bottom_bar_running">laufend</string>
     <string name="bottom_bar_failure">fehlgeschlagen</string>
+    <string name="build_log_not_found">Build-Protokoll nicht gefunden</string>
+    <string name="build_status_head_finished_command">beendet %s</string>
+    <string name="build_status_head_running_command">laufend %s`</string>
 </resources>
