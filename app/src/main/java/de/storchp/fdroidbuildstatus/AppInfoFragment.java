@@ -30,7 +30,7 @@ public class AppInfoFragment extends DialogFragment {
         var builder = new AlertDialog.Builder(fragmentActivity);
         builder.setIcon(R.mipmap.ic_launcher)
                 .setTitle(R.string.app_info_title)
-                .setPositiveButton(R.string.ok, null);
+                .setPositiveButton(android.R.string.ok, null);
 
         binding = ActivityAboutBinding.inflate(getLayoutInflater(), null, false);
 

@@ -30,7 +30,7 @@ public class LegendFragment extends DialogFragment {
         return new AlertDialog.Builder(requireActivity())
                 .setIcon(R.mipmap.ic_launcher)
                 .setTitle(R.string.legend_title)
-                .setPositiveButton(R.string.ok, null)
+                .setPositiveButton(android.R.string.ok, null)
                 .setView(binding.getRoot())
                 .create();
     }

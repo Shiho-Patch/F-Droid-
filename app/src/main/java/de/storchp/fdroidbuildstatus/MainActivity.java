@@ -96,7 +96,7 @@ public class MainActivity extends AppCompatActivity {
                             .setIcon(R.mipmap.ic_launcher)
                             .setTitle(R.string.app_name)
                             .setMessage(getApplicationContext().getString(R.string.add_not_found_app_as_favourite, app.getId()))
-                            .setNeutralButton(R.string.ok, (dialog, which) -> toggleFavourite(app)).create().show();
+                            .setNeutralButton(android.R.string.ok, (dialog, which) -> toggleFavourite(app)).create().show();
                 } else {
                     toggleFavourite(app);
                 }
