@@ -38,8 +38,8 @@ android {
         applicationId "de.storchp.fdroidbuildstatus"
         minSdkVersion 24
         targetSdkVersion 33
-        versionCode 38
-        versionName "2.14.1"
+        versionCode 39
+        versionName "3.0.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunnerArgument("runnerBuilder", "de.mannodermaus.junit5.AndroidJUnit5Builder")
