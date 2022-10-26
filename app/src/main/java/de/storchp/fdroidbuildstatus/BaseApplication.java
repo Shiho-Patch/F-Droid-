@@ -5,6 +5,8 @@ import android.app.Application;
 import android.content.Context;
 import android.os.Build;
 
+import com.google.android.material.color.DynamicColors;
+
 import de.storchp.fdroidbuildstatus.adapter.db.DbAdapter;
 import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidClient;
 import de.storchp.fdroidbuildstatus.adapter.gitlab.GitlabClient;
@@ -49,6 +51,8 @@ public class BaseApplication extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
+        DynamicColors.applyToActivitiesIfAvailable(this);
+
         dbAdapter = new DbAdapter(this);
         dbAdapter.open();
 

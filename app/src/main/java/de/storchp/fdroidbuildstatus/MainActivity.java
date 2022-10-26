@@ -39,7 +39,7 @@ import de.storchp.fdroidbuildstatus.utils.FormatUtils;
 import de.storchp.fdroidbuildstatus.utils.NotificationUtils;
 import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
 
-public class MainActivity extends AppCompatActivity implements MainBottomBar.OnChangeListener {
+public class MainActivity extends AppCompatActivity {
 
     public static final String EXTRA_BUILD_ITEM_ID = "EXTRA_BUILD_ITEM_ID";
     public static final String EXTRA_BUILD_ITEM_VERSION_CODE = "EXTRA_BUILD_ITEM_VERSION_CODE";
@@ -169,13 +169,74 @@ public class MainActivity extends AppCompatActivity implements MainBottomBar.OnC
     protected void onResume() {
         super.onResume();
 
-        binding.mainBottomBar.init();
-        binding.mainBottomBar.setOnChangeListener(this);
+        setChipCycleText();
+        binding.chipCycle.setOnClickListener(v -> toggleCycleFilter());
+
+        setChipStatusText();
+        binding.chipStatus.setOnClickListener(v -> toggleStatusFilter());
+
+        binding.chipFavourite.setChecked(PreferenceUtils.isShowFavouritesWithoutBuildStatus(this));
+        binding.chipFavourite.setOnCheckedChangeListener((buttonView, isChecked) -> toggleFavouriteFilter());
 
         refreshList();
         if (listInstanceState != null) {
             binding.buildList.onRestoreInstanceState(listInstanceState);
         }
+    }
+
+    private void setChipStatusText() {
+        var statusText = "";
+        if (PreferenceUtils.isShowSuccessfulBuilds(this) && !PreferenceUtils.isShowFailedBuilds(this)) {
+            statusText = getString(R.string.bottom_bar_success);
+        } else if (PreferenceUtils.isShowFailedBuilds(this) && !PreferenceUtils.isShowSuccessfulBuilds(this)) {
+            statusText = getString(R.string.bottom_bar_failed);
+        } else {
+            statusText = String.format("%s/%s", getString(R.string.bottom_bar_success), getString(R.string.bottom_bar_failed));
+        }
+        binding.chipStatus.setText(statusText);
+    }
+
+    private void setChipCycleText() {
+        var buildLoadType = PreferenceUtils.getBuildLoadType(this);
+        var cycleText = "";
+        switch (buildLoadType) {
+            case RUNNING:
+                cycleText = getString(R.string.bottom_bar_running);
+                break;
+            case FINISHED:
+                cycleText = getString(R.string.bottom_bar_finished);
+                break;
+            default:
+                cycleText = String.format("%s/%s", getString(R.string.bottom_bar_running), getString(R.string.bottom_bar_finished));
+        }
+        binding.chipCycle.setText(cycleText);
+    }
+
+    private void toggleStatusFilter() {
+        if (PreferenceUtils.isShowSuccessfulBuilds(this) && !PreferenceUtils.isShowFailedBuilds(this)) {
+            PreferenceUtils.setShowSuccessfulBuilds(this, false);
+            PreferenceUtils.setShowFailedBuilds(this, true);
+        } else if (PreferenceUtils.isShowFailedBuilds(this) && !PreferenceUtils.isShowSuccessfulBuilds(this)) {
+            PreferenceUtils.setShowSuccessfulBuilds(this, true);
+            PreferenceUtils.setShowFailedBuilds(this, true);
+        } else {
+            PreferenceUtils.setShowSuccessfulBuilds(this, true);
+            PreferenceUtils.setShowFailedBuilds(this, false);
+        }
+        setChipStatusText();
+        refreshList();
+    }
+
+    private void toggleCycleFilter() {
+        PreferenceUtils.setBuildLoadType(this, PreferenceUtils.getBuildLoadType(this).toggle());
+        setChipCycleText();
+        refreshList();
+    }
+
+    public void toggleFavouriteFilter() {
+        var active = !PreferenceUtils.isShowFavouritesWithoutBuildStatus(this);
+        PreferenceUtils.setShowFavouritesWithoutBuildStatus(this, active);
+        refreshList();
     }
 
     private void toggleFavourite(App item) {
@@ -428,8 +489,4 @@ public class MainActivity extends AppCompatActivity implements MainBottomBar.OnC
         listInstanceState = binding.buildList.onSaveInstanceState();
     }
 
-    @Override
-    public void filterChanged() {
-        refreshList();
-    }
 }
