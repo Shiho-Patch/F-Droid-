@@ -41,41 +41,21 @@
         android:layout_centerHorizontal="true"
         android:layout_alignParentBottom="true">
 
-        <!--com.google.android.material.chip.Chip
-            android:id="@+id/chip_running"
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chip_cycle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:theme="@style/Theme.MaterialComponents"
             app:chipBackgroundColor="@color/colorPrimary"
-            android:checkable="true"
             android:text="@string/bottom_bar_running" />
 
         <com.google.android.material.chip.Chip
-            android:id="@+id/chip_finished"
+            android:id="@+id/chip_status"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:theme="@style/Theme.MaterialComponents"
             app:chipBackgroundColor="@color/colorPrimary"
-            android:checkable="true"
-            android:text="@string/bottom_bar_finished" /-->
-
-        <com.google.android.material.chip.Chip
-            android:id="@+id/chip_success"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:theme="@style/Theme.MaterialComponents"
-            app:chipBackgroundColor="@color/colorPrimary"
-            android:checkable="true"
             android:text="@string/bottom_bar_success" />
-
-        <com.google.android.material.chip.Chip
-            android:id="@+id/chip_failed"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:theme="@style/Theme.MaterialComponents"
-            app:chipBackgroundColor="@color/colorPrimary"
-            android:checkable="true"
-            android:text="@string/bottom_bar_failed" />
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chip_favourite"

@@ -4,47 +4,21 @@ import java.util.Set;
 
 public enum BuildLoadType {
 
-    NONE() {
+    RUNNING(BuildRunType.RUNNING) {
         @Override
-        public BuildLoadType toggleRunning() {
-            return RUNNING;
-        }
-
-        @Override
-        public BuildLoadType toggleFinished() {
+        public BuildLoadType toggle() {
             return FINISHED;
         }
     },
     FINISHED(BuildRunType.FINISHED) {
         @Override
-        public BuildLoadType toggleRunning() {
-            return MERGED;
-        }
-
-        @Override
-        public BuildLoadType toggleFinished() {
-            return NONE;
-        }
-    },
-    RUNNING(BuildRunType.RUNNING) {
-        @Override
-        public BuildLoadType toggleRunning() {
-            return NONE;
-        }
-
-        @Override
-        public BuildLoadType toggleFinished() {
+        public BuildLoadType toggle() {
             return MERGED;
         }
     },
     MERGED(BuildRunType.FINISHED, BuildRunType.RUNNING) {
         @Override
-        public BuildLoadType toggleRunning() {
-            return FINISHED;
-        }
-
-        @Override
-        public BuildLoadType toggleFinished() {
+        public BuildLoadType toggle() {
             return RUNNING;
         }
     };
@@ -59,8 +33,6 @@ public enum BuildLoadType {
         return buildRunTypes;
     }
 
-    public abstract BuildLoadType toggleRunning();
-
-    public abstract BuildLoadType toggleFinished();
+    public abstract BuildLoadType toggle();
 
 }

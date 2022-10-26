@@ -169,14 +169,12 @@ public class MainActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
 
-        /*binding.chipRunning.setChecked(PreferenceUtils.getBuildLoadType(this).getBuildRunTypes().contains(BuildRunType.RUNNING));
-        binding.chipRunning.setOnCheckedChangeListener((buttonView, isChecked) -> toggleRunningFilter());
-        binding.chipFinished.setChecked(PreferenceUtils.getBuildLoadType(this).getBuildRunTypes().contains(BuildRunType.FINISHED));
-        binding.chipFinished.setOnCheckedChangeListener((buttonView, isChecked) -> toggleFinishedFilter());*/
-        binding.chipSuccess.setChecked(PreferenceUtils.isShowSuccessfulBuilds(this));
-        binding.chipSuccess.setOnCheckedChangeListener((buttonView, isChecked) -> toggleSuccessFilter());
-        binding.chipFailed.setChecked(PreferenceUtils.isShowFailedBuilds(this));
-        binding.chipFailed.setOnCheckedChangeListener((buttonView, isChecked) -> toggleFailedFilter());
+        setChipCycleText();
+        binding.chipCycle.setOnClickListener(v -> toggleCycleFilter());
+
+        setChipStatusText();
+        binding.chipStatus.setOnClickListener(v -> toggleStatusFilter());
+
         binding.chipFavourite.setChecked(PreferenceUtils.isShowFavouritesWithoutBuildStatus(this));
         binding.chipFavourite.setOnCheckedChangeListener((buttonView, isChecked) -> toggleFavouriteFilter());
 
@@ -186,27 +184,52 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    public void toggleRunningFilter() {
-        var buildLoadType = PreferenceUtils.getBuildLoadType(this).toggleRunning();
-        PreferenceUtils.setBuildLoadType(this, buildLoadType);
+    private void setChipStatusText() {
+        var statusText = "";
+        if (PreferenceUtils.isShowSuccessfulBuilds(this) && !PreferenceUtils.isShowFailedBuilds(this)) {
+            statusText = getString(R.string.bottom_bar_success);
+        } else if (PreferenceUtils.isShowFailedBuilds(this) && !PreferenceUtils.isShowSuccessfulBuilds(this)) {
+            statusText = getString(R.string.bottom_bar_failed);
+        } else {
+            statusText = String.format("%s/%s", getString(R.string.bottom_bar_success), getString(R.string.bottom_bar_failed));
+        }
+        binding.chipStatus.setText(statusText);
+    }
+
+    private void setChipCycleText() {
+        var buildLoadType = PreferenceUtils.getBuildLoadType(this);
+        var cycleText = "";
+        switch (buildLoadType) {
+            case RUNNING:
+                cycleText = getString(R.string.bottom_bar_running);
+                break;
+            case FINISHED:
+                cycleText = getString(R.string.bottom_bar_finished);
+                break;
+            default:
+                cycleText = String.format("%s/%s", getString(R.string.bottom_bar_running), getString(R.string.bottom_bar_finished));
+        }
+        binding.chipCycle.setText(cycleText);
+    }
+
+    private void toggleStatusFilter() {
+        if (PreferenceUtils.isShowSuccessfulBuilds(this) && !PreferenceUtils.isShowFailedBuilds(this)) {
+            PreferenceUtils.setShowSuccessfulBuilds(this, false);
+            PreferenceUtils.setShowFailedBuilds(this, true);
+        } else if (PreferenceUtils.isShowFailedBuilds(this) && !PreferenceUtils.isShowSuccessfulBuilds(this)) {
+            PreferenceUtils.setShowSuccessfulBuilds(this, true);
+            PreferenceUtils.setShowFailedBuilds(this, true);
+        } else {
+            PreferenceUtils.setShowSuccessfulBuilds(this, true);
+            PreferenceUtils.setShowFailedBuilds(this, false);
+        }
+        setChipStatusText();
         refreshList();
     }
 
-    public void toggleFinishedFilter() {
-        var buildLoadType = PreferenceUtils.getBuildLoadType(this).toggleFinished();
-        PreferenceUtils.setBuildLoadType(this, buildLoadType);
-        refreshList();
-    }
-
-    public void toggleSuccessFilter() {
-        var active = !PreferenceUtils.isShowSuccessfulBuilds(this);
-        PreferenceUtils.setShowSuccessfulBuilds(this, active);
-        refreshList();
-    }
-
-    public void toggleFailedFilter() {
-        var active = !PreferenceUtils.isShowFailedBuilds(this);
-        PreferenceUtils.setShowFailedBuilds(this, active);
+    private void toggleCycleFilter() {
+        PreferenceUtils.setBuildLoadType(this, PreferenceUtils.getBuildLoadType(this).toggle());
+        setChipCycleText();
         refreshList();
     }
 
