@@ -4,14 +4,11 @@
     <string name="action_settings">Параметри</string>
     <string name="action_open">Відкрити деталі програми</string>
     <string name="favourite_icon">Улюблений індикатор</string>
-    <string name="failed_build_version">"Провалився: "</string>
     <string name="ic_error_outline_24px_label">Невдале будівництво, незавершений цикл будівництва</string>
     <string name="update_failed">Оновлення статусу збірки не вдалося: %1s</string>
     <string name="status_icon">Значок стану</string>
     <string name="action_search">Додаток пошуку</string>
     <string name="action_refresh">Оновити</string>
-    <string name="success_build_version">"Успіху "</string>
-    <string name="unknown_build_version">Відома версія збірки</string>
     <string name="search_hint">Пошукові програми</string>
     <string name="new_build_notification">Доступна нова збірка F-Droid</string>
     <string name="new_build_notification_fav_names">Нова збірка F-Droid: %s</string>
@@ -23,14 +20,12 @@
     <string name="app_info_title">Про</string>
     <string name="title_activity_settings">Параметри</string>
     <string name="not_found_build_item_name">Додаток не знайдено</string>
-    <string name="ok">ДОБРЕ</string>
     <string name="about_last_update_running_label">Останнє оновлення running.json:</string>
     <string name="about_last_update_build_label">Остання версія build.json:</string>
     <string name="metadata_version_unknown">Найвища версія метаданих: \?</string>
     <string name="add_not_found_app_as_favourite">Додаток за ідентифікатором \"%s\" не знайдено. Ви впевнені, що хочете додати його в обране\?</string>
     <string name="title_activity_details">Деталі збірки</string>
     <string name="build_check_type">Тип циклу побудови для фонової перевірки</string>
-    <string name="load_build_type">Тип циклу побудови для завантаження на головному поданні</string>
     <string name="general_settings_category_title">Загальні настройки</string>
     <string name="update_background_check_category_title">Перевірка біографії</string>
     <string name="build_status_start">Починай:</string>
@@ -38,11 +33,7 @@
     <string name="build_status_last_modified">Модифікований:</string>
     <string name="build_status_successful">Успішно:</string>
     <string name="build_status_failed">Провалилася:</string>
-    <string name="buildRunTypeIcon">Тип прогону збірки</string>
-    <string name="show_unknown_favourite_builds">Показати вибране без статусу збірки</string>
-    <string name="at_list_one_build_load_type">Повинен бути включений принаймні один тип циклу побудови для завантаження</string>
     <string name="published_versions">Опубліковані версії:</string>
-    <string name="build_status_head_running_with_subcommand">працює (%s)</string>
     <string name="build_status_head_running">працює</string>
     <string name="build_status_head_finished">закінчений</string>
     <string name="update_interval_48_hours">48 год</string>
@@ -79,7 +70,7 @@
     <string name="action_load_index">Завантажити індекс репо</string>
     <string name="download">Завантажити</string>
     <string name="bottom_bar_favorite">улюблений</string>
-    <string name="bottom_bar_failure">невдача</string>
+    <string name="bottom_bar_failed">невдача</string>
     <string name="bottom_bar_success">успіх</string>
     <string name="bottom_bar_finished">закінчений</string>
     <string name="bottom_bar_running">біговий</string>
@@ -107,11 +98,10 @@
     <string name="loading_published_versions_failed">Не вдалося завантажити опубліковані версії з F-Droid: %s</string>
     <string name="loading_metadata_versions_failed">Не вдалося завантажити версії метаданих з Gitlab: %s</string>
     <string name="loading_build_log_failed">Не вдалося завантажити журнал збірки: %s</string>
-    <string name="version_code_none">Немає</string>
     <string name="disabled_icon">Додаток вимкнено</string>
     <string name="needs_update_icon">Додаток потребує оновлення</string>
     <string name="build_log">Будівельний журнал:</string>
-    <string name="about_info">Ця програма зчитує статус складання <b><a href="https://f-droid.org">F-Droid</a></b> із <b><a href="https://f-droid.org/repo/status/build.json">Завершено</a></b> та/або<b><a href="https://f-droid.org/repo/status/running.json">Виконується</a></b> цикли збирання.<br/> Ліцензовано згідно з <b><a href="http://choosealicense.com/licenses/mit/">MIT-Ліцензія</a></b>.<br/> Розробка програм і проблеми на Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Ця програма зчитує статус складання <b><a href="https://f-droid.org">F-Droid</a></b> із <b><a href="https://f-droid.org/repo/status/build.json">Завершено</a></b> та/або<b><a href="https://f-droid.org/repo/status/running.json">Виконується</a></b> цикли збирання.<br /> Ліцензовано згідно з <b><a href="http://choosealicense.com/licenses/mit/">MIT-Ліцензія</a></b>.<br /> Розробка програм і проблеми на Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="build_log_not_found">Журнал збірки не знайдено</string>
     <string name="build_status_head_running_command">запущено %s</string>
     <string name="build_status_head_finished_command">готових %s</string>

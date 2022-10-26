@@ -12,13 +12,11 @@
     <string name="about_last_update_build_label">עדכון אחרון של build.json:</string>
     <string name="about_last_update_running_label">עדכון אחרון של running.json:</string>
     <string name="app_info_title">על אודות</string>
-    <string name="ok">אישור</string>
     <string name="title_activity_settings">הגדרות</string>
     <string name="not_found_build_item_name">לא נמצא יישומון</string>
     <string name="add_not_found_app_as_favourite">לא נמצא יישומון עם המזהה „%s”. להוסיף אותו כמועדף\?</string>
     <string name="title_activity_details">פרטי בנייה</string>
     <string name="build_check_type">סוג סבב בנייה לבדיקה ברקע</string>
-    <string name="load_build_type">סוג סבב בנייה להצגה בתצוגה הראשית</string>
     <string name="general_settings_category_title">הגדרות כלליות</string>
     <string name="update_background_check_category_title">בדיקה ברקע</string>
     <string name="notify_favourites_title">להודיע על מועדפים בלבד</string>
@@ -34,13 +32,10 @@
     <string name="build_status_last_modified">מועד שינוי:</string>
     <string name="build_status_successful">הצליח:</string>
     <string name="build_status_failed">נכשל:</string>
-    <string name="buildRunTypeIcon">סוג הפעלת בנייה</string>
-    <string name="at_list_one_build_load_type">יש להפעיל לפחות סוג סבב בנייה אחד</string>
     <string name="published_versions">גירסאות שפורסמו:</string>
     <string name="published_versions_unknown">גירסאות שפורסמו: \?</string>
     <string name="loading_metadata_versions_failed">לא ניתן לטעון את גירסאות נתוני העל מ־GitLab:‏ %s</string>
     <string name="loading_build_log_failed">טעינת יומן הבנייה נכשלה: %s</string>
-    <string name="version_code_none">אין</string>
     <string name="action_metadata">נתוני על</string>
     <string name="action_source">קוד מקור</string>
     <string name="build_run_type_finished">בניות שהסתיימו (build.json)</string>
@@ -76,20 +71,15 @@
     <string name="action_settings">הגדרות</string>
     <string name="update_failed">עדכון מצב הבנייה נכשל: %1s</string>
     <string name="action_open">פתיחת פרטי היישומון</string>
-    <string name="success_build_version">"הצליח: "</string>
-    <string name="failed_build_version">"נכשל: "</string>
-    <string name="unknown_build_version">גירסת הבנייה לא ידועה</string>
     <string name="new_build_notification">קיימת בנייה חדשה של F-Droid</string>
     <string name="new_build_notification_favs">בניית F-Droid חדשה של %d יישומונים מועדפים</string>
     <string name="about_version">גירסה:</string>
-    <string name="about_info">יישומון זה קורא את מצב הבנייה ל־<b><a href="https://f-droid.org">F-Droid</a></b> מסבבי הבנייה <b><a href="https://f-droid.org/repo/status/build.json">הסתיים</a></b> ו/או <b><a href="https://f-droid.org/repo/status/running.json">פעיל</a></b>.<br/> הוא כפוף ל<b><a href="http://choosealicense.com/licenses/mit/">רישיון MIT</a></b>.<br/> פיתוח היישומון והתקלות מתנהלים ב־Codeberg:‏ <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">יישומון זה קורא את מצב הבנייה ל־<b><a href="https://f-droid.org">F-Droid</a></b> מסבבי הבנייה <b><a href="https://f-droid.org/repo/status/build.json">הסתיים</a></b> ו/או <b><a href="https://f-droid.org/repo/status/running.json">פעיל</a></b>.<br /> הוא כפוף ל<b><a href="http://choosealicense.com/licenses/mit/">רישיון MIT</a></b>.<br /> פיתוח היישומון והתקלות מתנהלים ב־Codeberg:‏ <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="update_check_title">לבדוק את מצב הבנייה באופן תדיר</string>
     <string name="update_interval_title">הפרשים בין בניות</string>
     <string name="notify_favourites_summary_on">להודיע רק על עדכוני מצבי בנייה של יישומונים מועדפים</string>
     <string name="update_interval_24_hours">24 שעות</string>
     <string name="update_interval_48_hours">48 שעות</string>
-    <string name="build_status_head_running_with_subcommand">פעיל (%s)</string>
-    <string name="show_unknown_favourite_builds">הצגת מועדפים ללא מצב בנייה</string>
     <string name="published_versions_none">גירסאות שפורסמו: לא נמצאו</string>
     <string name="metadata_version">גירסת נתוני העל המתקדמת ביותר:
 \n· %s</string>
@@ -107,7 +97,7 @@
     <string name="share">שיתוף</string>
     <string name="bottom_bar_finished">הסתיים</string>
     <string name="bottom_bar_success">הצליח</string>
-    <string name="bottom_bar_failure">נכשל</string>
+    <string name="bottom_bar_failed">נכשל</string>
     <string name="bottom_bar_favorite">מועדף</string>
     <string name="error_crash_title">%1$s קרס</string>
     <string name="bug_report">דיווח על תקלה</string>

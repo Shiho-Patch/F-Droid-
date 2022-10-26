@@ -5,20 +5,15 @@
     <string name="action_open">Mở chi tiết ứng dụng</string>
     <string name="action_search">Tìm kiếm ứng dụng</string>
     <string name="action_refresh">Làm mới</string>
-    <string name="success_build_version">"Thành công: "</string>
-    <string name="failed_build_version">"Thất bại: "</string>
-    <string name="unknown_build_version">Không rõ xây dựng bản</string>
     <string name="search_hint">Tìm kiếm ứng dụng</string>
     <string name="channel_name">Chung</string>
     <string name="channel_description">Kênh thông báo trạng thái xây dựng của F-Droid</string>
     <string name="action_about">Giới thiệu</string>
     <string name="app_info_title">Giới thiệu</string>
-    <string name="ok">OK</string>
     <string name="title_activity_settings">Cài đặt</string>
     <string name="not_found_build_item_name">Không tìm thấy ứng dụng</string>
     <string name="title_activity_details">Chi tiết xây dựng</string>
     <string name="build_check_type">Loại chu kỳ xây dựng để kiểm tra trong nền</string>
-    <string name="load_build_type">Loại chu kỳ xây dựng để tải ở mục hiển thị chính</string>
     <string name="general_settings_category_title">Cài đặt chung</string>
     <string name="update_background_check_category_title">Kiểm tra trong nền</string>
     <string name="update_check_title">Kiểm tra trạng thái xây dựng định kỳ</string>
@@ -32,21 +27,16 @@
     <string name="update_interval_48_hours">48 tiếng</string>
     <string name="build_status_head_finished">đã hoàn thành</string>
     <string name="build_status_head_running">đang chạy</string>
-    <string name="build_status_head_running_with_subcommand">đang chạy (%s)</string>
     <string name="build_status_start">Bắt đầu:</string>
     <string name="build_status_end">Kết thúc:</string>
     <string name="build_status_last_modified">Đã sửa đổi:</string>
     <string name="build_status_successful">Thành công:</string>
     <string name="build_status_failed">Thất bại:</string>
-    <string name="buildRunTypeIcon">Loại chạy xây dựng</string>
-    <string name="show_unknown_favourite_builds">Hiện mục yêu thích không có trạng thái xây dựng</string>
-    <string name="at_list_one_build_load_type">Ít nhất một loại chu kỳ xây dựng để tải phải được bật</string>
     <string name="published_versions">Phiên bản đã xuất bản:</string>
     <string name="published_versions_unknown">Phiên bản đã xuất bản: \?</string>
     <string name="published_versions_none">Phiên bản đã xuất bản: không tìm thấy</string>
     <string name="loading_published_versions_failed">Không thể tải các phiên bản đã xuất bản từ F-Droid: %s</string>
     <string name="loading_build_log_failed">Tải nhật ký xây dựng thất bại: %s</string>
-    <string name="version_code_none">Không có</string>
     <string name="action_metadata">Siêu dữ liệu</string>
     <string name="action_source">Mã nguồn</string>
     <string name="build_run_type_finished">Bản dựng đã hoàn thành (build.json)</string>
@@ -63,7 +53,7 @@
     <string name="notify_favourites_title">Chỉ thông báo về các mục yêu thích</string>
     <string name="notify_favourites_summary_on">Chỉ thông báo về cập nhật trạng thái xây dựng của các ứng dụng yêu thích</string>
     <string name="about_version">Phiên bản:</string>
-    <string name="about_info">Ứng dụng này đọc trạng thái xây dựng của <b><a href="https://f-droid.org">F-Droid</a></b> từ các chu kỳ <b><a href="https://f-droid.org/repo/status/build.json">Đã hoàn thành</a></b> và/hoặc <b><a href="https://f-droid.org/repo/status/running.json">Đang chạy</a></b>.<br/> Nó được cấp phép dưới giấy phép <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/> Sự phát triển ứng dụng và Vấn đề trên Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Ứng dụng này đọc trạng thái xây dựng của <b><a href="https://f-droid.org">F-Droid</a></b> từ các chu kỳ <b><a href="https://f-droid.org/repo/status/build.json">Đã hoàn thành</a></b> và/hoặc <b><a href="https://f-droid.org/repo/status/running.json">Đang chạy</a></b>.<br /> Nó được cấp phép dưới giấy phép <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br /> Sự phát triển ứng dụng và Vấn đề trên Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="about_last_update_build_label">Lần cập nhật cuối build.json:</string>
     <string name="about_last_update_running_label">Lần cập nhật cuối running.json:</string>
     <string name="action_load_index">Tải về mục lục kho</string>
@@ -110,7 +100,7 @@
     <string name="bottom_bar_running">chạy</string>
     <string name="bottom_bar_finished">đã hoàn thành</string>
     <string name="bottom_bar_success">thành công</string>
-    <string name="bottom_bar_failure">thất bại</string>
+    <string name="bottom_bar_failed">thất bại</string>
     <string name="bottom_bar_favorite">yêu thích</string>
     <string name="build_log_not_found">Xây dựng đăng nhập không tìm thấy</string>
     <string name="build_status_head_running_command">chạy %s</string>

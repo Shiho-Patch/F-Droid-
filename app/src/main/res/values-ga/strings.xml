@@ -5,9 +5,6 @@
     <string name="action_open">Oscail Mionsonraí An Fheidhmchláir</string>
     <string name="action_search">Cuardaigh An Feidhmchlár</string>
     <string name="action_refresh">Athnuaigh</string>
-    <string name="success_build_version">"D \' éirigh leis: "</string>
-    <string name="failed_build_version">"Teipthe: "</string>
-    <string name="unknown_build_version">Leagan anaithnid tógála</string>
     <string name="search_hint">Cliceáil do apps</string>
     <string name="new_build_notification">Tógáil Nua F-Droid ar fáil</string>
     <string name="channel_name">Ginearálta</string>
@@ -19,7 +16,6 @@
     <string name="not_found_build_item_name">Feidhmchlár gan aimsiú</string>
     <string name="title_activity_details">Tóg Mionsonraí</string>
     <string name="build_check_type">Build timthriall cineál le seiceáil sa chúlra</string>
-    <string name="load_build_type">Tógáil cineál rothaíochta le luchtú ar an bpríomhamharc</string>
     <string name="general_settings_category_title">Socruithe ginearálta</string>
     <string name="update_background_check_category_title">Seiceáil an chúlra</string>
     <string name="update_check_title">Seiceáil tóg stádas go tréimhsiúil</string>
@@ -27,7 +23,6 @@
     <string name="notify_favourites_summary_off">Cuir nuashonruithe stádais in iúl</string>
     <string name="notify_favourites_summary_on">Tabhair fógra faoi stádas amháin tóg nuashonruithe ar apps is fearr leat</string>
     <string name="update_interval_1_hour">1 uair</string>
-    <string name="ok">CEART GO LEOR</string>
     <string name="new_build_notification_fav_names">Tógáil nua F-Droid de: %s</string>
     <string name="new_build_notification_favs">Nua f-Droid tógáil de %d apps is fearr leat</string>
     <string name="action_load_index">Íosluchtaigh innéacs repo</string>
@@ -41,7 +36,6 @@
     <string name="load_update_failed">Theip ar luchtú an update.json: %s</string>
     <string name="build_run_type_running">Tógáil rith (running.json)</string>
     <string name="build_run_type_merged">Cumaisc araon (build and running.json)</string>
-    <string name="at_list_one_build_load_type">Ní mór cineál timthriall tógála amháin ar a laghad le luchtú a chumasú</string>
     <string name="published_versions">Leaganacha foilsithe:</string>
     <string name="published_versions_unknown">Leaganacha foilsithe:\?</string>
     <string name="published_versions_none">Leaganacha foilsithe: gan aimsiú</string>
@@ -49,7 +43,6 @@
 \n* %s</string>
     <string name="metadata_version_unknown">Leagan meiteashonraí is airde:\?</string>
     <string name="loading_build_log_failed">Theip ar luchtú build log: %s</string>
-    <string name="version_code_none">Neamhní</string>
     <string name="action_metadata">Meiteashonraí</string>
     <string name="action_source">Cód foinseach</string>
     <string name="update_interval_2_hours">2 uair an chloig</string>
@@ -62,10 +55,9 @@
     <string name="build_status_last_modified">Athraithe:</string>
     <string name="build_status_successful">D \' éirigh leis:</string>
     <string name="build_status_failed">Teipthe:</string>
-    <string name="show_unknown_favourite_builds">Taispeáin ceanáin gan stádas tógála</string>
     <string name="loading_published_versions_failed">Níorbh fhéidir leaganacha foilsithe A luchtú ó F-Droid: %s</string>
     <string name="bottom_bar_favorite">is ansa leat</string>
-    <string name="bottom_bar_failure">teip</string>
+    <string name="bottom_bar_failed">teip</string>
     <string name="bottom_bar_success">d \' éirigh leis</string>
     <string name="bottom_bar_finished">críochnaithe</string>
     <string name="bottom_bar_running">ag rith</string>
@@ -107,11 +99,9 @@
     <string name="metadata_version_none">Leagan meiteashonraí is airde: gan aimsiú</string>
     <string name="build_status_head_finished">críochnaithe</string>
     <string name="channel_description">F-Droid a thógáil cainéal fógartha stádais</string>
-    <string name="buildRunTypeIcon">Tóg cineál reatha</string>
     <string name="loading_metadata_versions_failed">Níorbh fhéidir leaganacha meiteashonraí a luchtú ó Gitlab: %s</string>
     <string name="build_status_head_running">ag rith</string>
-    <string name="build_status_head_running_with_subcommand">ag rith (%s)</string>
-    <string name="about_info">Léann an App an <b><a href="https://f-droid.org">F-Droid</a></b> tóg stádas ón <b><a href="https://f-droid.org/repo/status/build.json">Críochnaithe</a></b> agus/nó <b><a href="https://f-droid.org/repo/status/running.json">Ag rith</a></b> tóg timthriallta.<br/> Tá sé ceadúnaithe fao <b><a href="http://choosealicense.com/licenses/mit/">MIT-Ceadúnas</a></b>.<br/> Forbairt agus Saincheisteanna an aip ar Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Léann an App an <b><a href="https://f-droid.org">F-Droid</a></b> tóg stádas ón <b><a href="https://f-droid.org/repo/status/build.json">Críochnaithe</a></b> agus/nó <b><a href="https://f-droid.org/repo/status/running.json">Ag rith</a></b> tóg timthriallta.<br /> Tá sé ceadúnaithe fao <b><a href="http://choosealicense.com/licenses/mit/">MIT-Ceadúnas</a></b>.<br /> Forbairt agus Saincheisteanna an aip ar Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="build_log_not_found">Tóg logchomhad gan aimsiú</string>
     <string name="build_status_head_running_command">rith %s</string>
     <string name="build_status_head_finished_command">críochnaithe %s</string>

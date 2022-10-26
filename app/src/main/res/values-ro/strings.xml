@@ -7,9 +7,6 @@
     <string name="action_search">Căutați aplicația</string>
     <string name="favourite_icon">Indicator favorit</string>
     <string name="action_refresh">Actualizare</string>
-    <string name="success_build_version">"Reușită: "</string>
-    <string name="failed_build_version">"Eșuată: "</string>
-    <string name="unknown_build_version">Versiune de construcție necunoscută</string>
     <string name="search_hint">Căutați aplicația</string>
     <string name="new_build_notification">Noul F-Droid build disponibil</string>
     <string name="new_build_notification_fav_names">Nouă versiune F-Droid de: %s</string>
@@ -17,24 +14,21 @@
     <string name="channel_description">F-Droid construi canal de notificare a stării de construcție</string>
     <string name="action_about">Despre</string>
     <string name="app_info_title">Despre</string>
-    <string name="ok">OK</string>
     <string name="title_activity_settings">Setări</string>
     <string name="not_found_build_item_name">Aplicația nu a fost găsită</string>
     <string name="add_not_found_app_as_favourite">Aplicația cu id \"%s\" nu a fost găsită. Sunteți sigur că doriți să o adăugați ca favorită\?</string>
     <string name="title_activity_details">Detalii despre construcție</string>
     <string name="build_check_type">Tip de ciclu de construcție pentru a verifica în fundal</string>
-    <string name="load_build_type">Tipul de ciclu de construcție care se încarcă în vizualizarea principală</string>
     <string name="update_background_check_category_title">Verificarea antecedentelor</string>
     <string name="update_check_title">Verificați periodic starea construcției</string>
     <string name="build_status_last_modified">Modificată:</string>
     <string name="about_version">Versiunea:</string>
-    <string name="about_info">Această aplicație citește starea de construcție <b><a href="https://f-droid.org">F-Droid</a></b> din <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> și/sau <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> cicluri de construcție.<br/> Este licențiată sub <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/> Dezvoltarea aplicației și Probleme pe Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Această aplicație citește starea de construcție <b><a href="https://f-droid.org">F-Droid</a></b> din <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> și/sau <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> cicluri de construcție.<br /> Este licențiată sub <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br /> Dezvoltarea aplicației și Probleme pe Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="about_last_update_build_label">Ultima actualizare build.json:</string>
     <string name="about_last_update_running_label">Ultima actualizare running.json:</string>
     <string name="channel_name">Generalități</string>
     <string name="build_status_end">Sfârșit:</string>
     <string name="build_status_start">Începe:</string>
-    <string name="build_status_head_running_with_subcommand">rulează (%s)</string>
     <string name="build_status_head_running">rulează</string>
     <string name="build_status_head_finished">terminat</string>
     <string name="update_interval_48_hours">48 de ore</string>
@@ -55,9 +49,6 @@
     <string name="published_versions_none">Versiuni publicate: nu a fost găsit</string>
     <string name="published_versions_unknown">Versiuni publicate:\?</string>
     <string name="published_versions">Versiuni publicate:</string>
-    <string name="at_list_one_build_load_type">Cel puțin un tip de ciclu de construire pentru încărcare trebuie să fie activat</string>
-    <string name="show_unknown_favourite_builds">Afișează favorite fără stare de compilare</string>
-    <string name="buildRunTypeIcon">Construiți tipul de rulare</string>
     <string name="build_run_type_running">Rularea construiește (funcționare.json)</string>
     <string name="build_run_type_merged">Merge atât (construi și să fie difuzate.json)</string>
     <string name="load_update_failed">Nu s-a reușit încărcarea actualizării.json: %s</string>
@@ -67,7 +58,6 @@
     <string name="load_index_success">Aplicații %d încărcate din indexul depozitului.</string>
     <string name="build_run_type_finished">Terminat construiește (construi.json)</string>
     <string name="action_source">Cod sursă</string>
-    <string name="version_code_none">Niciunul</string>
     <string name="loading_build_log_failed">Încărcarea jurnalului de construire a eșuat: %s</string>
     <string name="loading_metadata_versions_failed">Nu s-a putut încărca versiunile de metadate din Gitlab: %s</string>
     <string name="loading_published_versions_failed">Nu s-a putut încărca versiunile publicate din F-Droid: %s</string>
@@ -108,7 +98,7 @@
     <string name="error_crash_title">%1$s a eșuat</string>
     <string name="bug_report">Raportează o eroare</string>
     <string name="bottom_bar_favorite">preferat</string>
-    <string name="bottom_bar_failure">eșec</string>
+    <string name="bottom_bar_failed">eșec</string>
     <string name="bottom_bar_success">succesul</string>
     <string name="bottom_bar_finished">terminat</string>
     <string name="bottom_bar_running">rulează</string>

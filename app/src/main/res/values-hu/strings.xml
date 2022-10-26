@@ -1,22 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="success_build_version">"Siker: "</string>
     <string name="action_refresh">Frissítés</string>
     <string name="action_search">Keresés alkalmazás</string>
     <string name="action_open">App részletek megnyitása</string>
     <string name="update_failed">Az építési állapot frissítése sikertelen: %1s</string>
     <string name="status_icon">Státusz ikon</string>
     <string name="search_hint">Alkalmazás keresés</string>
-    <string name="unknown_build_version">Ismeretlen verzió</string>
     <string name="action_about">A címről</string>
     <string name="channel_description">F-Droid építési állapot értesítő csatorna</string>
     <string name="app_info_title">A címről</string>
-    <string name="ok">OK</string>
     <string name="title_activity_settings">Beállítások</string>
     <string name="not_found_build_item_name">App nem található</string>
     <string name="title_activity_details">Építés részletei</string>
     <string name="build_check_type">Építési ciklus típusa a háttérben történő ellenőrzéshez</string>
-    <string name="load_build_type">A fő nézetben betöltendő ciklus típusa</string>
     <string name="general_settings_category_title">Általános beállítások</string>
     <string name="update_background_check_category_title">Háttérellenőrzés</string>
     <string name="update_check_title">Rendszeresen ellenőrizze az építés állapotát</string>
@@ -32,13 +28,11 @@
     <string name="update_interval_48_hours">48 óra</string>
     <string name="build_status_head_finished">elkészült</string>
     <string name="build_status_head_running">futó</string>
-    <string name="build_status_head_running_with_subcommand">futó (%s)</string>
     <string name="add_not_found_app_as_favourite">A \"%s\" azonosítójú alkalmazás nem található. Biztos, hogy kedvencként szeretné hozzáadni\?</string>
     <string name="build_status_end">Vége:</string>
     <string name="build_status_last_modified">Módosítva:</string>
     <string name="build_status_successful">Sikeres:</string>
     <string name="build_status_failed">Elbukott:</string>
-    <string name="buildRunTypeIcon">Építési futtatás típusa</string>
     <string name="published_versions">Megjelent változatok:</string>
     <string name="published_versions_unknown">Megjelent változatok: \?</string>
     <string name="published_versions_none">Megjelent változatok: nem található</string>
@@ -51,7 +45,6 @@
     <string name="build_run_type_finished">Befejezett buildek (build.json)</string>
     <string name="action_source">Forráskód</string>
     <string name="action_metadata">Metaadatok</string>
-    <string name="version_code_none">Nincs</string>
     <string name="loading_build_log_failed">Az építési napló betöltése sikertelen: %s</string>
     <string name="loading_metadata_versions_failed">Nem sikerült betölteni a metaadatok verzióit a Gitlabból: %s</string>
     <string name="load_index_failed">A repo index betöltése sikertelen: %s</string>
@@ -67,16 +60,13 @@
     <string name="load_index_success">Betöltött %d alkalmazás az adattár indexéből.</string>
     <string name="channel_name">Általános</string>
     <string name="about_version">Változat:</string>
-    <string name="about_info">Ez az alkalmazás a <b><a href="https://f-droid.org">F-Droid</a></b> build státuszt a <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> és/vagy <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> építési ciklusokból.<br/> A <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b> licenc alatt áll.<br/> Az alkalmazás fejlesztése és a problémák a Codeberg-en: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Ez az alkalmazás a <b><a href="https://f-droid.org">F-Droid</a></b> build státuszt a <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> és/vagy <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> építési ciklusokból.<br /> A <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b> licenc alatt áll.<br /> Az alkalmazás fejlesztése és a problémák a Codeberg-en: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="about_last_update_build_label">Utolsó frissítés build.json:</string>
     <string name="about_last_update_running_label">Utolsó frissítés running.json:</string>
     <string name="build_status_start">Kezdje:</string>
-    <string name="show_unknown_favourite_builds">Kedvencek megjelenítése építési állapot nélkül</string>
-    <string name="at_list_one_build_load_type">Legalább egy betöltendő építési ciklus típusnak engedélyezve kell lennie</string>
     <string name="new_build_notification_favs">Új F-Droid build %d kedvenc alkalmazásokból</string>
     <string name="new_build_notification_fav_names">Új F-Droid build: %s</string>
     <string name="new_build_notification">Új F-Droid build elérhető</string>
-    <string name="failed_build_version">"Elbukott: "</string>
     <string name="favourite_icon">Kedvenc mutató</string>
     <string name="action_settings">Beállítások</string>
     <string name="action_legend">Legenda</string>
@@ -110,7 +100,7 @@
     <string name="bottom_bar_running">futó</string>
     <string name="bottom_bar_finished">kész</string>
     <string name="bottom_bar_success">siker</string>
-    <string name="bottom_bar_failure">hiba</string>
+    <string name="bottom_bar_failed">hiba</string>
     <string name="bottom_bar_favorite">kedvenc</string>
     <string name="build_log_not_found">A Build log nem található</string>
     <string name="build_status_head_running_command">uttatása %s</string>

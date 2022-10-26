@@ -5,16 +5,13 @@
     <string name="action_refresh">Vernieuwen</string>
     <string name="favourite_icon">Favoriete indicator</string>
     <string name="action_open">App details openen</string>
-    <string name="failed_build_version">"Mislukt: "</string>
     <string name="search_hint">Apps zoeken</string>
     <string name="new_build_notification">Nieuwe F-Droid build beschikbaar</string>
     <string name="channel_name">Algemene</string>
     <string name="action_about">Over</string>
     <string name="app_info_title">Over</string>
-    <string name="ok">OK</string>
     <string name="title_activity_details">Details Bouwen</string>
     <string name="build_check_type">Bouw cyclus type om te controleren in de achtergrond</string>
-    <string name="load_build_type">Bouw cyclustype om te laden in de hoofdweergave</string>
     <string name="general_settings_category_title">Algemene instellingen</string>
     <string name="title_activity_settings">Instelling</string>
     <string name="update_check_title">Controleer de bouwstatus periodiek</string>
@@ -30,8 +27,6 @@
     <string name="build_status_end">Einde:</string>
     <string name="build_status_last_modified">Gewijzigd:</string>
     <string name="build_status_failed">Mislukt:</string>
-    <string name="show_unknown_favourite_builds">Favorieten tonen zonder bouwstatus</string>
-    <string name="at_list_one_build_load_type">Er moet ten minste één type bouwcyclus zijn ingeschakeld om te laden</string>
     <string name="published_versions">Gepubliceerde versies:</string>
     <string name="loading_build_log_failed">Laden van bouwlog mislukt: %s</string>
     <string name="published_versions_none">Gepubliceerd: niet gevonden</string>
@@ -40,21 +35,16 @@
     <string name="notify_favourites_summary_on">Laat alleen statusupdates van favoriete apps bouwen</string>
     <string name="notify_favourites_summary_off">Meld alle build status updates</string>
     <string name="notify_favourites_title">Alleen favorieten melden</string>
-    <string name="buildRunTypeIcon">Bouwloop type</string>
-    <string name="build_status_head_running_with_subcommand">lopend (%s)</string>
     <string name="build_run_type_merged">Beide samenvoegen (bouwen en draaien.json)</string>
     <string name="build_run_type_finished">Voltooide builds (build.json)</string>
     <string name="action_source">Broncode</string>
     <string name="action_metadata">Metagegevens</string>
-    <string name="version_code_none">Niemand</string>
     <string name="build_run_type_running">Lopende builds (running.json)</string>
     <string name="action_settings">Instelling</string>
     <string name="update_failed">Het bijwerken van de bouwstatus is mislukt: %1s</string>
-    <string name="success_build_version">"Succesvol: "</string>
-    <string name="unknown_build_version">Onbekende bouwversie</string>
     <string name="channel_description">F-Droid build status kennisgeving kanaal</string>
     <string name="about_version">Versie:</string>
-    <string name="about_info">Deze app leest de <b><a href="https://f-droid.org">F-Droid</a></b> bouwstatus van de <b><a href="https://f-droid.org/repo/status/build.json">Voltooid</a></b> en / of <b><a href="https://f-droid.org/repo/status/running.json">Draaiende</a></b> build-cycli. <br/> Het is gelicentieerd onder <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>. <br/> App-ontwikkeling en problemen op Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Deze app leest de <b><a href="https://f-droid.org">F-Droid</a></b> bouwstatus van de <b><a href="https://f-droid.org/repo/status/build.json">Voltooid</a></b> en / of <b><a href="https://f-droid.org/repo/status/running.json">Draaiende</a></b> build-cycli. <br /> Het is gelicentieerd onder <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>. <br /> App-ontwikkeling en problemen op Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="about_last_update_build_label">Laatste update build.json:</string>
     <string name="about_last_update_running_label">Laatste update running.json:</string>
     <string name="update_interval_1_hour">1 uur</string>
@@ -110,7 +100,7 @@
     <string name="bottom_bar_running">lopen</string>
     <string name="bottom_bar_finished">klaar</string>
     <string name="bottom_bar_success">succes</string>
-    <string name="bottom_bar_failure">mislukking</string>
+    <string name="bottom_bar_failed">mislukking</string>
     <string name="bottom_bar_favorite">favoriete</string>
     <string name="build_log_not_found">Build log niet gevonden</string>
     <string name="build_status_head_running_command">met %s</string>

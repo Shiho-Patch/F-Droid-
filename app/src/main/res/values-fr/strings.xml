@@ -6,17 +6,13 @@
     <string name="favourite_icon">Indicateur favori</string>
     <string name="action_refresh">Rafraîchir</string>
     <string name="action_search">Rechercher une app</string>
-    <string name="failed_build_version">"Échec : "</string>
     <string name="channel_name">Général</string>
     <string name="channel_description">Canal de notification de l\'état du Build F-Droid</string>
     <string name="search_hint">Rechercher des apps</string>
-    <string name="unknown_build_version">Version du build inconnue</string>
     <string name="action_about">A propos</string>
-    <string name="ok">OK</string>
     <string name="title_activity_settings">Paramètres</string>
     <string name="not_found_build_item_name">App non trouvée</string>
     <string name="notify_favourites_title">Notifier des favorites uniquement</string>
-    <string name="show_unknown_favourite_builds">Montrer les favorites sans les statuts des builds</string>
     <string name="title_activity_details">Détails du build</string>
     <string name="update_check_title">Vérifier le statut des builds périodiquement</string>
     <string name="update_interval_title">Intervalle de mise à jour</string>
@@ -28,29 +24,23 @@
     <string name="update_interval_48_hours">48 heures</string>
     <string name="build_status_head_finished">terminé</string>
     <string name="build_status_head_running">en cours</string>
-    <string name="build_status_head_running_with_subcommand">en cours (%s)</string>
     <string name="build_status_start">Début :</string>
     <string name="build_status_end">Fin :</string>
     <string name="build_status_last_modified">Modifié :</string>
     <string name="build_status_successful">Réussi :</string>
     <string name="build_status_failed">Échec :</string>
-    <string name="buildRunTypeIcon">Type d’exécution de build</string>
-    <string name="load_build_type">Type de cycle de build à afficher sur la vue principale</string>
     <string name="build_check_type">Type de cycle de build à vérifier en arrière-plan</string>
     <string name="action_metadata">Métadata</string>
-    <string name="at_list_one_build_load_type">Au moins un cycle de build à afficher doit être activé</string>
     <string name="published_versions">Versions publiées :</string>
     <string name="published_versions_unknown">Versions publiées : \?</string>
     <string name="published_versions_none">Versions publiées : non trouvées</string>
     <string name="loading_published_versions_failed">Impossible de charger les versions publiées de F-Droid : %s</string>
     <string name="loading_build_log_failed">Erreur de chargement du journal de build : %s</string>
-    <string name="version_code_none">Aucun</string>
     <string name="action_source">Code source</string>
     <string name="build_run_type_finished">Builds terminés (build.json)</string>
     <string name="build_run_type_running">Builds en cours (running.json)</string>
     <string name="build_run_type_merged">Fusionner les deux (build and running.json)</string>
     <string name="update_failed">Échec de la mise à jour de l\'état du build : %1s</string>
-    <string name="success_build_version">"Succès : "</string>
     <string name="new_build_notification">Un nouveau build F-Droid est diponible</string>
     <string name="app_info_title">A propos</string>
     <string name="add_not_found_app_as_favourite">L\'app avec l\'ID \"%s\" n\'a pas été trouvée. Voulez-vous quand même l\'ajouter en favorite \?</string>
@@ -59,7 +49,7 @@
     <string name="notify_favourites_summary_on">Notifier uniquement des mises à jour du build des apps favorites</string>
     <string name="update_background_check_category_title">Vérifier en arrière-plan</string>
     <string name="about_version">Version :</string>
-    <string name="about_info">Cette App lit le <b><a href="https://f-droid.org">F-Droid</a></b> statut de construction à partir du <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> et/ou <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> cycles de construction.<br/> Il est sous licence <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/> Développement d\'applications et problèmes sur Codeberg : <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Cette App lit le <b><a href="https://f-droid.org">F-Droid</a></b> statut de construction à partir du <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> et/ou <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> cycles de construction.<br /> Il est sous licence <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br /> Développement d\'applications et problèmes sur Codeberg : <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="about_last_update_build_label">Dernière mise à jour du fichier build.json :</string>
     <string name="about_last_update_running_label">Dernière mise à jour en cours.json :</string>
     <string name="load_update_failed">Impossible de charger update.json : %s</string>
@@ -109,7 +99,7 @@
     <string name="bug_report">Rapport un bug</string>
     <string name="bottom_bar_finished">terminé</string>
     <string name="bottom_bar_success">réussite</string>
-    <string name="bottom_bar_failure">échec</string>
+    <string name="bottom_bar_failed">échec</string>
     <string name="bottom_bar_running">en cours d\'exécution</string>
     <string name="bottom_bar_favorite">favori</string>
     <string name="build_log_not_found">Journal de construction non trouvé</string>

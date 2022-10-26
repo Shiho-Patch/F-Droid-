@@ -16,16 +16,12 @@
     <string name="title_activity_details">Byg detaljer</string>
     <string name="not_found_build_item_name">App ikke fundet</string>
     <string name="app_info_title">Om</string>
-    <string name="ok">OK</string>
     <string name="title_activity_settings">Indstillinger</string>
     <string name="action_about">Om</string>
     <string name="channel_description">F-Droid meddelelse om status for F-Droid-bygning</string>
     <string name="channel_name">Generelt</string>
     <string name="new_build_notification">Ny F-Droid build tilgængelig</string>
     <string name="search_hint">Søg apps</string>
-    <string name="unknown_build_version">Ukendt opbygningsversion</string>
-    <string name="failed_build_version">"Mislykkedes: "</string>
-    <string name="success_build_version">"Succes: "</string>
     <string name="action_refresh">Opdater</string>
     <string name="favourite_icon">Favoritindikator</string>
     <string name="action_search">Søg i appen</string>
@@ -37,29 +33,23 @@
     <string name="build_run_type_running">Kørende builds (running.json)</string>
     <string name="build_run_type_finished">Færdige builds (build.json)</string>
     <string name="action_source">Kildekode</string>
-    <string name="version_code_none">Ingen</string>
     <string name="loading_build_log_failed">Indlæsning af build log mislykkedes: %s</string>
     <string name="loading_published_versions_failed">Kunne ikke indlæse offentliggjorte versioner fra F-Droid: %s</string>
     <string name="published_versions_none">Udgivne versioner: ikke fundet</string>
     <string name="published_versions_unknown">Offentliggjorte versioner: \?</string>
     <string name="published_versions">Offentliggjorte versioner:</string>
-    <string name="at_list_one_build_load_type">Mindst én type byggecyklus, der skal indlæses, skal være aktiveret</string>
-    <string name="show_unknown_favourite_builds">Vis favoritter uden opbygningsstatus</string>
-    <string name="buildRunTypeIcon">Type af byggekørsel</string>
     <string name="build_status_failed">Mislykket:</string>
     <string name="build_status_successful">Succesfuldt:</string>
     <string name="build_status_last_modified">Ændret:</string>
     <string name="build_status_end">Slut:</string>
     <string name="build_status_start">Start:</string>
-    <string name="build_status_head_running_with_subcommand">kører (%s)</string>
     <string name="build_status_head_running">kører</string>
     <string name="action_metadata">metadata</string>
     <string name="build_status_head_finished">færdig</string>
     <string name="notify_favourites_summary_off">Giv besked om alle opdateringer af byggestatus</string>
-    <string name="load_build_type">Opbygningscyklustype, der skal indlæses i hovedvisningen</string>
     <string name="add_not_found_app_as_favourite">App med id \"%s\" ikke fundet. Er du sikker på, at du ønsker at tilføje den som favorit\?</string>
     <string name="about_version">Version:</string>
-    <string name="about_info">Denne app læser <b> <a href="https://f-droid.org">F-Droid</a></b> build-status fra <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> og / eller <b> <a href="https: //f-droid.org/repo/status/running.json">Kører</a></b> build-cyklusser. <br/> Den er licenseret under <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a> </b>. <br/> Appudvikling og problemer på Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Denne app læser <b> <a href="https://f-droid.org">F-Droid</a></b> build-status fra <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> og / eller <b> <a href="https: //f-droid.org/repo/status/running.json">Kører</a></b> build-cyklusser. <br /> Den er licenseret under <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a> </b>. <br /> Appudvikling og problemer på Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="about_last_update_build_label">Sidste opdatering build.json:</string>
     <string name="about_last_update_running_label">Sidste opdatering running.json:</string>
     <string name="load_update_failed">Det lykkedes ikke at indlæse update.json: %s</string>
@@ -110,7 +100,7 @@
     <string name="bottom_bar_running">kører</string>
     <string name="bottom_bar_finished">færdig</string>
     <string name="bottom_bar_success">succes</string>
-    <string name="bottom_bar_failure">fejl</string>
+    <string name="bottom_bar_failed">fejl</string>
     <string name="bottom_bar_favorite">favorit</string>
     <string name="build_log_not_found">Build log ikke fundet</string>
     <string name="build_status_head_running_command">kører %s</string>

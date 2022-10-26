@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="update_failed">Yapı durumu güncellenemedi: %1s</string>
-    <string name="success_build_version">"Başarılı: "</string>
     <string name="status_icon">Durum simgesi</string>
     <string name="action_open">Uygulama Detaylarını Aç</string>
     <string name="action_search">Uygulama Ara</string>
     <string name="favourite_icon">Favori gösterge</string>
     <string name="action_refresh">Yenile</string>
-    <string name="failed_build_version">"Başarısız: "</string>
-    <string name="unknown_build_version">Bilinmeyen yapı versiyonu</string>
     <string name="search_hint">Uygulamaları ara</string>
     <string name="action_settings">Ayarlar</string>
     <string name="new_build_notification">Yeni F-Droid yapısı mevcut</string>
@@ -32,13 +29,10 @@
     <string name="build_status_last_modified">Değiştirildi:</string>
     <string name="build_status_successful">Başarılı:</string>
     <string name="build_status_failed">Başarısız:</string>
-    <string name="show_unknown_favourite_builds">Sık kullanılanları yapı durumu olmadan göster</string>
     <string name="about_last_update_build_label">Son güncelleme build.json:</string>
     <string name="about_last_update_running_label">Son güncelleme running.json:</string>
     <string name="app_info_title">Hakkında</string>
-    <string name="ok">Tamam</string>
     <string name="title_activity_settings">Ayarlar</string>
-    <string name="load_build_type">Ana görünüme yüklenecek döngü tipi oluştur</string>
     <string name="general_settings_category_title">Genel ayarlar</string>
     <string name="update_background_check_category_title">Arka plan kontrolü</string>
     <string name="update_check_title">Yapı durumunu periyodik olarak kontrol edin</string>
@@ -49,11 +43,8 @@
     <string name="update_interval_12_hours">12 saat</string>
     <string name="channel_description">F-Droid yapı durumu bildirim kanalı</string>
     <string name="about_version">Sürüm:</string>
-    <string name="build_status_head_running_with_subcommand">çalışıyor (%s)</string>
-    <string name="buildRunTypeIcon">Çalışma türünü oluştur</string>
     <string name="load_update_failed">Failed to load update.json: %s</string>
-    <string name="about_info">This App reads the <b><a href="https://f-droid.org">F-Droid</a></b> build status from the <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> and/or <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> build cycles.<br/> It is licensed under <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/> App development and Issues on Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
-    <string name="at_list_one_build_load_type">At least one build cycle type to load must be enabled</string>
+    <string name="about_info">This App reads the <b><a href="https://f-droid.org">F-Droid</a></b> build status from the <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> and/or <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> build cycles.<br /> It is licensed under <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br /> App development and Issues on Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="published_versions">Published versions:</string>
     <string name="published_versions_unknown">Published versions: \?</string>
     <string name="published_versions_none">Published versions: not found</string>
@@ -67,7 +58,7 @@
     <string name="build_run_type_merged">Merge both (build and running.json)</string>
     <string name="action_load_index">Download repo index</string>
     <string name="ic_history_24px_label">Last finished build cycle</string>
-    <string name="bottom_bar_failure">failure</string>
+    <string name="bottom_bar_failed">failure</string>
     <string name="bottom_bar_favorite">favorite</string>
     <string name="action_legend">Legend</string>
     <string name="metadata_link_type">Metadata link</string>
@@ -85,7 +76,6 @@
     <string name="error_crash_title">%1$s crashed</string>
     <string name="share">Share</string>
     <string name="bug_report">Report bug</string>
-    <string name="version_code_none">None</string>
     <string name="action_metadata">Metadata</string>
     <string name="action_source">Sourcecode</string>
     <string name="build_run_type_finished">Finished builds (build.json)</string>

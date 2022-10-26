@@ -5,8 +5,6 @@
     <string name="action_search">Vyhľadávacia aplikácia</string>
     <string name="favourite_icon">Obľúbený indikátor</string>
     <string name="action_refresh">Obnoviť</string>
-    <string name="success_build_version">"Úspech: "</string>
-    <string name="failed_build_version">"Neúspešne: "</string>
     <string name="new_build_notification">K dispozícii je nové zostavenie systému F-Droid</string>
     <string name="new_build_notification_fav_names">Nové zostavenie F-Droid: %s</string>
     <string name="new_build_notification_favs">Nové zostavenie F-Droid %d obľúbených aplikácií</string>
@@ -20,13 +18,11 @@
     <string name="update_check_title">Pravidelne kontrolujte stav zostavenia</string>
     <string name="update_background_check_category_title">Kontrola minulosti</string>
     <string name="general_settings_category_title">Obecné nastavenia</string>
-    <string name="load_build_type">Typ cyklu zostavenia, ktorý sa má načítať v hlavnom zobrazení</string>
     <string name="build_check_type">Typ cyklu zostavenia na kontrolu na pozadí</string>
     <string name="add_not_found_app_as_favourite">Aplikácia podľa id \"%s\" nebola nájdená. Určite ju chcete pridať medzi obľúbené\?</string>
     <string name="title_activity_details">Detaily stavby</string>
     <string name="not_found_build_item_name">Aplikácia sa nenašla</string>
     <string name="title_activity_settings">Nastavenia</string>
-    <string name="ok">OK</string>
     <string name="app_info_title">Informácie o</string>
     <string name="update_interval_24_hours">24 hodín</string>
     <string name="update_interval_48_hours">48 hodín</string>
@@ -36,15 +32,11 @@
     <string name="update_interval_1_hour">1 hod</string>
     <string name="build_status_head_finished">hotové</string>
     <string name="build_status_head_running">bežiaci</string>
-    <string name="build_status_head_running_with_subcommand">bežiaci (%s)</string>
     <string name="build_status_start">Začnite:</string>
     <string name="build_status_end">Koniec:</string>
     <string name="build_status_last_modified">Upravené:</string>
     <string name="build_status_successful">Úspešne:</string>
     <string name="build_status_failed">Neúspešne:</string>
-    <string name="buildRunTypeIcon">Typ chodu zostavy</string>
-    <string name="show_unknown_favourite_builds">Zobrazenie obľúbených položiek bez stavu zostavenia</string>
-    <string name="at_list_one_build_load_type">Musí byť povolený aspoň jeden typ cyklu zostavovania, ktorý sa má načítať</string>
     <string name="published_versions">Publikované verzie:</string>
     <string name="published_versions_unknown">Publikované verzie: \?</string>
     <string name="published_versions_none">Publikované verzie: nenájdené</string>
@@ -65,14 +57,12 @@
     <string name="build_run_type_running">Spustené zostavenia (running.json)</string>
     <string name="action_source">Zdrojový kód</string>
     <string name="action_metadata">Metaúdaje</string>
-    <string name="version_code_none">Žiadne</string>
     <string name="loading_build_log_failed">Načítanie protokolu zostavenia zlyhalo: %s</string>
     <string name="action_settings">Nastavenia</string>
     <string name="update_failed">Aktualizácia stavu zostavenia zlyhala: %1s</string>
-    <string name="unknown_build_version">Neznáma verzia zostavenia</string>
     <string name="search_hint">Hľadanie aplikácií</string>
     <string name="about_version">Verzia:</string>
-    <string name="about_info">Táto aplikácia číta stav zostavenia <b><a href="https://f-droid.org">F-Droid</a></b> z <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> a/alebo <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> cyklov zostavenia.<br/> Je licencovaná pod <b><a href="http://choosealicense.com/licenses/mit/">Licenciou MIT</a></b>.<br/> Vývoj aplikácie a problémy na Codebergu: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Táto aplikácia číta stav zostavenia <b><a href="https://f-droid.org">F-Droid</a></b> z <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> a/alebo <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> cyklov zostavenia.<br /> Je licencovaná pod <b><a href="http://choosealicense.com/licenses/mit/">Licenciou MIT</a></b>.<br /> Vývoj aplikácie a problémy na Codebergu: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="about_last_update_build_label">Posledná aktualizácia build.json:</string>
     <string name="about_last_update_running_label">Posledná aktualizácia running.json:</string>
     <string name="metadata_version_none">Najvyššia verzia metadát: nenájdená</string>
@@ -110,7 +100,7 @@
     <string name="bottom_bar_running">bežiaci</string>
     <string name="bottom_bar_finished">hotové</string>
     <string name="bottom_bar_success">úspech</string>
-    <string name="bottom_bar_failure">zlyhanie</string>
+    <string name="bottom_bar_failed">zlyhanie</string>
     <string name="bottom_bar_favorite">obľúbený</string>
     <string name="build_log_not_found">Záznam o zostavení sa nenašiel</string>
     <string name="build_status_head_running_command">bežiace %s</string>

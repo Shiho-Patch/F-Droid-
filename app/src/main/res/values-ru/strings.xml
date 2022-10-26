@@ -7,16 +7,13 @@
     <string name="action_search">Поиск приложения</string>
     <string name="favourite_icon">Индикатор избранных</string>
     <string name="action_refresh">Обновить</string>
-    <string name="success_build_version">"Успешно: "</string>
-    <string name="failed_build_version">"Неудачно: "</string>
-    <string name="unknown_build_version">Неизвестная версия сборки</string>
     <string name="search_hint">Поиск приложения</string>
     <string name="new_build_notification">Новая F-Droid сборка доступна</string>
     <string name="channel_name">Главное</string>
     <string name="channel_description">F-Droid статус сборки в уведомлениях</string>
     <string name="action_about">О F-Droid Build Status</string>
     <string name="about_version">Версия:</string>
-    <string name="about_info">Это приложение для чтения <b><a href="https://f-droid.org">F-Droid</a></b> статуса сборки из<b><a href="https://f-droid.org/repo/status/build.json">Готовых</a></b> и/или <b><a href="https://f-droid.org/repo/status/running.json">Запущенных</a></b> сборочных целей.<br/> Она под лицензией <b><a href="http://choosealicense.com/licenses/mit/">MIT</a></b>.<br/> Разработка приложения и вопросы на Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Это приложение для чтения <b><a href="https://f-droid.org">F-Droid</a></b> статуса сборки из<b><a href="https://f-droid.org/repo/status/build.json">Готовых</a></b> и/или <b><a href="https://f-droid.org/repo/status/running.json">Запущенных</a></b> сборочных целей.<br /> Она под лицензией <b><a href="http://choosealicense.com/licenses/mit/">MIT</a></b>.<br /> Разработка приложения и вопросы на Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="about_last_update_build_label">Последнее обновление build.json:</string>
     <string name="about_last_update_running_label">Последнее обновление running.json:</string>
     <string name="app_info_title">О F-Droid Build Status</string>
@@ -25,7 +22,6 @@
     <string name="add_not_found_app_as_favourite">Приложения индификатор \"%s\" не обнаружен. Вы уверены что хотите добавить это в избранные\?</string>
     <string name="title_activity_details">Детали сборки</string>
     <string name="build_check_type">Проверка цели сборки в фоне</string>
-    <string name="load_build_type">Сборочная цель с загрузкой в главном просмотре</string>
     <!-- Preferences -->
     <string name="general_settings_category_title">Главные настройки</string>
     <string name="update_background_check_category_title">Фоновая проверка</string>
@@ -42,27 +38,21 @@
     <string name="update_interval_48_hours">48 часов</string>
     <string name="build_status_head_finished">завершен</string>
     <string name="build_status_head_running">запущен</string>
-    <string name="build_status_head_running_with_subcommand">запущен (%s)</string>
     <string name="build_status_start">Старт:</string>
     <string name="build_status_end">Конец:</string>
     <string name="build_status_last_modified">Изменился:</string>
     <string name="build_status_successful">Успешный:</string>
     <string name="build_status_failed">Неудачно:</string>
-    <string name="buildRunTypeIcon">Сборка запускного типа</string>
-    <string name="show_unknown_favourite_builds">Просмотр избранных без статуса сборки</string>
-    <string name="at_list_one_build_load_type">В менее чем в одной сборочной цели типа загрузки должно быть включённым</string>
     <string name="published_versions">Опубликованая версия:</string>
     <string name="published_versions_unknown">Опубликованые версии: \?</string>
     <string name="published_versions_none">Опубликованной версии: не найдена</string>
     <string name="loading_published_versions_failed">Не может загрузить публичную версию из F-Droid: %s</string>
     <string name="loading_build_log_failed">Загрузить лог неудачной сборки: %s</string>
-    <string name="version_code_none">Никакой</string>
     <string name="action_metadata">Метаданные</string>
     <string name="action_source">Исходный код</string>
     <string name="build_run_type_finished">Завершенные сборки (build.json)</string>
     <string name="build_run_type_running">Запущеные сборки (running.json)</string>
     <string name="build_run_type_merged">Соединить оба (собраные и running.json)</string>
-    <string name="ok">OK</string>
     <string name="load_update_failed">Не загрузил update.json: %s</string>
     <string name="disabled_icon">App отключен</string>
     <string name="needs_update_icon">Обновление приложения</string>
@@ -111,7 +101,7 @@
     <string name="bottom_bar_running">работает</string>
     <string name="bottom_bar_finished">готово</string>
     <string name="bottom_bar_success">успех</string>
-    <string name="bottom_bar_failure">отказ</string>
+    <string name="bottom_bar_failed">отказ</string>
     <string name="bottom_bar_favorite">любимый</string>
     <string name="build_log_not_found">Журнал сборки не обнаружен</string>
     <string name="build_status_head_running_command">работает %s</string>
