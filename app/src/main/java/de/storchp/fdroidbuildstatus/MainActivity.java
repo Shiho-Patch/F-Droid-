@@ -2,15 +2,18 @@ package de.storchp.fdroidbuildstatus;
 
 import static de.storchp.fdroidbuildstatus.utils.DrawableUtils.setMenuIconTint;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.SearchManager;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.drawable.InsetDrawable;
 import android.os.Bundle;
 import android.os.Parcelable;
 import android.text.TextUtils;
 import android.util.Log;
+import android.util.TypedValue;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
@@ -20,6 +23,8 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.view.menu.MenuBuilder;
+import androidx.appcompat.widget.PopupMenu;
 import androidx.appcompat.widget.SearchView;
 
 import java.util.Map;
@@ -118,6 +123,81 @@ public class MainActivity extends AppCompatActivity {
         if (savedInstanceState != null) {
             listInstanceState = savedInstanceState.getParcelable(LIST_INSTANCE_STATE);
         }
+
+        binding.chipCycle.setOnClickListener(this::showBuildCycleMenu);
+        binding.chipStatus.setOnClickListener(this::showBuildStatusMenu);
+    }
+
+    private void showBuildCycleMenu(View v) {
+        var popup = new PopupMenu(this, v);
+        popup.getMenuInflater().inflate(R.menu.menu_buildcycle, popup.getMenu());
+
+        popup.setOnMenuItemClickListener(menuItem -> {
+            if (menuItem.getItemId() == R.id.build_cycle_running) {
+                PreferenceUtils.setBuildLoadType(this, BuildLoadType.RUNNING);
+            } else if (menuItem.getItemId() == R.id.build_cycle_finished) {
+                PreferenceUtils.setBuildLoadType(this, BuildLoadType.FINISHED);
+            } else {
+                PreferenceUtils.setBuildLoadType(this, BuildLoadType.MERGED);
+            }
+            setChipCycle();
+            refreshList();
+            return false;
+        });
+
+        setPopupMenuIcons(popup);
+        popup.show();
+    }
+
+    private void showBuildStatusMenu(View v) {
+        var popup = new PopupMenu(this, v);
+        popup.getMenuInflater().inflate(R.menu.menu_buildstatus, popup.getMenu());
+
+        popup.setOnMenuItemClickListener(menuItem -> {
+            if (menuItem.getItemId() == R.id.build_status_successful) {
+                PreferenceUtils.setShowSuccessfulBuilds(this, true);
+                PreferenceUtils.setShowFailedBuilds(this, false);
+            } else if (menuItem.getItemId() == R.id.build_status_failed) {
+                PreferenceUtils.setShowSuccessfulBuilds(this, false);
+                PreferenceUtils.setShowFailedBuilds(this, true);
+            } else {
+                PreferenceUtils.setShowSuccessfulBuilds(this, true);
+                PreferenceUtils.setShowFailedBuilds(this, true);
+            }
+            setChipStatus();
+            refreshList();
+            return false;
+        });
+
+        setPopupMenuIcons(popup);
+        popup.show();
+    }
+
+    @SuppressLint("RestrictedApi")
+    private void setPopupMenuIcons(final PopupMenu popup) {
+        if (popup.getMenu() instanceof MenuBuilder) {
+            var menuBuilder = (MenuBuilder) popup.getMenu();
+            menuBuilder.setOptionalIconsVisible(true);
+            for (var item : menuBuilder.getVisibleItems()) {
+                var iconMarginPx =
+                        TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 0, getResources().getDisplayMetrics());
+                if (item.getIcon() != null) {
+                    InsetDrawable icon;
+                    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                        icon = new InsetDrawable(item.getIcon(), iconMarginPx, 0, iconMarginPx, 0);
+                    } else {
+                        icon = new InsetDrawable(item.getIcon(), iconMarginPx, 0, iconMarginPx, 0) {
+                            @Override
+                            public int getIntrinsicWidth() {
+                                return (int) (getIntrinsicHeight() + iconMarginPx + iconMarginPx);
+                            }
+                        };
+                    }
+                    icon.setTint(getResources().getColor(R.color.colorSurface, null));
+                    item.setIcon(icon);
+                }
+            }
+        }
     }
 
     private void loadUpdate() {
@@ -170,10 +250,7 @@ public class MainActivity extends AppCompatActivity {
         super.onResume();
 
         setChipCycle();
-        binding.chipCycle.setOnClickListener(v -> toggleCycleFilter());
-
         setChipStatus();
-        binding.chipStatus.setOnClickListener(v -> toggleStatusFilter());
 
         binding.chipFavourite.setChecked(PreferenceUtils.isShowFavouritesWithoutBuildStatus(this));
         binding.chipFavourite.setOnCheckedChangeListener((buttonView, isChecked) -> toggleFavouriteFilter());
@@ -216,27 +293,6 @@ public class MainActivity extends AppCompatActivity {
                 binding.chipCycle.setChipIcon(null);
         }
         binding.chipCycle.setText(cycleText);
-    }
-
-    private void toggleStatusFilter() {
-        if (PreferenceUtils.isShowSuccessfulBuilds(this) && !PreferenceUtils.isShowFailedBuilds(this)) {
-            PreferenceUtils.setShowSuccessfulBuilds(this, false);
-            PreferenceUtils.setShowFailedBuilds(this, true);
-        } else if (PreferenceUtils.isShowFailedBuilds(this) && !PreferenceUtils.isShowSuccessfulBuilds(this)) {
-            PreferenceUtils.setShowSuccessfulBuilds(this, true);
-            PreferenceUtils.setShowFailedBuilds(this, true);
-        } else {
-            PreferenceUtils.setShowSuccessfulBuilds(this, true);
-            PreferenceUtils.setShowFailedBuilds(this, false);
-        }
-        setChipStatus();
-        refreshList();
-    }
-
-    private void toggleCycleFilter() {
-        PreferenceUtils.setBuildLoadType(this, PreferenceUtils.getBuildLoadType(this).toggle());
-        setChipCycle();
-        refreshList();
     }
 
     public void toggleFavouriteFilter() {
