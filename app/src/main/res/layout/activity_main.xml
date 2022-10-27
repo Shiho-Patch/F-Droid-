@@ -63,6 +63,7 @@
             android:layout_height="wrap_content"
             android:theme="@style/Theme.MaterialComponents"
             app:chipBackgroundColor="@color/colorPrimary"
+            app:checkedIcon="@drawable/ic_baseline_arrow_upward_24"
             android:checkable="true"
             android:text="@string/bottom_bar_favorite" />
 
