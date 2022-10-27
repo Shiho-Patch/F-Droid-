@@ -169,10 +169,10 @@ public class MainActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
 
-        setChipCycleText();
+        setChipCycle();
         binding.chipCycle.setOnClickListener(v -> toggleCycleFilter());
 
-        setChipStatusText();
+        setChipStatus();
         binding.chipStatus.setOnClickListener(v -> toggleStatusFilter());
 
         binding.chipFavourite.setChecked(PreferenceUtils.isShowFavouritesWithoutBuildStatus(this));
@@ -184,30 +184,36 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    private void setChipStatusText() {
+    private void setChipStatus() {
         var statusText = "";
         if (PreferenceUtils.isShowSuccessfulBuilds(this) && !PreferenceUtils.isShowFailedBuilds(this)) {
             statusText = getString(R.string.bottom_bar_success);
+            binding.chipStatus.setChipIcon(DrawableUtils.getTintedDrawable(this, R.drawable.ic_check_24px, binding.chipStatus.getCurrentTextColor()));
         } else if (PreferenceUtils.isShowFailedBuilds(this) && !PreferenceUtils.isShowSuccessfulBuilds(this)) {
             statusText = getString(R.string.bottom_bar_failed);
+            binding.chipStatus.setChipIcon(DrawableUtils.getTintedDrawable(this, R.drawable.ic_error_outline_24px, binding.chipStatus.getCurrentTextColor()));
         } else {
-            statusText = String.format("%s/%s", getString(R.string.bottom_bar_success), getString(R.string.bottom_bar_failed));
+            statusText = getString(R.string.build_status);
+            binding.chipStatus.setChipIcon(null);
         }
         binding.chipStatus.setText(statusText);
     }
 
-    private void setChipCycleText() {
+    private void setChipCycle() {
         var buildLoadType = PreferenceUtils.getBuildLoadType(this);
         var cycleText = "";
         switch (buildLoadType) {
             case RUNNING:
                 cycleText = getString(R.string.bottom_bar_running);
+                binding.chipCycle.setChipIcon(DrawableUtils.getTintedDrawable(this, R.drawable.ic_directions_run_24px, binding.chipCycle.getCurrentTextColor()));
                 break;
             case FINISHED:
                 cycleText = getString(R.string.bottom_bar_finished);
+                binding.chipCycle.setChipIcon(DrawableUtils.getTintedDrawable(this, R.drawable.ic_history_24px, binding.chipCycle.getCurrentTextColor()));
                 break;
             default:
-                cycleText = String.format("%s/%s", getString(R.string.bottom_bar_running), getString(R.string.bottom_bar_finished));
+                cycleText = getString(R.string.build_cycle);
+                binding.chipCycle.setChipIcon(null);
         }
         binding.chipCycle.setText(cycleText);
     }
@@ -223,13 +229,13 @@ public class MainActivity extends AppCompatActivity {
             PreferenceUtils.setShowSuccessfulBuilds(this, true);
             PreferenceUtils.setShowFailedBuilds(this, false);
         }
-        setChipStatusText();
+        setChipStatus();
         refreshList();
     }
 
     private void toggleCycleFilter() {
         PreferenceUtils.setBuildLoadType(this, PreferenceUtils.getBuildLoadType(this).toggle());
-        setChipCycleText();
+        setChipCycle();
         refreshList();
     }
 

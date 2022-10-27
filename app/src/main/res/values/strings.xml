@@ -115,5 +115,7 @@
     <string name="build_log_not_found">Build log not found</string>
     <string name="build_status_head_running_command">running %s</string>
     <string name="build_status_head_finished_command">finished %s</string>
+    <string name="build_cycle">build cycle</string>
+    <string name="build_status">build status</string>
 
 </resources>
