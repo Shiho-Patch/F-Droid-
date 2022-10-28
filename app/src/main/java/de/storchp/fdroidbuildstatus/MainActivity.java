@@ -126,6 +126,7 @@ public class MainActivity extends AppCompatActivity {
 
         binding.chipCycle.setOnClickListener(this::showBuildCycleMenu);
         binding.chipStatus.setOnClickListener(this::showBuildStatusMenu);
+        binding.chipFavourite.setCheckedIcon(DrawableUtils.getTintedDrawable(this, R.drawable.ic_star_24px, binding.chipStatus.getCurrentTextColor()));
     }
 
     private void showBuildCycleMenu(View v) {

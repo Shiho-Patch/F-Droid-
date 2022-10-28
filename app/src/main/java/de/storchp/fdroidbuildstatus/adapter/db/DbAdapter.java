@@ -264,8 +264,8 @@ public class DbAdapter {
         return buildRuns;
     }
 
-    public List<de.storchp.fdroidbuildstatus.model.App> loadAppBuilds(Set<BuildRunType> buildRunTypes, boolean includeFavoritesWithoutBuilds, boolean includeSuccessful, boolean includeFailed) {
-        Map<String, de.storchp.fdroidbuildstatus.model.App> favourites = includeFavoritesWithoutBuilds ? getFavourites() : Collections.emptyMap();
+    public List<de.storchp.fdroidbuildstatus.model.App> loadAppBuilds(Set<BuildRunType> buildRunTypes, boolean includeFavorites, boolean includeSuccessful, boolean includeFailed) {
+        Map<String, de.storchp.fdroidbuildstatus.model.App> favourites = includeFavorites ? getFavourites() : Collections.emptyMap();
         var apps = new ArrayList<de.storchp.fdroidbuildstatus.model.App>();
         if (!buildRunTypes.isEmpty()) {
             try (Cursor cursor = db.rawQuery("SELECT b." + DbConstants.BUILDS.BUILD_RUN_TYPE
@@ -288,29 +288,36 @@ public class DbAdapter {
                     + " ORDER BY b." + DbConstants.BUILDS.ID, toArray(buildRunTypes))) {
                 de.storchp.fdroidbuildstatus.model.App app = null;
                 while (cursor.moveToNext()) {
+                    var id = cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.BUILDS.ID));
+                    if (app == null || !app.getId().equals(id)) {
+                        app = de.storchp.fdroidbuildstatus.model.App.builder()
+                                .id(id)
+                                .name(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.APPS.NAME)))
+                                .favourite(cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.FAVOURITE)) == 1)
+                                .disabled(cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.DISABLED)) == 1)
+                                .needsUpdate(cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.NEEDS_UPDATE)) == 1)
+                                .sourceCode(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.APPS.SOURCE_CODE)))
+                                .build();
+                    }
                     var appBuild = createAppBuildFromCursor(cursor);
                     if ((includeSuccessful && appBuild.getStatus() == BuildStatus.SUCCESS)
                             || (includeFailed && appBuild.getStatus() == BuildStatus.FAILED)) {
-                        var id = cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.BUILDS.ID));
-                        if (app == null || !app.getId().equals(id)) {
-                            app = de.storchp.fdroidbuildstatus.model.App.builder()
-                                    .id(id)
-                                    .name(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.APPS.NAME)))
-                                    .favourite(cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.FAVOURITE)) == 1)
-                                    .disabled(cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.DISABLED)) == 1)
-                                    .needsUpdate(cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.NEEDS_UPDATE)) == 1)
-                                    .sourceCode(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.APPS.SOURCE_CODE)))
-                                    .build();
-                            apps.add(app);
-                            favourites.remove(id);
-                        }
                         app.getAppBuilds().add(appBuild);
+                        if (!includeFavorites || app.isFavourite()) {
+                            if (!apps.contains(app)) {
+                                apps.add(app);
+                                favourites.remove(id);
+                            }
+                        }
                     }
                 }
             }
         }
 
-        apps.addAll(favourites.values());
+        // include rest of the favorites if no other filter is set
+        if (includeSuccessful && includeFailed && buildRunTypes.size() > 1) {
+            apps.addAll(favourites.values());
+        }
 
         return apps;
     }
