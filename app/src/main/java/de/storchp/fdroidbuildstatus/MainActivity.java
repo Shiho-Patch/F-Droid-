@@ -23,9 +23,12 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.content.res.AppCompatResources;
 import androidx.appcompat.view.menu.MenuBuilder;
 import androidx.appcompat.widget.PopupMenu;
 import androidx.appcompat.widget.SearchView;
+
+import com.google.android.material.chip.Chip;
 
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -147,7 +150,13 @@ public class MainActivity extends AppCompatActivity {
         });
 
         setPopupMenuIcons(popup);
+        popup.setOnDismissListener(menu -> setCloseIcon(binding.chipCycle, R.drawable.ic_baseline_arrow_drop_down_24));
         popup.show();
+        setCloseIcon(binding.chipCycle, R.drawable.ic_baseline_arrow_drop_up_24);
+    }
+
+    private void setCloseIcon(final Chip chip, final int icon) {
+        chip.setCloseIcon(AppCompatResources.getDrawable(this, icon));
     }
 
     private void showBuildStatusMenu(View v) {
@@ -171,7 +180,9 @@ public class MainActivity extends AppCompatActivity {
         });
 
         setPopupMenuIcons(popup);
+        popup.setOnDismissListener(menu -> setCloseIcon(binding.chipStatus, R.drawable.ic_baseline_arrow_drop_down_24));
         popup.show();
+        setCloseIcon(binding.chipStatus, R.drawable.ic_baseline_arrow_drop_up_24);
     }
 
     @SuppressLint("RestrictedApi")
