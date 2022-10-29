@@ -2,18 +2,15 @@
     xmlns:tools="http://schemas.android.com/tools"
     tools:context="de.storchp.fdroidbuildstatus.MainActivity">
     <item
+        android:id="@+id/build_cycle_all"
+        android:title="@string/build_cycle_all"
+        android:icon="@drawable/ic_empty_24" />
+    <item
         android:id="@+id/build_cycle_running"
         android:title="@string/bottom_bar_running"
-        android:icon="@drawable/ic_directions_run_24px"
-        />
+        android:icon="@drawable/ic_directions_run_24px" />
     <item
         android:id="@+id/build_cycle_finished"
         android:title="@string/bottom_bar_finished"
-        android:icon="@drawable/ic_history_24px"
-        />
-    <item
-        android:id="@+id/build_cycle_all"
-        android:title="@string/clear_filter"
-        android:icon="@drawable/ic_empty_24"
-        />
+        android:icon="@drawable/ic_history_24px" />
 </menu>

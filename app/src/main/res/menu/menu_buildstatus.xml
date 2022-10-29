@@ -2,6 +2,11 @@
     xmlns:tools="http://schemas.android.com/tools"
     tools:context="de.storchp.fdroidbuildstatus.MainActivity">
     <item
+        android:id="@+id/build_status_all"
+        android:title="@string/build_status_all"
+        android:icon="@drawable/ic_empty_24"
+        />
+    <item
         android:id="@+id/build_status_successful"
         android:title="@string/bottom_bar_success"
         android:icon="@drawable/ic_check_24px"
@@ -10,10 +15,5 @@
         android:id="@+id/build_status_failed"
         android:title="@string/bottom_bar_failed"
         android:icon="@drawable/ic_error_outline_24px"
-        />
-    <item
-        android:id="@+id/build_status_all"
-        android:title="@string/clear_filter"
-        android:icon="@drawable/ic_empty_24"
         />
 </menu>

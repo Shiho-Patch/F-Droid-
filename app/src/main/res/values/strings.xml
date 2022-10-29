@@ -118,5 +118,7 @@
     <string name="build_cycle">build cycle</string>
     <string name="build_status">build status</string>
     <string name="clear_filter">clear filter</string>
+    <string name="build_cycle_all">all cycles</string>
+    <string name="build_status_all">all states</string>
 
 </resources>
