@@ -8,6 +8,7 @@ import android.app.AlertDialog;
 import android.app.SearchManager;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.InsetDrawable;
 import android.os.Bundle;
 import android.os.Parcelable;
@@ -264,8 +265,11 @@ public class MainActivity extends AppCompatActivity {
         setChipCycle();
         setChipStatus();
 
-        binding.chipFavourite.setChecked(PreferenceUtils.isShowFavouritesWithoutBuildStatus(this));
+        boolean checked = PreferenceUtils.isShowFavouritesWithoutBuildStatus(this);
+        binding.chipFavourite.setChecked(checked);
         binding.chipFavourite.setOnCheckedChangeListener((buttonView, isChecked) -> toggleFavouriteFilter());
+        binding.chipFavourite.setTextColor(getChipForegroundColor(checked));
+        binding.chipFavourite.setChipStrokeColorResource(checked ? R.color.colorPrimary : R.color.colorForeground);
 
         refreshList();
         if (listInstanceState != null) {
@@ -273,19 +277,35 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    private int getChipForegroundColor(final boolean active) {
+        return getColor(getChipForegroundColorRes(active));
+    }
+
+    private int getChipForegroundColorRes(final boolean active) {
+        return active ? R.color.colorOnPrimary : R.color.colorForeground;
+    }
+
     private void setChipStatus() {
         var statusText = "";
         if (PreferenceUtils.isShowSuccessfulBuilds(this) && !PreferenceUtils.isShowFailedBuilds(this)) {
             statusText = getString(R.string.bottom_bar_success);
-            binding.chipStatus.setChipIcon(DrawableUtils.getTintedDrawable(this, R.drawable.ic_check_24px, binding.chipStatus.getCurrentTextColor()));
+            setChipColorWithIcon(binding.chipStatus, DrawableUtils.getTintedDrawable(this, R.drawable.ic_check_24px, getChipForegroundColor(true)), R.color.colorPrimary, true);
         } else if (PreferenceUtils.isShowFailedBuilds(this) && !PreferenceUtils.isShowSuccessfulBuilds(this)) {
             statusText = getString(R.string.bottom_bar_failed);
-            binding.chipStatus.setChipIcon(DrawableUtils.getTintedDrawable(this, R.drawable.ic_error_outline_24px, binding.chipStatus.getCurrentTextColor()));
+            setChipColorWithIcon(binding.chipStatus, DrawableUtils.getTintedDrawable(this, R.drawable.ic_error_outline_24px, getChipForegroundColor(true)), R.color.colorPrimary, true);
         } else {
             statusText = getString(R.string.build_status);
-            binding.chipStatus.setChipIcon(null);
+            setChipColorWithIcon(binding.chipStatus, null, R.color.fullTransparent, false);
         }
         binding.chipStatus.setText(statusText);
+    }
+
+    private void setChipColorWithIcon(final Chip binding, final Drawable drawable, final int colorPrimary, final boolean active) {
+        binding.setChipIcon(drawable);
+        binding.setChipBackgroundColorResource(colorPrimary);
+        binding.setTextColor(getChipForegroundColor(active));
+        binding.setCloseIconTintResource(getChipForegroundColorRes(active));
+        binding.setChipStrokeColorResource(active ? R.color.colorPrimary : R.color.colorForeground);
     }
 
     private void setChipCycle() {
@@ -294,15 +314,15 @@ public class MainActivity extends AppCompatActivity {
         switch (buildLoadType) {
             case RUNNING:
                 cycleText = getString(R.string.bottom_bar_running);
-                binding.chipCycle.setChipIcon(DrawableUtils.getTintedDrawable(this, R.drawable.ic_directions_run_24px, binding.chipCycle.getCurrentTextColor()));
+                setChipColorWithIcon(binding.chipCycle, DrawableUtils.getTintedDrawable(this, R.drawable.ic_directions_run_24px, getChipForegroundColor(true)), R.color.colorPrimary, true);
                 break;
             case FINISHED:
                 cycleText = getString(R.string.bottom_bar_finished);
-                binding.chipCycle.setChipIcon(DrawableUtils.getTintedDrawable(this, R.drawable.ic_history_24px, binding.chipCycle.getCurrentTextColor()));
+                setChipColorWithIcon(binding.chipCycle, DrawableUtils.getTintedDrawable(this, R.drawable.ic_history_24px, getChipForegroundColor(true)), R.color.colorPrimary, true);
                 break;
             default:
                 cycleText = getString(R.string.build_cycle);
-                binding.chipCycle.setChipIcon(null);
+                setChipColorWithIcon(binding.chipCycle, null, R.color.fullTransparent, false);
         }
         binding.chipCycle.setText(cycleText);
     }
@@ -310,6 +330,8 @@ public class MainActivity extends AppCompatActivity {
     public void toggleFavouriteFilter() {
         var active = !PreferenceUtils.isShowFavouritesWithoutBuildStatus(this);
         PreferenceUtils.setShowFavouritesWithoutBuildStatus(this, active);
+        binding.chipFavourite.setTextColor(getChipForegroundColor(active));
+        binding.chipFavourite.setChipStrokeColorResource(active ? R.color.colorPrimary : R.color.colorForeground);
         refreshList();
     }
 

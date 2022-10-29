@@ -6,6 +6,8 @@
     <color name="colorAccent">@color/purple_200</color>
     <color name="colorActions">@color/white</color>
     <color name="colorOnPrimary">@color/white</color>
+    <color name="colorBackground">#fafafa</color>
+    <color name="colorForeground">#737373</color>
 
     <color name="colorSurface">@color/black</color>
 
@@ -25,5 +27,7 @@
     <color name="listItem1">@color/teal_200</color>
     <color name="listItem2">@color/teal_700</color>
     <color name="listItemSelected">#FFBB86FC</color>
+
+    <color name="fullTransparent">#00FFFFFF</color>
 
 </resources>
