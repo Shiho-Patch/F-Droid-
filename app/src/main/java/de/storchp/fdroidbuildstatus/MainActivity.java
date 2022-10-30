@@ -151,9 +151,9 @@ public class MainActivity extends AppCompatActivity {
         });
 
         setPopupMenuIcons(popup);
-        popup.setOnDismissListener(menu -> setCloseIcon(binding.chipCycle, R.drawable.ic_baseline_arrow_drop_down_24));
+        popup.setOnDismissListener(menu -> setCloseIcon(binding.chipCycle, R.drawable.ic_baseline_arrow_drop_up_24));
         popup.show();
-        setCloseIcon(binding.chipCycle, R.drawable.ic_baseline_arrow_drop_up_24);
+        setCloseIcon(binding.chipCycle, R.drawable.ic_baseline_arrow_drop_down_24);
     }
 
     private void setCloseIcon(final Chip chip, final int icon) {
@@ -181,9 +181,9 @@ public class MainActivity extends AppCompatActivity {
         });
 
         setPopupMenuIcons(popup);
-        popup.setOnDismissListener(menu -> setCloseIcon(binding.chipStatus, R.drawable.ic_baseline_arrow_drop_down_24));
+        popup.setOnDismissListener(menu -> setCloseIcon(binding.chipStatus, R.drawable.ic_baseline_arrow_drop_up_24));
         popup.show();
-        setCloseIcon(binding.chipStatus, R.drawable.ic_baseline_arrow_drop_up_24);
+        setCloseIcon(binding.chipStatus, R.drawable.ic_baseline_arrow_drop_down_24);
     }
 
     @SuppressLint("RestrictedApi")
