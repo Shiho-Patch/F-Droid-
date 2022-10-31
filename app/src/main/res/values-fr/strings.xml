@@ -49,7 +49,7 @@
     <string name="notify_favourites_summary_on">Notifier uniquement des mises à jour du build des apps favorites</string>
     <string name="update_background_check_category_title">Vérifier en arrière-plan</string>
     <string name="about_version">Version :</string>
-    <string name="about_info">Cette App lit le <b><a href="https://f-droid.org">F-Droid</a></b> statut de construction à partir du <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> et/ou <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> cycles de construction.<br /> Il est sous licence <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br /> Développement d\'applications et problèmes sur Codeberg : <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Cette App lit le <b><a href="https://f-droid.org">F-Droid</a></b> statut de construction à partir du <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> et/ou <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> cycles de construction.<br/> Il est sous licence <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/> Développement d\'applications et problèmes sur Codeberg : <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="about_last_update_build_label">Dernière mise à jour du fichier build.json :</string>
     <string name="about_last_update_running_label">Dernière mise à jour en cours.json :</string>
     <string name="load_update_failed">Impossible de charger update.json : %s</string>
@@ -105,4 +105,9 @@
     <string name="build_log_not_found">Journal de construction non trouvé</string>
     <string name="build_status_head_running_command">en cours %s</string>
     <string name="build_status_head_finished_command">terminé %s</string>
+    <string name="build_status_all">Tous les status</string>
+    <string name="clear_filter">Supprimer filter</string>
+    <string name="build_cycle_all">Tous cycles</string>
+    <string name="build_cycle">Cycle de build</string>
+    <string name="build_status">Statu de build</string>
 </resources>
