@@ -105,4 +105,8 @@
     <string name="build_log_not_found">Build-Protokoll nicht gefunden</string>
     <string name="build_status_head_finished_command">beendet %s</string>
     <string name="build_status_head_running_command">laufend %s`</string>
+    <string name="clear_filter">Filter entfernen</string>
+    <string name="build_cycle_all">Alle Zyklen</string>
+    <string name="build_cycle">Buildzyklus</string>
+    <string name="build_status">Build-Status</string>
 </resources>
