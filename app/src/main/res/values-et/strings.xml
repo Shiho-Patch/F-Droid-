@@ -63,7 +63,7 @@
     <string name="not_now">Praegu mitte</string>
     <string name="load_index_question">Otsingutulemuste ja rakenduste nimede kuvamise parandamiseks saate alla laadida F-Droid repo indeksi (&gt; 5MB). Seda saab teha hiljem menüü kaudu.</string>
     <string name="about_version">Versioon:</string>
-    <string name="about_info">See rakendus loeb <b><a href="https://f-droid.org">F-Droid</a></b> ehitamise staatuse <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> ja/või <b><a href="https://f-droid. org/repo/status/running.json">Running</a></b> ehitustsüklit.<br /> See on litsentsitud <b><a href="http://choosealicense.com/licenses/mit/">MIT-Litsents</a></b> alusel.<br /> Rakenduse arendamine ja probleemid Codebergil: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">See rakendus loeb <b><a href="https://f-droid.org">F-Droid</a></b> ehitamise staatuse <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> ja/või <b><a href="https://f-droid. org/repo/status/running.json">Running</a></b> ehitustsüklit.<br/> See on litsentsitud <b><a href="http://choosealicense.com/licenses/mit/">MIT-Litsents</a></b> alusel.<br/> Rakenduse arendamine ja probleemid Codebergil: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="about_last_update_build_label">Viimane uuendus build.json:</string>
     <string name="about_last_update_running_label">Viimane uuendus running.json:</string>
     <string name="build_status_failed">Ebaõnnestus:</string>
@@ -105,4 +105,9 @@
     <string name="build_status_head_running_command">töötab %s</string>
     <string name="build_status_head_finished_command">valmis %s</string>
     <string name="build_log_not_found">Build logi ei leitud</string>
+    <string name="clear_filter">selge filter</string>
+    <string name="build_cycle_all">kõik tsüklid</string>
+    <string name="build_status_all">kõik riigid</string>
+    <string name="build_cycle">ehitamise tsükkel</string>
+    <string name="build_status">ehitamise staatus</string>
 </resources>
