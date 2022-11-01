@@ -101,8 +101,13 @@
     <string name="channel_description">F-Droid a thógáil cainéal fógartha stádais</string>
     <string name="loading_metadata_versions_failed">Níorbh fhéidir leaganacha meiteashonraí a luchtú ó Gitlab: %s</string>
     <string name="build_status_head_running">ag rith</string>
-    <string name="about_info">Léann an App an <b><a href="https://f-droid.org">F-Droid</a></b> tóg stádas ón <b><a href="https://f-droid.org/repo/status/build.json">Críochnaithe</a></b> agus/nó <b><a href="https://f-droid.org/repo/status/running.json">Ag rith</a></b> tóg timthriallta.<br /> Tá sé ceadúnaithe fao <b><a href="http://choosealicense.com/licenses/mit/">MIT-Ceadúnas</a></b>.<br /> Forbairt agus Saincheisteanna an aip ar Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Léann an App an <b><a href="https://f-droid.org">F-Droid</a></b> tóg stádas ón <b><a href="https://f-droid.org/repo/status/build.json">Críochnaithe</a></b> agus/nó <b><a href="https://f-droid.org/repo/status/running.json">Ag rith</a></b> tóg timthriallta.<br/> Tá sé ceadúnaithe fao <b><a href="http://choosealicense.com/licenses/mit/">MIT-Ceadúnas</a></b>.<br/> Forbairt agus Saincheisteanna an aip ar Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="build_log_not_found">Tóg logchomhad gan aimsiú</string>
     <string name="build_status_head_running_command">rith %s</string>
     <string name="build_status_head_finished_command">críochnaithe %s</string>
+    <string name="clear_filter">glan an scagaire</string>
+    <string name="build_status_all">gach stát</string>
+    <string name="build_cycle_all">gach timthriall</string>
+    <string name="build_status">tóg stádas</string>
+    <string name="build_cycle">timthriall</string>
 </resources>

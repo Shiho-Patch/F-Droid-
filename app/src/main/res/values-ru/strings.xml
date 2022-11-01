@@ -109,4 +109,6 @@
     <string name="clear_filter">очистить фильтр</string>
     <string name="build_cycle">цикл сборки</string>
     <string name="build_status">статус сборки</string>
+    <string name="build_status_all">все страны</string>
+    <string name="build_cycle_all">все циклы</string>
 </resources>
