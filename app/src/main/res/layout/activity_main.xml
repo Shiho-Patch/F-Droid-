@@ -23,7 +23,7 @@
         android:id="@+id/build_list"
         android:layout_margin="10dp"
         android:layout_below="@+id/progressBar"
-        android:layout_above="@+id/chipGroup"
+        android:layout_above="@+id/chipScrollView"
         android:scrollX="0px"
         android:scrollY="0px"
         android:scrollbarAlwaysDrawVerticalTrack="true"
@@ -31,54 +31,61 @@
         android:scrollbarStyle="outsideOverlay"
         android:scrollbars="vertical" />
 
-    <com.google.android.material.chip.ChipGroup
-        android:id="@+id/chipGroup"
+    <HorizontalScrollView
+        android:id="@+id/chipScrollView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
-        android:paddingStart="10dp"
-        android:paddingEnd="10dp"
-        android:paddingBottom="10dp"
         android:layout_centerHorizontal="true">
 
-        <com.google.android.material.chip.Chip
-            android:id="@+id/chip_cycle"
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroup"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:theme="@style/Theme.MaterialComponents"
-            app:chipSurfaceColor="@color/fullTransparent"
-            app:chipStrokeColor="@color/colorForeground"
-            app:chipStrokeWidth="1dp"
-            app:closeIcon="@drawable/ic_baseline_arrow_drop_up_24"
-            app:closeIconEnabled="true"
-            android:text="@string/bottom_bar_running" />
+            app:singleLine="true"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="10dp">
 
-        <com.google.android.material.chip.Chip
-            android:id="@+id/chip_status"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:theme="@style/Theme.MaterialComponents"
-            app:chipSurfaceColor="@color/fullTransparent"
-            app:chipStrokeColor="@color/colorForeground"
-            app:chipStrokeWidth="1dp"
-            app:closeIcon="@drawable/ic_baseline_arrow_drop_up_24"
-            app:closeIconEnabled="true"
-            android:text="@string/bottom_bar_success" />
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_cycle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:theme="@style/Theme.MaterialComponents"
+                app:chipSurfaceColor="@color/fullTransparent"
+                app:chipStrokeColor="@color/colorForeground"
+                app:chipStrokeWidth="1dp"
+                app:closeIcon="@drawable/ic_baseline_arrow_drop_up_24"
+                app:closeIconEnabled="true"
+                android:text="@string/bottom_bar_running" />
 
-        <com.google.android.material.chip.Chip
-            android:id="@+id/chip_favourite"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:theme="@style/Theme.MaterialComponents"
-            app:chipSurfaceColor="@color/fullTransparent"
-            app:chipStrokeColor="@color/colorForeground"
-            app:chipStrokeWidth="1dp"
-            app:chipBackgroundColor="@drawable/bg_chip_state_list"
-            app:checkedIcon="@drawable/ic_star_24px"
-            android:checkable="true"
-            android:text="@string/bottom_bar_favorite" />
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:theme="@style/Theme.MaterialComponents"
+                app:chipSurfaceColor="@color/fullTransparent"
+                app:chipStrokeColor="@color/colorForeground"
+                app:chipStrokeWidth="1dp"
+                app:closeIcon="@drawable/ic_baseline_arrow_drop_up_24"
+                app:closeIconEnabled="true"
+                android:text="@string/bottom_bar_success" />
 
-    </com.google.android.material.chip.ChipGroup>
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_favourite"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:theme="@style/Theme.MaterialComponents"
+                app:chipSurfaceColor="@color/fullTransparent"
+                app:chipStrokeColor="@color/colorForeground"
+                app:chipStrokeWidth="1dp"
+                app:chipBackgroundColor="@drawable/bg_chip_state_list"
+                app:checkedIcon="@drawable/ic_star_24px"
+                android:checkable="true"
+                android:text="@string/bottom_bar_favorite" />
+
+        </com.google.android.material.chip.ChipGroup>
+    </HorizontalScrollView>
 
 </RelativeLayout>
 
