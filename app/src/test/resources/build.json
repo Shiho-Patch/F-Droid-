@@ -1,235 +1,55 @@
 {
-    "/etc/issue.net": "Debian GNU/Linux 11",
-    "buildserver": {
-        "commitId": "44eab1d5d259ab6cd62115502d3da8e098461571"
-    },
-    "commandLine": [
-        "/home/fdroid/fdroidserver/fdroid build",
-        "--all",
-        "--server",
-        "--verbose"
+  "/etc/issue.net": "Debian GNU/Linux 11",
+  "buildserver": {
+    "commitId": "44eab1d5d259ab6cd62115502d3da8e098461571"
+  },
+  "commandLine": [
+    "/home/fdroid/fdroidserver/fdroid build",
+    "--all",
+    "--server",
+    "--verbose"
+  ],
+  "endTimestamp": 1665833139602,
+  "failedBuilds": [
+    [
+      "org.epstudios.epmobile",
+      76,
+      "buildlog"
     ],
-    "endTimestamp": 1665833139602,
-    "failedBuilds": [
-        [
-            "org.epstudios.epmobile",
-            76,
-            "buildlog"
-        ],
-        [
-            "org.btcmap",
-            22,
-            "buildlog"
-        ]
-    ],
-    "fdroiddata": {
-        "commitId": "c9a65de6896e0f9320187a2aa1ead680bcc0f4c6",
-        "isDirty": false,
-        "modifiedFiles": [],
-        "untrackedFiles": []
-    },
-    "fdroidserver": {
-        "commitId": "380403cb54435626f54eae218ce533da30325a2c",
-        "isDirty": false,
-        "modifiedFiles": [],
-        "untrackedFiles": [
-            ".vagrant/rgloader/loader.rb"
-        ]
-    },
-    "guestVagrantVmCpus": "20",
-    "guestVagrantVmMemory": "32768",
-    "hostOsCpuCount": 24,
-    "hostProcMeminfoMemTotal": "57696420 kB",
-    "startTimestamp": 1665726365000,
-    "subcommand": "build",
-    "successfulBuildIds": [
-        [
-            "org.epstudios.epmobile",
-            "77"
-        ],
-        [
-            "org.btcmap",
-            "17"
-        ]
-    ],
-    "successfulBuilds": [
-        {
-            "AllowedAPKSigningKeys": [],
-            "AntiFeatures": [],
-            "ArchivePolicy": null,
-            "AuthorEmail": "mannd@epstudiossoftware.com",
-            "AuthorName": "EP Studios",
-            "AuthorWebSite": null,
-            "AutoName": "EP Mobile",
-            "AutoUpdateMode": "Version %v",
-            "Binaries": null,
-            "Bitcoin": null,
-            "Builds": [
-                {
-                    "androidupdate": [],
-                    "antcommands": [],
-                    "antifeatures": [],
-                    "build": "",
-                    "buildjni": [],
-                    "buildozer": false,
-                    "commit": "74c857",
-                    "disable": "",
-                    "encoding": null,
-                    "extlibs": [],
-                    "forcevercode": false,
-                    "forceversion": false,
-                    "gradle": [],
-                    "gradleprops": [],
-                    "init": "",
-                    "maven": false,
-                    "ndk": null,
-                    "novcheck": false,
-                    "oldsdkloc": false,
-                    "output": null,
-                    "patch": [],
-                    "preassemble": [],
-                    "prebuild": "",
-                    "rm": [],
-                    "scandelete": [],
-                    "scanignore": [],
-                    "srclibs": [],
-                    "subdir": null,
-                    "submodules": false,
-                    "sudo": "",
-                    "target": null,
-                    "timeout": null,
-                    "versionCode": "77",
-                    "versionName": "1.2"
-                }
-            ],
-            "Categories": [
-                "Sports & Health"
-            ],
-            "Changelog": "https://github.com/mannd/epmobile/tree/HEAD/doc/changes",
-            "CurrentVersion": "2.30.1",
-            "CurrentVersionCode": "77",
-            "Description": "EP Mobile is an application that provides a set of tools for\nelectrophysiologists and other health care workers who deal with cardiac\narrhythmias. The program includes EP calculators, drug dose calculators, risk\nscores, diagnostic tools, ECG figures, and more.",
-            "Disabled": null,
-            "Donate": null,
-            "FlattrID": null,
-            "IssueTracker": "https://github.com/mannd/epmobile/issues",
-            "Liberapay": null,
-            "LiberapayID": null,
-            "License": "GPL-3.0-only",
-            "Litecoin": null,
-            "MaintainerNotes": "",
-            "Name": null,
-            "NoSourceSince": "",
-            "OpenCollective": null,
-            "Provides": null,
-            "Repo": "https://github.com/mannd/epmobile.git",
-            "RepoType": "git",
-            "RequiresRoot": false,
-            "SourceCode": "https://github.com/mannd/epmobile",
-            "Summary": "",
-            "Translation": "",
-            "UpdateCheckData": null,
-            "UpdateCheckIgnore": null,
-            "UpdateCheckMode": "Tags",
-            "UpdateCheckName": null,
-            "VercodeOperation": null,
-            "WebSite": "https://www.epstudiossoftware.com/ep-mobile",
-            "added": null,
-            "comments": {},
-            "id": "org.epstudios.epmobile",
-            "lastUpdated": null,
-            "metadatapath": "metadata/org.epstudios.epmobile.yml"
-        },
-        {
-            "AllowedAPKSigningKeys": [],
-            "AntiFeatures": [],
-            "ArchivePolicy": null,
-            "AuthorEmail": null,
-            "AuthorName": null,
-            "AuthorWebSite": null,
-            "AutoName": "BTC Map",
-            "AutoUpdateMode": "Version v%v",
-            "Binaries": null,
-            "Bitcoin": "bc1qng60mcufjnmz6330gze5yt4m6enzra7lywns2d",
-            "Builds": [
-                {
-                    "androidupdate": [],
-                    "antcommands": [],
-                    "antifeatures": [],
-                    "build": "",
-                    "buildjni": [],
-                    "buildozer": false,
-                    "commit": "95173acc99499dd96271acc8c1c7b049a069ff5b",
-                    "disable": "",
-                    "encoding": null,
-                    "extlibs": [],
-                    "forcevercode": false,
-                    "forceversion": false,
-                    "gradle": [
-                        "yes"
-                    ],
-                    "gradleprops": [],
-                    "init": "",
-                    "maven": false,
-                    "ndk": null,
-                    "novcheck": false,
-                    "oldsdkloc": false,
-                    "output": null,
-                    "patch": [],
-                    "preassemble": [],
-                    "prebuild": "",
-                    "rm": [],
-                    "scandelete": [],
-                    "scanignore": [],
-                    "srclibs": [],
-                    "subdir": "app",
-                    "submodules": false,
-                    "sudo": "apt-get update && apt-get install -y openjdk-11-jdk-headless && update-alternatives --auto java",
-                    "target": null,
-                    "timeout": null,
-                    "versionCode": "17",
-                    "versionName": "0.1.0"
-                }
-            ],
-            "Categories": [
-                "Internet",
-                "Navigation",
-                "Money"
-            ],
-            "Changelog": "",
-            "CurrentVersion": "0.4.7",
-            "CurrentVersionCode": "22",
-            "Description": "",
-            "Disabled": null,
-            "Donate": null,
-            "FlattrID": null,
-            "IssueTracker": "https://github.com/teambtcmap/btcmap-android/issues",
-            "Liberapay": null,
-            "LiberapayID": null,
-            "License": "AGPL-3.0-or-later",
-            "Litecoin": null,
-            "MaintainerNotes": "",
-            "Name": null,
-            "NoSourceSince": "",
-            "OpenCollective": null,
-            "Provides": null,
-            "Repo": "https://github.com/teambtcmap/btcmap-android",
-            "RepoType": "git",
-            "RequiresRoot": false,
-            "SourceCode": "https://github.com/teambtcmap/btcmap-android",
-            "Summary": "",
-            "Translation": "",
-            "UpdateCheckData": null,
-            "UpdateCheckIgnore": null,
-            "UpdateCheckMode": "Tags",
-            "UpdateCheckName": null,
-            "VercodeOperation": null,
-            "WebSite": "",
-            "added": null,
-            "comments": {},
-            "id": "org.btcmap",
-            "lastUpdated": null,
-            "metadatapath": "metadata/org.btcmap.yml"
-        }
+    [
+      "org.btcmap",
+      22,
+      "buildlog"
     ]
+  ],
+  "fdroiddata": {
+    "commitId": "c9a65de6896e0f9320187a2aa1ead680bcc0f4c6",
+    "isDirty": false,
+    "modifiedFiles": [],
+    "untrackedFiles": []
+  },
+  "fdroidserver": {
+    "commitId": "380403cb54435626f54eae218ce533da30325a2c",
+    "isDirty": false,
+    "modifiedFiles": [],
+    "untrackedFiles": [
+      ".vagrant/rgloader/loader.rb"
+    ]
+  },
+  "guestVagrantVmCpus": "20",
+  "guestVagrantVmMemory": "32768",
+  "hostOsCpuCount": 24,
+  "hostProcMeminfoMemTotal": "57696420 kB",
+  "startTimestamp": 1665726365000,
+  "subcommand": "build",
+  "successfulBuildIds": [
+    [
+      "org.epstudios.epmobile",
+      "77"
+    ],
+    [
+      "org.btcmap",
+      "17"
+    ]
+  ]
 }

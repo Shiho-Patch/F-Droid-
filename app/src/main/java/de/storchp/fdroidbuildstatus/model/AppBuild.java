@@ -22,7 +22,6 @@ public class AppBuild implements Comparable<AppBuild> {
     @Builder.Default
     BuildRunType buildRunType = BuildRunType.NONE;
 
-    String metadatapath;
     String dataCommitId;
 
     public String getFullVersion() {
@@ -30,9 +29,7 @@ public class AppBuild implements Comparable<AppBuild> {
     }
 
     public String getMetadataUri(MetadataLinkType metadataLinkType, String id) {
-        String metadataUri = metadataLinkType.getMetadataBaseUri() + (dataCommitId == null ? "master" : dataCommitId);
-        metadataUri += metadatapath == null ? "/metadata/" + id + ".yml" : metadatapath;
-        return metadataUri;
+        return metadataLinkType.getMetadataBaseUri() + (dataCommitId == null ? "master" : dataCommitId) + "/metadata/" + id + ".yml";
     }
 
     @Override

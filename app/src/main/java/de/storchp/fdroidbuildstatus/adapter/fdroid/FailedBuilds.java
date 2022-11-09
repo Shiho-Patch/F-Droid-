@@ -9,6 +9,7 @@ import com.google.gson.annotations.JsonAdapter;
 
 import java.lang.reflect.Type;
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
 
 @JsonAdapter(FailedBuilds.Deserializer.class)
@@ -31,25 +32,21 @@ public class FailedBuilds {
                     for (int i = 0; i < array.size(); i++) {
                         var element = array.get(i);
                         if (element.isJsonArray()) {
-                            var item = new FailedBuildItem();
                             var elements = element.getAsJsonArray();
-                            item.setId(elements.get(0).getAsString());
-                            item.setCurrentVersionCode(elements.get(1).getAsString());
-                            failedBuilds.failedBuildItems.add(item);
+                            failedBuilds.failedBuildItems.add(new FailedBuildItem(elements.get(0).getAsString(), elements.get(1).getAsString()));
                         }
                     }
                 } else if (json.isJsonObject()) {
                     var object = json.getAsJsonObject();
                     failedBuilds.failedBuildItems.addAll(object.entrySet().stream()
                             .map(e -> {
-                                var item = new FailedBuildItem();
-                                item.setId(e.getKey());
                                 var element = e.getValue();
-                                if (element.isJsonArray()) {
-                                    item.setCurrentVersionCode(element.getAsJsonArray().get(0).getAsString());
+                                if (element.isJsonArray() && element.getAsJsonArray().size() > 0) {
+                                    return new FailedBuildItem(e.getKey(), element.getAsJsonArray().get(0).getAsString());
                                 }
-                                return item;
+                                return null;
                             })
+                            .filter(Objects::nonNull)
                             .collect(toList()));
                 }
                 return failedBuilds;

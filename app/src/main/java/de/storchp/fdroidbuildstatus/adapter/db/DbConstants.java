@@ -30,7 +30,6 @@ public interface DbConstants {
         String VERSION_CODE = "versionCode";
         String STATUS = "status";
         String LOG = "error"; // was previous only error log
-        String METADATA_PATH = "metadatapath";
     }
 
     interface VERSIONS {

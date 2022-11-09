@@ -8,7 +8,6 @@ import java.util.Set;
 
 public class FdroidBuildRun {
 
-    private final Set<SuccessBuildItem> successfulBuilds = new HashSet<>();
     private final FailedBuilds failedBuilds = new FailedBuilds();
     private final Set<SuccessBuildIdItem> successfulBuildIds = new HashSet<>();
     private final FdroidData fdroiddata = new FdroidData();
@@ -17,10 +16,6 @@ public class FdroidBuildRun {
     private Date lastModified;
     private boolean maxBuildTimeReached;
     private String subcommand;
-
-    public Set<SuccessBuildItem> getSuccessfulBuilds() {
-        return successfulBuilds;
-    }
 
     public Set<SuccessBuildIdItem> getSuccessfulBuildIds() {
         return successfulBuildIds;
@@ -34,15 +29,6 @@ public class FdroidBuildRun {
         List<BuildItem> allBuilds = new ArrayList<>(failedBuilds.getFailedBuildItems());
         allBuilds.addAll(successfulBuildIds);
         return allBuilds;
-    }
-
-    public String findVersionNameFor(String id, String versionCode) {
-        return successfulBuilds.stream()
-                .filter(i -> i.getId().equals(id))
-                .flatMap(i -> i.getBuilds().stream())
-                .filter(b -> b.getVersionCode().equals(versionCode))
-                .map(Build::getVersionName)
-                .findFirst().orElse(null);
     }
 
     public FdroidData getFdroiddata() {

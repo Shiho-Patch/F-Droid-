@@ -58,32 +58,6 @@ class FdroidClientTest {
                 new FailedBuildItem("org.btcmap", "22"),
                 new SuccessBuildIdItem("org.epstudios.epmobile", "77"),
                 new SuccessBuildIdItem("org.btcmap", "17"));
-        assertThat(buildRun.findVersionNameFor("org.epstudios.epmobile", "77")).isEqualTo("1.2");
-        assertThat(buildRun.findVersionNameFor("org.btcmap", "17")).isEqualTo("0.1.0");
-    }
-
-    @Test
-    void getFinishedBuildRunWithoutSuccessfullBuilds() throws Exception {
-        server.enqueue(new MockResponse().setBody(fromFile("build_wo_successfulBuilds.json")));
-        var response = new AtomicReference<ApiResponse<FdroidBuildRun>>();
-
-        client.getFinishedBuildRun(response::set);
-        await().atMost(1, SECONDS).until(() -> response.get() != null);
-
-        assertThat(server.takeRequest().getPath()).isEqualTo("/repo/status/build.json");
-        var buildRun = response.get().value();
-        assertThat(buildRun).isNotNull();
-        assertThat(buildRun.getStartTimestamp()).isEqualTo(1665726365000L);
-        assertThat(buildRun.getEndTimestamp()).isEqualTo(1665833139602L);
-        assertThat(buildRun.getSubcommand()).isEqualTo("build");
-        assertThat(buildRun.getFdroiddata().getCommitId()).isEqualTo("c9a65de6896e0f9320187a2aa1ead680bcc0f4c6");
-        assertThat(buildRun.getAllBuilds()).containsExactlyInAnyOrder(
-                new FailedBuildItem("org.epstudios.epmobile", "76"),
-                new FailedBuildItem("org.btcmap", "22"),
-                new SuccessBuildIdItem("org.epstudios.epmobile", "77"),
-                new SuccessBuildIdItem("org.btcmap", "17"));
-        assertThat(buildRun.findVersionNameFor("org.epstudios.epmobile", "77")).isNull();
-        assertThat(buildRun.findVersionNameFor("org.btcmap", "17")).isNull();
     }
 
     @Test
@@ -101,7 +75,6 @@ class FdroidClientTest {
         assertThat(buildRun.getSubcommand()).isEqualTo("build");
         assertThat(buildRun.getFdroiddata().getCommitId()).isEqualTo("74a44c1596872bb898ae0f1fb865776006616dd3");
         assertThat(buildRun.getFailedBuildItems()).isEmpty();
-        assertThat(buildRun.getSuccessfulBuilds()).isEmpty();
         assertThat(buildRun.getSuccessfulBuildIds()).isEmpty();
         assertThat(buildRun.getAllBuilds()).isEmpty();
     }
@@ -122,7 +95,6 @@ class FdroidClientTest {
         assertThat(buildRun.getSubcommand()).isEqualTo("deploy");
         assertThat(buildRun.getFdroiddata().getCommitId()).isEqualTo("49c4a127bb64e8f22ec35dc7b6006586e6a25786");
         assertThat(buildRun.getFailedBuildItems()).isEmpty();
-        assertThat(buildRun.getSuccessfulBuilds()).isEmpty();
         assertThat(buildRun.getSuccessfulBuildIds()).isEmpty();
         assertThat(buildRun.getAllBuilds()).isEmpty();
     }
@@ -145,7 +117,6 @@ class FdroidClientTest {
         assertThat(buildRun.getAllBuilds()).containsExactlyInAnyOrder(
                 new FailedBuildItem("com.espruino.gadgetbridge.banglejs", "216"),
                 new FailedBuildItem("com.standardnotes", "3000518"));
-        assertThat(buildRun.getSuccessfulBuilds()).isEmpty();
         assertThat(buildRun.getSuccessfulBuildIds()).isEmpty();
         assertThat(buildRun.getAllBuilds()).hasSize(2);
     }

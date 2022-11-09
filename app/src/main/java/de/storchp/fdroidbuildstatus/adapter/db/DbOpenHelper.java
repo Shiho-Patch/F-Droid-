@@ -44,7 +44,6 @@ class DbOpenHelper extends SQLiteOpenHelper {
             + DbConstants.BUILDS.VERSION_CODE + " TEXT,"
             + DbConstants.BUILDS.STATUS + " TEXT,"
             + DbConstants.BUILDS.LOG + " TEXT,"
-            + DbConstants.BUILDS.METADATA_PATH + " TEXT,"
             + "PRIMARY KEY (" + DbConstants.BUILDS.BUILD_RUN_TYPE + ", " + DbConstants.BUILDS.ID + ", " + DbConstants.BUILDS.VERSION_CODE + "))";
 
     private static final String CREATE_STATEMENT_VERSIONS = "CREATE TABLE " + DATABASE_TABLE_VERSIONS + " ("
@@ -101,7 +100,6 @@ class DbOpenHelper extends SQLiteOpenHelper {
         }
         if (oldVersion >= 3 && oldVersion < 6) {
             db.execSQL("ALTER TABLE " + DATABASE_TABLE_BUILD_RUNS + " ADD COLUMN " + DbConstants.BUILD_RUNS.DATA_COMMIT_ID + " TEXT");
-            db.execSQL("ALTER TABLE " + DATABASE_TABLE_BUILDS + " ADD COLUMN " + DbConstants.BUILDS.METADATA_PATH + " TEXT");
         }
         if (oldVersion >= 3 && oldVersion < 7) {
             db.execSQL("ALTER TABLE " + DATABASE_TABLE_BUILDS + " ADD COLUMN sourceCode TEXT");

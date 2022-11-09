@@ -45,12 +45,4 @@ public class AppBuildTest {
         assertThat(appBuild.getMetadataUri(MetadataLinkType.GITLAB, "com.example.app-id")).isEqualTo("https://gitlab.com/fdroid/fdroiddata/-/blob/commitId/metadata/com.example.app-id.yml");
     }
 
-    @Test
-    public void getMetadataUriMasterWithMetadataPath() {
-        var appBuild = AppBuild.builder()
-                .metadatapath("/metadataPath.yml")
-                .build();
-        assertThat(appBuild.getMetadataUri(MetadataLinkType.GITLAB, "com.example.app-id")).isEqualTo("https://gitlab.com/fdroid/fdroiddata/-/blob/master/metadataPath.yml");
-    }
-
 }

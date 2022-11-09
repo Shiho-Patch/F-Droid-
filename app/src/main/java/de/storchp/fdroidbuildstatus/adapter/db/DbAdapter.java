@@ -28,7 +28,6 @@ import java.util.Set;
 import de.storchp.fdroidbuildstatus.adapter.fdroid.BuildItem;
 import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidBuildRun;
 import de.storchp.fdroidbuildstatus.adapter.fdroid.Index;
-import de.storchp.fdroidbuildstatus.adapter.fdroid.SuccessBuildItem;
 import de.storchp.fdroidbuildstatus.adapter.fdroid.Update;
 import de.storchp.fdroidbuildstatus.adapter.gitlab.Metadata;
 import de.storchp.fdroidbuildstatus.model.App;
@@ -98,29 +97,6 @@ public class DbAdapter {
                 .needsUpdate(cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.NEEDS_UPDATE)) == 1)
                 .sourceCode(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.APPS.SOURCE_CODE)))
                 .build();
-    }
-
-    public void updateApps(Set<SuccessBuildItem> successfulBuilds) {
-        for (SuccessBuildItem item : successfulBuilds) {
-            try (Cursor cursor = db.query(DATABASE_TABLE_APPS, null, DbConstants.APPS.ID + "=?",
-                    new String[]{String.valueOf(item.getId())}, null, null, null)) {
-                var values = new ContentValues();
-                if (cursor.moveToFirst()) {
-                    if (item.hasProperName()) {
-                        values.put(DbConstants.APPS.NAME, item.getAppName());
-                        if (item.getSourceCode() != null) {
-                            values.put(DbConstants.APPS.SOURCE_CODE, item.getSourceCode());
-                        }
-                        db.update(DATABASE_TABLE_APPS, values, DbConstants.APPS.ID + " = ?", new String[]{item.getId()});
-                    }
-                } else {
-                    values.put(DbConstants.APPS.ID, item.getId());
-                    values.put(DbConstants.APPS.NAME, item.getAppName());
-                    values.put(DbConstants.APPS.SOURCE_CODE, item.getSourceCode());
-                    db.insert(DATABASE_TABLE_APPS, null, values);
-                }
-            }
-        }
     }
 
     public void updateApps(Collection<Index.App> apps) {
@@ -207,29 +183,10 @@ public class DbAdapter {
             var valuesBuild = new ContentValues();
             valuesBuild.put(DbConstants.BUILDS.BUILD_RUN_TYPE, buildRunType.name());
             valuesBuild.put(DbConstants.BUILDS.ID, item.getId());
-            valuesBuild.put(DbConstants.BUILDS.VERSION_CODE, item.getCurrentVersionCode());
+            valuesBuild.put(DbConstants.BUILDS.VERSION_CODE, item.getVersionCode());
             valuesBuild.put(DbConstants.BUILDS.STATUS, item.getStatus().name());
-
-            if (item.getStatus() == BuildStatus.SUCCESS) {
-                for (BuildItem successItem : buildRun.getSuccessfulBuilds()) {
-                    if (successItem.equals(item)) {
-                        item = successItem; // overwrite item with details from SuccessfulBuilds
-                    }
-                }
-            }
-            valuesBuild.put(DbConstants.BUILDS.METADATA_PATH, item.getMetadatapath());
             db.insert(DATABASE_TABLE_BUILDS, null, valuesBuild);
-
-            var versionName = item.getCurrentVersion();
-            if (versionName == null) {
-                versionName = buildRun.findVersionNameFor(item.getId(), item.getCurrentVersionCode());
-            }
-            if (versionName != null) {
-                upsertVersion(item.getId(), item.getCurrentVersionCode(), versionName);
-            }
         }
-
-        updateApps(buildRun.getSuccessfulBuilds());
 
         db.setTransactionSuccessful();
         db.endTransaction();
@@ -273,7 +230,6 @@ public class DbAdapter {
                     + ", b." + DbConstants.BUILDS.STATUS
                     + ", v." + DbConstants.VERSIONS.VERSION_NAME
                     + ", b." + DbConstants.BUILDS.VERSION_CODE
-                    + ", b." + DbConstants.BUILDS.METADATA_PATH
                     + ", a." + DbConstants.APPS.SOURCE_CODE
                     + ", a." + DbConstants.APPS.NAME
                     + ", a." + DbConstants.APPS.FAVOURITE
@@ -336,7 +292,6 @@ public class DbAdapter {
                         + ", b." + DbConstants.BUILDS.STATUS
                         + ", v." + DbConstants.VERSIONS.VERSION_NAME
                         + ", b." + DbConstants.BUILDS.VERSION_CODE
-                        + ", b." + DbConstants.BUILDS.METADATA_PATH
                         + ", a." + DbConstants.APPS.SOURCE_CODE
                         + ", a." + DbConstants.APPS.NAME
                         + ", a." + DbConstants.APPS.FAVOURITE
@@ -389,7 +344,6 @@ public class DbAdapter {
                 .buildRunType(BuildRunType.valueOf(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.BUILDS.BUILD_RUN_TYPE))))
                 .versionName(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.VERSIONS.VERSION_NAME)))
                 .versionCode(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.BUILDS.VERSION_CODE)))
-                .metadatapath(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.BUILDS.METADATA_PATH)))
                 .dataCommitId(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.BUILD_RUNS.DATA_COMMIT_ID)))
                 .build();
     }

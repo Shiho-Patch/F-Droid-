@@ -12,15 +12,8 @@ import de.storchp.fdroidbuildstatus.model.BuildStatus;
 @JsonAdapter(SuccessBuildIdItem.Deserializer.class)
 public class SuccessBuildIdItem extends BuildItem {
 
-    public SuccessBuildIdItem() {
-        super();
-        setStatus(BuildStatus.SUCCESS);
-    }
-
-    public SuccessBuildIdItem(String id, String currentVersionCode) {
-        this();
-        setId(id);
-        setCurrentVersionCode(currentVersionCode);
+    public SuccessBuildIdItem(String id, String versionCode) {
+        super(id, versionCode, BuildStatus.SUCCESS);
     }
 
     public static class Deserializer implements JsonDeserializer<SuccessBuildIdItem> {
@@ -28,13 +21,11 @@ public class SuccessBuildIdItem extends BuildItem {
         @Override
         public SuccessBuildIdItem deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) {
             try {
-                var item = new SuccessBuildIdItem();
-                if (json.isJsonArray()) {
+                if (json.isJsonArray() && json.getAsJsonArray().size() > 1) {
                     var elements = json.getAsJsonArray();
-                    item.setId(elements.get(0).getAsString());
-                    item.setCurrentVersionCode(elements.get(1).getAsString());
+                    return new SuccessBuildIdItem(elements.get(0).getAsString(), elements.get(1).getAsString());
                 }
-                return item;
+                return null;
             } catch (Exception e) {
                 return null;
             }
