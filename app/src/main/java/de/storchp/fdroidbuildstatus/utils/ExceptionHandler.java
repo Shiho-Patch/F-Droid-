@@ -70,9 +70,11 @@ public class ExceptionHandler implements Thread.UncaughtExceptionHandler {
                 "* Incremental: " + Build.VERSION.INCREMENTAL + "\n" +
                 "\n" +
                 "### Cause of error\n" +
+                "<details>\n\n" +
                 "```java\n" +
                 stackTrace + "\n" +
-                "```\n";
+                "```\n\n" +
+                "</details>\n";
     }
 
 }
