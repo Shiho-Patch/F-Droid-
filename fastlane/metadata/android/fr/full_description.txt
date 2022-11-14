@@ -2,12 +2,12 @@ Application Android pour l'API d'état de construction F-Droid.
 
 Caractéristiques
 
-- Affiche les échecs et les succès de construction
+- Affiche les constructions échouées et réussies
 - Affiche le journal de construction dans un écran détaillé
 - Affiche les versions publiées d'une application
 - Indique si une application a besoin d'une mise à jour ou si elle est désactivée.
 - Marquez les applications comme favorites pour les trier
-- Notification de l'état de la nouvelle version, éventuellement uniquement pour vos applications favorites.
+- Notification de l'état de la nouvelle version, optionellement uniquement pour vos applications favorites.
 
 API F-Droid utilisée :
 
