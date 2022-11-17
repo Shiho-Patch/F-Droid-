@@ -109,4 +109,5 @@
     <string name="build_cycle_all">Alle Zyklen</string>
     <string name="build_cycle">Buildzyklus</string>
     <string name="build_status">Build-Status</string>
+    <string name="build_status_all">Alle Status</string>
 </resources>
