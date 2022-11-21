@@ -26,12 +26,12 @@
     <string name="update_interval_12_hours">12 horas</string>
     <string name="update_interval_24_hours">24 horas</string>
     <string name="update_interval_48_hours">48 horas</string>
-    <string name="build_status_head_running">ejecutando</string>
+    <string name="build_status_head_running">en curso</string>
     <string name="build_status_start">Inicio:</string>
     <string name="build_status_end">Fin:</string>
-    <string name="build_status_last_modified">Modificado</string>
-    <string name="build_status_successful">Éxito</string>
-    <string name="build_status_failed">Fallo:</string>
+    <string name="build_status_last_modified">Modificado:</string>
+    <string name="build_status_successful">Exitoso:</string>
+    <string name="build_status_failed">Ha fallado:</string>
     <string name="published_versions">Versiones publicadas:</string>
     <string name="published_versions_none">Versiones publicadas: no encontradas</string>
     <string name="metadata_version">Versión más alta de los metadatos:
@@ -40,7 +40,7 @@
     <string name="loading_metadata_versions_failed">No se pudo cargar la versión de los metadatos desde Gitlab: %s</string>
     <string name="disabled_icon">La aplicación está deshabilitada</string>
     <string name="needs_update_icon">La aplicación necesita actualizarse</string>
-    <string name="build_log">Registro de compilación</string>
+    <string name="build_log">Registro de compilación:</string>
     <string name="load_index_failed">Falló la carga del índice del repositorio: %s</string>
     <string name="not_now">Ahora no</string>
     <string name="download">Descargar</string>
@@ -89,4 +89,20 @@
     <string name="load_index_question">Para mejorar los resultados de la búsqueda y los nombres mostrados para las aplicaciones, puede descargar el índice del repositorio de F-Droid (&gt; 5MB). Puede hacerlo más adelante a través del menú.</string>
     <string name="metadata_link_yaml">Abrir el archivo yaml en bruto</string>
     <string name="bug_report">Informar de un error</string>
+    <string name="favourite_icon">Indicador favorito</string>
+    <string name="channel_name">General</string>
+    <string name="build_check_type">Tipo del ciclo de la compilación para verificar en segundo plano</string>
+    <string name="build_status_head_finished">terminado</string>
+    <string name="loading_build_log_failed">Error al cargar el registro de compilación: %s</string>
+    <string name="update_failed">Error al actualizar el estado de la compilación: %1s</string>
+    <string name="channel_description">Canal de notificaciones del estado de F-Droid build</string>
+    <string name="action_source">Código fuente</string>
+    <string name="build_run_type_finished">Construcciones terminadas (build.json)</string>
+    <string name="build_run_type_merged">Mezclar ambos (build y running.json)</string>
+    <string name="load_update_failed">No se ha podido cargar update.json: %s</string>
+    <string name="ic_error_outline_24px_label">No se ha podido construir, ciclo de construcción incompleto</string>
+    <string name="ic_directions_run_24px_label">Ciclo de construcción corriendo actualmente</string>
+    <string name="action_metadata">Metadatos</string>
+    <string name="build_run_type_running">Construcciones en ejecución (running.json)</string>
+    <string name="ic_history_24px_label">Último ciclo de construcción finalizado</string>
 </resources>
