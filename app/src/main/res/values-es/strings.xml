@@ -52,7 +52,7 @@
     <string name="ic_star_border_24px_label">Aplicación no favorita</string>
     <string name="ic_share_black_24dp_label">Abrir la aplicación en F-Droid</string>
     <string name="ic_source_24px_label">Abrir los metadatos de la compilación</string>
-    <string name="ic_code_24px_label">Abrir el repositorio del código fuente</string>
+    <string name="ic_code_24px_label">Repositorio de código libre</string>
     <string name="ic_disabled_by_default_black_24dp_label">Aplicación deshabilitada</string>
     <string name="ic_upgrade_black_24dp_label">La aplicación necesita actualizarse</string>
     <string name="legend_title">Leyenda</string>
@@ -105,4 +105,9 @@
     <string name="action_metadata">Metadatos</string>
     <string name="build_run_type_running">Construcciones en ejecución (running.json)</string>
     <string name="ic_history_24px_label">Último ciclo de construcción finalizado</string>
+    <string name="error_crash_title">%1$s falló</string>
+    <string name="bottom_bar_success">éxito</string>
+    <string name="bottom_bar_failed">fallo</string>
+    <string name="build_status_head_finished_command">%s completado</string>
+    <string name="about_info">Esta aplicación lee el estado de compilación de <b><a href="https://f-droid.org">F-Droid</a></b> desde los ciclos de construcción <b><a href="https://f-droid.org/repo/status/build.json">Completados</a></b> y/o <b><a href="https://f-droid.org/repo/status/running.json">En ejecución</a></b>.<br/> Está licenciada bajo \u0020<b><a href="http://choosealicense.com/licenses/mit/">Licencia MIT</a></b>.<br/> Desarrollo de la aplicación e informe de problemas en Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
 </resources>
