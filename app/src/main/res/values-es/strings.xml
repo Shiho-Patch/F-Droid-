@@ -68,8 +68,8 @@
     <string name="buildlog_type">Tipo de registro de compilación</string>
     <string name="share">Compartir</string>
     <string name="bottom_bar_running">ejecutándose</string>
-    <string name="bottom_bar_finished">finalizado</string>
-    <string name="bottom_bar_favorite">favorita</string>
+    <string name="bottom_bar_finished">terminado</string>
+    <string name="bottom_bar_favorite">favorito</string>
     <string name="build_log_not_found">No se encontró el registro de compilación</string>
     <string name="build_status_head_running_command">ejecutando %s</string>
     <string name="build_cycle">ciclo de compilación</string>
@@ -87,7 +87,7 @@
     <string name="loading_published_versions_failed">No se pudo cargar las versiones publicadas desde F-Droid: %s</string>
     <string name="load_index_success">Se cargaron %d aplicaciones desde el índice del repositorio.</string>
     <string name="load_index_question">Para mejorar los resultados de la búsqueda y los nombres mostrados para las aplicaciones, puede descargar el índice del repositorio de F-Droid (&gt; 5MB). Puede hacerlo más adelante a través del menú.</string>
-    <string name="metadata_link_yaml">Abrir el archivo yaml en bruto</string>
+    <string name="metadata_link_yaml">Abrir archivo yaml sin formato</string>
     <string name="bug_report">Informar de un error</string>
     <string name="favourite_icon">Indicador favorito</string>
     <string name="channel_name">General</string>
