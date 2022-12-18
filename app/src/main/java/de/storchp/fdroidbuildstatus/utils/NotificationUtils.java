@@ -22,6 +22,11 @@ public class NotificationUtils {
 
     public static void createNewBuildNotification(Context context, String text) {
         Log.d(TAG, "new notification: " + text);
+        var notificationManager = getNotificationManager(context);
+        if (!notificationManager.areNotificationsEnabled()) {
+            Log.w(TAG, "notifications disabled");
+            return;
+        }
 
         var pIntent = PendingIntent.getActivity(context, (int) System.currentTimeMillis(), new Intent(context, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
 
@@ -32,7 +37,6 @@ public class NotificationUtils {
                 .setContentIntent(pIntent)
                 .setAutoCancel(true);
 
-        var notificationManager = getNotificationManager(context);
         notificationManager.notify(0, builder.build());
     }
 
@@ -42,6 +46,10 @@ public class NotificationUtils {
 
     private static NotificationManager getNotificationManager(Context context) {
         return (NotificationManager) context.getSystemService(NOTIFICATION_SERVICE);
+    }
+
+    public static boolean areNotificationsEnabled(Context context) {
+        return getNotificationManager(context).areNotificationsEnabled();
     }
 
     public static void createNotificationChannel(Context context) {

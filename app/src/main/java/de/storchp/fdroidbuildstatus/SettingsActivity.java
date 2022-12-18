@@ -1,9 +1,18 @@
 package de.storchp.fdroidbuildstatus;
 
+import android.Manifest;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
+import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.preference.PreferenceFragmentCompat;
+import androidx.preference.TwoStatePreference;
 
 public class SettingsActivity extends AppCompatActivity {
 
@@ -24,10 +33,42 @@ public class SettingsActivity extends AppCompatActivity {
     }
 
     public static class SettingsFragment extends PreferenceFragmentCompat {
+
+        private TwoStatePreference updateCheckPref;
+
+        private final ActivityResultLauncher<String> requestNotificationPermissionLauncher =
+                registerForActivityResult(new ActivityResultContracts.RequestPermission(), isGranted -> {
+                    if (!isGranted) {
+                        updateCheckPref.setChecked(false);
+                        Toast.makeText(requireContext(), R.string.notification_permission_needed, Toast.LENGTH_SHORT).show();
+                    }
+                });
+
         @Override
         public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
             setPreferencesFromResource(R.xml.root_preferences, rootKey);
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                updateCheckPref = findPreference(getString(R.string.PREF_UPDATE_CHECK));
+
+                assert updateCheckPref != null;
+                updateCheckPref.setOnPreferenceChangeListener((preference, newValue) -> {
+                    if (Boolean.TRUE.equals(newValue) && isNotificationPermissionDenied()) {
+                        requestNotificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
+                    }
+                    return true;
+                });
+                if (isNotificationPermissionDenied()) {
+                    updateCheckPref.setChecked(false);
+                }
+            }
         }
+
+        @RequiresApi(api = Build.VERSION_CODES.TIRAMISU)
+        private boolean isNotificationPermissionDenied() {
+            return ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED;
+        }
+
     }
 
 }

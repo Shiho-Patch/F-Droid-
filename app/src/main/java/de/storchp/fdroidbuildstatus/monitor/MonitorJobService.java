@@ -44,6 +44,11 @@ public class MonitorJobService extends JobService {
             Log.i(TAG, "MonitorService disabled");
             return;
         }
+        if (!NotificationUtils.areNotificationsEnabled(context)) {
+            Log.i(TAG, "Notifications diabled, disable MonitorService");
+            PreferenceUtils.setUpdateCheckEnabled(context, false);
+            return;
+        }
 
         var builder = new JobInfo.Builder(JOB_ID, new ComponentName(context, MonitorJobService.class));
         var updateInterval = PreferenceUtils.getUpdateInterval(context);

@@ -23,6 +23,10 @@ public class PreferenceUtils {
         return getSharedPreferences(context).getBoolean(context.getString(R.string.PREF_UPDATE_CHECK), true);
     }
 
+    public static void setUpdateCheckEnabled(Context context, boolean enabled) {
+        putBoolean(context, R.string.PREF_UPDATE_CHECK, true);
+    }
+
     public static boolean isNotifyFavouritesOnly(Context context) {
         return getSharedPreferences(context).getBoolean(context.getString(R.string.PREF_NOTIFY_FAVOURITES_ONLY), false);
     }

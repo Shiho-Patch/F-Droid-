@@ -120,5 +120,6 @@
     <string name="clear_filter">clear filter</string>
     <string name="build_cycle_all">all cycles</string>
     <string name="build_status_all">all states</string>
+    <string name="notification_permission_needed">Notification permission is needed to enable the background check.</string>
 
 </resources>
