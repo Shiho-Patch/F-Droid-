@@ -110,4 +110,5 @@
     <string name="build_cycle">Buildzyklus</string>
     <string name="build_status">Build-Status</string>
     <string name="build_status_all">Alle Status</string>
+    <string name="notification_permission_needed">Die Berechtigung zur Anzeige von Benachrichtigungen ist erforderlich, um die Hintergrundprüfung zu aktivieren.</string>
 </resources>

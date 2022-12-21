@@ -110,4 +110,5 @@
     <string name="build_cycle_all">Tous cycles</string>
     <string name="build_cycle">Cycle de build</string>
     <string name="build_status">Statu de build</string>
+    <string name="notification_permission_needed">L\'autorisation de notification est nécessaire pour activer la vérification des antécédents.</string>
 </resources>
