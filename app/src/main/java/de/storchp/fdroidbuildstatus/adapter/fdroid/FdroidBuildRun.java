@@ -15,6 +15,7 @@ public class FdroidBuildRun {
     private long startTimestamp;
     private Date lastModified;
     private boolean maxBuildTimeReached;
+    private List<String> commandLine;
     private String subcommand;
 
     public Set<SuccessBuildIdItem> getSuccessfulBuildIds() {
@@ -48,7 +49,14 @@ public class FdroidBuildRun {
     }
 
     public String getSubcommand() {
+        if (isDeployWebsiteCommand()) {
+            return "website";
+        }
         return subcommand;
+    }
+
+    private boolean isDeployWebsiteCommand() {
+        return commandLine != null && commandLine.size() > 0 && commandLine.get(0).contains("deploy-to-f-droid.org");
     }
 
     public Date getLastModified() {
@@ -58,4 +66,13 @@ public class FdroidBuildRun {
     public void setLastModified(final Date lastModified) {
         this.lastModified = lastModified;
     }
+
+    public List<String> getCommandLine() {
+        return commandLine;
+    }
+
+    public void setCommandLine(final List<String> commandLine) {
+        this.commandLine = commandLine;
+    }
+
 }

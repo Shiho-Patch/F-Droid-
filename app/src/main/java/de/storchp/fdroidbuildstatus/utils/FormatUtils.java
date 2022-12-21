@@ -11,6 +11,10 @@ import java.util.Locale;
 public class FormatUtils {
 
     public static String formatShortDateTime(long millis) {
+        if (millis > 0 && millis < 10000000000L) {
+            // for some files we get seconds instead of millis
+            millis *= 1000;
+        }
         return new SimpleDateFormat("dd/MM HH:mm", Locale.getDefault()).format(new Date(millis));
     }
 

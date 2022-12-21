@@ -137,6 +137,39 @@ class FdroidClientTest {
     }
 
     @Test
+    void getWebsiteBuildStatus() throws Exception {
+        server.enqueue(new MockResponse().setBody(fromFile("deploy-to-f-droid.org.json")));
+        var response = new AtomicReference<ApiResponse<WebsiteBuildStatus>>();
+
+        client.getWebsiteBuildStatus(response::set);
+        await().atMost(1, SECONDS).until(() -> response.get() != null);
+
+        assertThat(server.takeRequest().getPath()).isEqualTo("/repo/status/deploy-to-f-droid.org.json");
+        var websiteBuildStatus = response.get().value();
+        assertThat(websiteBuildStatus).isNotNull();
+        assertThat(websiteBuildStatus.getStartTimestamp()).isEqualTo(1671638773L);
+        assertThat(websiteBuildStatus.getEndTimestamp()).isEqualTo(1671645102L);
+        assertThat(websiteBuildStatus.getCommandLine()).containsExactly("/home/fdroid/deploy-to-f-droid.org");
+    }
+
+    @Test
+    void getRunningWebsiteBuildStatus() throws Exception {
+        server.enqueue(new MockResponse().setBody(fromFile("running_deploy-to-f-droid.org.json")));
+        var response = new AtomicReference<ApiResponse<FdroidBuildRun>>();
+
+        client.getRunningBuildRun(response::set);
+        await().atMost(1, SECONDS).until(() -> response.get() != null);
+
+        assertThat(server.takeRequest().getPath()).isEqualTo("/repo/status/running.json");
+        var websiteBuildStatus = response.get().value();
+        assertThat(websiteBuildStatus).isNotNull();
+        assertThat(websiteBuildStatus.getStartTimestamp()).isEqualTo(1671638773L);
+        assertThat(websiteBuildStatus.getEndTimestamp()).isEqualTo(0L);
+        assertThat(websiteBuildStatus.getSubcommand()).isEqualTo("website");
+        assertThat(websiteBuildStatus.getCommandLine()).containsExactly("/home/fdroid/deploy-to-f-droid.org");
+    }
+
+    @Test
     void getIndex() throws Exception {
         server.enqueue(new MockResponse().setBody(fromFile("index-v1.jar")));
         var response = new AtomicReference<ApiResponse<Index>>();

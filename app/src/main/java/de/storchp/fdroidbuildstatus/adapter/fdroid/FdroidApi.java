@@ -16,6 +16,10 @@ interface FdroidApi {
     @GET("/repo/status/running.json")
     Call<FdroidBuildRun> getRunningBuildRun();
 
+    @Headers("Cache-Control: no-cache")
+    @GET("/repo/status/deploy-to-f-droid.org.json")
+    Call<WebsiteBuildStatus> getWebsiteBuildStatus();
+
     @GET("/repo/status/update.json")
     Call<Update> getUpdate();
 

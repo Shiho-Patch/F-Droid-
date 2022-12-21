@@ -229,4 +229,26 @@ public class FdroidClient {
         });
     }
 
+    public void getWebsiteBuildStatus(final ApiCallback<WebsiteBuildStatus> callback) {
+        var call = api.getWebsiteBuildStatus();
+        call.enqueue(new Callback<>() {
+            @Override
+            public void onResponse(@NotNull Call<WebsiteBuildStatus> call, @NotNull Response<WebsiteBuildStatus> response) {
+                var update = response.body();
+                if (response.isSuccessful() && update != null) {
+                    callback.onResponse(ApiResponse.success(update));
+                } else {
+                    Log.e(TAG, "Error loading update: " + response.message());
+                    callback.onResponse(ApiResponse.error(response.message()));
+                }
+            }
+
+            @Override
+            public void onFailure(@NotNull Call<WebsiteBuildStatus> call, @NotNull Throwable t) {
+                Log.e(TAG, "Error loading update", t);
+                callback.onResponse(ApiResponse.error(t.getMessage()));
+            }
+        });
+    }
+
 }
