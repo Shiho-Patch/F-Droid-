@@ -121,5 +121,12 @@
     <string name="build_cycle_all">all cycles</string>
     <string name="build_status_all">all states</string>
     <string name="notification_permission_needed">Notification permission is needed to enable the background check.</string>
+    <string name="action_website_build_status">Website build status</string>
+    <string name="website_build_status_info">Current status of the website deployment.</string>
+    <string name="website_build_status_start_label">Start timestamp:</string>
+    <string name="website_build_status_end_label">End timestamp:</string>
+    <string name="website_build_status_running">currently running</string>
+    <string name="load_website_build_status_failed">Loading Website build status failed: %s</string>
+    <string name="website_build_status_loading">loading…</string>
 
 </resources>

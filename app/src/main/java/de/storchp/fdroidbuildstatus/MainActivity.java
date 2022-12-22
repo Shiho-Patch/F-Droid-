@@ -554,12 +554,16 @@ public class MainActivity extends AppCompatActivity {
         } else if (id == R.id.action_refresh) {
             loadData(PreferenceUtils.getBuildLoadType(this), true);
             return true;
+        } else if (id == R.id.action_website_build_status) {
+            var websiteBuildStatusFragment = new WebsiteBuildStatusFragment();
+            websiteBuildStatusFragment.show(getSupportFragmentManager(), "WEBSITE_BUILD_STATUS");
+            return true;
         } else if (id == R.id.action_legend) {
-            LegendFragment legendFragment = new LegendFragment();
+            var legendFragment = new LegendFragment();
             legendFragment.show(getSupportFragmentManager(), "LEGEND");
             return true;
         } else if (id == R.id.action_about) {
-            AppInfoFragment appInfoFragment = new AppInfoFragment();
+            var appInfoFragment = new AppInfoFragment();
             appInfoFragment.show(getSupportFragmentManager(), "APP_INFO");
             return true;
         } else if (id == R.id.action_load_index) {

@@ -147,8 +147,8 @@ class FdroidClientTest {
         assertThat(server.takeRequest().getPath()).isEqualTo("/repo/status/deploy-to-f-droid.org.json");
         var websiteBuildStatus = response.get().value();
         assertThat(websiteBuildStatus).isNotNull();
-        assertThat(websiteBuildStatus.getStartTimestamp()).isEqualTo(1671638773L);
-        assertThat(websiteBuildStatus.getEndTimestamp()).isEqualTo(1671645102L);
+        assertThat(websiteBuildStatus.getStartTimestamp()).isEqualTo(1671715726000L);
+        assertThat(websiteBuildStatus.getEndTimestamp()).isEqualTo(1671663330000L);
         assertThat(websiteBuildStatus.getCommandLine()).containsExactly("/home/fdroid/deploy-to-f-droid.org");
     }
 

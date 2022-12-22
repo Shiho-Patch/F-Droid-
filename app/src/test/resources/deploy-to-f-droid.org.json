@@ -3,6 +3,11 @@
   "commandLine": [
     "/home/fdroid/deploy-to-f-droid.org"
   ],
-  "startTimestamp": 1671638773,
-  "endTimestamp": 1671645102
+  "fdroid-website": {
+    "commitId": ""
+  },
+  "hostOsCpuCount": 8,
+  "hostProcMeminfoMemTotal": "16291548 kB",
+  "startTimestamp": 1671715726000,
+  "endTimestamp": 1671663330000
 }
