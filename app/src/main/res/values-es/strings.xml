@@ -111,4 +111,11 @@
     <string name="build_status_head_finished_command">%s completado</string>
     <string name="about_info">Esta aplicación lee el estado de compilación de <b><a href="https://f-droid.org">F-Droid</a></b> desde <b><a href="https://f-droid.org/repo/status/build.json">Terminado</a></b> y/o <b><a href="https://f-droid.org/repo/status/running.json">Ejecutando</a></b> ciclos de compilación.<br/> Tiene licencia bajo <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/> Desarrollo de aplicaciones y problemas en Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="notification_permission_needed">Se necesita un permiso de notificación para activar la comprobación de antecedentes.</string>
+    <string name="website_build_status_running">actualmente en curso</string>
+    <string name="website_build_status_loading">cargando…</string>
+    <string name="website_build_status_info">Estado actual de la implementación del sitio web.</string>
+    <string name="load_website_build_status_failed">Error al cargar el estado de la compilación del sitio web: %s</string>
+    <string name="action_website_build_status">Estado de la creación del sitio web</string>
+    <string name="website_build_status_start_label">Hora de comienzo:</string>
+    <string name="website_build_status_end_label">Hora de finalización:</string>
 </resources>
