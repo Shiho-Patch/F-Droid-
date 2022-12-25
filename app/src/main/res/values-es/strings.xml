@@ -115,4 +115,7 @@
     <string name="website_build_status_loading">cargando…</string>
     <string name="website_build_status_info">Estado actual de la implementación del sitio web.</string>
     <string name="load_website_build_status_failed">Error al cargar el estado de la compilación del sitio web: %s</string>
+    <string name="action_website_build_status">Estado de la creación del sitio web</string>
+    <string name="website_build_status_start_label">Hora de comienzo:</string>
+    <string name="website_build_status_end_label">Hora de finalización:</string>
 </resources>
