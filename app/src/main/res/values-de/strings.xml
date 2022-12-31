@@ -111,4 +111,11 @@
     <string name="build_status">Build-Status</string>
     <string name="build_status_all">Alle Status</string>
     <string name="notification_permission_needed">Die Berechtigung zur Anzeige von Benachrichtigungen ist erforderlich, um die Hintergrundprüfung zu aktivieren.</string>
+    <string name="load_website_build_status_failed">Laden des Webseiten-Build-Status fehlgeschlagen: %s</string>
+    <string name="action_website_build_status">Build-Status der Webseite</string>
+    <string name="website_build_status_info">Aktueller Status des Webseiten-Deployments.</string>
+    <string name="website_build_status_start_label">Anfangs-Zeitstempel:</string>
+    <string name="website_build_status_end_label">End-Zeitstempel:</string>
+    <string name="website_build_status_running">aktuell laufend</string>
+    <string name="website_build_status_loading">laden…</string>
 </resources>
