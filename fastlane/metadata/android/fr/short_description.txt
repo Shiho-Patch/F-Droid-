@@ -1,1 +1,1 @@
-Affiche et surveille l'état de la construction depuis F-Droid
+Affiche et surveille l'état de la construction de F-Droid

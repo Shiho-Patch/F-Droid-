@@ -1,1 +1,1 @@
-Etat de construction de F-Droid
+F-Droid Build Status
