@@ -111,4 +111,5 @@
     <string name="build_status">статус сборки</string>
     <string name="build_status_all">все страны</string>
     <string name="build_cycle_all">все циклы</string>
+    <string name="website_build_status_loading">загрузка…</string>
 </resources>
