@@ -104,7 +104,10 @@ dependencies {
     implementation "com.squareup.retrofit2:converter-jackson:$retrofitVersion"
     implementation 'com.squareup.okhttp3:logging-interceptor:4.10.0'
 
-    implementation 'com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.14.1'
+    // Fix #145: https://github.com/FasterXML/jackson-databind/issues/3412
+    // jackson 2.13 is the last supporting Android SDK 21+, 2.14 requires 26+
+    // https://github.com/FasterXML/jackson/wiki/Jackson-Releases
+    implementation 'com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.13.4'
 
     implementation "androidx.lifecycle:lifecycle-viewmodel:$lifecycle_version"
     implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:$lifecycle_version"
