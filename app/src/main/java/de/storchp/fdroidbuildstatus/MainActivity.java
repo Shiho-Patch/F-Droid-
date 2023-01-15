@@ -188,28 +188,32 @@ public class MainActivity extends AppCompatActivity {
 
     @SuppressLint("RestrictedApi")
     private void setPopupMenuIcons(final PopupMenu popup) {
-        if (popup.getMenu() instanceof MenuBuilder) {
-            var menuBuilder = (MenuBuilder) popup.getMenu();
-            menuBuilder.setOptionalIconsVisible(true);
-            for (var item : menuBuilder.getVisibleItems()) {
-                var iconMarginPx =
-                        TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 0, getResources().getDisplayMetrics());
-                if (item.getIcon() != null) {
-                    InsetDrawable icon;
-                    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-                        icon = new InsetDrawable(item.getIcon(), iconMarginPx, 0, iconMarginPx, 0);
-                    } else {
-                        icon = new InsetDrawable(item.getIcon(), iconMarginPx, 0, iconMarginPx, 0) {
-                            @Override
-                            public int getIntrinsicWidth() {
-                                return (int) (getIntrinsicHeight() + iconMarginPx + iconMarginPx);
-                            }
-                        };
+        try {
+            if (popup.getMenu() instanceof MenuBuilder) {
+                var menuBuilder = (MenuBuilder) popup.getMenu();
+                menuBuilder.setOptionalIconsVisible(true);
+                for (var item : menuBuilder.getVisibleItems()) {
+                    var iconMarginPx =
+                            TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 0, getResources().getDisplayMetrics());
+                    if (item.getIcon() != null) {
+                        InsetDrawable icon;
+                        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                            icon = new InsetDrawable(item.getIcon(), iconMarginPx, 0, iconMarginPx, 0);
+                        } else {
+                            icon = new InsetDrawable(item.getIcon(), iconMarginPx, 0, iconMarginPx, 0) {
+                                @Override
+                                public int getIntrinsicWidth() {
+                                    return (int) (getIntrinsicHeight() + iconMarginPx + iconMarginPx);
+                                }
+                            };
+                        }
+                        icon.setTint(getResources().getColor(R.color.colorSurface, null));
+                        item.setIcon(icon);
                     }
-                    icon.setTint(getResources().getColor(R.color.colorSurface, null));
-                    item.setIcon(icon);
                 }
             }
+        } catch (Exception e) {
+            Log.w(TAG, "Error setting popupMenuIcons: ", e);
         }
     }
 
