@@ -17,7 +17,7 @@
     <string name="update_interval_1_hour">1 ura</string>
     <string name="update_interval_2_hours">2 uri</string>
     <string name="update_interval_5_hours">5 ur</string>
-    <string name="app_info_title">O</string>
+    <string name="app_info_title">O aplikaciji</string>
     <string name="title_activity_settings">Nastavitve</string>
     <string name="not_found_build_item_name">Aplikacija ni najdena</string>
     <string name="add_not_found_app_as_favourite">Aplikacija z id \"%s\" ni bila najdena. Ste prepričani, da jo želite dodati med priljubljene\?</string>
