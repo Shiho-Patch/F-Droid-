@@ -110,4 +110,12 @@
     <string name="build_status_all">alla stater</string>
     <string name="build_cycle">byggcykel</string>
     <string name="build_status">byggstatus</string>
+    <string name="website_build_status_info">Aktuell status för webbplatsdistributionen.</string>
+    <string name="website_build_status_start_label">Starttidsstämpel:</string>
+    <string name="website_build_status_end_label">Sluttidsstämpel:</string>
+    <string name="load_website_build_status_failed">Det gick inte att läsa in webbplatsens byggstatus: %s</string>
+    <string name="website_build_status_loading">laddar…</string>
+    <string name="notification_permission_needed">Aviseringsbehörighet krävs för att aktivera bakgrundskontrollen.</string>
+    <string name="action_website_build_status">Status för webbplatsbyggande</string>
+    <string name="website_build_status_running">körs just nu</string>
 </resources>
