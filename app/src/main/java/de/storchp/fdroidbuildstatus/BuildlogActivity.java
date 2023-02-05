@@ -89,25 +89,22 @@ public class BuildlogActivity extends AppCompatActivity {
 
     ActivityResultLauncher<String> downloadLogResultLauncher = registerForActivityResult(
             new ActivityResultContracts.CreateDocument("text/plain"),
-            result -> {
-                try {
-                    fetchBuildLog(id, versionCode, (id, versionCode, reader) -> {
-                        var writer = new BufferedWriter(new FileWriter(getContentResolver().openFileDescriptor(result, "w").getFileDescriptor()));
-                        reader.lines().forEach(line -> {
-                            try {
-                                writer.write(line);
-                                writer.newLine();
-                            } catch (IOException exception) {
-                                throw new RuntimeException(exception);
-                            }
-                        });
-                        writer.close();
+            result -> fetchBuildLog(id, versionCode, (id, versionCode, reader) -> {
+                try (var parcelableFileDescriptor = getContentResolver().openFileDescriptor(result, "w");
+                     var writer = new BufferedWriter(new FileWriter(parcelableFileDescriptor.getFileDescriptor()))) {
+                    reader.lines().forEach(line -> {
+                        try {
+                            writer.write(line);
+                            writer.newLine();
+                        } catch (IOException exception) {
+                            throw new RuntimeException(exception);
+                        }
                     });
                 } catch (Exception e) {
                     Log.e(TAG, "Error downloading logfile to Document URI", e);
                     Toast.makeText(BuildlogActivity.this, getResources().getString(R.string.loading_build_log_failed, e.getMessage()), Toast.LENGTH_LONG).show();
                 }
-            });
+            }));
 
 
     private void onBuildlogDownload(BuildlogType buildlogType) {

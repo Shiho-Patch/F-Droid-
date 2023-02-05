@@ -41,7 +41,6 @@ public class DetailActivity extends AppCompatActivity {
     private App app;
     private BaseApplication baseApplication;
     private final AtomicInteger runningFetches = new AtomicInteger(0);
-    private AppBuild appBuild;
     private String publishedVersionText;
     private String metadataVersionText;
     private DetailAppBuildListAdapter detailAppBuildListAdapter;
@@ -161,11 +160,10 @@ public class DetailActivity extends AppCompatActivity {
     }
 
     private void onBuildSelected(AppBuild selectedAppBuild) {
-        this.appBuild = selectedAppBuild;
-        if (appBuild.getBuildRunType().isUpdatable()) {
+        if (selectedAppBuild.getBuildRunType().isUpdatable()) {
             var buildlogIntent = new Intent(this, BuildlogActivity.class);
             buildlogIntent.putExtra(EXTRA_BUILD_ITEM_ID, app.getId());
-            buildlogIntent.putExtra(EXTRA_BUILD_ITEM_VERSION_CODE, appBuild.getVersionCode());
+            buildlogIntent.putExtra(EXTRA_BUILD_ITEM_VERSION_CODE, selectedAppBuild.getVersionCode());
             startActivity(buildlogIntent);
         }
     }
