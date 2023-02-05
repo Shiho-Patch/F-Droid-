@@ -1,5 +1,7 @@
 package de.storchp.fdroidbuildstatus;
 
+import static de.storchp.fdroidbuildstatus.MainActivity.EXTRA_BUILD_ITEM_ID;
+import static de.storchp.fdroidbuildstatus.MainActivity.EXTRA_BUILD_ITEM_VERSION_CODE;
 import static de.storchp.fdroidbuildstatus.utils.DrawableUtils.setMenuIconTint;
 
 import android.content.Intent;
@@ -9,18 +11,11 @@ import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.ArrayAdapter;
 import android.widget.Toast;
 
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.FileWriter;
-import java.io.IOException;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
@@ -30,12 +25,9 @@ import de.storchp.fdroidbuildstatus.databinding.ActivityDetailBinding;
 import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.AppBuild;
 import de.storchp.fdroidbuildstatus.model.BuildLoadType;
-import de.storchp.fdroidbuildstatus.model.BuildRunType;
-import de.storchp.fdroidbuildstatus.model.BuildlogType;
 import de.storchp.fdroidbuildstatus.model.MetadataLinkType;
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils;
 import de.storchp.fdroidbuildstatus.utils.FormatUtils;
-import de.storchp.fdroidbuildstatus.utils.LoglinesBuffer;
 import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
 
 public class DetailActivity extends AppCompatActivity {
@@ -74,12 +66,6 @@ public class DetailActivity extends AppCompatActivity {
                 openMetadataLink(metadataLinkType);
             }
         });
-        getSupportFragmentManager().setFragmentResultListener(BuildlogTypeFragment.BUILDLOG_TYPE_REQUEST, this, (requestKey, bundle) -> {
-            var buildlogType = BuildlogType.valueOf(bundle.getString(BuildlogTypeFragment.BUILDLOG_TYPE_RESULT));
-            if (buildlogType.getExtension() != null) {
-                onBuildlogDownload(buildlogType);
-            }
-        });
     }
 
     @Override
@@ -102,7 +88,7 @@ public class DetailActivity extends AppCompatActivity {
 
         var intent = getIntent();
         if (intent != null) {
-            var id = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_ID);
+            var id = intent.getStringExtra(EXTRA_BUILD_ITEM_ID);
             var versionCode = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_VERSION_CODE);
             var buildRunType = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_RUN_TYPE);
             app = baseApplication.getDbAdapter().loadAppBuilds(id, BuildLoadType.MERGED.getBuildRunTypes());
@@ -127,14 +113,6 @@ public class DetailActivity extends AppCompatActivity {
 
             detailAppBuildListAdapter = new DetailAppBuildListAdapter(this, app.getAppBuildsByVersionCodeAndStatus());
             binding.builds.setAdapter(detailAppBuildListAdapter);
-            int selectedPos = 0;
-            if (versionCode != null && buildRunType != null) {
-                selectedPos = detailAppBuildListAdapter.findPosBy(versionCode, BuildRunType.valueOf(buildRunType));
-            }
-            binding.builds.setItemChecked(selectedPos, true);
-
-            onBuildSelected(detailAppBuildListAdapter.getItemForPosition(selectedPos));
-
             binding.builds.setOnItemClickListener((parent, view, position, itemId) -> onBuildSelected(detailAppBuildListAdapter.getItemForPosition(position)));
 
             fetchPublishedVersions(app.getId());
@@ -185,63 +163,10 @@ public class DetailActivity extends AppCompatActivity {
     private void onBuildSelected(AppBuild selectedAppBuild) {
         this.appBuild = selectedAppBuild;
         if (appBuild.getBuildRunType().isUpdatable()) {
-            binding.logLabel.setVisibility(View.VISIBLE);
-            binding.logDownloadButton.setVisibility(View.VISIBLE);
-            binding.logDownloadButton.setOnClickListener(v -> onBuildlogDownload(PreferenceUtils.getBuildlogType(this)));
-            DrawableUtils.setIconWithTint(this, binding.logDownloadButton, R.drawable.ic_download, binding.logLabel.getCurrentTextColor());
-
-            String log = null;
-            try {
-                log = baseApplication.getDbAdapter().getBuildLog(app.getId(), appBuild.getVersionCode(), appBuild.getBuildRunType());
-            } catch (Exception e) {
-                Log.e(TAG, "Error downloading logfile from database", e);
-                Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_build_log_failed, e.getMessage()), Toast.LENGTH_LONG).show();
-            }
-            if (log != null) {
-                setBuildLog(log, app.getId(), appBuild.getVersionCode(), appBuild.getBuildRunType(), new UILogConsumer());
-            } else {
-                fetchBuildLog(app.getId(), appBuild.getVersionCode(), appBuild.getBuildRunType(), new UILogConsumer());
-            }
-        } else {
-            binding.logLabel.setVisibility(View.GONE);
-            binding.logDownloadButton.setVisibility(View.GONE);
-        }
-    }
-
-    ActivityResultLauncher<String> downloadLogResultLauncher = registerForActivityResult(
-            new ActivityResultContracts.CreateDocument("text/plain"),
-            result -> {
-                try {
-                    fetchBuildLog(app.getId(), appBuild.getVersionCode(), appBuild.getBuildRunType(), (id, versionCode, buildRunType, reader) -> {
-                        var writer = new BufferedWriter(new FileWriter(getContentResolver().openFileDescriptor(result, "w").getFileDescriptor()));
-                        reader.lines().forEach(line -> {
-                            try {
-                                writer.write(line);
-                                writer.newLine();
-                            } catch (IOException exception) {
-                                throw new RuntimeException(exception);
-                            }
-                        });
-                        writer.close();
-                    });
-                } catch (Exception e) {
-                    Log.e(TAG, "Error downloading logfile to Document URI", e);
-                    Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_build_log_failed, e.getMessage()), Toast.LENGTH_LONG).show();
-                }
-            });
-
-
-    private void onBuildlogDownload(BuildlogType buildlogType) {
-        switch (buildlogType) {
-            case GZ:
-                startActivity(new Intent(Intent.ACTION_VIEW, baseApplication.getFdroidClient().logUri(app.getId(), appBuild.getVersionCode())));
-                break;
-            case LOG:
-                downloadLogResultLauncher.launch(String.format("%s_%s.log", app.getId(), appBuild.getVersionCode()));
-                break;
-            default:
-                BuildlogTypeFragment buildlogTypeFragment = new BuildlogTypeFragment();
-                buildlogTypeFragment.show(getSupportFragmentManager(), BuildlogTypeFragment.BUILDLOG_TYPE_REQUEST);
+            var buildlogIntent = new Intent(this, BuildlogActivity.class);
+            buildlogIntent.putExtra(EXTRA_BUILD_ITEM_ID, app.getId());
+            buildlogIntent.putExtra(EXTRA_BUILD_ITEM_VERSION_CODE, appBuild.getVersionCode());
+            startActivity(buildlogIntent);
         }
     }
 
@@ -267,51 +192,6 @@ public class DetailActivity extends AppCompatActivity {
                 Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_published_versions_failed, response.errorMessage()), Toast.LENGTH_LONG).show();
             }
         });
-    }
-
-    private interface LogConsumer {
-        void consume(String id, String versionCode, BuildRunType buildRunType, BufferedReader reader) throws IOException;
-    }
-
-    private class UILogConsumer implements LogConsumer {
-
-        @Override
-        public void consume(String id, String versionCode, BuildRunType buildRunType, BufferedReader reader) {
-            var buffer = new LoglinesBuffer(PreferenceUtils.getMaxLogLines(DetailActivity.this));
-            reader.lines().forEach(buffer::add);
-            var log = buffer.toString();
-            setBuildLog(log, null, null, buildRunType, new UILogConsumer());
-            baseApplication.getDbAdapter().updateBuildLog(id, versionCode, buildRunType, log);
-        }
-    }
-
-    private void fetchBuildLog(String id, String versionCode, BuildRunType buildRunType, LogConsumer consumer) {
-        startProgress();
-        baseApplication.getFdroidClient().getBuildLog(id, versionCode, response -> {
-            stopProgress();
-            if (response.isSuccess()) {
-                try {
-                    consumer.consume(id, versionCode, buildRunType, new BufferedReader(response.value()));
-                } catch (Exception e) {
-                    Log.d(TAG, "reading logfile failed", e);
-                    Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_build_log_failed, e.getMessage()), Toast.LENGTH_LONG).show();
-                }
-            } else if (response.status() == ApiResponse.Status.NOT_FOUND) {
-                Toast.makeText(DetailActivity.this, getResources().getString(R.string.build_log_not_found), Toast.LENGTH_LONG).show();
-            } else {
-                Toast.makeText(DetailActivity.this, getResources().getString(R.string.loading_build_log_failed, response.errorMessage()), Toast.LENGTH_LONG).show();
-            }
-        });
-    }
-
-    private void setBuildLog(String log, String id, String versionCode, BuildRunType buildRunType, LogConsumer logConsumer) {
-        Log.d(TAG, "Log.size: " + log.length());
-        var lines = log.split("\n");
-        binding.buildLog.setAdapter(new ArrayAdapter<>(this, R.layout.item_logline, lines));
-        if (lines.length == 1 && id != null && versionCode != null) {
-            // we might have an incomplete build log with only 1 line, fetch again
-            fetchBuildLog(id, versionCode, buildRunType, logConsumer);
-        }
     }
 
     @Override
@@ -351,11 +231,7 @@ public class DetailActivity extends AppCompatActivity {
     }
 
     private void openMetadataLink(MetadataLinkType metadataLinkType) {
-        var appBuild = (AppBuild) binding.builds.getSelectedItem();
         var metadataUri = app.getMetadataUri(metadataLinkType);
-        if (appBuild != null) {
-            metadataUri = appBuild.getMetadataUri(metadataLinkType, app.getId());
-        }
         startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(metadataUri)));
     }
 

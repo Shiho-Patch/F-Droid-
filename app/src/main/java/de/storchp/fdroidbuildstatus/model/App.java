@@ -45,6 +45,10 @@ public class App {
     }
 
     public String getFdroidUri() {
+        return getFdroidUri(id);
+    }
+
+    public static String getFdroidUri(String id) {
         return "https://f-droid.org/packages/" + id;
     }
 
