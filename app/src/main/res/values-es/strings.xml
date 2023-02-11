@@ -118,4 +118,7 @@
     <string name="action_website_build_status">Estado de la creación del sitio web</string>
     <string name="website_build_status_start_label">Hora de comienzo:</string>
     <string name="website_build_status_end_label">Hora de finalización:</string>
+    <string name="title_activity_buildlog">Constr</string>
+    <string name="action_download_buildlog">Descarga el registro de la compilación</string>
+    <string name="buildlog_title">Registro de la compilación: %s</string>
 </resources>
