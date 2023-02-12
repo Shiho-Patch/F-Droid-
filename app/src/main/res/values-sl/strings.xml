@@ -118,4 +118,7 @@
     <string name="action_website_build_status">Stanje izdelave spletne strani</string>
     <string name="website_build_status_info">Trenutno stanje postavitve spletne strani.</string>
     <string name="notification_permission_needed">Za omogočanje preverjanja v ozadju so potrebna dovoljenja za obvestila.</string>
+    <string name="title_activity_buildlog">Dnevnik gradnje</string>
+    <string name="action_download_buildlog">Prenesi dnevnik gradnje</string>
+    <string name="buildlog_title">Dnevnik gradnje: %s</string>
 </resources>

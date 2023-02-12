@@ -118,4 +118,7 @@
     <string name="notification_permission_needed">Aviseringsbehörighet krävs för att aktivera bakgrundskontrollen.</string>
     <string name="action_website_build_status">Status för webbplatsbyggande</string>
     <string name="website_build_status_running">körs just nu</string>
+    <string name="title_activity_buildlog">Bygglogg</string>
+    <string name="action_download_buildlog">Ladda ner bygglogg</string>
+    <string name="buildlog_title">Bygglogg: %s</string>
 </resources>
