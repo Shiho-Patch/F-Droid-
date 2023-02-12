@@ -1,53 +1,45 @@
-package de.storchp.fdroidbuildstatus.adapter.fdroid;
+package de.storchp.fdroidbuildstatus.adapter.fdroid
 
-import static de.storchp.fdroidbuildstatus.utils.FormatUtils.getNameFromSource;
+import android.text.TextUtils
+import de.storchp.fdroidbuildstatus.utils.FormatUtils
 
-import android.text.TextUtils;
+data class Index @JvmOverloads constructor(
+    var apps: List<App> = ArrayList()
+) {
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import lombok.Builder;
-import lombok.Value;
-
-@Value
-@Builder
-public class Index {
-
-    List<App> apps = new ArrayList<>();
-
-    @Value
-    @Builder
-    public static class App {
-        String name;
-        String packageName;
-        String sourceCode;
-        @Builder.Default
-        Map<String, LocalizedName> localized = new HashMap<>();
-
-        public String getAppName() {
-            if (!TextUtils.isEmpty(name)) {
-                return name;
-            }
-            return localized.entrySet().stream()
-                    .filter(e -> !TextUtils.isEmpty(e.getValue().getName()))
-                    .filter(e -> e.getKey().startsWith("en"))
-                    .map(e -> e.getValue().getName())
-                    .findFirst()
-                    .orElseGet(() -> localized.values().stream()
-                            .map(LocalizedName::getName)
-                            .filter(n -> !TextUtils.isEmpty(n))
-                            .findAny()
-                            .orElseGet(() -> getNameFromSource(getSourceCode())));
-        }
+    data class App @JvmOverloads constructor(
+        var name: String? = null,
+        var packageName: String? = null,
+        var sourceCode: String? = null,
+        var localized: Map<String, LocalizedName> = HashMap()
+    ) {
+        val appName: String?
+            get() = if (!TextUtils.isEmpty(name)) {
+                name
+            } else localized.entries.stream()
+                .filter { (_, value): Map.Entry<String, LocalizedName> ->
+                    !TextUtils.isEmpty(
+                        value.name
+                    )
+                }
+                .filter { (key): Map.Entry<String, LocalizedName> -> key.startsWith("en") }
+                .map { (_, value): Map.Entry<String, LocalizedName> -> value.name }
+                .findFirst()
+                .orElseGet {
+                    localized.values.stream()
+                        .map { obj: LocalizedName -> obj.name }
+                        .filter { n: String? -> !TextUtils.isEmpty(n) }
+                        .findAny()
+                        .orElseGet {
+                            FormatUtils.getNameFromSource(
+                                sourceCode
+                            )
+                        }
+                }
     }
 
-    @Value
-    @Builder
-    public static class LocalizedName {
-        String name;
-    }
+    data class LocalizedName @JvmOverloads constructor(
+        var name: String? = null
+    )
 
 }

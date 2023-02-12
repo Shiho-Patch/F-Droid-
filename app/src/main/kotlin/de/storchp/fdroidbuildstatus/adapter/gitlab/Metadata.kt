@@ -1,78 +1,79 @@
-package de.storchp.fdroidbuildstatus.adapter.gitlab;
+package de.storchp.fdroidbuildstatus.adapter.gitlab
 
-import static java.util.Comparator.comparing;
-import static de.storchp.fdroidbuildstatus.utils.FormatUtils.getNameFromSource;
+import android.text.TextUtils
+import com.fasterxml.jackson.annotation.JsonCreator
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties
+import com.fasterxml.jackson.annotation.JsonProperty
+import de.storchp.fdroidbuildstatus.utils.FormatUtils
+import java.util.*
 
-import android.text.TextUtils;
-
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.annotation.JsonProperty;
-
-import java.util.HashSet;
-import java.util.Optional;
-import java.util.Set;
-
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
-import lombok.NoArgsConstructor;
-
-@Data
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class Metadata {
+data class Metadata @JsonCreator constructor(
+    @param:JsonProperty("SourceCode")
+    @get:JsonProperty("SourceCode")
+    var sourceCode: String? = null,
 
-    @JsonProperty("SourceCode")
-    String sourceCode;
+    @param:JsonProperty("AutoName")
+    @get:JsonProperty("AutoName")
+    var autoName: String? = null,
 
-    @JsonProperty("AutoName")
-    String autoName;
+    @param:JsonProperty("Name")
+    @get:JsonProperty("Name")
+    var name: String? = null,
 
-    @JsonProperty("Name")
-    String name;
+    @param:JsonProperty("Builds")
+    @get:JsonProperty("Builds")
+    var builds: Set<Build> = HashSet()
+) {
 
-    @JsonProperty("Builds")
-    @Builder.Default
-    Set<Build> builds = new HashSet<>();
+    val highestVersion: Optional<Build>
+        get() = builds.stream().max(Comparator.comparing { obj: Build -> obj.versionCodeAsLong })
 
-    public Optional<Build> getHighestVersion() {
-        return builds.stream().max(comparing(Build::getVersionCodeAsLong));
-    }
-
-    public String getAppName() {
-        if (!TextUtils.isEmpty(name)) {
-            return name;
-        }
-        if (!TextUtils.isEmpty(autoName) && !autoName.startsWith("${")) {
-            return autoName;
-        }
-        return getNameFromSource(sourceCode);
-    }
-
-    @Data
-    @NoArgsConstructor
-    @AllArgsConstructor
-    @Builder
-    @EqualsAndHashCode(onlyExplicitlyIncluded = true)
-    @JsonIgnoreProperties(ignoreUnknown = true)
-    public static class Build {
-
-        @EqualsAndHashCode.Include
-        String versionCode;
-
-        String versionName;
-
-        public long getVersionCodeAsLong() {
-            try {
-                return Long.parseLong(versionCode);
-            } catch (Exception ignored) {
-                // ignore
+    val appName: String?
+        get() {
+            if (!TextUtils.isEmpty(name)) {
+                return name
             }
-            return -1;
+            return if (!TextUtils.isEmpty(autoName) && !autoName!!.startsWith("\${")) {
+                autoName
+            } else FormatUtils.getNameFromSource(sourceCode)
+        }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    data class Build @JsonCreator constructor(
+        @param:JsonProperty("versionCode")
+        @get:JsonProperty("versionCode")
+        val versionCode: String,
+
+        @param:JsonProperty("versionName")
+        @get:JsonProperty("versionName")
+        var versionName: String? = null
+    ) {
+
+        // ignore
+        val versionCodeAsLong: Long
+            get() {
+                try {
+                    return versionCode.toLong()
+                } catch (ignored: Exception) {
+                    // ignore
+                }
+                return -1
+            }
+
+        override fun equals(other: Any?): Boolean {
+            if (this === other) return true
+            if (javaClass != other?.javaClass) return false
+
+            other as Build
+
+            if (versionCode != other.versionCode) return false
+
+            return true
+        }
+
+        override fun hashCode(): Int {
+            return versionCode.hashCode()
         }
     }
-
 }

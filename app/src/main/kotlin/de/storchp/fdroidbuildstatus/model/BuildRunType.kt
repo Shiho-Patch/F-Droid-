@@ -1,73 +1,58 @@
-package de.storchp.fdroidbuildstatus.model;
+package de.storchp.fdroidbuildstatus.model
 
-import java.util.Date;
+import de.storchp.fdroidbuildstatus.R
+import de.storchp.fdroidbuildstatus.adapter.ApiCallback
+import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidBuildRun
+import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidClient
+import de.storchp.fdroidbuildstatus.utils.Constants
+import java.util.*
 
-import de.storchp.fdroidbuildstatus.R;
-import de.storchp.fdroidbuildstatus.adapter.ApiCallback;
-import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidBuildRun;
-import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidClient;
-import de.storchp.fdroidbuildstatus.utils.Constants;
-
-public enum BuildRunType {
-
+enum class BuildRunType(val isUpdatable: Boolean, val iconRes: Int) {
     RUNNING(true, R.drawable.ic_directions_run_24px) {
-        @Override
-        public void getBuildRun(FdroidClient fdroidClient, ApiCallback<FdroidBuildRun> callback) {
-            fdroidClient.getRunningBuildRun(callback);
+        override fun getBuildRun(
+            fdroidClient: FdroidClient,
+            callback: ApiCallback<FdroidBuildRun?>?
+        ) {
+            fdroidClient.getRunningBuildRun(callback)
         }
 
-        @Override
-        public boolean needsUpdate(long lastModifiedTime, Date lastUpdated) {
-            return System.currentTimeMillis() - lastModifiedTime > Constants.TIME.ONE_HOUR
-                    && lastUpdateExpired(lastUpdated);
+        override fun needsUpdate(lastModifiedTime: Long, lastUpdated: Date?): Boolean {
+            return (System.currentTimeMillis() - lastModifiedTime > Constants.TIME.ONE_HOUR
+                    && lastUpdateExpired(lastUpdated))
         }
-
     },
     FINISHED(true, R.drawable.ic_history_24px) {
-        @Override
-        public void getBuildRun(FdroidClient fdroidClient, ApiCallback<FdroidBuildRun> callback) {
-            fdroidClient.getFinishedBuildRun(callback);
+        override fun getBuildRun(
+            fdroidClient: FdroidClient,
+            callback: ApiCallback<FdroidBuildRun?>?
+        ) {
+            fdroidClient.getFinishedBuildRun(callback)
         }
 
-        @Override
-        public boolean needsUpdate(long lastModifiedTime, Date lastUpdated) {
-            return System.currentTimeMillis() - lastModifiedTime > Constants.TIME.ONE_DAY
-                    && lastUpdateExpired(lastUpdated);
+        override fun needsUpdate(lastModifiedTime: Long, lastUpdated: Date?): Boolean {
+            return (System.currentTimeMillis() - lastModifiedTime > Constants.TIME.ONE_DAY
+                    && lastUpdateExpired(lastUpdated))
         }
     },
     NONE(false, 0) {
-        @Override
-        public void getBuildRun(FdroidClient fdroidClient, ApiCallback<FdroidBuildRun> callback) {
-            throw new IllegalStateException("");
+        override fun getBuildRun(
+            fdroidClient: FdroidClient,
+            callback: ApiCallback<FdroidBuildRun?>?
+        ) {
+            throw IllegalStateException("")
         }
 
-        @Override
-        public boolean needsUpdate(long lastModifiedTime, Date lastUpdated) {
-            return false;
+        override fun needsUpdate(lastModifiedTime: Long, lastUpdated: Date?): Boolean {
+            return false
         }
     };
 
-    private final boolean updatable;
-    private final int iconRes;
+    abstract fun getBuildRun(fdroidClient: FdroidClient, callback: ApiCallback<FdroidBuildRun?>?)
+    abstract fun needsUpdate(lastModifiedTime: Long, lastUpdated: Date?): Boolean
 
-    BuildRunType(boolean updatable, int iconRes) {
-        this.updatable = updatable;
-        this.iconRes = iconRes;
-    }
-
-    public abstract void getBuildRun(FdroidClient fdroidClient, ApiCallback<FdroidBuildRun> callback);
-
-    public abstract boolean needsUpdate(long lastModifiedTime, Date lastUpdated);
-
-    private static boolean lastUpdateExpired(Date lastUpdated) {
-        return lastUpdated == null || System.currentTimeMillis() - lastUpdated.getTime() > Constants.TIME.ONE_HOUR;
-    }
-
-    public boolean isUpdatable() {
-        return updatable;
-    }
-
-    public int getIconRes() {
-        return iconRes;
+    companion object {
+        private fun lastUpdateExpired(lastUpdated: Date?): Boolean {
+            return lastUpdated == null || System.currentTimeMillis() - lastUpdated.time > Constants.TIME.ONE_HOUR
+        }
     }
 }

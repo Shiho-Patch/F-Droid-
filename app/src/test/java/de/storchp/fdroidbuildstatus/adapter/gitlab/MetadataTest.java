@@ -10,18 +10,18 @@ public class MetadataTest {
 
     @Test
     public void testHighestMetadataVersionCode() {
-        var metadata = Metadata.builder()
-                .builds(Set.of(
-                        Metadata.Build.builder()
-                                .versionCode("9")
-                                .versionName("1.2.3")
-                                .build(),
-                        Metadata.Build.builder()
-                                .versionCode("11")
-                                .versionName("1.3.1")
-                                .build()
-                ))
-                .build();
+        var metadata = new Metadata(
+                null,
+                null,
+                null,
+                Set.of(
+                        new Metadata.Build(
+                                "9",
+                                "1.2.3"),
+                        new Metadata.Build(
+                                "11",
+                                "1.3.1")
+                ));
         assertThat(metadata.getHighestVersion()).isPresent();
         assertThat(metadata.getHighestVersion().get().getVersionCode()).isEqualTo("11");
     }

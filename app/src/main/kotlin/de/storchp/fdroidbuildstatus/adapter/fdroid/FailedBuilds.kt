@@ -1,59 +1,59 @@
-package de.storchp.fdroidbuildstatus.adapter.fdroid;
+package de.storchp.fdroidbuildstatus.adapter.fdroid
 
-import static java.util.stream.Collectors.toList;
+import com.google.gson.*
+import com.google.gson.annotations.JsonAdapter
+import java.lang.reflect.Type
+import java.util.*
+import java.util.stream.Collectors
 
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonDeserializer;
-import com.google.gson.JsonElement;
-import com.google.gson.annotations.JsonAdapter;
-
-import java.lang.reflect.Type;
-import java.util.HashSet;
-import java.util.Objects;
-import java.util.Set;
-
-@JsonAdapter(FailedBuilds.Deserializer.class)
-public class FailedBuilds {
-
-    private final Set<FailedBuildItem> failedBuildItems = new HashSet<>();
-
-    public Set<FailedBuildItem> getFailedBuildItems() {
-        return failedBuildItems;
+@JsonAdapter(FailedBuilds.Deserializer::class)
+class FailedBuilds {
+    private val failedBuildItems: MutableSet<FailedBuildItem?> = HashSet()
+    fun getFailedBuildItems(): Set<FailedBuildItem?> {
+        return failedBuildItems
     }
 
-    public static class Deserializer implements JsonDeserializer<FailedBuilds> {
-
-        @Override
-        public FailedBuilds deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) {
-            try {
-                var failedBuilds = new FailedBuilds();
-                if (json.isJsonArray()) {
-                    var array = json.getAsJsonArray();
-                    for (int i = 0; i < array.size(); i++) {
-                        var element = array.get(i);
-                        if (element.isJsonArray()) {
-                            var elements = element.getAsJsonArray();
-                            failedBuilds.failedBuildItems.add(new FailedBuildItem(elements.get(0).getAsString(), elements.get(1).getAsString()));
+    class Deserializer : JsonDeserializer<FailedBuilds?> {
+        override fun deserialize(
+            json: JsonElement,
+            typeOfT: Type,
+            context: JsonDeserializationContext
+        ): FailedBuilds? {
+            return try {
+                val failedBuilds = FailedBuilds()
+                if (json.isJsonArray) {
+                    val array = json.asJsonArray
+                    for (i in 0 until array.size()) {
+                        val element = array[i]
+                        if (element.isJsonArray) {
+                            val elements = element.asJsonArray
+                            failedBuilds.failedBuildItems.add(
+                                FailedBuildItem(
+                                    elements[0].asString,
+                                    elements[1].asString
+                                )
+                            )
                         }
                     }
-                } else if (json.isJsonObject()) {
-                    var object = json.getAsJsonObject();
-                    failedBuilds.failedBuildItems.addAll(object.entrySet().stream()
-                            .map(e -> {
-                                var element = e.getValue();
-                                if (element.isJsonArray() && element.getAsJsonArray().size() > 0) {
-                                    return new FailedBuildItem(e.getKey(), element.getAsJsonArray().get(0).getAsString());
-                                }
-                                return null;
-                            })
-                            .filter(Objects::nonNull)
-                            .collect(toList()));
+                } else if (json.isJsonObject) {
+                    val `object` = json.asJsonObject
+                    failedBuilds.failedBuildItems.addAll(`object`.entrySet().stream()
+                        .map { (key, element): Map.Entry<String?, JsonElement> ->
+                            if (element.isJsonArray && element.asJsonArray.size() > 0) {
+                                return@map FailedBuildItem(
+                                    key!!,
+                                    element.asJsonArray[0].asString
+                                )
+                            }
+                            null
+                        }
+                        .filter { obj: FailedBuildItem? -> Objects.nonNull(obj) }
+                        .collect(Collectors.toList()))
                 }
-                return failedBuilds;
-            } catch (Exception e) {
-                return null;
+                failedBuilds
+            } catch (e: Exception) {
+                null
             }
         }
     }
-
 }

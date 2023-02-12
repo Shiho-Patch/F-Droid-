@@ -45,21 +45,19 @@ class GitlabClientTest {
         await().atMost(1, SECONDS).until(() -> response.get() != null);
 
         assertThat(server.takeRequest().getPath()).isEqualTo("/fdroid/fdroiddata/-/raw/master/metadata/my.app.id.yml");
-        assertThat(response.get().value()).isEqualTo(Metadata.builder()
-                .autoName("My App")
-                .sourceCode("https://example.com/maxmuster/MyApp")
-                .builds(Set.of(
-                                Metadata.Build.builder()
-                                        .versionCode("1")
-                                        .versionName("1.0")
-                                        .build(),
-                                Metadata.Build.builder()
-                                        .versionCode("2")
-                                        .versionName("1.1")
-                                        .build()
-                        )
+        assertThat(response.get().value()).isEqualTo(new Metadata(
+                "https://example.com/maxmuster/MyApp",
+                "My App",
+                null,
+                Set.of(
+                        new Metadata.Build(
+                                "1",
+                                "1.0"),
+                        new Metadata.Build(
+                                "2",
+                                "1.1")
                 )
-                .build());
+        ));
     }
 
     @Test

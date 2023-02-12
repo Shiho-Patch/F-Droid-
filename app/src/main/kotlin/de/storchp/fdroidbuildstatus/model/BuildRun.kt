@@ -1,93 +1,20 @@
-package de.storchp.fdroidbuildstatus.model;
+package de.storchp.fdroidbuildstatus.model
 
-import java.util.Date;
+import java.util.*
 
-public class BuildRun {
-    
-    private long endTimestamp = 0;
-    private long startTimestamp = 0;
-    private Date lastModified = new Date();
-    private BuildRunType buildRunType = BuildRunType.NONE;
-    private Date lastUpdated = new Date();
-    private boolean maxBuildTimeReached = false;
-    private String subcommand;
-    private int successCount = 0;
-    private int failedCount = 0;
+data class BuildRun @JvmOverloads constructor(
+    var endTimestamp: Long = 0,
+    var startTimestamp: Long = 0,
+    var lastModified: Date = Date(),
+    var buildRunType: BuildRunType = BuildRunType.NONE,
+    var lastUpdated: Date = Date(),
+    var isMaxBuildTimeReached: Boolean = false,
+    var subcommand: String? = null,
+    var successCount: Int = 0,
+    var failedCount: Int = 0
+) {
 
-    public long getEndTimestamp() {
-        return endTimestamp;
+    fun needsUpdate(): Boolean {
+        return buildRunType.needsUpdate(lastModified.time, lastUpdated)
     }
-
-    public void setEndTimestamp(long endTimestamp) {
-        this.endTimestamp = endTimestamp;
-    }
-
-    public long getStartTimestamp() {
-        return startTimestamp;
-    }
-
-    public void setStartTimestamp(long startTimestamp) {
-        this.startTimestamp = startTimestamp;
-    }
-
-    public void setLastModified(Date lastModified) {
-        this.lastModified = lastModified;
-    }
-
-    public Date getLastModified() {
-        return lastModified;
-    }
-
-    public void setBuildRunType(BuildRunType buildRunType) {
-        this.buildRunType = buildRunType;
-    }
-
-    public BuildRunType getBuildRunType() {
-        return buildRunType;
-    }
-
-    public void setLastUpdated(Date lastUpdated) {
-        this.lastUpdated = lastUpdated;
-    }
-
-    public Date getLastUpdated() {
-        return lastUpdated;
-    }
-
-    public boolean needsUpdate() {
-        return buildRunType.needsUpdate(lastModified.getTime(), lastUpdated);
-    }
-
-    public boolean isMaxBuildTimeReached() {
-        return maxBuildTimeReached;
-    }
-
-    public void setMaxBuildTimeReached(boolean maxBuildTimeReached) {
-        this.maxBuildTimeReached = maxBuildTimeReached;
-    }
-
-    public String getSubcommand() {
-        return subcommand;
-    }
-
-    public void setSubcommand(String subcommand) {
-        this.subcommand = subcommand;
-    }
-
-    public int getSuccessCount() {
-        return successCount;
-    }
-
-    public void setSuccessCount(int successCount) {
-        this.successCount = successCount;
-    }
-
-    public int getFailedCount() {
-        return failedCount;
-    }
-
-    public void setFailedCount(int failedCount) {
-        this.failedCount = failedCount;
-    }
-
 }

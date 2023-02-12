@@ -164,27 +164,27 @@ class FdroidClientTest {
         assertThat(server.takeRequest().getPath()).isEqualTo("/repo/index-v1.jar");
         assertThat(index).isNotNull();
         assertThat(index.getApps()).contains(
-                Index.App.builder()
-                        .packageName("de.storchp.fdroidbuildstatus.nightly")
-                        .sourceCode("https://codeberg.org/pstorch/F-Droid_Build_Status")
-                        .localized(Map.of(
-                                "de", Index.LocalizedName.builder().build(),
-                                "en-US", Index.LocalizedName.builder().name("F-Droid Build Status (Nightly)").build(),
-                                "fr", Index.LocalizedName.builder().build(),
-                                "he", Index.LocalizedName.builder().build(),
-                                "it", Index.LocalizedName.builder().build(),
-                                "tr", Index.LocalizedName.builder().build(),
-                                "zh-CN", Index.LocalizedName.builder().build()
-                        ))
-                        .build(),
-                Index.App.builder()
-                        .packageName("de.bahnhoefe.deutschlands.bahnhofsfotos.nightly")
-                        .sourceCode("https://github.com/RailwayStations/RSAndroidApp")
-                        .localized(Map.of(
-                                "de-DE", Index.LocalizedName.builder().build(),
-                                "en-US", Index.LocalizedName.builder().name("Railway station photos (Nightly)").build()
-                        ))
-                        .build());
+                new Index.App(
+                        null,
+                        "de.storchp.fdroidbuildstatus.nightly",
+                        "https://codeberg.org/pstorch/F-Droid_Build_Status",
+                        Map.of(
+                                "de", new Index.LocalizedName(),
+                                "en-US", new Index.LocalizedName("F-Droid Build Status (Nightly)"),
+                                "fr", new Index.LocalizedName(),
+                                "he", new Index.LocalizedName(),
+                                "it", new Index.LocalizedName(),
+                                "tr", new Index.LocalizedName(),
+                                "zh-CN", new Index.LocalizedName()
+                        )),
+                new Index.App(
+                        null,
+                        "de.bahnhoefe.deutschlands.bahnhofsfotos.nightly",
+                        "https://github.com/RailwayStations/RSAndroidApp",
+                        Map.of(
+                                "de-DE", new Index.LocalizedName(),
+                                "en-US", new Index.LocalizedName("Railway station photos (Nightly)")
+                        )));
     }
 
     @Test
@@ -228,18 +228,15 @@ class FdroidClientTest {
         assertThat(publishedVersions.getPackageName()).isEqualTo("de.bahnhoefe.deutschlands.bahnhofsfotos");
         assertThat(publishedVersions.getSuggestedVersionCode()).isEqualTo("67");
         assertThat(publishedVersions.getPackages()).containsExactlyInAnyOrder(
-                PublishedVersions.PublishedPackage.builder()
-                        .versionName("13.4.0")
-                        .versionCode("67")
-                        .build(),
-                PublishedVersions.PublishedPackage.builder()
-                        .versionName("13.3.0")
-                        .versionCode("66")
-                        .build(),
-                PublishedVersions.PublishedPackage.builder()
-                        .versionName("13.2.0")
-                        .versionCode("65")
-                        .build()
+                new PublishedVersions.PublishedPackage(
+                        "13.4.0",
+                        "67"),
+                new PublishedVersions.PublishedPackage(
+                        "13.3.0",
+                        "66"),
+                new PublishedVersions.PublishedPackage(
+                        "13.2.0",
+                        "65")
         );
     }
 

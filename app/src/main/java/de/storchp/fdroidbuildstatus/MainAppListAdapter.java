@@ -84,8 +84,8 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
         DrawableUtils.setIconWithTint(context, binding.disabledIcon, R.drawable.ic_disabled_by_default_black_24dp, binding.appName.getCurrentTextColor());
         DrawableUtils.setIconWithTint(context, binding.needsUpdateIcon, R.drawable.ic_upgrade_black_24dp, binding.appName.getCurrentTextColor());
         DrawableUtils.setIconWithTint(context, binding.favouriteIcon, item.getFavouriteIcon(), binding.appName.getCurrentTextColor());
-        binding.disabledIcon.setVisibility(item.isDisabled() ? View.VISIBLE : View.GONE);
-        binding.needsUpdateIcon.setVisibility(item.isNeedsUpdate() ? View.VISIBLE : View.GONE);
+        binding.disabledIcon.setVisibility(item.getDisabled() ? View.VISIBLE : View.GONE);
+        binding.needsUpdateIcon.setVisibility(item.getNeedsUpdate() ? View.VISIBLE : View.GONE);
 
         binding.appBuilds.removeAllViews();
         item.getAppBuildsByVersionCodeAndStatus()
@@ -135,14 +135,18 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
                 var newValues = new ArrayList<>(allAppList.size());
 
                 allAppList.stream()
-                        .filter(app -> (app.getName() != null && app.getName().toLowerCase(Locale.getDefault()).contains(searchString))
-                                || (app.getId() != null && app.getId().toLowerCase(Locale.getDefault()).contains(searchString)))
+                        .filter(app -> {
+                            if ((app.getName() != null && app.getName().toLowerCase(Locale.getDefault()).contains(searchString)))
+                                return true;
+                            app.getId();
+                            return app.getId().toLowerCase(Locale.getDefault()).contains(searchString);
+                        })
                         .forEach(newValues::add);
 
                 if (newValues.isEmpty()) {
                     var apps = dbAdapter.findApps(search.toString());
                     if (apps.isEmpty()) {
-                        newValues.add(App.builder().id(search.toString()).name(context.getString(R.string.not_found_build_item_name)).build());
+                        newValues.add(new App(search.toString(), context.getString(R.string.not_found_build_item_name)));
                     } else {
                         newValues.addAll(apps);
                     }
@@ -177,7 +181,7 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
      * Sort favourites over running build over failed build
      */
     private void sort() {
-        appList.sort(Comparator.comparing(App::isFavourite).reversed().thenComparing(App::getId));
+        appList.sort(Comparator.comparing(App::getFavourite).reversed().thenComparing(App::getId));
     }
 
 }

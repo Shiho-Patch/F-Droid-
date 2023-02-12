@@ -1,38 +1,27 @@
-package de.storchp.fdroidbuildstatus.model;
+package de.storchp.fdroidbuildstatus.model
 
-import java.util.Set;
-
-public enum BuildLoadType {
-
+enum class BuildLoadType(vararg buildRunTypes: BuildRunType) {
     RUNNING(BuildRunType.RUNNING) {
-        @Override
-        public BuildLoadType toggle() {
-            return FINISHED;
+        override fun toggle(): BuildLoadType {
+            return FINISHED
         }
     },
     FINISHED(BuildRunType.FINISHED) {
-        @Override
-        public BuildLoadType toggle() {
-            return MERGED;
+        override fun toggle(): BuildLoadType {
+            return MERGED
         }
     },
     MERGED(BuildRunType.FINISHED, BuildRunType.RUNNING) {
-        @Override
-        public BuildLoadType toggle() {
-            return RUNNING;
+        override fun toggle(): BuildLoadType {
+            return RUNNING
         }
     };
 
-    private final Set<BuildRunType> buildRunTypes;
+    val buildRunTypes: Set<BuildRunType>
 
-    BuildLoadType(BuildRunType... buildRunTypes) {
-        this.buildRunTypes = Set.of(buildRunTypes);
+    init {
+        this.buildRunTypes = java.util.Set.of(*buildRunTypes)
     }
 
-    public Set<BuildRunType> getBuildRunTypes() {
-        return buildRunTypes;
-    }
-
-    public abstract BuildLoadType toggle();
-
+    abstract fun toggle(): BuildLoadType?
 }

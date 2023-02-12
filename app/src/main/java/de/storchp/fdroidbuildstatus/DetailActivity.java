@@ -95,9 +95,8 @@ public class DetailActivity extends AppCompatActivity {
             if (app == null) {
                 app = baseApplication.getDbAdapter().loadApp(id);
                 if (app == null) {
-                    app = App.builder().id(id).name(getString(R.string.not_found_build_item_name)).build();
+                    app = new App(id, getString(R.string.not_found_build_item_name));
                 }
-                app.getAppBuilds().add(AppBuild.builder().build());
             }
 
             binding.appName.setText(app.getName());
@@ -107,8 +106,8 @@ public class DetailActivity extends AppCompatActivity {
             DrawableUtils.setIconWithTint(this, binding.needsUpdateIcon, R.drawable.ic_upgrade_black_24dp, binding.appName.getCurrentTextColor());
             DrawableUtils.setIconWithTint(this, binding.favouriteIcon, app.getFavouriteIcon(), binding.appName.getCurrentTextColor());
 
-            binding.disabledIcon.setVisibility(app.isDisabled() ? View.VISIBLE : View.GONE);
-            binding.needsUpdateIcon.setVisibility(app.isNeedsUpdate() ? View.VISIBLE : View.GONE);
+            binding.disabledIcon.setVisibility(app.getDisabled() ? View.VISIBLE : View.GONE);
+            binding.needsUpdateIcon.setVisibility(app.getNeedsUpdate() ? View.VISIBLE : View.GONE);
 
             detailAppBuildListAdapter = new DetailAppBuildListAdapter(this, app.getAppBuildsByVersionCodeAndStatus());
             binding.builds.setAdapter(detailAppBuildListAdapter);
@@ -234,7 +233,7 @@ public class DetailActivity extends AppCompatActivity {
     }
 
     public void toggleFavourite(View view) {
-        app.setFavourite(!app.isFavourite());
+        app.setFavourite(!app.getFavourite());
         baseApplication.getDbAdapter().toggleFavourite(app.getId());
         DrawableUtils.setIconWithTint(this, binding.favouriteIcon, app.getFavouriteIcon(), binding.appName.getCurrentTextColor());
     }

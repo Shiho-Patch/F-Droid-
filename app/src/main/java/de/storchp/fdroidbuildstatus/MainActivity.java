@@ -340,7 +340,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void toggleFavourite(App item) {
-        item.setFavourite(!item.isFavourite());
+        item.setFavourite(!item.getFavourite());
         baseApplication.getDbAdapter().toggleFavourite(item.getId());
         adapter.notifyDataSetChanged();
     }

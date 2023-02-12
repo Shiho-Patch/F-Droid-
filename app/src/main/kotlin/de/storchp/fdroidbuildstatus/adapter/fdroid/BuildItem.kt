@@ -1,45 +1,18 @@
-package de.storchp.fdroidbuildstatus.adapter.fdroid;
+package de.storchp.fdroidbuildstatus.adapter.fdroid
 
-import java.util.Objects;
+import de.storchp.fdroidbuildstatus.model.BuildStatus
+import java.util.*
 
-import de.storchp.fdroidbuildstatus.model.BuildStatus;
+open class BuildItem(val id: String, val versionCode: String, val status: BuildStatus) {
 
-public class BuildItem {
-
-    private final String id;
-    private final String versionCode;
-    private final BuildStatus status;
-
-    public BuildItem(String id, String versionCode, BuildStatus status) {
-        this.id = id;
-        this.versionCode = versionCode;
-        this.status = status;
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is BuildItem) return false
+        val buildItem = other
+        return id == buildItem.id && versionCode == buildItem.versionCode
     }
 
-    public String getId() {
-        return id;
+    override fun hashCode(): Int {
+        return Objects.hash(id, versionCode)
     }
-
-    public String getVersionCode() {
-        return versionCode;
-    }
-
-    public BuildStatus getStatus() {
-        return status;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof BuildItem)) return false;
-        BuildItem buildItem = (BuildItem) o;
-        return Objects.equals(id, buildItem.id) &&
-                Objects.equals(versionCode, buildItem.versionCode);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(id, versionCode);
-    }
-
 }

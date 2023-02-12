@@ -1,49 +1,51 @@
-package de.storchp.fdroidbuildstatus.model;
+package de.storchp.fdroidbuildstatus.model
 
-import de.storchp.fdroidbuildstatus.utils.FormatUtils;
-import lombok.Builder;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
+import de.storchp.fdroidbuildstatus.utils.FormatUtils
 
-@Data
-@Builder
-@EqualsAndHashCode(onlyExplicitlyIncluded = true)
-public class AppBuild implements Comparable<AppBuild> {
+data class AppBuild @JvmOverloads constructor(
+    val versionCode: String,
+    var versionName: String? = null,
+    var buildRunType: BuildRunType = BuildRunType.NONE,
+    var status: BuildStatus = BuildStatus.UNKNOWN,
+    var dataCommitId: String? = null
+) : Comparable<AppBuild> {
 
-    String versionName;
+    val fullVersion: String
+        get() = FormatUtils.formatVersion(versionCode, versionName)
 
-    @EqualsAndHashCode.Include
-    String versionCode;
-
-    @Builder.Default
-    BuildStatus status = BuildStatus.UNKNOWN;
-
-    @EqualsAndHashCode.Include
-    @Builder.Default
-    BuildRunType buildRunType = BuildRunType.NONE;
-
-    String dataCommitId;
-
-    public String getFullVersion() {
-        return FormatUtils.formatVersion(versionCode, versionName);
+    fun getMetadataUri(metadataLinkType: MetadataLinkType, id: String): String {
+        return metadataLinkType.metadataBaseUri + (if (dataCommitId == null) "master" else dataCommitId) + "/metadata/" + id + ".yml"
     }
 
-    public String getMetadataUri(MetadataLinkType metadataLinkType, String id) {
-        return metadataLinkType.getMetadataBaseUri() + (dataCommitId == null ? "master" : dataCommitId) + "/metadata/" + id + ".yml";
+    override fun compareTo(other: AppBuild): Int {
+        val buildRunTypeCompare = buildRunType.compareTo(other.buildRunType)
+        return if (buildRunTypeCompare != 0) {
+            buildRunTypeCompare
+        } else -Integer.compare(
+            versionCode.toInt(),
+            other.versionCode.toInt()
+        )
     }
 
-    @Override
-    public int compareTo(AppBuild o) {
-        int buildRunTypeCompare = buildRunType.compareTo(o.getBuildRunType());
-        if (buildRunTypeCompare != 0) {
-            return buildRunTypeCompare;
-        }
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (javaClass != other?.javaClass) return false
 
-        return -Integer.compare(Integer.parseInt(versionCode), Integer.parseInt(o.getVersionCode()));
+        other as AppBuild
+
+        if (versionCode != other.versionCode) return false
+        if (buildRunType != other.buildRunType) return false
+
+        return true
     }
 
-    public String getVersionCodeAndStatusKey() {
-        return versionCode + status.name();
+    override fun hashCode(): Int {
+        var result = versionCode.hashCode()
+        result = 31 * result + buildRunType.hashCode()
+        return result
     }
+
+    val versionCodeAndStatusKey: String
+        get() = versionCode + status.name
 
 }

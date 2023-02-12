@@ -1,20 +1,15 @@
-package de.storchp.fdroidbuildstatus.model;
+package de.storchp.fdroidbuildstatus.model
 
-public enum MetadataLinkType {
+enum class MetadataLinkType(private val path: String?) {
     ASK(null),
     YAML("raw/"),
     GITLAB("blob/");
 
-    public static final String GITLAB_FDROIDDATA_BASE_URI = "https://gitlab.com/fdroid/fdroiddata/-/";
+    val metadataBaseUri: String?
+        get() = if (path != null) GITLAB_FDROIDDATA_BASE_URI + path else null
 
-    private final String path;
-
-    MetadataLinkType(String path) {
-        this.path = path;
-    }
-
-    public String getMetadataBaseUri() {
-        return path != null ? GITLAB_FDROIDDATA_BASE_URI + path : null;
+    companion object {
+        const val GITLAB_FDROIDDATA_BASE_URI = "https://gitlab.com/fdroid/fdroiddata/-/"
     }
 
 }

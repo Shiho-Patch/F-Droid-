@@ -97,7 +97,7 @@ public class MonitorJobService extends JobService {
     private void notifyFavourites(final FdroidBuildRun buildRun, final DbAdapter dbAdapter, final BuildRunType buildRunType, final Map<String, App> favourites) {
         var notifiedApps = dbAdapter.getNotificationsFor(buildRunType, buildRun.getStartTimestamp());
         var newFavoriteApps = buildRun.getAllBuilds().stream()
-                .map(i -> AppNotification.builder().id(i.getId()).versionCode(i.getVersionCode()).build())
+                .map(i -> new AppNotification(i.getId(), i.getVersionCode()))
                 .filter(a -> favourites.containsKey(a.getId()) && !notifiedApps.contains(a))
                 .collect(toSet());
         if (!newFavoriteApps.isEmpty()) {

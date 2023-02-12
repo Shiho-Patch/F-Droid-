@@ -89,14 +89,14 @@ public class DbAdapter {
 
     @NonNull
     private de.storchp.fdroidbuildstatus.model.App createAppFromCursor(@NonNull Cursor cursor) {
-        return de.storchp.fdroidbuildstatus.model.App.builder()
-                .id(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.APPS.ID)))
-                .name(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.APPS.NAME)))
-                .favourite(cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.FAVOURITE)) == 1)
-                .disabled(cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.DISABLED)) == 1)
-                .needsUpdate(cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.NEEDS_UPDATE)) == 1)
-                .sourceCode(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.APPS.SOURCE_CODE)))
-                .build();
+        return new de.storchp.fdroidbuildstatus.model.App(
+                cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.APPS.ID)),
+                cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.APPS.NAME)),
+                cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.FAVOURITE)) == 1,
+                cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.APPS.SOURCE_CODE)),
+                cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.DISABLED)) == 1,
+                cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.NEEDS_UPDATE)) == 1
+        );
     }
 
     public void updateApps(Collection<Index.App> apps) {
@@ -177,9 +177,7 @@ public class DbAdapter {
         Set<BuildItem> mergedBuildItems = new HashSet<>(buildRun.getFailedBuildItems());
         mergedBuildItems.addAll(buildRun.getSuccessfulBuildIds()); // add successful builds if not already contained with same versionCode
         for (BuildItem item : mergedBuildItems) {
-            if (item.getId() == null) {
-                continue;
-            }
+            item.getId();
             var valuesBuild = new ContentValues();
             valuesBuild.put(DbConstants.BUILDS.BUILD_RUN_TYPE, buildRunType.name());
             valuesBuild.put(DbConstants.BUILDS.ID, item.getId());
@@ -246,20 +244,20 @@ public class DbAdapter {
                 while (cursor.moveToNext()) {
                     var id = cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.BUILDS.ID));
                     if (app == null || !app.getId().equals(id)) {
-                        app = de.storchp.fdroidbuildstatus.model.App.builder()
-                                .id(id)
-                                .name(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.APPS.NAME)))
-                                .favourite(cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.FAVOURITE)) == 1)
-                                .disabled(cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.DISABLED)) == 1)
-                                .needsUpdate(cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.NEEDS_UPDATE)) == 1)
-                                .sourceCode(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.APPS.SOURCE_CODE)))
-                                .build();
+                        app = new de.storchp.fdroidbuildstatus.model.App(
+                                id,
+                                cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.APPS.NAME)),
+                                cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.FAVOURITE)) == 1,
+                                cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.APPS.SOURCE_CODE)),
+                                cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.DISABLED)) == 1,
+                                cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.NEEDS_UPDATE)) == 1
+                        );
                     }
                     var appBuild = createAppBuildFromCursor(cursor);
                     if ((includeSuccessful && appBuild.getStatus() == BuildStatus.SUCCESS)
                             || (includeFailed && appBuild.getStatus() == BuildStatus.FAILED)) {
                         app.getAppBuilds().add(appBuild);
-                        if (!includeFavorites || app.isFavourite()) {
+                        if (!includeFavorites || app.getFavourite()) {
                             if (!apps.contains(app)) {
                                 apps.add(app);
                                 favourites.remove(id);
@@ -306,14 +304,13 @@ public class DbAdapter {
                 , selectionArgs.toArray(new String[0]))) {
             while (cursor.moveToNext()) {
                 if (app == null) {
-                    app = de.storchp.fdroidbuildstatus.model.App.builder()
-                            .id(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.BUILDS.ID)))
-                            .name(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.APPS.NAME)))
-                            .favourite(cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.FAVOURITE)) == 1)
-                            .disabled(cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.DISABLED)) == 1)
-                            .needsUpdate(cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.NEEDS_UPDATE)) == 1)
-                            .sourceCode(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.APPS.SOURCE_CODE)))
-                            .build();
+                    app = new de.storchp.fdroidbuildstatus.model.App(
+                            cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.BUILDS.ID)),
+                            cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.APPS.NAME)),
+                            cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.FAVOURITE)) == 1,
+                            cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.APPS.SOURCE_CODE)),
+                            cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.DISABLED)) == 1,
+                            cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.NEEDS_UPDATE)) == 1);
                 }
 
                 app.getAppBuilds().add(createAppBuildFromCursor(cursor));
@@ -339,13 +336,12 @@ public class DbAdapter {
 
     @NonNull
     private AppBuild createAppBuildFromCursor(Cursor cursor) {
-        return AppBuild.builder()
-                .status(BuildStatus.valueOf(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.BUILDS.STATUS))))
-                .buildRunType(BuildRunType.valueOf(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.BUILDS.BUILD_RUN_TYPE))))
-                .versionName(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.VERSIONS.VERSION_NAME)))
-                .versionCode(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.BUILDS.VERSION_CODE)))
-                .dataCommitId(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.BUILD_RUNS.DATA_COMMIT_ID)))
-                .build();
+        return new AppBuild(
+                cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.BUILDS.VERSION_CODE)),
+                cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.VERSIONS.VERSION_NAME)),
+                BuildRunType.valueOf(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.BUILDS.BUILD_RUN_TYPE))),
+                BuildStatus.valueOf(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.BUILDS.STATUS))),
+                cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.BUILD_RUNS.DATA_COMMIT_ID)));
     }
 
     @NonNull
@@ -437,10 +433,9 @@ public class DbAdapter {
                 DbConstants.NOTIFICATIONS.BUILD_RUN_TYPE + " = ? AND " + DbConstants.NOTIFICATIONS.START + " = ?",
                 new String[]{buildRunType.name(), String.valueOf(startTimestamp)}, null, null, null)) {
             while (cursor.moveToNext()) {
-                notifiedApps.add(AppNotification.builder()
-                        .id(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.NOTIFICATIONS.ID)))
-                        .versionCode(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.NOTIFICATIONS.VERSION_CODE)))
-                        .build());
+                notifiedApps.add(new AppNotification(
+                        cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.NOTIFICATIONS.ID)),
+                        cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.NOTIFICATIONS.VERSION_CODE))));
             }
         }
 

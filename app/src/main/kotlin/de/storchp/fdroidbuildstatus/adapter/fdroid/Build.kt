@@ -1,20 +1,24 @@
-package de.storchp.fdroidbuildstatus.adapter.fdroid;
+package de.storchp.fdroidbuildstatus.adapter.fdroid
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties
 
-import lombok.Builder;
-import lombok.EqualsAndHashCode;
-import lombok.Value;
-
-@Value
-@Builder
-@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class Build {
+data class Build @JvmOverloads constructor(
+    val versionCode: String,
+    var versionName: String? = null
+) {
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (javaClass != other?.javaClass) return false
 
-    @EqualsAndHashCode.Include
-    String versionCode;
+        other as Build
 
-    String versionName;
+        if (versionCode != other.versionCode) return false
 
+        return true
+    }
+
+    override fun hashCode(): Int {
+        return versionCode.hashCode()
+    }
 }

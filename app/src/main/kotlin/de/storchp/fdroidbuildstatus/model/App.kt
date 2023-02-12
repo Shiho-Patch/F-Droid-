@@ -1,64 +1,63 @@
-package de.storchp.fdroidbuildstatus.model;
+package de.storchp.fdroidbuildstatus.model
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.stream.Collectors;
+import de.storchp.fdroidbuildstatus.R
+import de.storchp.fdroidbuildstatus.utils.FormatUtils
+import java.util.stream.Collectors
 
-import de.storchp.fdroidbuildstatus.R;
-import de.storchp.fdroidbuildstatus.utils.FormatUtils;
-import lombok.Builder;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
-
-@Data
-@Builder
-@EqualsAndHashCode(onlyExplicitlyIncluded = true)
-public class App {
-
-    @EqualsAndHashCode.Include
-    String id;
-
-    String name;
-    boolean favourite;
-    String sourceCode;
-    boolean disabled;
-    boolean needsUpdate;
+data class App @JvmOverloads constructor(
+    var id: String,
+    var name: String? = null,
+    var favourite: Boolean = false,
+    var sourceCode: String? = null,
+    var disabled: Boolean = false,
+    var needsUpdate: Boolean = false,
 
     // contains all builds of an app, lazy loaded
-    @Builder.Default
-    Set<AppBuild> appBuilds = new HashSet<>();
+    var appBuilds: Set<AppBuild> = HashSet()
+) {
 
     /**
      * Returns the name if given otherwise the id
      */
-    public String getDisplayName() {
-        if (FormatUtils.isEmpty(name)) {
-            return id;
+    val displayName: String?
+        get() = if (FormatUtils.isEmpty(name)) {
+            id
+        } else name
+
+    val favouriteIcon: Int
+        get() = if (favourite) R.drawable.ic_star_24px else R.drawable.ic_star_border_24px
+
+    val fdroidUri: String
+        get() = getFdroidUri(id)
+
+    fun getMetadataUri(metadataLinkType: MetadataLinkType): String {
+        return metadataLinkType.metadataBaseUri + "master/metadata/" + id + ".yml"
+    }
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (javaClass != other?.javaClass) return false
+
+        other as App
+
+        if (id != other.id) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        return id.hashCode()
+    }
+
+    val appBuildsByVersionCodeAndStatus: Map<String, List<AppBuild>>
+        get() = appBuilds.stream()
+            .collect(
+                Collectors.groupingBy { obj: AppBuild -> obj.versionCodeAndStatusKey }
+            )
+
+    companion object {
+        fun getFdroidUri(id: String?): String {
+            return "https://f-droid.org/packages/$id"
         }
-        return name;
     }
-
-    public int getFavouriteIcon() {
-        return isFavourite() ? R.drawable.ic_star_24px : R.drawable.ic_star_border_24px;
-    }
-
-    public String getFdroidUri() {
-        return getFdroidUri(id);
-    }
-
-    public static String getFdroidUri(String id) {
-        return "https://f-droid.org/packages/" + id;
-    }
-
-    public String getMetadataUri(MetadataLinkType metadataLinkType) {
-        return metadataLinkType.getMetadataBaseUri() + "master/metadata/" + id + ".yml";
-    }
-
-    public Map<String, List<AppBuild>> getAppBuildsByVersionCodeAndStatus() {
-        return appBuilds.stream()
-                .collect(Collectors.groupingBy(AppBuild::getVersionCodeAndStatusKey));
-    }
-
 }

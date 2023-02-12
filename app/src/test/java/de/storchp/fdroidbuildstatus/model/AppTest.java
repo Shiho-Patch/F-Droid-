@@ -14,76 +14,65 @@ class AppTest {
 
     @Test
     void getDisplayNameWithIdAndName() {
-        var app = App.builder()
-                .id("some.id")
-                .name("Some Name")
-                .build();
+        var app = new App("some.id", "Some Name");
 
         assertThat(app.getDisplayName()).isEqualTo("Some Name");
     }
 
     @Test
     void getDisplayNameWithIdAndNoName() {
-        var app = App.builder()
-                .id("some.id")
-                .build();
+        var app = new App("some.id");
 
         assertThat(app.getDisplayName()).isEqualTo("some.id");
     }
 
     @Test
     void getFavouriteIconForFavoriteApp() {
-        var app = App.builder()
-                .favourite(true)
-                .build();
+        var app = new App("some.id",
+                "name",
+                true);
 
         assertThat(app.getFavouriteIcon()).isEqualTo(R.drawable.ic_star_24px);
     }
 
     @Test
     void getFavouriteIconForNonFavoriteApp() {
-        var app = App.builder()
-                .favourite(false)
-                .build();
+        var app = new App("some.id",
+                "name",
+                false);
 
         assertThat(app.getFavouriteIcon()).isEqualTo(R.drawable.ic_star_border_24px);
     }
 
     @Test
     void getFdroidUri() {
-        var app = App.builder()
-                .id("some.id")
-                .build();
+        var app = new App("some.id");
 
         assertThat(app.getFdroidUri()).isEqualTo("https://f-droid.org/packages/some.id");
     }
 
     @Test
     void getMetadataUri() {
-        var app = App.builder()
-                .id("some.id")
-                .build();
+        var app = new App("some.id");
 
         assertThat(app.getMetadataUri(MetadataLinkType.YAML)).isEqualTo("https://gitlab.com/fdroid/fdroiddata/-/raw/master/metadata/some.id.yml");
     }
 
     @Test
     void getAppBuildsByVersionCodeAndStatus() {
-        var build1SuccessRunning = AppBuild.builder().versionCode("1").status(BuildStatus.SUCCESS).buildRunType(BuildRunType.RUNNING).build();
-        var build1SuccessFinished = AppBuild.builder().versionCode("1").status(BuildStatus.SUCCESS).buildRunType(BuildRunType.FINISHED).build();
-        var build2SuccessRunning = AppBuild.builder().versionCode("2").status(BuildStatus.SUCCESS).buildRunType(BuildRunType.RUNNING).build();
-        var build2FailedFinished = AppBuild.builder().versionCode("2").status(BuildStatus.FAILED).buildRunType(BuildRunType.FINISHED).build();
-        var build3SuccessRunning = AppBuild.builder().versionCode("3").status(BuildStatus.SUCCESS).buildRunType(BuildRunType.RUNNING).build();
-        var app = App.builder()
-                .id("some.id")
-                .appBuilds(Set.of(
+        var build1SuccessRunning = new AppBuild("1", "name", BuildRunType.RUNNING, BuildStatus.SUCCESS);
+        var build1SuccessFinished = new AppBuild("1", "name", BuildRunType.FINISHED, BuildStatus.SUCCESS);
+        var build2SuccessRunning = new AppBuild("2", "name", BuildRunType.RUNNING, BuildStatus.SUCCESS);
+        var build2FailedFinished = new AppBuild("2", "name", BuildRunType.FINISHED, BuildStatus.FAILED);
+        var build3SuccessRunning = new AppBuild("3", "name", BuildRunType.RUNNING, BuildStatus.SUCCESS);
+        var app = new App("some.id", "name", false, null, false, false,
+                Set.of(
                         build1SuccessRunning,
                         build1SuccessFinished,
                         build2SuccessRunning,
                         build2FailedFinished,
                         build3SuccessRunning
-                ))
-                .build();
+                ));
 
         Map<String, List<AppBuild>> result = app.getAppBuildsByVersionCodeAndStatus();
 
