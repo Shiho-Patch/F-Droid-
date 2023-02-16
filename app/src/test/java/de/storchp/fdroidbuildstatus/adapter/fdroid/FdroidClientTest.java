@@ -41,13 +41,13 @@ class FdroidClientTest {
     @Test
     void getFinishedBuildRun() throws Exception {
         server.enqueue(new MockResponse().setBody(fromFile("build.json")));
-        var response = new AtomicReference<ApiResponse<FdroidBuildRun>>();
+        var response = new AtomicReference<ApiResponse<BaseCommandResult>>();
 
         client.getFinishedBuildRun(response::set);
         await().atMost(1, SECONDS).until(() -> response.get() != null);
 
         assertThat(server.takeRequest().getPath()).isEqualTo("/repo/status/build.json");
-        var buildRun = response.get().value();
+        var buildRun = (BuildCommandResult) response.get().value();
         assertThat(buildRun).isNotNull();
         assertThat(buildRun.getStartTimestamp()).isEqualTo(1665726365000L);
         assertThat(buildRun.getEndTimestamp()).isEqualTo(1665833139602L);
@@ -63,68 +63,83 @@ class FdroidClientTest {
     @Test
     void getRunningBuildRunWithEmptyBuild() throws Exception {
         server.enqueue(new MockResponse().setBody(fromFile("running_build_empty.json")));
-        var response = new AtomicReference<ApiResponse<FdroidBuildRun>>();
+        var response = new AtomicReference<ApiResponse<BaseCommandResult>>();
 
         client.getRunningBuildRun(response::set);
         await().atMost(1, SECONDS).until(() -> response.get() != null);
 
         assertThat(server.takeRequest().getPath()).isEqualTo("/repo/status/running.json");
-        var buildRun = response.get().value();
-        assertThat(buildRun.getStartTimestamp()).isEqualTo(1665901087000L);
-        assertThat(buildRun.getEndTimestamp()).isEqualTo(0L);
-        assertThat(buildRun.getSubcommand()).isEqualTo("build");
-        assertThat(buildRun.getFdroiddata().getCommitId()).isEqualTo("74a44c1596872bb898ae0f1fb865776006616dd3");
-        assertThat(buildRun.getFailedBuildItems()).isEmpty();
-        assertThat(buildRun.getSuccessfulBuildIds()).isEmpty();
-        assertThat(buildRun.getAllBuilds()).isEmpty();
+        var result = response.get().value();
+        assertThat(result.getStartTimestamp()).isEqualTo(1665901087000L);
+        assertThat(result.getEndTimestamp()).isEqualTo(0L);
+        assertThat(result.getSubcommand()).isEqualTo("build");
+        assertThat(result.getFdroiddata().getCommitId()).isEqualTo("74a44c1596872bb898ae0f1fb865776006616dd3");
+        assertThat(result).isInstanceOf(BuildCommandResult.class);
+        var buildResult = (BuildCommandResult) result;
+        assertThat(buildResult.getFailedBuildItems()).isEmpty();
+        assertThat(buildResult.getSuccessfulBuildIds()).isEmpty();
+        assertThat(buildResult.getAllBuilds()).isEmpty();
     }
 
     @Test
     void getRunningBuildRunWithDeployCommand() throws Exception {
         server.enqueue(new MockResponse().setBody(fromFile("running_deploy.json")));
-        var response = new AtomicReference<ApiResponse<FdroidBuildRun>>();
+        var response = new AtomicReference<ApiResponse<BaseCommandResult>>();
 
         client.getRunningBuildRun(response::set);
         await().atMost(1, SECONDS).until(() -> response.get() != null);
 
         assertThat(server.takeRequest().getPath()).isEqualTo("/repo/status/running.json");
-        var buildRun = response.get().value();
-        assertThat(buildRun).isNotNull();
-        assertThat(buildRun.getStartTimestamp()).isEqualTo(1665894966000L);
-        assertThat(buildRun.getEndTimestamp()).isEqualTo(1665895914221L);
-        assertThat(buildRun.getSubcommand()).isEqualTo("deploy");
-        assertThat(buildRun.getFdroiddata().getCommitId()).isEqualTo("49c4a127bb64e8f22ec35dc7b6006586e6a25786");
-        assertThat(buildRun.getFailedBuildItems()).isEmpty();
-        assertThat(buildRun.getSuccessfulBuildIds()).isEmpty();
-        assertThat(buildRun.getAllBuilds()).isEmpty();
+        var result = response.get().value();
+        assertThat(result).isNotNull();
+        assertThat(result.getStartTimestamp()).isEqualTo(1665894966000L);
+        assertThat(result.getEndTimestamp()).isEqualTo(1665895914221L);
+        assertThat(result.getSubcommand()).isEqualTo("deploy");
+        assertThat(result.getFdroiddata().getCommitId()).isEqualTo("49c4a127bb64e8f22ec35dc7b6006586e6a25786");
+        assertThat(result).isNotInstanceOf(BuildCommandResult.class);
     }
 
     @Test
     void getRunningBuildRunWithUpdateCommand() throws Exception {
         server.enqueue(new MockResponse().setBody(fromFile("running_update.json")));
-        var response = new AtomicReference<ApiResponse<FdroidBuildRun>>();
+        var response = new AtomicReference<ApiResponse<BaseCommandResult>>();
 
         client.getRunningBuildRun(response::set);
         await().atMost(1, SECONDS).until(() -> response.get() != null);
 
         assertThat(server.takeRequest().getPath()).isEqualTo("/repo/status/running.json");
-        var buildRun = response.get().value();
-        assertThat(buildRun).isNotNull();
-        assertThat(buildRun.getStartTimestamp()).isEqualTo(1664958843000L);
-        assertThat(buildRun.getEndTimestamp()).isEqualTo(1664979743515L);
-        assertThat(buildRun.getSubcommand()).isEqualTo("update");
-        assertThat(buildRun.getFdroiddata().getCommitId()).isEqualTo("5af8169594303c3c9ca30b672ee12d5b3933250a");
-        assertThat(buildRun.getAllBuilds()).containsExactlyInAnyOrder(
-                new FailedBuildItem("com.espruino.gadgetbridge.banglejs", "216"),
-                new FailedBuildItem("com.standardnotes", "3000518"));
-        assertThat(buildRun.getSuccessfulBuildIds()).isEmpty();
-        assertThat(buildRun.getAllBuilds()).hasSize(2);
+        var result = response.get().value();
+        assertThat(result).isNotNull();
+        assertThat(result.getStartTimestamp()).isEqualTo(1664958843000L);
+        assertThat(result.getEndTimestamp()).isEqualTo(1664979743515L);
+        assertThat(result.getSubcommand()).isEqualTo("update");
+        assertThat(result.getFdroiddata().getCommitId()).isEqualTo("5af8169594303c3c9ca30b672ee12d5b3933250a");
+        assertThat(result).isInstanceOf(UpdateCommandResult.class);
+        var updateResult = (UpdateCommandResult) result;
+        assertThat(updateResult.getMissingBuildItems()).containsExactlyInAnyOrder(
+                new MissingBuildItem("com.espruino.gadgetbridge.banglejs", "216"),
+                new MissingBuildItem("com.standardnotes", "3000518"));
+        assertThat(updateResult.getArchivePolicy0()).containsExactlyInAnyOrder(
+                "vu.de.urpool.quickdroid",
+                "yellr.net.yellr_android");
+        assertThat(updateResult.getDisabled()).containsExactlyInAnyOrder(
+                "me.lucky.catcher",
+                "me.lucky.reactor");
+        assertThat(updateResult.getNeedsUpdate()).containsExactlyInAnyOrder(
+                "wb.receiptspro",
+                "xyz.zedler.patrick.grocy");
+        assertThat(updateResult.getNoPackages()).containsExactlyInAnyOrder(
+                "org.owntracks.android",
+                "security.pEp");
+        assertThat(updateResult.getNoUpdateCheck()).containsExactlyInAnyOrder(
+                "za.co.neilson.alarm",
+                "zen.meditation.android");
     }
 
     @Test
     void getUpdate() throws Exception {
         server.enqueue(new MockResponse().setBody(fromFile("update.json")));
-        var response = new AtomicReference<ApiResponse<Update>>();
+        var response = new AtomicReference<ApiResponse<UpdateCommandResult>>();
 
         client.getUpdate(response::set);
         await().atMost(1, SECONDS).until(() -> response.get() != null);
@@ -134,6 +149,15 @@ class FdroidClientTest {
         assertThat(update).isNotNull();
         assertThat(update.getNeedsUpdate()).containsExactlyInAnyOrder("wb.receiptspro", "xyz.zedler.patrick.grocy");
         assertThat(update.getDisabled()).containsExactlyInAnyOrder("me.lucky.catcher", "me.lucky.reactor");
+        assertThat(update.getArchivePolicy0()).containsExactlyInAnyOrder(
+                "vu.de.urpool.quickdroid",
+                "yellr.net.yellr_android");
+        assertThat(update.getNoPackages()).containsExactlyInAnyOrder(
+                "org.owntracks.android",
+                "security.pEp");
+        assertThat(update.getNoUpdateCheck()).containsExactlyInAnyOrder(
+                "za.co.neilson.alarm",
+                "zen.meditation.android");
     }
 
     @Test

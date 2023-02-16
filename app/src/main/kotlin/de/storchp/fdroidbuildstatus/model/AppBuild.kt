@@ -6,7 +6,7 @@ data class AppBuild @JvmOverloads constructor(
     val versionCode: String,
     var versionName: String? = null,
     var buildRunType: BuildRunType = BuildRunType.NONE,
-    var status: BuildStatus = BuildStatus.UNKNOWN,
+    var status: BuildStatus = BuildStatus.MISSING,
     var dataCommitId: String? = null
 ) : Comparable<AppBuild> {
 

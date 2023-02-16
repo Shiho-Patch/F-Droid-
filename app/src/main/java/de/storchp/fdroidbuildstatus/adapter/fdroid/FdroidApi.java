@@ -10,18 +10,18 @@ interface FdroidApi {
 
     @Headers("Cache-Control: no-cache")
     @GET("/repo/status/build.json")
-    Call<FdroidBuildRun> getFinishedBuildRun();
+    Call<BuildCommandResult> getFinishedBuildRun();
 
     @Headers("Cache-Control: no-cache")
     @GET("/repo/status/running.json")
-    Call<FdroidBuildRun> getRunningBuildRun();
+    Call<BaseCommandResult> getRunningBuildRun();
 
     @Headers("Cache-Control: no-cache")
     @GET("/repo/status/deploy-to-f-droid.org.json")
     Call<WebsiteBuildStatus> getWebsiteBuildStatus();
 
     @GET("/repo/status/update.json")
-    Call<Update> getUpdate();
+    Call<UpdateCommandResult> getUpdate();
 
     @GET("/repo/{id}_{versionCode}.log.gz")
     Call<ResponseBody> getBuildLog(@Path("id") String id, @Path("versionCode") String versionCode);

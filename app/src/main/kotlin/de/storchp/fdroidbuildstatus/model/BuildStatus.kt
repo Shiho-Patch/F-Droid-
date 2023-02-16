@@ -4,13 +4,10 @@ import android.graphics.Color
 import de.storchp.fdroidbuildstatus.R
 
 enum class BuildStatus(val iconRes: Int, private val color: Int?) {
-    
-    UNKNOWN(R.drawable.ic_questionmark_outline_24px, null),
 
-    FAILED(
-        R.drawable.ic_error_outline_24px,
-        Color.RED
-    ),
+    MISSING(R.drawable.ic_questionmark_outline_24px, Color.YELLOW),
+
+    FAILED(R.drawable.ic_error_outline_24px, Color.RED),
 
     SUCCESS(R.drawable.ic_check_24px, Color.GREEN);
 

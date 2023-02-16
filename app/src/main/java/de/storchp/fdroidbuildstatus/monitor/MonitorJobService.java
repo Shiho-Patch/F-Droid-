@@ -22,7 +22,7 @@ import java.util.Objects;
 import de.storchp.fdroidbuildstatus.BaseApplication;
 import de.storchp.fdroidbuildstatus.R;
 import de.storchp.fdroidbuildstatus.adapter.db.DbAdapter;
-import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidBuildRun;
+import de.storchp.fdroidbuildstatus.adapter.fdroid.BuildCommandResult;
 import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.AppNotification;
 import de.storchp.fdroidbuildstatus.model.BuildRunType;
@@ -70,7 +70,11 @@ public class MonitorJobService extends JobService {
         buildRunType.getBuildRun(baseApplication.getFdroidClient(), response -> {
             Log.d(TAG, "build status response: " + response.isSuccess());
             if (response.isSuccess()) {
-                processBuildRun(response.value(), baseApplication.getDbAdapter(), buildRunType);
+                var result = response.value();
+                if (result instanceof BuildCommandResult) {
+                    var buildResult = (BuildCommandResult) result;
+                    processBuildRun(buildResult, baseApplication.getDbAdapter(), buildRunType);
+                }
             } else {
                 Log.e(TAG, "MonitorService failed: " + response.errorMessage());
             }
@@ -80,7 +84,7 @@ public class MonitorJobService extends JobService {
         return true;
     }
 
-    private void processBuildRun(FdroidBuildRun buildRun, DbAdapter dbAdapter, BuildRunType buildRunType) {
+    private void processBuildRun(BuildCommandResult buildRun, DbAdapter dbAdapter, BuildRunType buildRunType) {
         var oldBuildRun = dbAdapter.loadBuildRuns(Collections.singleton(buildRunType)).get(buildRunType);
         Log.d(TAG, "oldBuild Last-Modified: " + (oldBuildRun != null ? oldBuildRun.getLastModified() : "") + ", newBuildRun Last-Modified: " + buildRun.getLastModified());
         if (oldBuildRun == null || !oldBuildRun.getLastModified().equals(buildRun.getLastModified())) {
@@ -94,7 +98,7 @@ public class MonitorJobService extends JobService {
         }
     }
 
-    private void notifyFavourites(final FdroidBuildRun buildRun, final DbAdapter dbAdapter, final BuildRunType buildRunType, final Map<String, App> favourites) {
+    private void notifyFavourites(final BuildCommandResult buildRun, final DbAdapter dbAdapter, final BuildRunType buildRunType, final Map<String, App> favourites) {
         var notifiedApps = dbAdapter.getNotificationsFor(buildRunType, buildRun.getStartTimestamp());
         var newFavoriteApps = buildRun.getAllBuilds().stream()
                 .map(i -> new AppNotification(i.getId(), i.getVersionCode()))

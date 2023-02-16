@@ -35,6 +35,7 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import de.storchp.fdroidbuildstatus.adapter.ApiResponse;
+import de.storchp.fdroidbuildstatus.adapter.fdroid.BuildCommandResult;
 import de.storchp.fdroidbuildstatus.databinding.ActivityMainBinding;
 import de.storchp.fdroidbuildstatus.databinding.MainListHeaderBinding;
 import de.storchp.fdroidbuildstatus.model.App;
@@ -412,12 +413,15 @@ public class MainActivity extends AppCompatActivity {
         startProgress();
 
         buildRunType.getBuildRun(baseApplication.getFdroidClient(), response -> {
-            var buildRun = response.value();
-            if (response.status() == ApiResponse.Status.SUCCESS) {
-                baseApplication.getDbAdapter().saveBuildRun(buildRun, buildRunType);
-                reloadList(PreferenceUtils.getBuildLoadType(MainActivity.this), null);
-            } else {
-                Toast.makeText(getBaseContext(), getString(R.string.update_failed, response.errorMessage()), Toast.LENGTH_LONG).show();
+            var result = response.value();
+            if (result instanceof BuildCommandResult) {
+                var buildRun = (BuildCommandResult) result;
+                if (response.status() == ApiResponse.Status.SUCCESS) {
+                    baseApplication.getDbAdapter().saveBuildRun(buildRun, buildRunType);
+                    reloadList(PreferenceUtils.getBuildLoadType(MainActivity.this), null);
+                } else {
+                    Toast.makeText(getBaseContext(), getString(R.string.update_failed, response.errorMessage()), Toast.LENGTH_LONG).show();
+                }
             }
             stopProgress();
         });

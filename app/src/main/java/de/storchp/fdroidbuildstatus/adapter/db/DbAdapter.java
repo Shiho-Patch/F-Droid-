@@ -25,10 +25,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import de.storchp.fdroidbuildstatus.adapter.fdroid.BuildCommandResult;
 import de.storchp.fdroidbuildstatus.adapter.fdroid.BuildItem;
-import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidBuildRun;
 import de.storchp.fdroidbuildstatus.adapter.fdroid.Index;
-import de.storchp.fdroidbuildstatus.adapter.fdroid.Update;
+import de.storchp.fdroidbuildstatus.adapter.fdroid.UpdateCommandResult;
 import de.storchp.fdroidbuildstatus.adapter.gitlab.Metadata;
 import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.AppBuild;
@@ -157,7 +157,7 @@ public class DbAdapter {
         }
     }
 
-    public void saveBuildRun(FdroidBuildRun buildRun, BuildRunType buildRunType) {
+    public void saveBuildRun(BuildCommandResult buildRun, BuildRunType buildRunType) {
         Log.i(TAG, "Save new buildRun " + buildRunType + " " + buildRun.getLastModified());
         db.beginTransaction();
 
@@ -365,8 +365,8 @@ public class DbAdapter {
                 new String[]{id, versionCode, buildRunType.name()});
     }
 
-    public void saveUpdate(Update update) {
-        Log.i(TAG, "Save new update disabled = " + update.getDisabled().size() + ", needs update = " + update.getNeedsUpdate().size());
+    public void saveUpdate(UpdateCommandResult updateCommandResult) {
+        Log.i(TAG, "Save new update disabled = " + updateCommandResult.getDisabled().size() + ", needs update = " + updateCommandResult.getNeedsUpdate().size());
         db.beginTransaction();
 
         var valuesDis = new ContentValues();
@@ -374,7 +374,7 @@ public class DbAdapter {
         db.update(DATABASE_TABLE_APPS, valuesDis, null, null);
 
         valuesDis.put(DbConstants.APPS.DISABLED, true);
-        for (String disabledId : update.getDisabled()) {
+        for (String disabledId : updateCommandResult.getDisabled()) {
             int updated = db.update(DATABASE_TABLE_APPS, valuesDis, DbConstants.APPS.ID + " = ?", new String[]{disabledId});
             if (updated == 0) {
                 var values = new ContentValues();
@@ -389,7 +389,7 @@ public class DbAdapter {
         db.update(DATABASE_TABLE_APPS, valuesUpd, null, null);
 
         valuesUpd.put(DbConstants.APPS.NEEDS_UPDATE, true);
-        for (String needsUpdateId : update.getNeedsUpdate()) {
+        for (String needsUpdateId : updateCommandResult.getNeedsUpdate()) {
             int updated = db.update(DATABASE_TABLE_APPS, valuesUpd, DbConstants.APPS.ID + " = ?", new String[]{needsUpdateId});
             if (updated == 0) {
                 var values = new ContentValues();
