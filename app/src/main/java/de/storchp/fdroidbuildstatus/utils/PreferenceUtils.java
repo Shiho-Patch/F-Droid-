@@ -55,6 +55,14 @@ public class PreferenceUtils {
         putBoolean(context, R.string.PREF_SHOW_FAILED_BUILDS, show);
     }
 
+    public static boolean isShowMissingBuilds(Context context) {
+        return getSharedPreferences(context).getBoolean(context.getString(R.string.PREF_SHOW_MISSING_BUILDS), true);
+    }
+
+    public static void setShowMissingBuilds(Context context, boolean show) {
+        putBoolean(context, R.string.PREF_SHOW_MISSING_BUILDS, show);
+    }
+
     public static BuildLoadType getBuildLoadType(Context context) {
         try {
             return BuildLoadType.valueOf(getSharedPreferences(context).getString(context.getString(R.string.PREF_LOAD_BUILD_RUN_TYPE), BuildLoadType.MERGED.toString()));
@@ -101,9 +109,9 @@ public class PreferenceUtils {
 
     public static BuildRunType getBuildCheckType(Context context) {
         try {
-            return BuildRunType.valueOf(getSharedPreferences(context).getString(context.getString(R.string.PREF_BUILD_RUN_TYPE), BuildRunType.FINISHED.toString()));
+            return BuildRunType.valueOf(getSharedPreferences(context).getString(context.getString(R.string.PREF_BUILD_RUN_TYPE), BuildRunType.BUILD.toString()));
         } catch (Exception ignored) {
-            return BuildRunType.FINISHED;
+            return BuildRunType.BUILD;
         }
     }
 

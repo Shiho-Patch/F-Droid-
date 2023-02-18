@@ -38,7 +38,7 @@ public class AppInfoFragment extends DialogFragment {
         binding.aboutInfo.setMovementMethod(LinkMovementMethod.getInstance());
 
         var buildRuns = ((BaseApplication) fragmentActivity.getApplication()).getDbAdapter().loadBuildRuns(BuildLoadType.MERGED.getBuildRunTypes());
-        binding.aboutLastUpdateBuildText.setText(getLastUpdate(buildRuns, BuildRunType.FINISHED));
+        binding.aboutLastUpdateBuildText.setText(getLastUpdate(buildRuns, BuildRunType.BUILD));
         binding.aboutLastUpdateRunningText.setText(getLastUpdate(buildRuns, BuildRunType.RUNNING));
 
         builder.setView(binding.getRoot());

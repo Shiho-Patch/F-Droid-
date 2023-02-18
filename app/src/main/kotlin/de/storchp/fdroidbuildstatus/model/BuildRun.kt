@@ -12,9 +12,4 @@ data class BuildRun @JvmOverloads constructor(
     var subcommand: String? = null,
     var successCount: Int = 0,
     var failedCount: Int = 0
-) {
-
-    fun needsUpdate(): Boolean {
-        return buildRunType.needsUpdate(lastModified.time, lastUpdated)
-    }
-}
+)

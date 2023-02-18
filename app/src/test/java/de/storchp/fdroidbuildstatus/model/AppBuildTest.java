@@ -43,7 +43,7 @@ public class AppBuildTest {
         var appBuild = new AppBuild("1",
                 null,
                 BuildRunType.NONE,
-                BuildStatus.UNKNOWN,
+                BuildStatus.MISSING,
                 "commitId");
         assertThat(appBuild.getMetadataUri(MetadataLinkType.GITLAB, "com.example.app-id")).isEqualTo("https://gitlab.com/fdroid/fdroiddata/-/blob/commitId/metadata/com.example.app-id.yml");
     }

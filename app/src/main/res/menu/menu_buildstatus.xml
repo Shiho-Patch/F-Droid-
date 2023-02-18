@@ -16,4 +16,9 @@
         android:title="@string/bottom_bar_failed"
         android:icon="@drawable/ic_error_outline_24px"
         />
+    <item
+        android:id="@+id/build_status_missing"
+        android:title="@string/bottom_bar_missing"
+        android:icon="@drawable/ic_questionmark_outline_24px"
+        />
 </menu>

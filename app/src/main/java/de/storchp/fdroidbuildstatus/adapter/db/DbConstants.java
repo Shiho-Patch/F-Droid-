@@ -21,6 +21,9 @@ public interface DbConstants {
         String DISABLED = "disabled";
         String NEEDS_UPDATE = "needs_update";
         String SOURCE_CODE = "sourceCode";
+        String ARCHIVED = "archived";
+        String NO_PACKAGES = "noPackages";
+        String NO_UPDATE_CHECK = "noUpdateCheck";
     }
 
     interface BUILDS {

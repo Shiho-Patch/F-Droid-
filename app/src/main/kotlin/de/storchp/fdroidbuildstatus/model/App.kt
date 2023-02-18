@@ -11,6 +11,9 @@ data class App @JvmOverloads constructor(
     var sourceCode: String? = null,
     var disabled: Boolean = false,
     var needsUpdate: Boolean = false,
+    var archived: Boolean = false,
+    var noPackages: Boolean = false,
+    var noUpdateCheck: Boolean = false,
 
     // contains all builds of an app, lazy loaded
     var appBuilds: Set<AppBuild> = HashSet()

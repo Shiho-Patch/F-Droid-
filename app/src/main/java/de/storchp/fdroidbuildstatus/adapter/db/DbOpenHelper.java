@@ -18,7 +18,7 @@ import android.util.Log;
 class DbOpenHelper extends SQLiteOpenHelper {
 
     private static final String TAG = DbOpenHelper.class.getSimpleName();
-    private static final int DATABASE_VERSION = 13;
+    private static final int DATABASE_VERSION = 14;
 
     private static final String CREATE_STATEMENT_APPS = "CREATE TABLE " + DATABASE_TABLE_APPS + " ("
             + DbConstants.APPS.ID + " TEXT PRIMARY KEY,"
@@ -26,7 +26,10 @@ class DbOpenHelper extends SQLiteOpenHelper {
             + DbConstants.APPS.FAVOURITE + " INTEGER,"
             + DbConstants.APPS.DISABLED + " INTEGER,"
             + DbConstants.APPS.NEEDS_UPDATE + " INTEGER,"
-            + DbConstants.APPS.SOURCE_CODE + " TEXT)";
+            + DbConstants.APPS.SOURCE_CODE + " TEXT,"
+            + DbConstants.APPS.ARCHIVED + " INTEGER,"
+            + DbConstants.APPS.NO_PACKAGES + " INTEGER,"
+            + DbConstants.APPS.NO_UPDATE_CHECK + " INTEGER)";
 
     private static final String CREATE_STATEMENT_BUILD_RUNS = "CREATE TABLE " + DATABASE_TABLE_BUILD_RUNS + " ("
             + DbConstants.BUILD_RUNS.BUILD_RUN_TYPE + " TEXT PRIMARY KEY,"
@@ -137,6 +140,11 @@ class DbOpenHelper extends SQLiteOpenHelper {
                     " FROM " + DATABASE_TABLE_BUILDS +
                     " WHERE " + DbConstants.BUILDS.VERSION + " IS NOT NULL" +
                     " GROUP BY " + DbConstants.BUILDS.ID + ", " + DbConstants.BUILDS.VERSION_CODE);
+        }
+        if (oldVersion < 14) {
+            db.execSQL("ALTER TABLE " + DATABASE_TABLE_APPS + " ADD COLUMN " + DbConstants.APPS.ARCHIVED + " INTEGER");
+            db.execSQL("ALTER TABLE " + DATABASE_TABLE_APPS + " ADD COLUMN " + DbConstants.APPS.NO_PACKAGES + " INTEGER");
+            db.execSQL("ALTER TABLE " + DATABASE_TABLE_APPS + " ADD COLUMN " + DbConstants.APPS.NO_UPDATE_CHECK + " INTEGER");
         }
         db.setTransactionSuccessful();
         db.endTransaction();

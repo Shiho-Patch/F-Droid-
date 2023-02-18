@@ -65,7 +65,8 @@ public class DetailAppBuildListAdapter extends BaseAdapter {
         binding.version.setText(item.getFullVersion());
         DrawableUtils.setIconWithTint(context, binding.statusIcon, item.getStatus().getIconRes(), binding.version.getCurrentTextColor());
         setBuildTypIcon(binding.buildRunTypeRunning, appBuilds, BuildRunType.RUNNING, binding.version.getCurrentTextColor());
-        setBuildTypIcon(binding.buildRunTypeFinished, appBuilds, BuildRunType.FINISHED, binding.version.getCurrentTextColor());
+        setBuildTypIcon(binding.buildRunTypeFinished, appBuilds, BuildRunType.BUILD, binding.version.getCurrentTextColor());
+        setBuildTypIcon(binding.buildRunTypeUpdate, appBuilds, BuildRunType.UPDATE, binding.version.getCurrentTextColor());
 
         return rowView;
     }
@@ -73,15 +74,6 @@ public class DetailAppBuildListAdapter extends BaseAdapter {
     private void setBuildTypIcon(ImageView bindingBuild, List<AppBuild> builds, BuildRunType running, int color) {
         bindingBuild.setVisibility(builds.stream().anyMatch(a -> a.getBuildRunType() == running) ? View.VISIBLE : View.GONE);
         DrawableUtils.setIconWithTint(context, bindingBuild, running.getIconRes(), color);
-    }
-
-    public int findPosBy(String versionCode, BuildRunType buildRunType) {
-        return appBuildsByVersionCodeAndStatus.stream()
-                .filter(a -> a.get(0).getVersionCode().equals(versionCode)
-                        && a.stream().anyMatch(t -> t.getBuildRunType() == buildRunType))
-                .findFirst()
-                .map(appBuildsByVersionCodeAndStatus::indexOf)
-                .orElse(-1);
     }
 
 }

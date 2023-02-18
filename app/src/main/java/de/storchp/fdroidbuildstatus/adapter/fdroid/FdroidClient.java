@@ -33,7 +33,7 @@ public class FdroidClient {
     private final String baseUrl;
     private final FdroidApi api;
 
-    private Date getLastModified(Response<FdroidBuildRun> response) {
+    private Date getLastModified(Response<? extends RunningResult> response) {
         var date = response.headers().getDate("Last-Modified");
         if (date == null) {
             date = new Date(); // fallback
@@ -47,7 +47,11 @@ public class FdroidClient {
 
     public FdroidClient(String baseUrl) {
         this.baseUrl = baseUrl;
-        var gson = new GsonBuilder().registerTypeAdapter(FailedBuilds.class, new FailedBuilds.Deserializer());
+
+        var gson = new GsonBuilder()
+                .registerTypeAdapter(FailedBuilds.class, new FailedBuilds.Deserializer())
+                .registerTypeAdapter(MissingBuilds.class, new MissingBuilds.Deserializer())
+                .registerTypeAdapterFactory(new BaseCommandResultTypeAdapter.BaseCommandResultTypeAdapterFactory());
 
         var loggingInterceptor = new HttpLoggingInterceptor();
         loggingInterceptor.setLevel(HttpLoggingInterceptor.Level.BASIC);
@@ -68,12 +72,12 @@ public class FdroidClient {
         api = retrofit.create(FdroidApi.class);
     }
 
-    public void getFinishedBuildRun(ApiCallback<FdroidBuildRun> callback) {
-        var call = api.getFinishedBuildRun();
+    public void getBuild(ApiCallback<BuildResult> callback) {
+        var call = api.getBuild();
 
         call.enqueue(new Callback<>() {
             @Override
-            public void onResponse(@NotNull Call<FdroidBuildRun> call, @NotNull Response<FdroidBuildRun> response) {
+            public void onResponse(@NotNull Call<BuildResult> call, @NotNull Response<BuildResult> response) {
                 var buildRun = response.body();
                 if (response.isSuccessful() && buildRun != null) {
                     buildRun.setLastModified(getLastModified(response));
@@ -85,19 +89,19 @@ public class FdroidClient {
             }
 
             @Override
-            public void onFailure(@NotNull Call<FdroidBuildRun> call, @NotNull Throwable t) {
+            public void onFailure(@NotNull Call<BuildResult> call, @NotNull Throwable t) {
                 Log.e(TAG, "Error loading finished build status", t);
                 callback.onResponse(ApiResponse.error(t.getMessage()));
             }
         });
     }
 
-    public void getRunningBuildRun(final ApiCallback<FdroidBuildRun> callback) {
-        var call = api.getRunningBuildRun();
+    public void getRunning(final ApiCallback<RunningResult> callback) {
+        var call = api.getRunning();
 
         call.enqueue(new Callback<>() {
             @Override
-            public void onResponse(@NotNull Call<FdroidBuildRun> call, @NotNull Response<FdroidBuildRun> response) {
+            public void onResponse(@NotNull Call<RunningResult> call, @NotNull Response<RunningResult> response) {
                 var buildRun = response.body();
                 if (response.isSuccessful() && buildRun != null) {
                     buildRun.setLastModified(getLastModified(response));
@@ -109,7 +113,7 @@ public class FdroidClient {
             }
 
             @Override
-            public void onFailure(@NotNull Call<FdroidBuildRun> call, @NotNull Throwable t) {
+            public void onFailure(@NotNull Call<RunningResult> call, @NotNull Throwable t) {
                 Log.e(TAG, "Error loading running build status", t);
                 callback.onResponse(ApiResponse.error(t.getMessage()));
             }
@@ -121,28 +125,29 @@ public class FdroidClient {
         indexCall.enqueue(new Callback<>() {
             @Override
             public void onResponse(@NotNull Call<ResponseBody> call, @NotNull Response<ResponseBody> response) {
-                var body = response.body();
-                if (response.isSuccessful() && body != null) {
-                    try (var jarFile = new JarInputStream(body.byteStream(), true)) {
-                        JarEntry indexEntry = null;
-                        var entry = jarFile.getNextJarEntry();
-                        do {
-                            if (entry.getName().equals(DATA_FILE_NAME)) {
-                                indexEntry = entry;
-                            } else {
-                                entry = jarFile.getNextJarEntry();
-                            }
-                        } while (indexEntry == null && entry != null);
+                try (var body = response.body()) {
+                    if (response.isSuccessful() && body != null) {
+                        try (var jarFile = new JarInputStream(body.byteStream(), true)) {
+                            JarEntry indexEntry = null;
+                            var entry = jarFile.getNextJarEntry();
+                            do {
+                                if (entry.getName().equals(DATA_FILE_NAME)) {
+                                    indexEntry = entry;
+                                } else {
+                                    entry = jarFile.getNextJarEntry();
+                                }
+                            } while (indexEntry == null && entry != null);
 
-                        var index = new GsonBuilder().create().fromJson(new InputStreamReader(jarFile), Index.class);
-                        callback.onResponse(ApiResponse.success(index));
-                    } catch (Exception e) {
+                            var index = new GsonBuilder().create().fromJson(new InputStreamReader(jarFile), Index.class);
+                            callback.onResponse(ApiResponse.success(index));
+                        } catch (Exception e) {
+                            Log.e(TAG, "Error loading repo index: " + response.message());
+                            callback.onResponse(ApiResponse.error(e.getMessage()));
+                        }
+                    } else {
                         Log.e(TAG, "Error loading repo index: " + response.message());
-                        callback.onResponse(ApiResponse.error(e.getMessage()));
+                        callback.onResponse(ApiResponse.error(response.message()));
                     }
-                } else {
-                    Log.e(TAG, "Error loading repo index: " + response.message());
-                    callback.onResponse(ApiResponse.error(response.message()));
                 }
             }
 
@@ -154,13 +159,14 @@ public class FdroidClient {
         });
     }
 
-    public void getUpdate(final ApiCallback<Update> callback) {
+    public void getUpdate(final ApiCallback<UpdateResult> callback) {
         var call = api.getUpdate();
         call.enqueue(new Callback<>() {
             @Override
-            public void onResponse(@NotNull Call<Update> call, @NotNull Response<Update> response) {
+            public void onResponse(@NotNull Call<UpdateResult> call, @NotNull Response<UpdateResult> response) {
                 var update = response.body();
                 if (response.isSuccessful() && update != null) {
+                    update.setLastModified(getLastModified(response));
                     callback.onResponse(ApiResponse.success(update));
                 } else {
                     Log.e(TAG, "Error loading update: " + response.message());
@@ -169,18 +175,18 @@ public class FdroidClient {
             }
 
             @Override
-            public void onFailure(@NotNull Call<Update> call, @NotNull Throwable t) {
+            public void onFailure(@NotNull Call<UpdateResult> call, @NotNull Throwable t) {
                 Log.e(TAG, "Error loading update", t);
                 callback.onResponse(ApiResponse.error(t.getMessage()));
             }
         });
     }
 
-    public void getPublishedVersions(final String id, final ApiCallback<PublishedVersions> callback) {
-        var call = api.getPublishedVersions(id);
+    public void getPublishedVersions(final String id, final ApiCallback<PublishedPackage> callback) {
+        var call = api.getPublishedPackage(id);
         call.enqueue(new Callback<>() {
             @Override
-            public void onResponse(@NotNull Call<PublishedVersions> call, @NotNull Response<PublishedVersions> response) {
+            public void onResponse(@NotNull Call<PublishedPackage> call, @NotNull Response<PublishedPackage> response) {
                 var publishedVersions = response.body();
                 if (response.isSuccessful() && publishedVersions != null) {
                     Log.d(TAG, "loaded published versions");
@@ -195,7 +201,7 @@ public class FdroidClient {
             }
 
             @Override
-            public void onFailure(@NotNull Call<PublishedVersions> call, @NotNull Throwable t) {
+            public void onFailure(@NotNull Call<PublishedPackage> call, @NotNull Throwable t) {
                 Log.e(TAG, "loading published versions for id " + id + " failed" + t);
                 callback.onResponse(ApiResponse.error(t.getMessage()));
             }
@@ -208,16 +214,17 @@ public class FdroidClient {
         call.enqueue(new Callback<>() {
             @Override
             public void onResponse(@NotNull Call<ResponseBody> call, @NotNull Response<ResponseBody> response) {
-                var body = response.body();
-                if (response.isSuccessful() && body != null) {
-                    Log.d(TAG, "loaded logfile: " + call.request().url());
-                    callback.onResponse(ApiResponse.success(body.charStream()));
-                } else if (response.code() == 404 || response.body() == null) {
-                    Log.w(TAG, "logfile not found" + response.message());
-                    callback.onResponse(ApiResponse.error(ApiResponse.Status.NOT_FOUND, response.message()));
-                } else {
-                    Log.e(TAG, "loading logfile failed: " + response.message());
-                    callback.onResponse(ApiResponse.error(response.message()));
+                try (var body = response.body()) {
+                    if (response.isSuccessful() && body != null) {
+                        Log.d(TAG, "loaded logfile: " + call.request().url());
+                        callback.onResponse(ApiResponse.success(body.charStream()));
+                    } else if (response.code() == 404 || body == null) {
+                        Log.w(TAG, "logfile not found" + response.message());
+                        callback.onResponse(ApiResponse.error(ApiResponse.Status.NOT_FOUND, response.message()));
+                    } else {
+                        Log.e(TAG, "loading logfile failed: " + response.message());
+                        callback.onResponse(ApiResponse.error(response.message()));
+                    }
                 }
             }
 
