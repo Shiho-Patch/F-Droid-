@@ -1,3 +1,4 @@
 - Updated translations
 - Update dependencies
 - Partial migration to Kotlin
+- New: update.json integration with missing builds

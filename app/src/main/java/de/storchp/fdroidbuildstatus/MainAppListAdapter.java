@@ -104,6 +104,7 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
         bindingBuild.version.setText(appBuild.getFullVersion());
         setBuildTypIcon(bindingBuild.buildRunTypeRunning, builds, BuildRunType.RUNNING, bindingBuild.version.getCurrentTextColor());
         setBuildTypIcon(bindingBuild.buildRunTypeFinished, builds, BuildRunType.BUILD, bindingBuild.version.getCurrentTextColor());
+        setBuildTypIcon(bindingBuild.buildRunTypeUpdate, builds, BuildRunType.UPDATE, bindingBuild.version.getCurrentTextColor());
         DrawableUtils.setIconWithTint(context, bindingBuild.statusIcon, appBuild.getStatus().getIconRes(), appBuild.getStatus().getIconColor(bindingBuild.version.getCurrentTextColor()));
         binding.appBuilds.addView(bindingBuild.getRoot());
     }
