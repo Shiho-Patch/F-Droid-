@@ -131,5 +131,6 @@
     <string name="title_activity_buildlog">Buildog</string>
     <string name="action_download_buildlog">Download buildlog</string>
     <string name="buildlog_title">Buildlog: %s</string>
+    <string name="bottom_bar_missing">missing</string>
 
 </resources>

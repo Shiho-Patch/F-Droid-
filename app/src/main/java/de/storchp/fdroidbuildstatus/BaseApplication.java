@@ -13,6 +13,7 @@ import de.storchp.fdroidbuildstatus.adapter.gitlab.GitlabClient;
 import de.storchp.fdroidbuildstatus.monitor.MonitorJobService;
 import de.storchp.fdroidbuildstatus.utils.ExceptionHandler;
 import de.storchp.fdroidbuildstatus.utils.NotificationUtils;
+import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
 
 public class BaseApplication extends Application {
 
@@ -75,4 +76,11 @@ public class BaseApplication extends Application {
         return gitlabClient;
     }
 
+    public long getLastUpdate() {
+        return PreferenceUtils.getLastUpdateLoaded(this);
+    }
+
+    public void setLastUpdate() {
+        PreferenceUtils.setLastUpdateLoaded(this, System.currentTimeMillis());
+    }
 }

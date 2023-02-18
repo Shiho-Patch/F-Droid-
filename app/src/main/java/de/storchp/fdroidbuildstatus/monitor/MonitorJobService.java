@@ -22,7 +22,7 @@ import java.util.Objects;
 import de.storchp.fdroidbuildstatus.BaseApplication;
 import de.storchp.fdroidbuildstatus.R;
 import de.storchp.fdroidbuildstatus.adapter.db.DbAdapter;
-import de.storchp.fdroidbuildstatus.adapter.fdroid.BuildCommandResult;
+import de.storchp.fdroidbuildstatus.adapter.fdroid.BuildResult;
 import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.AppNotification;
 import de.storchp.fdroidbuildstatus.model.BuildRunType;
@@ -67,24 +67,36 @@ public class MonitorJobService extends JobService {
         var baseApplication = (BaseApplication) getApplication();
 
         var buildRunType = PreferenceUtils.getBuildCheckType(this);
-        buildRunType.getBuildRun(baseApplication.getFdroidClient(), response -> {
-            Log.d(TAG, "build status response: " + response.isSuccess());
-            if (response.isSuccess()) {
-                var result = response.value();
-                if (result instanceof BuildCommandResult) {
-                    var buildResult = (BuildCommandResult) result;
-                    processBuildRun(buildResult, baseApplication.getDbAdapter(), buildRunType);
+        if (buildRunType == BuildRunType.BUILD) {
+            baseApplication.getFdroidClient().getBuild(response -> {
+                Log.d(TAG, "build response: " + response.isSuccess());
+                if (response.isSuccess()) {
+                    processBuildRun(response.value(), baseApplication.getDbAdapter(), buildRunType);
+                } else {
+                    Log.e(TAG, "MonitorService failed: " + response.errorMessage());
                 }
-            } else {
-                Log.e(TAG, "MonitorService failed: " + response.errorMessage());
-            }
-            jobFinished(params, false);
-        });
+                jobFinished(params, false);
+            });
+        } else if (buildRunType == BuildRunType.RUNNING) {
+            baseApplication.getFdroidClient().getRunning(response -> {
+                Log.d(TAG, "running response: " + response.isSuccess());
+                if (response.isSuccess()) {
+                    var result = response.value();
+                    if (result instanceof BuildResult) {
+                        var buildResult = (BuildResult) result;
+                        processBuildRun(buildResult, baseApplication.getDbAdapter(), buildRunType);
+                    }
+                } else {
+                    Log.e(TAG, "MonitorService failed: " + response.errorMessage());
+                }
+                jobFinished(params, false);
+            });
+        }
 
         return true;
     }
 
-    private void processBuildRun(BuildCommandResult buildRun, DbAdapter dbAdapter, BuildRunType buildRunType) {
+    private void processBuildRun(BuildResult buildRun, DbAdapter dbAdapter, BuildRunType buildRunType) {
         var oldBuildRun = dbAdapter.loadBuildRuns(Collections.singleton(buildRunType)).get(buildRunType);
         Log.d(TAG, "oldBuild Last-Modified: " + (oldBuildRun != null ? oldBuildRun.getLastModified() : "") + ", newBuildRun Last-Modified: " + buildRun.getLastModified());
         if (oldBuildRun == null || !oldBuildRun.getLastModified().equals(buildRun.getLastModified())) {
@@ -98,7 +110,7 @@ public class MonitorJobService extends JobService {
         }
     }
 
-    private void notifyFavourites(final BuildCommandResult buildRun, final DbAdapter dbAdapter, final BuildRunType buildRunType, final Map<String, App> favourites) {
+    private void notifyFavourites(final BuildResult buildRun, final DbAdapter dbAdapter, final BuildRunType buildRunType, final Map<String, App> favourites) {
         var notifiedApps = dbAdapter.getNotificationsFor(buildRunType, buildRun.getStartTimestamp());
         var newFavoriteApps = buildRun.getAllBuilds().stream()
                 .map(i -> new AppNotification(i.getId(), i.getVersionCode()))

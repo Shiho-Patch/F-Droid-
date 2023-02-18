@@ -10,27 +10,27 @@ import com.google.gson.stream.JsonWriter;
 
 import java.io.IOException;
 
-public class BaseCommandResultTypeAdapter extends TypeAdapter<BaseCommandResult> {
+public class BaseCommandResultTypeAdapter extends TypeAdapter<RunningResult> {
 
     private final TypeAdapter<JsonElement> jsonElementAdapter;
-    private final TypeAdapter<BuildCommandResult> buildCommandResultAdapter;
-    private final TypeAdapter<UpdateCommandResult> updateCommandResultTypeAdapter;
-    private final TypeAdapter<UnknownCommandResult> unknownCommandResultTypeAdapter;
+    private final TypeAdapter<BuildResult> buildCommandResultAdapter;
+    private final TypeAdapter<UpdateResult> updateCommandResultTypeAdapter;
+    private final TypeAdapter<UnknownResult> unknownCommandResultTypeAdapter;
 
     public BaseCommandResultTypeAdapter(Gson gson) {
         jsonElementAdapter = gson.getAdapter(JsonElement.class);
-        buildCommandResultAdapter = gson.getAdapter(BuildCommandResult.class);
-        updateCommandResultTypeAdapter = gson.getAdapter(UpdateCommandResult.class);
-        unknownCommandResultTypeAdapter = gson.getAdapter(UnknownCommandResult.class);
+        buildCommandResultAdapter = gson.getAdapter(BuildResult.class);
+        updateCommandResultTypeAdapter = gson.getAdapter(UpdateResult.class);
+        unknownCommandResultTypeAdapter = gson.getAdapter(UnknownResult.class);
     }
 
     @Override
-    public void write(final JsonWriter out, final BaseCommandResult value) {
+    public void write(final JsonWriter out, final RunningResult value) {
         throw new IllegalStateException("Not implemented");
     }
 
     @Override
-    public BaseCommandResult read(final JsonReader in) throws IOException {
+    public RunningResult read(final JsonReader in) throws IOException {
         JsonElement jsonElement = jsonElementAdapter.read(in);
         var subcommand = jsonElement.getAsJsonObject().get("subcommand").getAsString();
         if ("update".equals(subcommand)) {
@@ -49,7 +49,7 @@ public class BaseCommandResultTypeAdapter extends TypeAdapter<BaseCommandResult>
                 return null;
             }
             Class<?> rawType = type.getRawType();
-            if (rawType != BaseCommandResult.class) {
+            if (rawType != RunningResult.class) {
                 return null;
             }
 

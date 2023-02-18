@@ -33,7 +33,7 @@ public class FdroidClient {
     private final String baseUrl;
     private final FdroidApi api;
 
-    private Date getLastModified(Response<? extends BaseCommandResult> response) {
+    private Date getLastModified(Response<? extends RunningResult> response) {
         var date = response.headers().getDate("Last-Modified");
         if (date == null) {
             date = new Date(); // fallback
@@ -72,12 +72,12 @@ public class FdroidClient {
         api = retrofit.create(FdroidApi.class);
     }
 
-    public void getFinishedBuildRun(ApiCallback<BaseCommandResult> callback) {
-        var call = api.getFinishedBuildRun();
+    public void getBuild(ApiCallback<BuildResult> callback) {
+        var call = api.getBuild();
 
         call.enqueue(new Callback<>() {
             @Override
-            public void onResponse(@NotNull Call<BuildCommandResult> call, @NotNull Response<BuildCommandResult> response) {
+            public void onResponse(@NotNull Call<BuildResult> call, @NotNull Response<BuildResult> response) {
                 var buildRun = response.body();
                 if (response.isSuccessful() && buildRun != null) {
                     buildRun.setLastModified(getLastModified(response));
@@ -89,19 +89,19 @@ public class FdroidClient {
             }
 
             @Override
-            public void onFailure(@NotNull Call<BuildCommandResult> call, @NotNull Throwable t) {
+            public void onFailure(@NotNull Call<BuildResult> call, @NotNull Throwable t) {
                 Log.e(TAG, "Error loading finished build status", t);
                 callback.onResponse(ApiResponse.error(t.getMessage()));
             }
         });
     }
 
-    public void getRunningBuildRun(final ApiCallback<BaseCommandResult> callback) {
-        var call = api.getRunningBuildRun();
+    public void getRunning(final ApiCallback<RunningResult> callback) {
+        var call = api.getRunning();
 
         call.enqueue(new Callback<>() {
             @Override
-            public void onResponse(@NotNull Call<BaseCommandResult> call, @NotNull Response<BaseCommandResult> response) {
+            public void onResponse(@NotNull Call<RunningResult> call, @NotNull Response<RunningResult> response) {
                 var buildRun = response.body();
                 if (response.isSuccessful() && buildRun != null) {
                     buildRun.setLastModified(getLastModified(response));
@@ -113,7 +113,7 @@ public class FdroidClient {
             }
 
             @Override
-            public void onFailure(@NotNull Call<BaseCommandResult> call, @NotNull Throwable t) {
+            public void onFailure(@NotNull Call<RunningResult> call, @NotNull Throwable t) {
                 Log.e(TAG, "Error loading running build status", t);
                 callback.onResponse(ApiResponse.error(t.getMessage()));
             }
@@ -159,13 +159,14 @@ public class FdroidClient {
         });
     }
 
-    public void getUpdate(final ApiCallback<UpdateCommandResult> callback) {
+    public void getUpdate(final ApiCallback<UpdateResult> callback) {
         var call = api.getUpdate();
         call.enqueue(new Callback<>() {
             @Override
-            public void onResponse(@NotNull Call<UpdateCommandResult> call, @NotNull Response<UpdateCommandResult> response) {
+            public void onResponse(@NotNull Call<UpdateResult> call, @NotNull Response<UpdateResult> response) {
                 var update = response.body();
                 if (response.isSuccessful() && update != null) {
+                    update.setLastModified(getLastModified(response));
                     callback.onResponse(ApiResponse.success(update));
                 } else {
                     Log.e(TAG, "Error loading update: " + response.message());
@@ -174,18 +175,18 @@ public class FdroidClient {
             }
 
             @Override
-            public void onFailure(@NotNull Call<UpdateCommandResult> call, @NotNull Throwable t) {
+            public void onFailure(@NotNull Call<UpdateResult> call, @NotNull Throwable t) {
                 Log.e(TAG, "Error loading update", t);
                 callback.onResponse(ApiResponse.error(t.getMessage()));
             }
         });
     }
 
-    public void getPublishedVersions(final String id, final ApiCallback<PublishedVersions> callback) {
-        var call = api.getPublishedVersions(id);
+    public void getPublishedVersions(final String id, final ApiCallback<PublishedPackage> callback) {
+        var call = api.getPublishedPackage(id);
         call.enqueue(new Callback<>() {
             @Override
-            public void onResponse(@NotNull Call<PublishedVersions> call, @NotNull Response<PublishedVersions> response) {
+            public void onResponse(@NotNull Call<PublishedPackage> call, @NotNull Response<PublishedPackage> response) {
                 var publishedVersions = response.body();
                 if (response.isSuccessful() && publishedVersions != null) {
                     Log.d(TAG, "loaded published versions");
@@ -200,7 +201,7 @@ public class FdroidClient {
             }
 
             @Override
-            public void onFailure(@NotNull Call<PublishedVersions> call, @NotNull Throwable t) {
+            public void onFailure(@NotNull Call<PublishedPackage> call, @NotNull Throwable t) {
                 Log.e(TAG, "loading published versions for id " + id + " failed" + t);
                 callback.onResponse(ApiResponse.error(t.getMessage()));
             }

@@ -41,13 +41,13 @@ class FdroidClientTest {
     @Test
     void getFinishedBuildRun() throws Exception {
         server.enqueue(new MockResponse().setBody(fromFile("build.json")));
-        var response = new AtomicReference<ApiResponse<BaseCommandResult>>();
+        var response = new AtomicReference<ApiResponse<BuildResult>>();
 
-        client.getFinishedBuildRun(response::set);
+        client.getBuild(response::set);
         await().atMost(1, SECONDS).until(() -> response.get() != null);
 
         assertThat(server.takeRequest().getPath()).isEqualTo("/repo/status/build.json");
-        var buildRun = (BuildCommandResult) response.get().value();
+        var buildRun = response.get().value();
         assertThat(buildRun).isNotNull();
         assertThat(buildRun.getStartTimestamp()).isEqualTo(1665726365000L);
         assertThat(buildRun.getEndTimestamp()).isEqualTo(1665833139602L);
@@ -63,9 +63,9 @@ class FdroidClientTest {
     @Test
     void getRunningBuildRunWithEmptyBuild() throws Exception {
         server.enqueue(new MockResponse().setBody(fromFile("running_build_empty.json")));
-        var response = new AtomicReference<ApiResponse<BaseCommandResult>>();
+        var response = new AtomicReference<ApiResponse<RunningResult>>();
 
-        client.getRunningBuildRun(response::set);
+        client.getRunning(response::set);
         await().atMost(1, SECONDS).until(() -> response.get() != null);
 
         assertThat(server.takeRequest().getPath()).isEqualTo("/repo/status/running.json");
@@ -74,8 +74,8 @@ class FdroidClientTest {
         assertThat(result.getEndTimestamp()).isEqualTo(0L);
         assertThat(result.getSubcommand()).isEqualTo("build");
         assertThat(result.getFdroiddata().getCommitId()).isEqualTo("74a44c1596872bb898ae0f1fb865776006616dd3");
-        assertThat(result).isInstanceOf(BuildCommandResult.class);
-        var buildResult = (BuildCommandResult) result;
+        assertThat(result).isInstanceOf(BuildResult.class);
+        var buildResult = (BuildResult) result;
         assertThat(buildResult.getFailedBuildItems()).isEmpty();
         assertThat(buildResult.getSuccessfulBuildIds()).isEmpty();
         assertThat(buildResult.getAllBuilds()).isEmpty();
@@ -84,9 +84,9 @@ class FdroidClientTest {
     @Test
     void getRunningBuildRunWithDeployCommand() throws Exception {
         server.enqueue(new MockResponse().setBody(fromFile("running_deploy.json")));
-        var response = new AtomicReference<ApiResponse<BaseCommandResult>>();
+        var response = new AtomicReference<ApiResponse<RunningResult>>();
 
-        client.getRunningBuildRun(response::set);
+        client.getRunning(response::set);
         await().atMost(1, SECONDS).until(() -> response.get() != null);
 
         assertThat(server.takeRequest().getPath()).isEqualTo("/repo/status/running.json");
@@ -96,15 +96,15 @@ class FdroidClientTest {
         assertThat(result.getEndTimestamp()).isEqualTo(1665895914221L);
         assertThat(result.getSubcommand()).isEqualTo("deploy");
         assertThat(result.getFdroiddata().getCommitId()).isEqualTo("49c4a127bb64e8f22ec35dc7b6006586e6a25786");
-        assertThat(result).isNotInstanceOf(BuildCommandResult.class);
+        assertThat(result).isNotInstanceOf(BuildResult.class);
     }
 
     @Test
     void getRunningBuildRunWithUpdateCommand() throws Exception {
         server.enqueue(new MockResponse().setBody(fromFile("running_update.json")));
-        var response = new AtomicReference<ApiResponse<BaseCommandResult>>();
+        var response = new AtomicReference<ApiResponse<RunningResult>>();
 
-        client.getRunningBuildRun(response::set);
+        client.getRunning(response::set);
         await().atMost(1, SECONDS).until(() -> response.get() != null);
 
         assertThat(server.takeRequest().getPath()).isEqualTo("/repo/status/running.json");
@@ -114,8 +114,8 @@ class FdroidClientTest {
         assertThat(result.getEndTimestamp()).isEqualTo(1664979743515L);
         assertThat(result.getSubcommand()).isEqualTo("update");
         assertThat(result.getFdroiddata().getCommitId()).isEqualTo("5af8169594303c3c9ca30b672ee12d5b3933250a");
-        assertThat(result).isInstanceOf(UpdateCommandResult.class);
-        var updateResult = (UpdateCommandResult) result;
+        assertThat(result).isInstanceOf(UpdateResult.class);
+        var updateResult = (UpdateResult) result;
         assertThat(updateResult.getMissingBuildItems()).containsExactlyInAnyOrder(
                 new MissingBuildItem("com.espruino.gadgetbridge.banglejs", "216"),
                 new MissingBuildItem("com.standardnotes", "3000518"));
@@ -139,7 +139,7 @@ class FdroidClientTest {
     @Test
     void getUpdate() throws Exception {
         server.enqueue(new MockResponse().setBody(fromFile("update.json")));
-        var response = new AtomicReference<ApiResponse<UpdateCommandResult>>();
+        var response = new AtomicReference<ApiResponse<UpdateResult>>();
 
         client.getUpdate(response::set);
         await().atMost(1, SECONDS).until(() -> response.get() != null);
@@ -241,7 +241,7 @@ class FdroidClientTest {
     @Test
     void getPublishedVersions() throws Exception {
         server.enqueue(new MockResponse().setBody(fromFile("published_versions.json")));
-        var response = new AtomicReference<ApiResponse<PublishedVersions>>();
+        var response = new AtomicReference<ApiResponse<PublishedPackage>>();
 
         client.getPublishedVersions("de.bahnhoefe.deutschlands.bahnhofsfotos", response::set);
         await().atMost(1, SECONDS).until(() -> response.get() != null);
@@ -252,13 +252,13 @@ class FdroidClientTest {
         assertThat(publishedVersions.getPackageName()).isEqualTo("de.bahnhoefe.deutschlands.bahnhofsfotos");
         assertThat(publishedVersions.getSuggestedVersionCode()).isEqualTo("67");
         assertThat(publishedVersions.getPackages()).containsExactlyInAnyOrder(
-                new PublishedVersions.PublishedPackage(
+                new PublishedPackage.PublishedPackage(
                         "13.4.0",
                         "67"),
-                new PublishedVersions.PublishedPackage(
+                new PublishedPackage.PublishedPackage(
                         "13.3.0",
                         "66"),
-                new PublishedVersions.PublishedPackage(
+                new PublishedPackage.PublishedPackage(
                         "13.2.0",
                         "65")
         );
@@ -267,7 +267,7 @@ class FdroidClientTest {
     @Test
     void getPublishedVersionsNotFound() throws Exception {
         server.enqueue(new MockResponse().setResponseCode(404));
-        var response = new AtomicReference<ApiResponse<PublishedVersions>>();
+        var response = new AtomicReference<ApiResponse<PublishedPackage>>();
 
         client.getPublishedVersions("de.bahnhoefe.deutschlands.bahnhofsfotos", response::set);
         await().atMost(1, SECONDS).until(() -> response.get() != null);

@@ -1,6 +1,6 @@
 package de.storchp.fdroidbuildstatus.adapter.fdroid
 
-class BuildCommandResult : BaseCommandResult() {
+class BuildResult : RunningResult() {
     private val failedBuilds = FailedBuilds()
     val successfulBuildIds: Set<SuccessBuildIdItem?> = HashSet()
     val isMaxBuildTimeReached = false
@@ -12,4 +12,13 @@ class BuildCommandResult : BaseCommandResult() {
             allBuilds.addAll(successfulBuildIds)
             return allBuilds
         }
+
+    override fun getMaxBuildTimeReached(): Boolean {
+        return isMaxBuildTimeReached
+    }
+
+    override fun getBuildItems(): Set<BuildItem?> {
+        return HashSet(allBuilds)
+    }
+
 }

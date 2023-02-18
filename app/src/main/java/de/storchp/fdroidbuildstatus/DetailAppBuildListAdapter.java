@@ -65,7 +65,7 @@ public class DetailAppBuildListAdapter extends BaseAdapter {
         binding.version.setText(item.getFullVersion());
         DrawableUtils.setIconWithTint(context, binding.statusIcon, item.getStatus().getIconRes(), binding.version.getCurrentTextColor());
         setBuildTypIcon(binding.buildRunTypeRunning, appBuilds, BuildRunType.RUNNING, binding.version.getCurrentTextColor());
-        setBuildTypIcon(binding.buildRunTypeFinished, appBuilds, BuildRunType.FINISHED, binding.version.getCurrentTextColor());
+        setBuildTypIcon(binding.buildRunTypeFinished, appBuilds, BuildRunType.BUILD, binding.version.getCurrentTextColor());
 
         return rowView;
     }

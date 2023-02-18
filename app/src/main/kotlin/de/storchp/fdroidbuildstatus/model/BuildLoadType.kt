@@ -6,12 +6,12 @@ enum class BuildLoadType(vararg buildRunTypes: BuildRunType) {
             return FINISHED
         }
     },
-    FINISHED(BuildRunType.FINISHED) {
+    FINISHED(BuildRunType.BUILD, BuildRunType.UPDATE) {
         override fun toggle(): BuildLoadType {
             return MERGED
         }
     },
-    MERGED(BuildRunType.FINISHED, BuildRunType.RUNNING) {
+    MERGED(BuildRunType.BUILD, BuildRunType.RUNNING, BuildRunType.UPDATE) {
         override fun toggle(): BuildLoadType {
             return RUNNING
         }

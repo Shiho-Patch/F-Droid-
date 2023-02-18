@@ -37,7 +37,11 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
 
     public MainAppListAdapter(MainActivity context, DbAdapter dbAdapter, Set<BuildRunType> buildRunTypes) {
         super();
-        this.allAppList = dbAdapter.loadAppBuilds(buildRunTypes, PreferenceUtils.isShowFavouritesWithoutBuildStatus(context), PreferenceUtils.isShowSuccessfulBuilds(context), PreferenceUtils.isShowFailedBuilds(context));
+        this.allAppList = dbAdapter.loadAppBuilds(buildRunTypes,
+                PreferenceUtils.isShowFavouritesWithoutBuildStatus(context),
+                PreferenceUtils.isShowSuccessfulBuilds(context),
+                PreferenceUtils.isShowFailedBuilds(context),
+                true); // TODO: set filter
         this.appList = new ArrayList<>(allAppList);
         this.context = context;
         this.dbAdapter = dbAdapter;
@@ -99,7 +103,7 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
         AppBuild appBuild = builds.get(0);
         bindingBuild.version.setText(appBuild.getFullVersion());
         setBuildTypIcon(bindingBuild.buildRunTypeRunning, builds, BuildRunType.RUNNING, bindingBuild.version.getCurrentTextColor());
-        setBuildTypIcon(bindingBuild.buildRunTypeFinished, builds, BuildRunType.FINISHED, bindingBuild.version.getCurrentTextColor());
+        setBuildTypIcon(bindingBuild.buildRunTypeFinished, builds, BuildRunType.BUILD, bindingBuild.version.getCurrentTextColor());
         DrawableUtils.setIconWithTint(context, bindingBuild.statusIcon, appBuild.getStatus().getIconRes(), appBuild.getStatus().getIconColor(bindingBuild.version.getCurrentTextColor()));
         binding.appBuilds.addView(bindingBuild.getRoot());
     }
