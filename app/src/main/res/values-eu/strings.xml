@@ -32,7 +32,7 @@
     <string name="title_activity_settings">Ezarpenak</string>
     <string name="app_info_title">Buruz</string>
     <string name="about_version">Bertsioa:</string>
-    <string name="about_info">Aplikazio Hau irakurtzen <b><a href="http://f-droid.org">F-Droid</a></b> eraikitzeko egoera batetik <b><a href="http://f-droid.org/repo/status/build.json">Amaitu</a></b> eta/edo <b><a href="http://f-droid.org/repo/status/running.json">Exekutatzen</a></b> eraikitzeko zikloak.<br/> Da lizentziapean <b><a href="http://choosealicense.com/licenses/mit/">MIT-Lizentzia</a></b>.<br/> App garapena eta Gai Codeberg: <b><a href="http://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Aplikazio Hau irakurtzen <b><a href="http://f-droid.org">F-Droid</a></b> eraikitzeko egoera batetik <b><a href="http://f-droid.org/repo/status/build.json">Amaitu</a></b> eta/edo <b><a href="http://f-droid.org/repo/status/running.json">Exekutatzen</a></b> eraikitzeko zikloak.<br /> Da lizentziapean <b><a href="http://choosealicense.com/licenses/mit/">MIT-Lizentzia</a></b>.<br /> App garapena eta Gai Codeberg: <b><a href="http://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="about_last_update_build_label">Azken eguneratzea build.json:</string>
     <string name="about_last_update_running_label">Azken eguneratzea running.json:</string>
     <string name="load_index_question">Bilaketaren emaitzak hobetzeko eta aplikazioa pantaila-izenak, deskargatu ahal izango duzu, F-Droid repo indizea (&gt; 5 MB). Hori egin daiteke, geroago menu bidez.</string>
@@ -108,6 +108,6 @@
     <string name="clear_filter">garbitu iragazkia</string>
     <string name="build_cycle_all">ziklo guztiak</string>
     <string name="build_cycle">eraikitze-zikloa</string>
-    <string name="build_status">eraikitze-egoera</string>
+    <string name="status_filter">eraikitze-egoera</string>
     <string name="build_status_all">herrialde guztiak</string>
 </resources>

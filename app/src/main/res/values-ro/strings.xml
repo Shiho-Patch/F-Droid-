@@ -23,7 +23,7 @@
     <string name="update_check_title">Verificați periodic starea construcției</string>
     <string name="build_status_last_modified">Modificată:</string>
     <string name="about_version">Versiunea:</string>
-    <string name="about_info">Această aplicație citește starea de construcție <b><a href="https://f-droid.org">F-Droid</a></b> din <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> și/sau <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> cicluri de construcție.<br/> Este licențiată sub <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/> Dezvoltarea aplicației și Probleme pe Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Această aplicație citește starea de construcție <b><a href="https://f-droid.org">F-Droid</a></b> din <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> și/sau <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> cicluri de construcție.<br /> Este licențiată sub <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br /> Dezvoltarea aplicației și Probleme pe Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="about_last_update_build_label">Ultima actualizare build.json:</string>
     <string name="about_last_update_running_label">Ultima actualizare running.json:</string>
     <string name="channel_name">Generalități</string>
@@ -109,5 +109,5 @@
     <string name="build_cycle_all">toate ciclurile</string>
     <string name="build_status_all">toate statele</string>
     <string name="build_cycle">ciclu de construire</string>
-    <string name="build_status">stare de construcție</string>
+    <string name="status_filter">stare de construcție</string>
 </resources>

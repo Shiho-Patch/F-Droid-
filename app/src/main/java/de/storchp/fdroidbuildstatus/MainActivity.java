@@ -8,7 +8,6 @@ import android.app.AlertDialog;
 import android.app.SearchManager;
 import android.content.Context;
 import android.content.Intent;
-import android.graphics.drawable.Drawable;
 import android.graphics.drawable.InsetDrawable;
 import android.os.Bundle;
 import android.os.Parcelable;
@@ -43,6 +42,7 @@ import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.BuildLoadType;
 import de.storchp.fdroidbuildstatus.model.BuildRun;
 import de.storchp.fdroidbuildstatus.model.BuildRunType;
+import de.storchp.fdroidbuildstatus.model.StatusFilter;
 import de.storchp.fdroidbuildstatus.monitor.MonitorJobService;
 import de.storchp.fdroidbuildstatus.utils.Constants;
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils;
@@ -131,7 +131,7 @@ public class MainActivity extends AppCompatActivity {
 
         binding.chipCycle.setOnClickListener(this::showBuildCycleMenu);
         binding.chipStatus.setOnClickListener(this::showBuildStatusMenu);
-        binding.chipFavourite.setCheckedIcon(DrawableUtils.getTintedDrawable(this, R.drawable.ic_star_24px, binding.chipStatus.getCurrentTextColor()));
+        binding.chipFavourite.setCheckedIcon(DrawableUtils.getTintedDrawable(this, R.drawable.ic_favourite_24px, binding.chipStatus.getCurrentTextColor()));
     }
 
     private void showBuildCycleMenu(View v) {
@@ -167,21 +167,23 @@ public class MainActivity extends AppCompatActivity {
 
         popup.setOnMenuItemClickListener(menuItem -> {
             if (menuItem.getItemId() == R.id.build_status_successful) {
-                PreferenceUtils.setShowSuccessfulBuilds(this, true);
-                PreferenceUtils.setShowFailedBuilds(this, false);
-                PreferenceUtils.setShowMissingBuilds(this, false);
+                PreferenceUtils.setStatusFilter(this, StatusFilter.SUCCESSFUL_BUILD);
             } else if (menuItem.getItemId() == R.id.build_status_failed) {
-                PreferenceUtils.setShowSuccessfulBuilds(this, false);
-                PreferenceUtils.setShowFailedBuilds(this, true);
-                PreferenceUtils.setShowMissingBuilds(this, false);
+                PreferenceUtils.setStatusFilter(this, StatusFilter.FAILED_BUILD);
             } else if (menuItem.getItemId() == R.id.build_status_missing) {
-                PreferenceUtils.setShowMissingBuilds(this, true);
-                PreferenceUtils.setShowSuccessfulBuilds(this, false);
-                PreferenceUtils.setShowFailedBuilds(this, false);
+                PreferenceUtils.setStatusFilter(this, StatusFilter.MISSING_BUILD);
+            } else if (menuItem.getItemId() == R.id.status_disabled) {
+                PreferenceUtils.setStatusFilter(this, StatusFilter.DISABLED);
+            } else if (menuItem.getItemId() == R.id.status_archived) {
+                PreferenceUtils.setStatusFilter(this, StatusFilter.ARCHIVED);
+            } else if (menuItem.getItemId() == R.id.status_needs_update) {
+                PreferenceUtils.setStatusFilter(this, StatusFilter.NEEDS_UPDATE);
+            } else if (menuItem.getItemId() == R.id.status_no_packages) {
+                PreferenceUtils.setStatusFilter(this, StatusFilter.NO_PACKAGES);
+            } else if (menuItem.getItemId() == R.id.status_no_update_check) {
+                PreferenceUtils.setStatusFilter(this, StatusFilter.NO_UPDATE_CHECK);
             } else {
-                PreferenceUtils.setShowSuccessfulBuilds(this, true);
-                PreferenceUtils.setShowFailedBuilds(this, true);
-                PreferenceUtils.setShowMissingBuilds(this, true);
+                PreferenceUtils.setStatusFilter(this, StatusFilter.NONE);
             }
             setChipStatus();
             refreshList();
@@ -280,26 +282,18 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void setChipStatus() {
-        var statusText = "";
-        if (PreferenceUtils.isShowSuccessfulBuilds(this) && !PreferenceUtils.isShowFailedBuilds(this)) {
-            statusText = getString(R.string.bottom_bar_success);
-            setChipColorWithIcon(binding.chipStatus, DrawableUtils.getTintedDrawable(this, R.drawable.ic_check_24px, getChipForegroundColor(true)), R.color.colorPrimary, true);
-        } else if (PreferenceUtils.isShowFailedBuilds(this) && !PreferenceUtils.isShowSuccessfulBuilds(this)) {
-            statusText = getString(R.string.bottom_bar_failed);
-            setChipColorWithIcon(binding.chipStatus, DrawableUtils.getTintedDrawable(this, R.drawable.ic_error_outline_24px, getChipForegroundColor(true)), R.color.colorPrimary, true);
-        } else if (PreferenceUtils.isShowMissingBuilds(this) && !PreferenceUtils.isShowMissingBuilds(this)) {
-            statusText = getString(R.string.bottom_bar_missing);
-            setChipColorWithIcon(binding.chipStatus, DrawableUtils.getTintedDrawable(this, R.drawable.ic_questionmark_outline_24px, getChipForegroundColor(true)), R.color.colorPrimary, true);
-        } else {
-            statusText = getString(R.string.build_status);
-            setChipColorWithIcon(binding.chipStatus, null, R.color.fullTransparent, false);
-        }
-        binding.chipStatus.setText(statusText);
+        var statusFilter = PreferenceUtils.getStatusFilter(this);
+        setChipColorWithIcon(binding.chipStatus, statusFilter.getIconRes(), statusFilter.isActive());
+        binding.chipStatus.setText(statusFilter.getTextRes());
     }
 
-    private void setChipColorWithIcon(final Chip binding, final Drawable drawable, final int colorPrimary, final boolean active) {
-        binding.setChipIcon(drawable);
-        binding.setChipBackgroundColorResource(colorPrimary);
+    private void setChipColorWithIcon(Chip binding, int iconRes, boolean active) {
+        if (iconRes != 0) {
+            binding.setChipIcon(DrawableUtils.getTintedDrawable(this, iconRes, getChipForegroundColor(active)));
+        } else {
+            binding.setChipIcon(null);
+        }
+        binding.setChipBackgroundColorResource(active ? R.color.colorPrimary : R.color.fullTransparent);
         binding.setTextColor(getChipForegroundColor(active));
         binding.setCloseIconTintResource(getChipForegroundColorRes(active));
         binding.setChipStrokeColorResource(active ? R.color.colorPrimary : R.color.colorForeground);
@@ -311,15 +305,15 @@ public class MainActivity extends AppCompatActivity {
         switch (buildLoadType) {
             case RUNNING:
                 cycleText = getString(R.string.bottom_bar_running);
-                setChipColorWithIcon(binding.chipCycle, DrawableUtils.getTintedDrawable(this, R.drawable.ic_directions_run_24px, getChipForegroundColor(true)), R.color.colorPrimary, true);
+                setChipColorWithIcon(binding.chipCycle, R.drawable.ic_directions_run_24px, true);
                 break;
             case FINISHED:
                 cycleText = getString(R.string.bottom_bar_finished);
-                setChipColorWithIcon(binding.chipCycle, DrawableUtils.getTintedDrawable(this, R.drawable.ic_history_24px, getChipForegroundColor(true)), R.color.colorPrimary, true);
+                setChipColorWithIcon(binding.chipCycle, R.drawable.ic_history_24px, true);
                 break;
             default:
                 cycleText = getString(R.string.build_cycle);
-                setChipColorWithIcon(binding.chipCycle, null, R.color.fullTransparent, false);
+                setChipColorWithIcon(binding.chipCycle, 0, false);
         }
         binding.chipCycle.setText(cycleText);
     }
@@ -389,7 +383,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void loadData(BuildLoadType buildLoadType, boolean forceUpdate) {
-        var buildRuns = baseApplication.getDbAdapter().loadBuildRuns(buildLoadType.getBuildRunTypes());
+        var buildRuns = baseApplication.getDbAdapter().loadBuildRuns();
         reloadList(buildLoadType, buildRuns);
 
         if (!forceUpdate && (System.currentTimeMillis() - baseApplication.getLastUpdate()) < Constants.TIME.ONE_HOUR) {
@@ -443,9 +437,9 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void reloadList(BuildLoadType buildLoadType, Map<BuildRunType, BuildRun> cachedBuildRuns) {
-        setBuildStatusText(cachedBuildRuns != null ? cachedBuildRuns : baseApplication.getDbAdapter().loadBuildRuns(buildLoadType.getBuildRunTypes()));
+        setBuildStatusText(cachedBuildRuns != null ? cachedBuildRuns : baseApplication.getDbAdapter().loadBuildRuns());
 
-        adapter = new MainAppListAdapter(MainActivity.this, baseApplication.getDbAdapter(), buildLoadType.getBuildRunTypes());
+        adapter = new MainAppListAdapter(MainActivity.this, baseApplication.getDbAdapter(), buildLoadType.getBuildRunType());
         binding.buildList.setAdapter(adapter);
 
         if (!TextUtils.isEmpty(lastSearch)) {

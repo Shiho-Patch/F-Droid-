@@ -73,7 +73,7 @@
     <string name="build_log_not_found">No se encontró el registro de compilación</string>
     <string name="build_status_head_running_command">ejecutando %s</string>
     <string name="build_cycle">ciclo de compilación</string>
-    <string name="build_status">estado de la compilación</string>
+    <string name="status_filter">estado de la compilación</string>
     <string name="clear_filter">limpiar filtro</string>
     <string name="build_cycle_all">todos los ciclos</string>
     <string name="build_status_all">todos los estados</string>
@@ -109,7 +109,7 @@
     <string name="bottom_bar_success">éxito</string>
     <string name="bottom_bar_failed">fallo</string>
     <string name="build_status_head_finished_command">%s completado</string>
-    <string name="about_info">Esta aplicación lee el estado de compilación de <b><a href="https://f-droid.org">F-Droid</a></b> desde <b><a href="https://f-droid.org/repo/status/build.json">Terminado</a></b> y/o <b><a href="https://f-droid.org/repo/status/running.json">Ejecutando</a></b> ciclos de compilación.<br/> Tiene licencia bajo <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/> Desarrollo de aplicaciones y problemas en Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Esta aplicación lee el estado de compilación de <b><a href="https://f-droid.org">F-Droid</a></b> desde <b><a href="https://f-droid.org/repo/status/build.json">Terminado</a></b> y/o <b><a href="https://f-droid.org/repo/status/running.json">Ejecutando</a></b> ciclos de compilación.<br /> Tiene licencia bajo <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br /> Desarrollo de aplicaciones y problemas en Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="notification_permission_needed">Se necesita un permiso de notificación para activar la comprobación de antecedentes.</string>
     <string name="website_build_status_running">actualmente en curso</string>
     <string name="website_build_status_loading">cargando…</string>

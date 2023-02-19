@@ -32,7 +32,7 @@ class AppTest {
                 "name",
                 true);
 
-        assertThat(app.getFavouriteIcon()).isEqualTo(R.drawable.ic_star_24px);
+        assertThat(app.getFavouriteIcon()).isEqualTo(R.drawable.ic_favourite_24px);
     }
 
     @Test
@@ -41,7 +41,7 @@ class AppTest {
                 "name",
                 false);
 
-        assertThat(app.getFavouriteIcon()).isEqualTo(R.drawable.ic_star_border_24px);
+        assertThat(app.getFavouriteIcon()).isEqualTo(R.drawable.ic_no_favourite_24px);
     }
 
     @Test

@@ -15,7 +15,6 @@ import android.util.Log;
 
 import androidx.core.content.ContextCompat;
 
-import java.util.Collections;
 import java.util.Map;
 import java.util.Objects;
 
@@ -97,7 +96,7 @@ public class MonitorJobService extends JobService {
     }
 
     private void processBuildRun(BuildResult buildRun, DbAdapter dbAdapter, BuildRunType buildRunType) {
-        var oldBuildRun = dbAdapter.loadBuildRuns(Collections.singleton(buildRunType)).get(buildRunType);
+        var oldBuildRun = dbAdapter.loadBuildRuns().get(buildRunType);
         Log.d(TAG, "oldBuild Last-Modified: " + (oldBuildRun != null ? oldBuildRun.getLastModified() : "") + ", newBuildRun Last-Modified: " + buildRun.getLastModified());
         if (oldBuildRun == null || !oldBuildRun.getLastModified().equals(buildRun.getLastModified())) {
             dbAdapter.saveBuildRun(buildRun, buildRunType);

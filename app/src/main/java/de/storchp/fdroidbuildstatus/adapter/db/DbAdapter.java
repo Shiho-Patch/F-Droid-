@@ -13,9 +13,9 @@ import android.database.sqlite.SQLiteDatabase;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Date;
@@ -36,6 +36,7 @@ import de.storchp.fdroidbuildstatus.model.AppNotification;
 import de.storchp.fdroidbuildstatus.model.BuildRun;
 import de.storchp.fdroidbuildstatus.model.BuildRunType;
 import de.storchp.fdroidbuildstatus.model.BuildStatus;
+import de.storchp.fdroidbuildstatus.model.StatusFilter;
 
 public class DbAdapter {
 
@@ -169,7 +170,7 @@ public class DbAdapter {
         valuesBuildRun.put(DbConstants.BUILD_RUNS.BUILD_RUN_TYPE, buildRunType.name());
         valuesBuildRun.put(DbConstants.BUILD_RUNS.START, buildRun.getStartTimestamp());
         valuesBuildRun.put(DbConstants.BUILD_RUNS.END, buildRun.getEndTimestamp());
-        valuesBuildRun.put(DbConstants.BUILD_RUNS.LAST_MODIFIED, buildRun.getLastModified().getTime());
+        valuesBuildRun.put(DbConstants.BUILD_RUNS.LAST_MODIFIED, buildRun.getLastModified() != null ? buildRun.getLastModified().getTime() : null);
         valuesBuildRun.put(DbConstants.BUILD_RUNS.LAST_UPDATED, System.currentTimeMillis());
         valuesBuildRun.put(DbConstants.BUILD_RUNS.MAX_BUILD_TIME_REACHED, buildRun.getMaxBuildTimeReached() ? 1 : 0);
         valuesBuildRun.put(DbConstants.BUILD_RUNS.SUBCOMMAND, buildRun.getSubcommand());
@@ -192,26 +193,25 @@ public class DbAdapter {
     }
 
     @NonNull
-    public Map<BuildRunType, BuildRun> loadBuildRuns(Set<BuildRunType> buildRunTypes) {
+    public Map<BuildRunType, BuildRun> loadBuildRuns() {
         var buildRuns = new HashMap<BuildRunType, BuildRun>();
-        if (buildRunTypes.isEmpty()) {
-            return buildRuns;
-        }
 
-        try (Cursor cursorBuildRuns = db.rawQuery("SELECT * FROM " + DATABASE_TABLE_BUILD_RUNS + " WHERE " + DbConstants.BUILD_RUNS.BUILD_RUN_TYPE + " IN (" + makePlaceholders(buildRunTypes.size()) + ")", toArray(buildRunTypes))) {
+        try (Cursor cursorBuildRuns = db.rawQuery("SELECT * FROM " + DATABASE_TABLE_BUILD_RUNS, new String[]{})) {
             while (cursorBuildRuns.moveToNext()) {
                 var buildRun = createBuildRunFromCursor(cursorBuildRuns);
-                buildRuns.put(buildRun.getBuildRunType(), buildRun);
-                try (Cursor cursorBuildCount = db.rawQuery("SELECT " + DbConstants.BUILDS.STATUS + ", count(*) AS " + DbConstants.COUNTER + " FROM " + DATABASE_TABLE_BUILDS + " WHERE " + DbConstants.BUILDS.BUILD_RUN_TYPE + " = ? GROUP BY " + DbConstants.BUILDS.STATUS, new String[]{buildRun.getBuildRunType().name()})) {
-                    while (cursorBuildCount.moveToNext()) {
-                        int count = cursorBuildCount.getInt(cursorBuildCount.getColumnIndexOrThrow(DbConstants.COUNTER));
-                        switch (BuildStatus.valueOf(cursorBuildCount.getString(cursorBuildCount.getColumnIndexOrThrow(DbConstants.BUILDS.STATUS)))) {
-                            case SUCCESS:
-                                buildRun.setSuccessCount(count);
-                                break;
-                            case FAILED:
-                                buildRun.setFailedCount(count);
-                                break;
+                if (buildRun != null) {
+                    buildRuns.put(buildRun.getBuildRunType(), buildRun);
+                    try (Cursor cursorBuildCount = db.rawQuery("SELECT " + DbConstants.BUILDS.STATUS + ", count(*) AS " + DbConstants.COUNTER + " FROM " + DATABASE_TABLE_BUILDS + " WHERE " + DbConstants.BUILDS.BUILD_RUN_TYPE + " = ? GROUP BY " + DbConstants.BUILDS.STATUS, new String[]{buildRun.getBuildRunType().name()})) {
+                        while (cursorBuildCount.moveToNext()) {
+                            int count = cursorBuildCount.getInt(cursorBuildCount.getColumnIndexOrThrow(DbConstants.COUNTER));
+                            switch (BuildStatus.valueOf(cursorBuildCount.getString(cursorBuildCount.getColumnIndexOrThrow(DbConstants.BUILDS.STATUS)))) {
+                                case SUCCESS:
+                                    buildRun.setSuccessCount(count);
+                                    break;
+                                case FAILED:
+                                    buildRun.setFailedCount(count);
+                                    break;
+                            }
                         }
                     }
                 }
@@ -220,78 +220,98 @@ public class DbAdapter {
         return buildRuns;
     }
 
-    public List<de.storchp.fdroidbuildstatus.model.App> loadAppBuilds(Set<BuildRunType> buildRunTypes, boolean includeFavorites, boolean includeSuccessful, boolean includeFailed, boolean includeMissing) {
+    public List<de.storchp.fdroidbuildstatus.model.App> loadAppBuilds(BuildRunType buildRunType, boolean includeFavorites, StatusFilter statusFilter) {
         Map<String, de.storchp.fdroidbuildstatus.model.App> favourites = includeFavorites ? getFavourites() : Collections.emptyMap();
         var apps = new ArrayList<de.storchp.fdroidbuildstatus.model.App>();
-        if (!buildRunTypes.isEmpty()) {
-            try (Cursor cursor = db.rawQuery("SELECT b." + DbConstants.BUILDS.BUILD_RUN_TYPE
-                    + ", b." + DbConstants.BUILDS.ID
-                    + ", b." + DbConstants.BUILDS.STATUS
-                    + ", v." + DbConstants.VERSIONS.VERSION_NAME
-                    + ", b." + DbConstants.BUILDS.VERSION_CODE
-                    + ", a." + DbConstants.APPS.SOURCE_CODE
-                    + ", a." + DbConstants.APPS.NAME
-                    + ", a." + DbConstants.APPS.FAVOURITE
-                    + ", r." + DbConstants.BUILD_RUNS.DATA_COMMIT_ID
-                    + ", a." + DbConstants.APPS.DISABLED
-                    + ", a." + DbConstants.APPS.NEEDS_UPDATE
-                    + ", a." + DbConstants.APPS.ARCHIVED
-                    + ", a." + DbConstants.APPS.NO_PACKAGES
-                    + ", a." + DbConstants.APPS.NO_UPDATE_CHECK
-                    + " FROM " + DATABASE_TABLE_BUILDS + " b "
-                    + " LEFT JOIN " + DATABASE_TABLE_VERSIONS + " v ON b." + DbConstants.BUILDS.ID + " = v." + DbConstants.VERSIONS.ID + " AND b." + DbConstants.BUILDS.VERSION_CODE + " = v." + DbConstants.VERSIONS.VERSION_CODE
-                    + " LEFT JOIN " + DATABASE_TABLE_APPS + " a ON b." + DbConstants.BUILDS.ID + " = a." + DbConstants.APPS.ID
-                    + " LEFT JOIN " + DATABASE_TABLE_BUILD_RUNS + " r ON r." + DbConstants.BUILD_RUNS.BUILD_RUN_TYPE + " = b." + DbConstants.BUILD_RUNS.BUILD_RUN_TYPE
-                    + " WHERE b." + DbConstants.BUILDS.BUILD_RUN_TYPE + " IN (" + makePlaceholders(buildRunTypes.size()) + ")"
-                    + " ORDER BY b." + DbConstants.BUILDS.ID, toArray(buildRunTypes))) {
-                de.storchp.fdroidbuildstatus.model.App app = null;
-                while (cursor.moveToNext()) {
-                    var id = cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.BUILDS.ID));
-                    if (app == null || !app.getId().equals(id)) {
-                        app = new de.storchp.fdroidbuildstatus.model.App(
-                                id,
-                                cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.APPS.NAME)),
-                                cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.FAVOURITE)) == 1,
-                                cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.APPS.SOURCE_CODE)),
-                                cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.DISABLED)) == 1,
-                                cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.NEEDS_UPDATE)) == 1,
-                                cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.ARCHIVED)) == 1,
-                                cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.NO_PACKAGES)) == 1,
-                                cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.NO_UPDATE_CHECK)) == 1
-                        );
-                    }
-                    var appBuild = createAppBuildFromCursor(cursor);
-                    if ((includeSuccessful && appBuild.getStatus() == BuildStatus.SUCCESS)
-                            || (includeFailed && appBuild.getStatus() == BuildStatus.FAILED)
-                            || includeMissing && appBuild.getStatus() == BuildStatus.MISSING) {
-                        app.getAppBuilds().add(appBuild);
-                        if (!includeFavorites || app.getFavourite()) {
-                            if (!apps.contains(app)) {
-                                apps.add(app);
-                                favourites.remove(id);
-                            }
-                        }
-                    }
+        var appFilter = "";
+        if (statusFilter == StatusFilter.DISABLED) {
+            appFilter = " AND a." + DbConstants.APPS.DISABLED + " = 1";
+        } else if (statusFilter == StatusFilter.ARCHIVED) {
+            appFilter = " AND a." + DbConstants.APPS.ARCHIVED + " = 1";
+        } else if (statusFilter == StatusFilter.NEEDS_UPDATE) {
+            appFilter = " AND a." + DbConstants.APPS.NEEDS_UPDATE + " = 1";
+        } else if (statusFilter == StatusFilter.NO_PACKAGES) {
+            appFilter = " AND a." + DbConstants.APPS.NO_PACKAGES + " = 1";
+        } else if (statusFilter == StatusFilter.NO_UPDATE_CHECK) {
+            appFilter = " AND a." + DbConstants.APPS.NO_UPDATE_CHECK + " = 1";
+        }
+        var buildRunTypeFilter = "";
+        if (buildRunType != null) {
+            buildRunTypeFilter = " AND b." + DbConstants.BUILDS.BUILD_RUN_TYPE + " = '" + buildRunType.name() + "'";
+        }
+        try (Cursor cursor = db.rawQuery("SELECT b." + DbConstants.BUILDS.BUILD_RUN_TYPE
+                + ", a." + DbConstants.APPS.ID
+                + ", b." + DbConstants.BUILDS.STATUS
+                + ", v." + DbConstants.VERSIONS.VERSION_NAME
+                + ", b." + DbConstants.BUILDS.VERSION_CODE
+                + ", a." + DbConstants.APPS.SOURCE_CODE
+                + ", a." + DbConstants.APPS.NAME
+                + ", a." + DbConstants.APPS.FAVOURITE
+                + ", r." + DbConstants.BUILD_RUNS.DATA_COMMIT_ID
+                + ", a." + DbConstants.APPS.DISABLED
+                + ", a." + DbConstants.APPS.NEEDS_UPDATE
+                + ", a." + DbConstants.APPS.ARCHIVED
+                + ", a." + DbConstants.APPS.NO_PACKAGES
+                + ", a." + DbConstants.APPS.NO_UPDATE_CHECK
+                + " FROM " + DATABASE_TABLE_APPS + " a "
+                + " LEFT JOIN " + DATABASE_TABLE_BUILDS + " b ON b." + DbConstants.BUILDS.ID + " = a." + DbConstants.APPS.ID
+                + " LEFT JOIN " + DATABASE_TABLE_VERSIONS + " v ON b." + DbConstants.BUILDS.ID + " = v." + DbConstants.VERSIONS.ID + " AND b." + DbConstants.BUILDS.VERSION_CODE + " = v." + DbConstants.VERSIONS.VERSION_CODE
+                + " LEFT JOIN " + DATABASE_TABLE_BUILD_RUNS + " r ON r." + DbConstants.BUILD_RUNS.BUILD_RUN_TYPE + " = b." + DbConstants.BUILD_RUNS.BUILD_RUN_TYPE
+                + " WHERE 1 = 1 "
+                + buildRunTypeFilter
+                + appFilter
+                + " ORDER BY b." + DbConstants.BUILDS.ID, new String[]{})) {
+            de.storchp.fdroidbuildstatus.model.App app = null;
+            while (cursor.moveToNext()) {
+                var id = cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.APPS.ID));
+                if (app == null || !app.getId().equals(id)) {
+                    app = new de.storchp.fdroidbuildstatus.model.App(
+                            id,
+                            cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.APPS.NAME)),
+                            cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.FAVOURITE)) == 1,
+                            cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.APPS.SOURCE_CODE)),
+                            cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.DISABLED)) == 1,
+                            cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.NEEDS_UPDATE)) == 1,
+                            cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.ARCHIVED)) == 1,
+                            cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.NO_PACKAGES)) == 1,
+                            cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.NO_UPDATE_CHECK)) == 1
+                    );
+                }
+                var appBuild = createAppBuildFromCursor(cursor);
+                if (appBuild != null && (!statusFilter.isBuildFilter()
+                        || (statusFilter == StatusFilter.SUCCESSFUL_BUILD && appBuild.getStatus() == BuildStatus.SUCCESS)
+                        || (statusFilter == StatusFilter.FAILED_BUILD && appBuild.getStatus() == BuildStatus.FAILED)
+                        || (statusFilter == StatusFilter.MISSING_BUILD && appBuild.getStatus() == BuildStatus.MISSING))) {
+                    app.getAppBuilds().add(appBuild);
+                }
+
+                if (apps.contains(app)) {
+                    continue;
+                }
+                if ((!includeFavorites || app.getFavourite())
+                        && (!statusFilter.isBuildFilter() || !app.getAppBuilds().isEmpty())
+                        || statusFilter.isAppFilter()) {
+                    apps.add(app);
+                    favourites.remove(app.getId());
                 }
             }
         }
 
         // include rest of the favorites if no other filter is set
-        if (includeSuccessful && includeFailed && buildRunTypes.size() > 1) {
+        if (statusFilter == StatusFilter.NONE && buildRunType != null) {
             apps.addAll(favourites.values());
         }
 
         return apps;
     }
 
-    public de.storchp.fdroidbuildstatus.model.App loadAppBuilds(String id, Set<BuildRunType> buildRunTypes) {
+    public de.storchp.fdroidbuildstatus.model.App loadAppBuilds(String id) {
         if (id == null) {
             return null;
         }
         de.storchp.fdroidbuildstatus.model.App app = null;
         var selectionArgs = new ArrayList<String>();
         selectionArgs.add(id);
-        selectionArgs.addAll(Arrays.asList(toArray(buildRunTypes)));
 
         try (Cursor cursor = db.rawQuery("SELECT b." + DbConstants.BUILDS.BUILD_RUN_TYPE
                         + ", b." + DbConstants.BUILDS.ID
@@ -307,11 +327,11 @@ public class DbAdapter {
                         + ", a." + DbConstants.APPS.ARCHIVED
                         + ", a." + DbConstants.APPS.NO_PACKAGES
                         + ", a." + DbConstants.APPS.NO_UPDATE_CHECK
-                        + " FROM " + DATABASE_TABLE_BUILDS + " b "
+                        + " FROM " + DATABASE_TABLE_APPS + " a "
+                        + " LEFT JOIN " + DATABASE_TABLE_BUILDS + " b ON b." + DbConstants.BUILDS.ID + " = a." + DbConstants.APPS.ID
                         + " LEFT JOIN " + DATABASE_TABLE_VERSIONS + " v ON b." + DbConstants.BUILDS.ID + " = v." + DbConstants.VERSIONS.ID + " AND b." + DbConstants.BUILDS.VERSION_CODE + " = v." + DbConstants.VERSIONS.VERSION_CODE
-                        + " LEFT JOIN " + DATABASE_TABLE_APPS + " a ON b." + DbConstants.BUILDS.ID + " = a." + DbConstants.APPS.ID
                         + " LEFT JOIN " + DATABASE_TABLE_BUILD_RUNS + " r ON r." + DbConstants.BUILD_RUNS.BUILD_RUN_TYPE + " = b." + DbConstants.BUILD_RUNS.BUILD_RUN_TYPE
-                        + " WHERE b." + DbConstants.BUILDS.ID + " = ? AND b." + DbConstants.BUILDS.BUILD_RUN_TYPE + " IN (" + makePlaceholders(buildRunTypes.size()) + ")"
+                        + " WHERE b." + DbConstants.BUILDS.ID + " = ?"
                 , selectionArgs.toArray(new String[0]))) {
             while (cursor.moveToNext()) {
                 if (app == null) {
@@ -327,7 +347,10 @@ public class DbAdapter {
                             cursor.getInt(cursor.getColumnIndexOrThrow(DbConstants.APPS.NO_UPDATE_CHECK)) == 1);
                 }
 
-                app.getAppBuilds().add(createAppBuildFromCursor(cursor));
+                var appBuild = createAppBuildFromCursor(cursor);
+                if (appBuild != null) {
+                    app.getAppBuilds().add(appBuild);
+                }
             }
         }
         return app;
@@ -348,8 +371,11 @@ public class DbAdapter {
         }
     }
 
-    @NonNull
     private AppBuild createAppBuildFromCursor(Cursor cursor) {
+        var buildRunType = getBuildRunTypeFromCursor(cursor);
+        if (buildRunType == null) {
+            return null;
+        }
         return new AppBuild(
                 cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.BUILDS.VERSION_CODE)),
                 cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.VERSIONS.VERSION_NAME)),
@@ -358,10 +384,13 @@ public class DbAdapter {
                 cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.BUILD_RUNS.DATA_COMMIT_ID)));
     }
 
-    @NonNull
     private BuildRun createBuildRunFromCursor(Cursor cursor) {
+        var buildRunType = getBuildRunTypeFromCursor(cursor);
+        if (buildRunType == null) {
+            return null;
+        }
         var buildRun = new BuildRun();
-        buildRun.setBuildRunType(BuildRunType.valueOf(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.BUILD_RUNS.BUILD_RUN_TYPE))));
+        buildRun.setBuildRunType(buildRunType);
         buildRun.setStartTimestamp(cursor.getLong(cursor.getColumnIndexOrThrow(DbConstants.BUILD_RUNS.START)));
         buildRun.setEndTimestamp(cursor.getLong(cursor.getColumnIndexOrThrow(DbConstants.BUILD_RUNS.END)));
         buildRun.setLastModified(new Date(cursor.getLong(cursor.getColumnIndexOrThrow(DbConstants.BUILD_RUNS.LAST_MODIFIED))));
@@ -371,99 +400,48 @@ public class DbAdapter {
         return buildRun;
     }
 
+    @Nullable
+    private BuildRunType getBuildRunTypeFromCursor(final Cursor cursor) {
+        try {
+            return BuildRunType.valueOf(cursor.getString(cursor.getColumnIndexOrThrow(DbConstants.BUILD_RUNS.BUILD_RUN_TYPE)));
+        } catch (Exception ignored) {
+        }
+        return null;
+    }
+
     public void saveUpdate(UpdateResult updateResult, boolean running) {
         Log.i(TAG, "Save new update " + updateResult.getLastModified());
         db.beginTransaction();
 
-        var valuesDis = new ContentValues();
-        valuesDis.put(DbConstants.APPS.DISABLED, false);
-        if (!running) {
-            db.update(DATABASE_TABLE_APPS, valuesDis, null, null);
-        }
-
-        valuesDis.put(DbConstants.APPS.DISABLED, true);
-        for (var disabledId : updateResult.getDisabled()) {
-            int updated = db.update(DATABASE_TABLE_APPS, valuesDis, DbConstants.APPS.ID + " = ?", new String[]{disabledId});
-            if (updated == 0) {
-                var values = new ContentValues();
-                values.put(DbConstants.APPS.ID, disabledId);
-                values.put(DbConstants.APPS.DISABLED, true);
-                db.insert(DATABASE_TABLE_APPS, null, values);
-            }
-        }
-
-        var valuesUpd = new ContentValues();
-        valuesUpd.put(DbConstants.APPS.NEEDS_UPDATE, false);
-        if (!running) {
-            db.update(DATABASE_TABLE_APPS, valuesUpd, null, null);
-        }
-
-        valuesUpd.put(DbConstants.APPS.NEEDS_UPDATE, true);
-        for (var needsUpdateId : updateResult.getNeedsUpdate()) {
-            int updated = db.update(DATABASE_TABLE_APPS, valuesUpd, DbConstants.APPS.ID + " = ?", new String[]{needsUpdateId});
-            if (updated == 0) {
-                var values = new ContentValues();
-                values.put(DbConstants.APPS.ID, needsUpdateId);
-                values.put(DbConstants.APPS.NEEDS_UPDATE, true);
-                db.insert(DATABASE_TABLE_APPS, null, values);
-            }
-        }
-
-        var valuesArch = new ContentValues();
-        valuesArch.put(DbConstants.APPS.ARCHIVED, false);
-        if (!running) {
-            db.update(DATABASE_TABLE_APPS, valuesArch, null, null);
-        }
-
-        valuesArch.put(DbConstants.APPS.ARCHIVED, true);
-        for (var archivedId : updateResult.getArchivePolicy0()) {
-            int updated = db.update(DATABASE_TABLE_APPS, valuesUpd, DbConstants.APPS.ID + " = ?", new String[]{archivedId});
-            if (updated == 0) {
-                var values = new ContentValues();
-                values.put(DbConstants.APPS.ID, archivedId);
-                values.put(DbConstants.APPS.ARCHIVED, true);
-                db.insert(DATABASE_TABLE_APPS, null, values);
-            }
-        }
-
-        var valuesNoPack = new ContentValues();
-        valuesNoPack.put(DbConstants.APPS.NO_PACKAGES, false);
-        if (!running) {
-            db.update(DATABASE_TABLE_APPS, valuesNoPack, null, null);
-        }
-
-        valuesNoPack.put(DbConstants.APPS.NO_PACKAGES, true);
-        for (var archivedId : updateResult.getNoPackages()) {
-            int updated = db.update(DATABASE_TABLE_APPS, valuesUpd, DbConstants.APPS.ID + " = ?", new String[]{archivedId});
-            if (updated == 0) {
-                var values = new ContentValues();
-                values.put(DbConstants.APPS.ID, archivedId);
-                values.put(DbConstants.APPS.NO_PACKAGES, true);
-                db.insert(DATABASE_TABLE_APPS, null, values);
-            }
-        }
-
-        var valuesNoUpd = new ContentValues();
-        valuesNoUpd.put(DbConstants.APPS.NO_UPDATE_CHECK, false);
-        if (!running) {
-            db.update(DATABASE_TABLE_APPS, valuesNoUpd, null, null);
-        }
-
-        valuesNoUpd.put(DbConstants.APPS.NO_PACKAGES, true);
-        for (var archivedId : updateResult.getNoUpdateCheck()) {
-            int updated = db.update(DATABASE_TABLE_APPS, valuesUpd, DbConstants.APPS.ID + " = ?", new String[]{archivedId});
-            if (updated == 0) {
-                var values = new ContentValues();
-                values.put(DbConstants.APPS.ID, archivedId);
-                values.put(DbConstants.APPS.NO_UPDATE_CHECK, true);
-                db.insert(DATABASE_TABLE_APPS, null, values);
-            }
-        }
+        updateAppFeature(DbConstants.APPS.DISABLED, running, updateResult.getDisabled());
+        updateAppFeature(DbConstants.APPS.NEEDS_UPDATE, running, updateResult.getNeedsUpdate());
+        updateAppFeature(DbConstants.APPS.ARCHIVED, running, updateResult.getArchivePolicy0());
+        updateAppFeature(DbConstants.APPS.NO_PACKAGES, running, updateResult.getNoPackages());
+        updateAppFeature(DbConstants.APPS.NO_UPDATE_CHECK, running, updateResult.getNoUpdateCheck());
 
         saveBuildRun(updateResult, running ? BuildRunType.RUNNING : BuildRunType.UPDATE);
 
         db.setTransactionSuccessful();
         db.endTransaction();
+    }
+
+    private void updateAppFeature(final String column, final boolean running, final Set<String> appIds) {
+        var updateValues = new ContentValues();
+        updateValues.put(column, false);
+        if (!running) {
+            db.update(DATABASE_TABLE_APPS, updateValues, null, null);
+        }
+
+        updateValues.put(column, true);
+        for (var id : appIds) {
+            int updated = db.update(DATABASE_TABLE_APPS, updateValues, DbConstants.APPS.ID + " = ?", new String[]{id});
+            if (updated == 0) {
+                var insertValues = new ContentValues();
+                insertValues.put(DbConstants.APPS.ID, id);
+                insertValues.put(column, true);
+                db.insert(DATABASE_TABLE_APPS, null, insertValues);
+            }
+        }
     }
 
     public de.storchp.fdroidbuildstatus.model.App loadApp(String id) {

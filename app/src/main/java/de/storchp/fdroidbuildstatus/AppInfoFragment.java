@@ -14,7 +14,6 @@ import java.util.Map;
 import java.util.Objects;
 
 import de.storchp.fdroidbuildstatus.databinding.ActivityAboutBinding;
-import de.storchp.fdroidbuildstatus.model.BuildLoadType;
 import de.storchp.fdroidbuildstatus.model.BuildRun;
 import de.storchp.fdroidbuildstatus.model.BuildRunType;
 import de.storchp.fdroidbuildstatus.utils.FormatUtils;
@@ -37,7 +36,7 @@ public class AppInfoFragment extends DialogFragment {
         binding.aboutVersionText.setText(String.format("%s (%s)", BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE));
         binding.aboutInfo.setMovementMethod(LinkMovementMethod.getInstance());
 
-        var buildRuns = ((BaseApplication) fragmentActivity.getApplication()).getDbAdapter().loadBuildRuns(BuildLoadType.MERGED.getBuildRunTypes());
+        var buildRuns = ((BaseApplication) fragmentActivity.getApplication()).getDbAdapter().loadBuildRuns();
         binding.aboutLastUpdateBuildText.setText(getLastUpdate(buildRuns, BuildRunType.BUILD));
         binding.aboutLastUpdateRunningText.setText(getLastUpdate(buildRuns, BuildRunType.RUNNING));
 

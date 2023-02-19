@@ -10,6 +10,7 @@ import de.storchp.fdroidbuildstatus.model.BuildLoadType;
 import de.storchp.fdroidbuildstatus.model.BuildRunType;
 import de.storchp.fdroidbuildstatus.model.BuildlogType;
 import de.storchp.fdroidbuildstatus.model.MetadataLinkType;
+import de.storchp.fdroidbuildstatus.model.StatusFilter;
 
 public class PreferenceUtils {
 
@@ -37,30 +38,6 @@ public class PreferenceUtils {
 
     public static void setShowFavouritesWithoutBuildStatus(Context context, boolean show) {
         putBoolean(context, R.string.PREF_SHOW_UNKNWON_FAVOURITE_BUILDS, show);
-    }
-
-    public static boolean isShowSuccessfulBuilds(Context context) {
-        return getSharedPreferences(context).getBoolean(context.getString(R.string.PREF_SHOW_SUCCESSFUL_BUILDS), true);
-    }
-
-    public static void setShowSuccessfulBuilds(Context context, boolean show) {
-        putBoolean(context, R.string.PREF_SHOW_SUCCESSFUL_BUILDS, show);
-    }
-
-    public static boolean isShowFailedBuilds(Context context) {
-        return getSharedPreferences(context).getBoolean(context.getString(R.string.PREF_SHOW_FAILED_BUILDS), true);
-    }
-
-    public static void setShowFailedBuilds(Context context, boolean show) {
-        putBoolean(context, R.string.PREF_SHOW_FAILED_BUILDS, show);
-    }
-
-    public static boolean isShowMissingBuilds(Context context) {
-        return getSharedPreferences(context).getBoolean(context.getString(R.string.PREF_SHOW_MISSING_BUILDS), true);
-    }
-
-    public static void setShowMissingBuilds(Context context, boolean show) {
-        putBoolean(context, R.string.PREF_SHOW_MISSING_BUILDS, show);
     }
 
     public static BuildLoadType getBuildLoadType(Context context) {
@@ -156,4 +133,17 @@ public class PreferenceUtils {
     public static int getMaxLogLines(Context context) {
         return Integer.parseInt(getSharedPreferences(context).getString(context.getString(R.string.PREF_MAX_LOG_LINES), "1000"));
     }
+
+    public static StatusFilter getStatusFilter(Context context) {
+        try {
+            return StatusFilter.valueOf(getSharedPreferences(context).getString(context.getString(R.string.PREF_BUILD_RUN_TYPE), StatusFilter.NONE.toString()));
+        } catch (Exception ignored) {
+            return StatusFilter.NONE;
+        }
+    }
+
+    public static void setStatusFilter(Context context, StatusFilter statusFilter) {
+        putString(context, R.string.PREF_BUILD_RUN_TYPE, statusFilter.name());
+    }
+
 }

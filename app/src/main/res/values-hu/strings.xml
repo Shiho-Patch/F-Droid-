@@ -60,7 +60,7 @@
     <string name="load_index_success">Betöltött %d alkalmazás az adattár indexéből.</string>
     <string name="channel_name">Általános</string>
     <string name="about_version">Változat:</string>
-    <string name="about_info">Ez az alkalmazás a <b><a href="https://f-droid.org">F-Droid</a></b> build státuszt a <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> és/vagy <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> építési ciklusokból.<br/> A <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b> licenc alatt áll.<br/> Az alkalmazás fejlesztése és a problémák a Codeberg-en: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Ez az alkalmazás a <b><a href="https://f-droid.org">F-Droid</a></b> build státuszt a <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> és/vagy <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> építési ciklusokból.<br /> A <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b> licenc alatt áll.<br /> Az alkalmazás fejlesztése és a problémák a Codeberg-en: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="about_last_update_build_label">Utolsó frissítés build.json:</string>
     <string name="about_last_update_running_label">Utolsó frissítés running.json:</string>
     <string name="build_status_start">Kezdje:</string>
@@ -109,5 +109,5 @@
     <string name="build_cycle_all">minden ciklus</string>
     <string name="build_status_all">minden állam</string>
     <string name="build_cycle">építési ciklus</string>
-    <string name="build_status">építési státusz</string>
+    <string name="status_filter">építési státusz</string>
 </resources>

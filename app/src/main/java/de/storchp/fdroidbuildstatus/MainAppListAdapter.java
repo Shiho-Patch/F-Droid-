@@ -15,7 +15,6 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
-import java.util.Set;
 
 import de.storchp.fdroidbuildstatus.adapter.db.DbAdapter;
 import de.storchp.fdroidbuildstatus.databinding.ItemMainAppBinding;
@@ -35,13 +34,11 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
     private List<App> appList;
     private ArrayFilter filter;
 
-    public MainAppListAdapter(MainActivity context, DbAdapter dbAdapter, Set<BuildRunType> buildRunTypes) {
+    public MainAppListAdapter(MainActivity context, DbAdapter dbAdapter, BuildRunType buildRunType) {
         super();
-        this.allAppList = dbAdapter.loadAppBuilds(buildRunTypes,
+        this.allAppList = dbAdapter.loadAppBuilds(buildRunType,
                 PreferenceUtils.isShowFavouritesWithoutBuildStatus(context),
-                PreferenceUtils.isShowSuccessfulBuilds(context),
-                PreferenceUtils.isShowFailedBuilds(context),
-                true); // TODO: set filter
+                PreferenceUtils.getStatusFilter(context));
         this.appList = new ArrayList<>(allAppList);
         this.context = context;
         this.dbAdapter = dbAdapter;
@@ -85,10 +82,17 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
         var item = appList.get(position);
         binding.appName.setText(item.getName());
         binding.appId.setText(item.getId());
-        DrawableUtils.setIconWithTint(context, binding.disabledIcon, R.drawable.ic_disabled_by_default_black_24dp, binding.appName.getCurrentTextColor());
+        DrawableUtils.setIconWithTint(context, binding.disabledIcon, R.drawable.ic_disabled_24dp, binding.appName.getCurrentTextColor());
+        DrawableUtils.setIconWithTint(context, binding.archivedIcon, R.drawable.ic_archive_24, binding.appName.getCurrentTextColor());
+        DrawableUtils.setIconWithTint(context, binding.noPackagesIcon, R.drawable.ic_no_packages_24, binding.appName.getCurrentTextColor());
+        DrawableUtils.setIconWithTint(context, binding.noUpdateCheckIcon, R.drawable.ic_no_update_check_24, binding.appName.getCurrentTextColor());
         DrawableUtils.setIconWithTint(context, binding.needsUpdateIcon, R.drawable.ic_upgrade_black_24dp, binding.appName.getCurrentTextColor());
         DrawableUtils.setIconWithTint(context, binding.favouriteIcon, item.getFavouriteIcon(), binding.appName.getCurrentTextColor());
         binding.disabledIcon.setVisibility(item.getDisabled() ? View.VISIBLE : View.GONE);
+        binding.archivedIcon.setVisibility(item.getArchived() ? View.VISIBLE : View.GONE);
+        binding.noPackagesIcon.setVisibility(item.getNoPackages() ? View.VISIBLE : View.GONE);
+        binding.noUpdateCheckIcon.setVisibility(item.getNoUpdateCheck() ? View.VISIBLE : View.GONE);
+
         binding.needsUpdateIcon.setVisibility(item.getNeedsUpdate() ? View.VISIBLE : View.GONE);
 
         binding.appBuilds.removeAllViews();

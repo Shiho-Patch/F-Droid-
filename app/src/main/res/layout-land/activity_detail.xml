@@ -37,7 +37,7 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:id="@+id/favouriteIcon"
-                android:src="@drawable/ic_star_border_24px"
+                android:src="@drawable/ic_no_favourite_24px"
                 android:layout_marginTop="4dp"
                 android:layout_alignParentEnd="true"
                 android:layout_below="@+id/progressBar"
@@ -48,7 +48,7 @@
                 android:layout_height="24dp"
                 android:layout_marginTop="4dp"
                 android:id="@+id/disabledIcon"
-                android:src="@drawable/ic_disabled_by_default_black_24dp"
+                android:src="@drawable/ic_disabled_24dp"
                 android:visibility="gone"
                 android:layout_toStartOf="@id/favouriteIcon"
                 android:layout_below="@+id/progressBar"
@@ -65,6 +65,39 @@
                 android:layout_toStartOf="@id/disabledIcon"
                 android:contentDescription="@string/needs_update_icon" />
 
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginTop="4dp"
+                android:id="@+id/archivedIcon"
+                android:src="@drawable/ic_archive_24"
+                android:visibility="gone"
+                android:layout_below="@+id/progressBar"
+                android:layout_toStartOf="@id/needsUpdateIcon"
+                android:contentDescription="@string/archived_icon" />
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginTop="4dp"
+                android:id="@+id/noPackagesIcon"
+                android:src="@drawable/ic_no_packages_24"
+                android:visibility="gone"
+                android:layout_below="@+id/progressBar"
+                android:layout_toStartOf="@id/archivedIcon"
+                android:contentDescription="@string/no_packages_icon" />
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginTop="4dp"
+                android:id="@+id/noUpdateCheckIcon"
+                android:src="@drawable/ic_no_update_check_24"
+                android:visibility="gone"
+                android:layout_below="@+id/progressBar"
+                android:layout_toStartOf="@id/noPackagesIcon"
+                android:contentDescription="@string/no_update_check_icon" />
+
             <TextView
                 android:id="@+id/app_name"
                 android:layout_width="wrap_content"
@@ -72,7 +105,7 @@
                 android:textStyle="bold"
                 android:textIsSelectable="true"
                 android:layout_alignParentStart="true"
-                android:layout_toStartOf="@+id/needsUpdateIcon"
+                android:layout_toStartOf="@+id/noUpdateCheckIcon"
                 android:layout_below="@+id/progressBar"
                 android:textAppearance="?android:attr/textAppearanceMedium" />
 

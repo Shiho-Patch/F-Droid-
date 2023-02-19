@@ -80,7 +80,7 @@
                 app:chipStrokeColor="@color/colorForeground"
                 app:chipStrokeWidth="1dp"
                 app:chipBackgroundColor="@drawable/bg_chip_state_list"
-                app:checkedIcon="@drawable/ic_star_24px"
+                app:checkedIcon="@drawable/ic_favourite_24px"
                 android:checkable="true"
                 android:text="@string/bottom_bar_favorite" />
 

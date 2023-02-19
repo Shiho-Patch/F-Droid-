@@ -54,7 +54,7 @@
     <string name="load_index_failed">Nalaganje indeksa repozitorija ni uspelo: %s</string>
     <string name="action_load_index">Prenos repo indeks</string>
     <string name="about_version">Različica:</string>
-    <string name="about_info">Ta aplikacija prebere <b><a href="https://f-droid.org">F-Droid</a></b> stanje zgradbe iz <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> in/ali <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> ciklov gradnje.<br/> Licencirana je pod <b><a href="http://choosealicense.com/licenses/mit/">Licenco MIT</a></b>.<br/> Razvoj aplikacije in vprašanja na Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Ta aplikacija prebere <b><a href="https://f-droid.org">F-Droid</a></b> stanje zgradbe iz <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> in/ali <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> ciklov gradnje.<br /> Licencirana je pod <b><a href="http://choosealicense.com/licenses/mit/">Licenco MIT</a></b>.<br /> Razvoj aplikacije in vprašanja na Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="about_last_update_build_label">Zadnja posodobljena build.json:</string>
     <string name="about_last_update_running_label">Zadnja posodobitev running.json:</string>
     <string name="action_source">Izvorna koda</string>
@@ -108,7 +108,7 @@
     <string name="clear_filter">čisti filter</string>
     <string name="build_status_all">vse države</string>
     <string name="build_cycle_all">vsi cikli</string>
-    <string name="build_status">status gradnje</string>
+    <string name="status_filter">status gradnje</string>
     <string name="build_cycle">cikel gradnje</string>
     <string name="website_build_status_start_label">Začni časovno značko:</string>
     <string name="website_build_status_end_label">Končaj časovno značko:</string>

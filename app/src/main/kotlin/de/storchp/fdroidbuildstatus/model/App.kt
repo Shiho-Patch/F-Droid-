@@ -28,7 +28,7 @@ data class App @JvmOverloads constructor(
         } else name
 
     val favouriteIcon: Int
-        get() = if (favourite) R.drawable.ic_star_24px else R.drawable.ic_star_border_24px
+        get() = if (favourite) R.drawable.ic_favourite_24px else R.drawable.ic_no_favourite_24px
 
     val fdroidUri: String
         get() = getFdroidUri(id)

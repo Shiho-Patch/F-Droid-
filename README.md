@@ -60,15 +60,21 @@ running.json)
 ![failed build](artwork/error_outline-24px.svg) failed build, incomplete build cycle (
 maxBuildTimeReached)
 
-![unknown build](artwork/help_outline-24px.svg) unknown build
+![missing build](artwork/help_outline-24px.svg) missing build
 
 ![non-favourite app](artwork/star_border-24px.svg) non-favourite app
 
 ![favourite app](artwork/star-24px.svg) favourite app
 
-![disabled app](artwork/disabled_by_default_24dp.svg) disabled app
+![disabled app](artwork/disabled.svg) disabled app
 
-![app needs update](artwork/upgrade_24dp.svg) app needs update
+![archived app](artwork/archive_24dp.svg) archived app
+
+![no packages app](artwork/no_packages.svg) app has no packages
+
+![no update check](artwork/no_update_check.svg) app has no update check enabled
+
+![app needs update](artwork/upgrade_24dp.svg) app needs update / update cycle
 
 ## Translations
 
@@ -97,7 +103,6 @@ via [Element.io](https://app.element.io/#/room/#fdroid-build-status:matrix.org)
 
 ## Related Projects
 
-- Recent changes of the build process in F-Droid
-  wiki: https://f-droid.org/wiki/index.php?title=Special:RecentChanges&hidebots=0&days=30&limit=500
-- fdroid-build-checker: https://github.com/johnjohndoe/fdroid-build-checker
 - F-Droid Monitor: https://monitor.f-droid.org/builds
+- fdroid-build-checker: https://github.com/johnjohndoe/fdroid-build-checker
+
