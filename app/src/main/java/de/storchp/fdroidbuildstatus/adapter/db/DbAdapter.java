@@ -234,6 +234,12 @@ public class DbAdapter {
             appFilter = " AND a." + DbConstants.APPS.NO_PACKAGES + " = 1";
         } else if (statusFilter == StatusFilter.NO_UPDATE_CHECK) {
             appFilter = " AND a." + DbConstants.APPS.NO_UPDATE_CHECK + " = 1";
+        } else if (!statusFilter.isBuildFilter()) {
+            appFilter = " AND (a." + DbConstants.APPS.DISABLED + " = 1";
+            appFilter += " OR a." + DbConstants.APPS.ARCHIVED + " = 1";
+            appFilter += " OR a." + DbConstants.APPS.NEEDS_UPDATE + " = 1";
+            appFilter += " OR a." + DbConstants.APPS.NO_PACKAGES + " = 1";
+            appFilter += " OR a." + DbConstants.APPS.NO_UPDATE_CHECK + " = 1)";
         }
         var buildRunTypeFilter = "";
         if (buildRunType != null) {
