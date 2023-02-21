@@ -17,10 +17,11 @@ from <a href="https://fdroid.storchp.de/fdroid/repo?fingerprint=99985A7E73DCB0B1
 
 ## Features
 
-- Shows successfull, failed and missing builds
-- Shows build log in detail screen
-- Shows published versions of an app
-- Shows if an app needs an update or is disabled
+- Shows successful, failed and missing builds
+- Shows if an app needs an update, is disabled, archived, has no apk package or has disabled update
+  check
+- Shows published versions and highest metadata version of an app
+- Shows build log
 - Mark apps as favourite for sorting
 - Notify about new build status, optionally only of your favourite apps
 
