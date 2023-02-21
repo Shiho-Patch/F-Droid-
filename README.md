@@ -17,7 +17,7 @@ from <a href="https://fdroid.storchp.de/fdroid/repo?fingerprint=99985A7E73DCB0B1
 
 ## Features
 
-- Shows failed and successfull builds
+- Shows successfull, failed and missing builds
 - Shows build log in detail screen
 - Shows published versions of an app
 - Shows if an app needs an update or is disabled
