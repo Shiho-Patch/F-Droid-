@@ -295,8 +295,7 @@ public class DbAdapter {
                     continue;
                 }
                 if ((!includeFavorites || app.getFavourite())
-                        && (!statusFilter.isBuildFilter() || !app.getAppBuilds().isEmpty())
-                        || statusFilter.isAppFilter()) {
+                        && (!statusFilter.isBuildFilter() || !app.getAppBuilds().isEmpty())) {
                     apps.add(app);
                     favourites.remove(app.getId());
                 }
@@ -304,7 +303,7 @@ public class DbAdapter {
         }
 
         // include rest of the favorites if no other filter is set
-        if (statusFilter == StatusFilter.NONE && buildRunType != null) {
+        if (statusFilter == StatusFilter.NONE && buildRunType == null) {
             apps.addAll(favourites.values());
         }
 
