@@ -59,7 +59,7 @@
     <string name="build_log">Builtlog:</string>
     <string name="bottom_bar_failed">kegagalan</string>
     <string name="bottom_bar_success">sukses</string>
-    <string name="bottom_bar_finished">selesai</string>
+    <string name="bottom_bar_build">selesai</string>
     <string name="bottom_bar_running">berjalan</string>
     <string name="bug_report">Laporkan bug</string>
     <string name="share">Berbagi</string>
@@ -83,7 +83,7 @@
     <string name="ic_share_black_24dp_label">Buka aplikasi di F-Droid</string>
     <string name="ic_star_border_24px_label">Tidak ada aplikasi favorit</string>
     <string name="ic_star_24px_label">Aplikasi favorit</string>
-    <string name="ic_history_24px_label">Siklus pembuatan terakhir yang selesai</string>
+    <string name="ic_build_24_label">Siklus pembuatan terakhir yang selesai</string>
     <string name="ic_directions_run_24px_label">Saat ini menjalankan siklus pembuatan</string>
     <string name="ic_questionmark_outline_24px_label">Bangunan tidak dikenal</string>
     <string name="action_settings">Pengaturan</string>

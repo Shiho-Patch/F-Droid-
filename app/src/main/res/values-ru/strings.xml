@@ -70,7 +70,7 @@
 \n- %s</string>
     <string name="metadata_version_unknown">Высшая версия метаданных: \?</string>
     <string name="loading_metadata_versions_failed">Не удалось загрузить версии метаданных из Gitlab: %s</string>
-    <string name="ic_history_24px_label">Последний завершенный цикл сборки</string>
+    <string name="ic_build_24_label">Последний завершенный цикл сборки</string>
     <string name="ic_directions_run_24px_label">Текущий цикл сборки</string>
     <string name="ic_questionmark_outline_24px_label">Неизвестная сборка</string>
     <string name="ic_star_border_24px_label">Нет любимого приложения</string>
@@ -99,7 +99,7 @@
     <string name="bug_report">Сообщить об ошибке</string>
     <string name="error_crash_title">%1$s - неожиданная ошибка</string>
     <string name="bottom_bar_running">работает</string>
-    <string name="bottom_bar_finished">готово</string>
+    <string name="bottom_bar_build">готово</string>
     <string name="bottom_bar_success">успех</string>
     <string name="bottom_bar_failed">отказ</string>
     <string name="bottom_bar_favorite">любимый</string>

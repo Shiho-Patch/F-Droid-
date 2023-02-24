@@ -57,7 +57,7 @@
     <string name="loading_build_log_failed">Loading build log failed: %s</string>
     <string name="build_run_type_merged">Merge both (build and running.json)</string>
     <string name="action_load_index">Download repo index</string>
-    <string name="ic_history_24px_label">Last finished build cycle</string>
+    <string name="ic_build_24_label">Last finished build cycle</string>
     <string name="bottom_bar_failed">failure</string>
     <string name="bottom_bar_favorite">favorite</string>
     <string name="action_legend">Legend</string>
@@ -66,7 +66,7 @@
     <string name="buildlog_type_ask">Always ask</string>
     <string name="buildlog_type">Buildlog type</string>
     <string name="bottom_bar_running">running</string>
-    <string name="bottom_bar_finished">finished</string>
+    <string name="bottom_bar_build">finished</string>
     <string name="bottom_bar_success">success</string>
     <string name="metadata_link_ask">Always ask</string>
     <string name="metadata_link_yaml">Open raw yaml file</string>

@@ -76,7 +76,7 @@
     <string name="ic_share_black_24dp_label">Åpne appen i F-Droid</string>
     <string name="ic_star_border_24px_label">Ingen favoritt-app</string>
     <string name="ic_directions_run_24px_label">For øyeblikket kjører bygge syklus</string>
-    <string name="ic_history_24px_label">Sist ferdig med å bygge syklus</string>
+    <string name="ic_build_24_label">Sist ferdig med å bygge syklus</string>
     <string name="ic_star_24px_label">Favoritt app</string>
     <string name="ic_disabled_by_default_black_24dp_label">Deaktivert-app</string>
     <string name="ic_error_outline_24px_label">Mislyktes bygge, ufullstendig bygge syklus</string>
@@ -97,7 +97,7 @@
     <string name="error_crash_title">%1$s krasjet</string>
     <string name="share">Dele</string>
     <string name="bottom_bar_running">kjøre</string>
-    <string name="bottom_bar_finished">ferdig</string>
+    <string name="bottom_bar_build">ferdig</string>
     <string name="bottom_bar_success">suksess</string>
     <string name="bottom_bar_failed">feil</string>
     <string name="bottom_bar_favorite">favoritt</string>

@@ -162,7 +162,7 @@ public class DetailActivity extends AppCompatActivity {
     }
 
     private void onBuildSelected(AppBuild selectedAppBuild) {
-        if (selectedAppBuild.getBuildRunType().isUpdatable()) {
+        if (selectedAppBuild.getBuildCycle().isUpdatable()) {
             var buildlogIntent = new Intent(this, BuildlogActivity.class);
             buildlogIntent.putExtra(EXTRA_BUILD_ITEM_ID, app.getId());
             buildlogIntent.putExtra(EXTRA_BUILD_ITEM_VERSION_CODE, selectedAppBuild.getVersionCode());

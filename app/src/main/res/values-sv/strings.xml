@@ -77,7 +77,7 @@
     <string name="ic_star_24px_label">Favorit-app</string>
     <string name="ic_share_black_24dp_label">Öppna appen i F-Droid</string>
     <string name="ic_star_border_24px_label">Ingen favoritapp</string>
-    <string name="ic_history_24px_label">Senaste avslutade byggcykel</string>
+    <string name="ic_build_24_label">Senaste avslutade byggcykel</string>
     <string name="ic_source_24px_label">Öppna byggmetadata</string>
     <string name="ic_code_24px_label">Repo för öppen källkod</string>
     <string name="ic_disabled_by_default_black_24dp_label">Inaktiverad app</string>
@@ -98,7 +98,7 @@
     <string name="share">Dela</string>
     <string name="bug_report">Rapportera fel</string>
     <string name="bottom_bar_running">körning</string>
-    <string name="bottom_bar_finished">färdigställd</string>
+    <string name="bottom_bar_build">färdigställd</string>
     <string name="bottom_bar_success">framgång</string>
     <string name="bottom_bar_failed">misslyckande</string>
     <string name="bottom_bar_favorite">favorit</string>

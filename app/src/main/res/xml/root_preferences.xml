@@ -32,9 +32,9 @@
 
         <ListPreference
             app:defaultValue="FINISHED"
-            app:entries="@array/notify_build_run_type"
-            app:entryValues="@array/notify_build_run_type_values"
-            app:key="PREF_BUILD_RUN_TYPE"
+            app:entries="@array/notify_build_cycle"
+            app:entryValues="@array/notify_build_cycle_values"
+            app:key="PREF_BUILD_CYCLE_CHECK"
             app:title="@string/build_check_type"
             app:useSimpleSummaryProvider="true" />
 

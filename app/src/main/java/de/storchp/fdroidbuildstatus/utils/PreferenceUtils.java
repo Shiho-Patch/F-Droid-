@@ -6,8 +6,7 @@ import android.content.SharedPreferences;
 import androidx.preference.PreferenceManager;
 
 import de.storchp.fdroidbuildstatus.R;
-import de.storchp.fdroidbuildstatus.model.BuildLoadType;
-import de.storchp.fdroidbuildstatus.model.BuildRunType;
+import de.storchp.fdroidbuildstatus.model.BuildCycle;
 import de.storchp.fdroidbuildstatus.model.BuildlogType;
 import de.storchp.fdroidbuildstatus.model.MetadataLinkType;
 import de.storchp.fdroidbuildstatus.model.StatusFilter;
@@ -40,16 +39,16 @@ public class PreferenceUtils {
         putBoolean(context, R.string.PREF_SHOW_UNKNWON_FAVOURITE_BUILDS, show);
     }
 
-    public static BuildLoadType getBuildLoadType(Context context) {
+    public static BuildCycle getBuildCycleFilter(Context context) {
         try {
-            return BuildLoadType.valueOf(getSharedPreferences(context).getString(context.getString(R.string.PREF_LOAD_BUILD_RUN_TYPE), BuildLoadType.MERGED.toString()));
+            return BuildCycle.valueOf(getSharedPreferences(context).getString(context.getString(R.string.PREF_BUILD_CYCLE_FILTER), BuildCycle.NONE.toString()));
         } catch (Exception ignored) {
-            return BuildLoadType.MERGED;
+            return BuildCycle.NONE;
         }
     }
 
-    public static void setBuildLoadType(Context context, BuildLoadType buildLoadType) {
-        putString(context, R.string.PREF_LOAD_BUILD_RUN_TYPE, buildLoadType.name());
+    public static void setBuildCycleFilter(Context context, BuildCycle buildCycle) {
+        putString(context, R.string.PREF_BUILD_CYCLE_FILTER, buildCycle.name());
     }
 
     public static MetadataLinkType getMetadataLinkType(Context context) {
@@ -84,11 +83,11 @@ public class PreferenceUtils {
         }
     }
 
-    public static BuildRunType getBuildCheckType(Context context) {
+    public static BuildCycle getBuildCycleCheck(Context context) {
         try {
-            return BuildRunType.valueOf(getSharedPreferences(context).getString(context.getString(R.string.PREF_BUILD_RUN_TYPE), BuildRunType.BUILD.toString()));
+            return BuildCycle.valueOf(getSharedPreferences(context).getString(context.getString(R.string.PREF_BUILD_CYCLE_CHECK), BuildCycle.BUILD.toString()));
         } catch (Exception ignored) {
-            return BuildRunType.BUILD;
+            return BuildCycle.BUILD;
         }
     }
 
@@ -136,14 +135,14 @@ public class PreferenceUtils {
 
     public static StatusFilter getStatusFilter(Context context) {
         try {
-            return StatusFilter.valueOf(getSharedPreferences(context).getString(context.getString(R.string.PREF_BUILD_RUN_TYPE), StatusFilter.NONE.toString()));
+            return StatusFilter.valueOf(getSharedPreferences(context).getString(context.getString(R.string.PREF_STATUS_FILTER), StatusFilter.NONE.toString()));
         } catch (Exception ignored) {
             return StatusFilter.NONE;
         }
     }
 
     public static void setStatusFilter(Context context, StatusFilter statusFilter) {
-        putString(context, R.string.PREF_BUILD_RUN_TYPE, statusFilter.name());
+        putString(context, R.string.PREF_STATUS_FILTER, statusFilter.name());
     }
 
 }

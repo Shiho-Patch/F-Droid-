@@ -51,7 +51,7 @@
     <string name="ic_check_24px_label">בנייה מוצלחת</string>
     <string name="ic_questionmark_outline_24px_label">בנייה לא ידועה</string>
     <string name="ic_directions_run_24px_label">סבב הבנייה שפעיל כעת</string>
-    <string name="ic_history_24px_label">סבב הבנייה האחרון שהסתיים</string>
+    <string name="ic_build_24_label">סבב הבנייה האחרון שהסתיים</string>
     <string name="ic_star_24px_label">יישומון מועדף</string>
     <string name="ic_star_border_24px_label">אין יישומונים מועדפים</string>
     <string name="ic_source_24px_label">פתיחת נתוני העל של הבנייה</string>
@@ -95,7 +95,7 @@
     <string name="metadata_link_type">קישור לנתוני העל</string>
     <string name="buildlog_type_log">הורדה כקובץ ‎.log</string>
     <string name="share">שיתוף</string>
-    <string name="bottom_bar_finished">הסתיים</string>
+    <string name="bottom_bar_build">הסתיים</string>
     <string name="bottom_bar_success">הצליח</string>
     <string name="bottom_bar_failed">נכשל</string>
     <string name="bottom_bar_favorite">מועדף</string>

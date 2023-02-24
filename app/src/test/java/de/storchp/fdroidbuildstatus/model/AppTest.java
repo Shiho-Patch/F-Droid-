@@ -60,11 +60,11 @@ class AppTest {
 
     @Test
     void getAppBuildsByVersionCodeAndStatus() {
-        var build1SuccessRunning = new AppBuild("1", "name", BuildRunType.RUNNING, BuildStatus.SUCCESS);
-        var build1SuccessFinished = new AppBuild("1", "name", BuildRunType.BUILD, BuildStatus.SUCCESS);
-        var build2SuccessRunning = new AppBuild("2", "name", BuildRunType.RUNNING, BuildStatus.SUCCESS);
-        var build2FailedFinished = new AppBuild("2", "name", BuildRunType.BUILD, BuildStatus.FAILED);
-        var build3SuccessRunning = new AppBuild("3", "name", BuildRunType.RUNNING, BuildStatus.SUCCESS);
+        var build1SuccessRunning = new AppBuild("1", "name", BuildCycle.RUNNING, BuildStatus.SUCCESS);
+        var build1SuccessFinished = new AppBuild("1", "name", BuildCycle.BUILD, BuildStatus.SUCCESS);
+        var build2SuccessRunning = new AppBuild("2", "name", BuildCycle.RUNNING, BuildStatus.SUCCESS);
+        var build2FailedFinished = new AppBuild("2", "name", BuildCycle.BUILD, BuildStatus.FAILED);
+        var build3SuccessRunning = new AppBuild("3", "name", BuildCycle.RUNNING, BuildStatus.SUCCESS);
         var app = new App("some.id", "name", false, null, false, false, false, false, false,
                 Set.of(
                         build1SuccessRunning,

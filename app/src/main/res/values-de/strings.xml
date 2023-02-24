@@ -83,7 +83,7 @@
     <string name="ic_source_24px_label">Öffne Build Metadaten</string>
     <string name="ic_code_24px_label">Öffne Quelltextrepository</string>
     <string name="ic_disabled_by_default_black_24dp_label">Deaktivierte App</string>
-    <string name="ic_history_24px_label">Zuletzt abgeschlossener Buildzyklus</string>
+    <string name="ic_build_24_label">Zuletzt abgeschlossener Buildzyklus</string>
     <string name="metadata_link_always">Immer</string>
     <string name="metadata_link_type">Metadaten-Link</string>
     <string name="buildlog_type_always">Immer</string>
@@ -97,7 +97,7 @@
     <string name="error_crash_title">%1$s abgestürzt</string>
     <string name="share">Teilen</string>
     <string name="bug_report">Fehler melden</string>
-    <string name="bottom_bar_finished">beendet</string>
+    <string name="bottom_bar_build">beendet</string>
     <string name="bottom_bar_success">erfolgreich</string>
     <string name="bottom_bar_favorite">Favoriten</string>
     <string name="bottom_bar_running">laufend</string>

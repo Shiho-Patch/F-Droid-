@@ -14,8 +14,8 @@ import java.util.Map;
 import java.util.Objects;
 
 import de.storchp.fdroidbuildstatus.databinding.ActivityAboutBinding;
+import de.storchp.fdroidbuildstatus.model.BuildCycle;
 import de.storchp.fdroidbuildstatus.model.BuildRun;
-import de.storchp.fdroidbuildstatus.model.BuildRunType;
 import de.storchp.fdroidbuildstatus.utils.FormatUtils;
 
 public class AppInfoFragment extends DialogFragment {
@@ -37,8 +37,8 @@ public class AppInfoFragment extends DialogFragment {
         binding.aboutInfo.setMovementMethod(LinkMovementMethod.getInstance());
 
         var buildRuns = ((BaseApplication) fragmentActivity.getApplication()).getDbAdapter().loadBuildRuns();
-        binding.aboutLastUpdateBuildText.setText(getLastUpdate(buildRuns, BuildRunType.BUILD));
-        binding.aboutLastUpdateRunningText.setText(getLastUpdate(buildRuns, BuildRunType.RUNNING));
+        binding.aboutLastUpdateBuildText.setText(getLastUpdate(buildRuns, BuildCycle.BUILD));
+        binding.aboutLastUpdateRunningText.setText(getLastUpdate(buildRuns, BuildCycle.RUNNING));
 
         builder.setView(binding.getRoot());
 
@@ -52,7 +52,7 @@ public class AppInfoFragment extends DialogFragment {
     }
 
     @NotNull
-    private String getLastUpdate(Map<BuildRunType, BuildRun> buildRuns, BuildRunType runType) {
+    private String getLastUpdate(Map<BuildCycle, BuildRun> buildRuns, BuildCycle runType) {
         return buildRuns.containsKey(runType) ? FormatUtils.formatShortDateTime(Objects.requireNonNull(buildRuns.get(runType)).getLastUpdated().getTime()) : "";
     }
 

@@ -69,7 +69,7 @@
 \n- %s</string>
     <string name="metadata_version_unknown">Ultima versione dei metadati: \?</string>
     <string name="metadata_version_none">Ultima versione dei metadati: non trovata</string>
-    <string name="ic_history_24px_label">Ultimo ciclo di compilazione concluso</string>
+    <string name="ic_build_24_label">Ultimo ciclo di compilazione concluso</string>
     <string name="ic_directions_run_24px_label">Ciclo di compilazione in corso</string>
     <string name="ic_star_border_24px_label">Nessuna app preferita</string>
     <string name="ic_disabled_by_default_black_24dp_label">App disattivata</string>
@@ -98,7 +98,7 @@
     <string name="bug_report">Segnala un bug</string>
     <string name="error_crash_title">%1$s crashato</string>
     <string name="bottom_bar_running">corsa</string>
-    <string name="bottom_bar_finished">finito</string>
+    <string name="bottom_bar_build">finito</string>
     <string name="bottom_bar_success">successo</string>
     <string name="bottom_bar_failed">fallimento</string>
     <string name="bottom_bar_favorite">preferito</string>

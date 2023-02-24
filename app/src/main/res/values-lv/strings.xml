@@ -72,7 +72,7 @@
     <string name="ic_share_black_24dp_label">Programmas atvēršana F-Droid</string>
     <string name="ic_star_border_24px_label">Nav mīļākās lietotnes</string>
     <string name="ic_star_24px_label">Mīļākā lietotne</string>
-    <string name="ic_history_24px_label">Pēdējais pabeigtais cikls</string>
+    <string name="ic_build_24_label">Pēdējais pabeigtais cikls</string>
     <string name="ic_questionmark_outline_24px_label">Nezināma uzbūve</string>
     <string name="ic_error_outline_24px_label">Neveiksmīga izveide, nepabeigts izveides cikls</string>
     <string name="action_legend">Leģenda</string>
@@ -98,7 +98,7 @@
     <string name="share">Dalīties</string>
     <string name="bug_report">Ziņot par kļūdu</string>
     <string name="bottom_bar_running">darbojas</string>
-    <string name="bottom_bar_finished">pabeigts</string>
+    <string name="bottom_bar_build">pabeigts</string>
     <string name="bottom_bar_success">panākumi</string>
     <string name="bottom_bar_failed">neveiksme</string>
     <string name="bottom_bar_favorite">iecienītākais</string>

@@ -30,7 +30,7 @@
         android:layout_width="24dp"
         android:layout_height="24dp"
         android:id="@+id/needsUpdateIcon"
-        android:src="@drawable/ic_upgrade_black_24dp"
+        android:src="@drawable/ic_build_24"
         android:visibility="gone"
         android:layout_toStartOf="@id/disabledIcon"
         android:contentDescription="@string/needs_update_icon" />

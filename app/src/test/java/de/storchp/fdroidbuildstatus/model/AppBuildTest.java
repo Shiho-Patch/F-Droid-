@@ -11,7 +11,7 @@ public class AppBuildTest {
         var appBuild = new AppBuild(
                 "123",
                 "1.2.3",
-                BuildRunType.NONE,
+                BuildCycle.NONE,
                 BuildStatus.SUCCESS);
         assertThat(appBuild.getFullVersion()).isEqualTo("123 - 1.2.3");
     }
@@ -21,7 +21,7 @@ public class AppBuildTest {
         var appBuild = new AppBuild(
                 "123",
                 null,
-                BuildRunType.NONE,
+                BuildCycle.NONE,
                 BuildStatus.SUCCESS);
         assertThat(appBuild.getFullVersion()).isEqualTo("123");
     }
@@ -42,7 +42,7 @@ public class AppBuildTest {
     public void getMetadataUriCommitIdNoMetadataPath() {
         var appBuild = new AppBuild("1",
                 null,
-                BuildRunType.NONE,
+                BuildCycle.NONE,
                 BuildStatus.MISSING,
                 "commitId");
         assertThat(appBuild.getMetadataUri(MetadataLinkType.GITLAB, "com.example.app-id")).isEqualTo("https://gitlab.com/fdroid/fdroiddata/-/blob/commitId/metadata/com.example.app-id.yml");

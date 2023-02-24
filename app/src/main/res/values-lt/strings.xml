@@ -64,7 +64,7 @@
     <string name="ic_error_outline_24px_label">Nesėkmingas surinkimas, neužbaigtas surinkimo ciklas</string>
     <string name="max_log_lines_to_load">Didžiausias žurnalo eilučių skaičius</string>
     <string name="ic_directions_run_24px_label">Šiuo metu veikiantis kūrimo ciklas</string>
-    <string name="ic_history_24px_label">Paskutinis baigtas kūrimo ciklas</string>
+    <string name="ic_build_24_label">Paskutinis baigtas kūrimo ciklas</string>
     <string name="ic_share_black_24dp_label">Atidarykite programą F-Droid</string>
     <string name="disabled_icon">Programėlė išjungta</string>
     <string name="needs_update_icon">Programėlę reikia atnaujinti</string>
@@ -92,7 +92,7 @@
     <string name="metadata_link_gitlab">Atviras Gitlab puslapis</string>
     <string name="buildlog_type">Buildlog tipas</string>
     <string name="bottom_bar_success">sėkmė</string>
-    <string name="bottom_bar_finished">baigtas</string>
+    <string name="bottom_bar_build">baigtas</string>
     <string name="bottom_bar_running">veikia</string>
     <string name="bug_report">Pranešti apie klaidą</string>
     <string name="share">Dalintis</string>

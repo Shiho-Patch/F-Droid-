@@ -5,7 +5,7 @@ import de.storchp.fdroidbuildstatus.utils.FormatUtils
 data class AppBuild @JvmOverloads constructor(
     val versionCode: String,
     var versionName: String? = null,
-    var buildRunType: BuildRunType = BuildRunType.NONE,
+    var buildCycle: BuildCycle = BuildCycle.NONE,
     var status: BuildStatus = BuildStatus.MISSING,
     var dataCommitId: String? = null
 ) : Comparable<AppBuild> {
@@ -18,7 +18,7 @@ data class AppBuild @JvmOverloads constructor(
     }
 
     override fun compareTo(other: AppBuild): Int {
-        val buildRunTypeCompare = buildRunType.compareTo(other.buildRunType)
+        val buildRunTypeCompare = buildCycle.compareTo(other.buildCycle)
         return if (buildRunTypeCompare != 0) {
             buildRunTypeCompare
         } else -Integer.compare(
@@ -34,14 +34,14 @@ data class AppBuild @JvmOverloads constructor(
         other as AppBuild
 
         if (versionCode != other.versionCode) return false
-        if (buildRunType != other.buildRunType) return false
+        if (buildCycle != other.buildCycle) return false
 
         return true
     }
 
     override fun hashCode(): Int {
         var result = versionCode.hashCode()
-        result = 31 * result + buildRunType.hashCode()
+        result = 31 * result + buildCycle.hashCode()
         return result
     }
 

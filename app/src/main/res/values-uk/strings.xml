@@ -62,7 +62,7 @@
     <string name="ic_share_black_24dp_label">Відкрийте додаток у F-Droid</string>
     <string name="ic_star_border_24px_label">Немає улюбленого додатку</string>
     <string name="ic_star_24px_label">Улюблений додаток</string>
-    <string name="ic_history_24px_label">Останній закінчений цикл будівництва</string>
+    <string name="ic_build_24_label">Останній закінчений цикл будівництва</string>
     <string name="ic_directions_run_24px_label">Наразі запущений цикл збірки</string>
     <string name="ic_questionmark_outline_24px_label">Невідома збірка</string>
     <string name="ic_check_24px_label">Успішна збірка</string>
@@ -72,7 +72,7 @@
     <string name="bottom_bar_favorite">улюблений</string>
     <string name="bottom_bar_failed">невдача</string>
     <string name="bottom_bar_success">успіх</string>
-    <string name="bottom_bar_finished">закінчений</string>
+    <string name="bottom_bar_build">закінчений</string>
     <string name="bottom_bar_running">біговий</string>
     <string name="bug_report">Повідомити про ваду</string>
     <string name="share">Акції</string>

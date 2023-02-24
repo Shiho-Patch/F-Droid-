@@ -75,7 +75,7 @@
     <string name="ic_check_24px_label">Construction réussie</string>
     <string name="ic_error_outline_24px_label">Échec de la construction, cycle de construction incomplet</string>
     <string name="ic_questionmark_outline_24px_label">Construction inconnue</string>
-    <string name="ic_history_24px_label">Dernier cycle de construction terminé</string>
+    <string name="ic_build_24_label">Dernier cycle de construction terminé</string>
     <string name="ic_star_border_24px_label">Aucune application favorite</string>
     <string name="ic_source_24px_label">Ouvrir les métadonnées de construction</string>
     <string name="ic_code_24px_label">Ouvrir le dépôt des sources</string>
@@ -97,7 +97,7 @@
     <string name="error_crash_title">%1$s écrasé</string>
     <string name="share">Partager</string>
     <string name="bug_report">Signaler un bogue</string>
-    <string name="bottom_bar_finished">terminé</string>
+    <string name="bottom_bar_build">terminé</string>
     <string name="bottom_bar_success">réussite</string>
     <string name="bottom_bar_failed">échec</string>
     <string name="bottom_bar_running">en cours d\'exécution</string>

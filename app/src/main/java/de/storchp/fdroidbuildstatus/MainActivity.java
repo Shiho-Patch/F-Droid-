@@ -39,9 +39,8 @@ import de.storchp.fdroidbuildstatus.adapter.fdroid.UpdateResult;
 import de.storchp.fdroidbuildstatus.databinding.ActivityMainBinding;
 import de.storchp.fdroidbuildstatus.databinding.MainListHeaderBinding;
 import de.storchp.fdroidbuildstatus.model.App;
-import de.storchp.fdroidbuildstatus.model.BuildLoadType;
+import de.storchp.fdroidbuildstatus.model.BuildCycle;
 import de.storchp.fdroidbuildstatus.model.BuildRun;
-import de.storchp.fdroidbuildstatus.model.BuildRunType;
 import de.storchp.fdroidbuildstatus.model.StatusFilter;
 import de.storchp.fdroidbuildstatus.monitor.MonitorJobService;
 import de.storchp.fdroidbuildstatus.utils.Constants;
@@ -54,7 +53,6 @@ public class MainActivity extends AppCompatActivity {
 
     public static final String EXTRA_BUILD_ITEM_ID = "EXTRA_BUILD_ITEM_ID";
     public static final String EXTRA_BUILD_ITEM_VERSION_CODE = "EXTRA_BUILD_ITEM_VERSION_CODE";
-    public static final String EXTRA_BUILD_ITEM_RUN_TYPE = "EXTRA_BUILD_ITEM_RUN_TYPE";
 
     private static final String TAG = MainActivity.class.getSimpleName();
     private static final String F_DROID_ORG_PACKAGES = "://f-droid.org/packages/";
@@ -140,11 +138,13 @@ public class MainActivity extends AppCompatActivity {
 
         popup.setOnMenuItemClickListener(menuItem -> {
             if (menuItem.getItemId() == R.id.build_cycle_running) {
-                PreferenceUtils.setBuildLoadType(this, BuildLoadType.RUNNING);
-            } else if (menuItem.getItemId() == R.id.build_cycle_finished) {
-                PreferenceUtils.setBuildLoadType(this, BuildLoadType.FINISHED);
+                PreferenceUtils.setBuildCycleFilter(this, BuildCycle.RUNNING);
+            } else if (menuItem.getItemId() == R.id.build_cycle_build) {
+                PreferenceUtils.setBuildCycleFilter(this, BuildCycle.BUILD);
+            } else if (menuItem.getItemId() == R.id.build_cycle_update) {
+                PreferenceUtils.setBuildCycleFilter(this, BuildCycle.UPDATE);
             } else {
-                PreferenceUtils.setBuildLoadType(this, BuildLoadType.MERGED);
+                PreferenceUtils.setBuildCycleFilter(this, BuildCycle.NONE);
             }
             setChipCycle();
             refreshList();
@@ -300,16 +300,20 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void setChipCycle() {
-        var buildLoadType = PreferenceUtils.getBuildLoadType(this);
+        var buildCycleFilter = PreferenceUtils.getBuildCycleFilter(this);
         var cycleText = "";
-        switch (buildLoadType) {
+        switch (buildCycleFilter) {
             case RUNNING:
                 cycleText = getString(R.string.bottom_bar_running);
                 setChipColorWithIcon(binding.chipCycle, R.drawable.ic_directions_run_24px, true);
                 break;
-            case FINISHED:
-                cycleText = getString(R.string.bottom_bar_finished);
-                setChipColorWithIcon(binding.chipCycle, R.drawable.ic_history_24px, true);
+            case BUILD:
+                cycleText = getString(R.string.bottom_bar_build);
+                setChipColorWithIcon(binding.chipCycle, R.drawable.ic_build_24, true);
+                break;
+            case UPDATE:
+                cycleText = getString(R.string.bottom_bar_update);
+                setChipColorWithIcon(binding.chipCycle, R.drawable.ic_upgrade_black_24dp, true);
                 break;
             default:
                 cycleText = getString(R.string.build_cycle);
@@ -382,20 +386,33 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    private void loadData(BuildLoadType buildLoadType, boolean forceUpdate) {
+    private void loadData(boolean forceUpdate) {
+        var buildCycle = PreferenceUtils.getBuildCycleFilter(this);
         var buildRuns = baseApplication.getDbAdapter().loadBuildRuns();
-        reloadList(buildLoadType, buildRuns);
+        reloadList(buildCycle, buildRuns);
 
         if (!forceUpdate && (System.currentTimeMillis() - baseApplication.getLastUpdate()) < Constants.TIME.ONE_HOUR) {
             return;
         }
 
+        baseApplication.getFdroidClient().getUpdate(response -> {
+            startProgress();
+            var result = response.value();
+            if (response.status() == ApiResponse.Status.SUCCESS) {
+                baseApplication.getDbAdapter().saveUpdate(result, false);
+                reloadList(PreferenceUtils.getBuildCycleFilter(MainActivity.this), null);
+            } else {
+                Toast.makeText(getBaseContext(), getString(R.string.update_failed, response.errorMessage()), Toast.LENGTH_LONG).show();
+            }
+            stopProgress();
+        });
+
         baseApplication.getFdroidClient().getBuild(response -> {
             startProgress();
             var buildRun = response.value();
             if (response.status() == ApiResponse.Status.SUCCESS) {
-                baseApplication.getDbAdapter().saveBuildRun(buildRun, BuildRunType.BUILD);
-                reloadList(PreferenceUtils.getBuildLoadType(MainActivity.this), null);
+                baseApplication.getDbAdapter().saveBuildRun(buildRun, BuildCycle.BUILD);
+                reloadList(buildCycle, null);
             } else {
                 Toast.makeText(getBaseContext(), getString(R.string.update_failed, response.errorMessage()), Toast.LENGTH_LONG).show();
             }
@@ -408,25 +425,13 @@ public class MainActivity extends AppCompatActivity {
                 var result = response.value();
                 if (result instanceof BuildResult) {
                     var buildRun = (BuildResult) result;
-                    baseApplication.getDbAdapter().saveBuildRun(buildRun, BuildRunType.RUNNING);
-                    reloadList(PreferenceUtils.getBuildLoadType(MainActivity.this), null);
+                    baseApplication.getDbAdapter().saveBuildRun(buildRun, BuildCycle.RUNNING);
+                    reloadList(PreferenceUtils.getBuildCycleFilter(MainActivity.this), null);
                 } else if (result instanceof UpdateResult) {
                     var updateResult = (UpdateResult) result;
                     baseApplication.getDbAdapter().saveUpdate(updateResult, true);
-                    reloadList(PreferenceUtils.getBuildLoadType(MainActivity.this), null);
+                    reloadList(PreferenceUtils.getBuildCycleFilter(MainActivity.this), null);
                 }
-            } else {
-                Toast.makeText(getBaseContext(), getString(R.string.update_failed, response.errorMessage()), Toast.LENGTH_LONG).show();
-            }
-            stopProgress();
-        });
-
-        baseApplication.getFdroidClient().getUpdate(response -> {
-            startProgress();
-            var result = response.value();
-            if (response.status() == ApiResponse.Status.SUCCESS) {
-                baseApplication.getDbAdapter().saveUpdate(result, false);
-                reloadList(PreferenceUtils.getBuildLoadType(MainActivity.this), null);
             } else {
                 Toast.makeText(getBaseContext(), getString(R.string.update_failed, response.errorMessage()), Toast.LENGTH_LONG).show();
             }
@@ -436,10 +441,10 @@ public class MainActivity extends AppCompatActivity {
         baseApplication.setLastUpdate();
     }
 
-    private void reloadList(BuildLoadType buildLoadType, Map<BuildRunType, BuildRun> cachedBuildRuns) {
+    private void reloadList(BuildCycle buildCycle, Map<BuildCycle, BuildRun> cachedBuildRuns) {
         setBuildStatusText(cachedBuildRuns != null ? cachedBuildRuns : baseApplication.getDbAdapter().loadBuildRuns());
 
-        adapter = new MainAppListAdapter(MainActivity.this, baseApplication.getDbAdapter(), buildLoadType.getBuildRunType());
+        adapter = new MainAppListAdapter(MainActivity.this, baseApplication.getDbAdapter(), buildCycle);
         binding.buildList.setAdapter(adapter);
 
         if (!TextUtils.isEmpty(lastSearch)) {
@@ -458,8 +463,8 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    private void setBuildStatusText(Map<BuildRunType, BuildRun> buildRuns) {
-        var buildRunRunning = buildRuns.get(BuildRunType.RUNNING);
+    private void setBuildStatusText(Map<BuildCycle, BuildRun> buildRuns) {
+        var buildRunRunning = buildRuns.get(BuildCycle.RUNNING);
         if (buildRunRunning != null) {
             headerBinding.buildStatusHeadRunning.setText(getString(R.string.build_status_head_running_command, buildRunRunning.getSubcommand()));
             headerBinding.buildStatusStartRunning.setText(FormatUtils.formatShortDateTime(buildRunRunning.getStartTimestamp()));
@@ -475,28 +480,41 @@ public class MainActivity extends AppCompatActivity {
             headerBinding.buildStatusSuccessfulRunning.setText("");
             headerBinding.buildStatusFailedRunning.setText("");
         }
-        var buildRunFinished = buildRuns.get(BuildRunType.BUILD);
+        var buildRunFinished = buildRuns.get(BuildCycle.BUILD);
         if (buildRunFinished != null) {
-            headerBinding.buildStatusHeadFinished.setText(getString(R.string.build_status_head_finished_command, buildRunFinished.getSubcommand()));
-            headerBinding.buildStatusStartFinished.setText(FormatUtils.formatShortDateTime(buildRunFinished.getStartTimestamp()));
-            headerBinding.buildStatusEndFinished.setText(FormatUtils.formatShortDateTime(buildRunFinished.getEndTimestamp()));
-            headerBinding.buildStatusLastModifiedFinished.setText(FormatUtils.formatShortDateTime(buildRunFinished.getLastModified().getTime()));
-            headerBinding.buildStatusSuccessfulFinished.setText(String.valueOf(buildRunFinished.getSuccessCount()));
-            headerBinding.buildStatusFailedFinished.setText(String.valueOf(buildRunFinished.getFailedCount()));
+            headerBinding.buildStatusHeadBuild.setText(R.string.build_status_head_build_command);
+            headerBinding.buildStatusStartBuild.setText(FormatUtils.formatShortDateTime(buildRunFinished.getStartTimestamp()));
+            headerBinding.buildStatusEndBuild.setText(FormatUtils.formatShortDateTime(buildRunFinished.getEndTimestamp()));
+            headerBinding.buildStatusLastModifiedBuild.setText(FormatUtils.formatShortDateTime(buildRunFinished.getLastModified().getTime()));
+            headerBinding.buildStatusSuccessfulBuild.setText(String.valueOf(buildRunFinished.getSuccessCount()));
+            headerBinding.buildStatusFailedBuild.setText(String.valueOf(buildRunFinished.getFailedCount()));
             if (buildRunFinished.isMaxBuildTimeReached()) {
-                DrawableUtils.setCompoundDrawablesRight(this, headerBinding.buildStatusEndFinished,
+                DrawableUtils.setCompoundDrawablesRight(this, headerBinding.buildStatusEndBuild,
                         R.drawable.ic_error_outline_24px, headerBinding.buildStatusEnd.getCurrentTextColor());
-                headerBinding.buildStatusEndFinished.setCompoundDrawablePadding(5);
+                headerBinding.buildStatusEndBuild.setCompoundDrawablePadding(5);
             } else {
-                headerBinding.buildStatusEndFinished.setCompoundDrawables(null, null, null, null);
+                headerBinding.buildStatusEndBuild.setCompoundDrawables(null, null, null, null);
             }
         } else {
-            headerBinding.buildStatusStartFinished.setText("");
-            headerBinding.buildStatusEndFinished.setText("");
-            headerBinding.buildStatusEndFinished.setCompoundDrawables(null, null, null, null);
-            headerBinding.buildStatusLastModifiedFinished.setText("");
-            headerBinding.buildStatusSuccessfulFinished.setText("");
-            headerBinding.buildStatusFailedFinished.setText("");
+            headerBinding.buildStatusStartBuild.setText("");
+            headerBinding.buildStatusEndBuild.setText("");
+            headerBinding.buildStatusEndBuild.setCompoundDrawables(null, null, null, null);
+            headerBinding.buildStatusLastModifiedBuild.setText("");
+            headerBinding.buildStatusSuccessfulBuild.setText("");
+            headerBinding.buildStatusFailedBuild.setText("");
+        }
+
+        var buildRunUpdate = buildRuns.get(BuildCycle.UPDATE);
+        if (buildRunUpdate != null) {
+            headerBinding.buildStatusStartUpdate.setText(FormatUtils.formatShortDateTime(buildRunUpdate.getStartTimestamp()));
+            headerBinding.buildStatusEndUpdate.setText(FormatUtils.formatShortDateTime(buildRunUpdate.getEndTimestamp()));
+            headerBinding.buildStatusLastModifiedUpdate.setText(FormatUtils.formatShortDateTime(buildRunUpdate.getLastModified().getTime()));
+            headerBinding.buildStatusFailedUpdate.setText(String.valueOf(buildRunUpdate.getFailedCount()));
+        } else {
+            headerBinding.buildStatusStartUpdate.setText("");
+            headerBinding.buildStatusEndUpdate.setText("");
+            headerBinding.buildStatusLastModifiedUpdate.setText("");
+            headerBinding.buildStatusFailedUpdate.setText("");
         }
     }
 
@@ -568,7 +586,7 @@ public class MainActivity extends AppCompatActivity {
             settingsActivityResultLauncher.launch(new Intent(this, SettingsActivity.class));
             return true;
         } else if (id == R.id.action_refresh) {
-            loadData(PreferenceUtils.getBuildLoadType(this), true);
+            loadData(true);
             return true;
         } else if (id == R.id.action_website_build_status) {
             var websiteBuildStatusFragment = new WebsiteBuildStatusFragment();
@@ -589,8 +607,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void refreshList() {
-        var buildLoadType = PreferenceUtils.getBuildLoadType(this);
-        loadData(buildLoadType, false);
+        loadData(false);
     }
 
     @Override

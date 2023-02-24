@@ -63,7 +63,7 @@
     <string name="ic_check_24px_label">Compilación exitosa</string>
     <string name="ic_error_outline_24px_label">Compilación fallida, ciclo de compilación incompleto</string>
     <string name="ic_questionmark_outline_24px_label">Compilación descoñecida</string>
-    <string name="ic_history_24px_label">Último ciclo de compilación rematado</string>
+    <string name="ic_build_24_label">Último ciclo de compilación rematado</string>
     <string name="ic_directions_run_24px_label">Actualmente executando un ciclo de compilación</string>
     <string name="ic_star_border_24px_label">Aplicación non favorita</string>
     <string name="ic_share_black_24dp_label">Aplicación aberta en F-Droid</string>
@@ -84,7 +84,7 @@
     <string name="error_crash_title">%1$s bloqueouse</string>
     <string name="share">Compartir</string>
     <string name="bug_report">Informar dun erro</string>
-    <string name="bottom_bar_finished">Rematado</string>
+    <string name="bottom_bar_build">Rematado</string>
     <string name="bottom_bar_success">Exitoso</string>
     <string name="bottom_bar_failed">Fallida</string>
     <string name="bottom_bar_favorite">Favorita</string>

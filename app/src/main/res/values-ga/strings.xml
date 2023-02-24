@@ -59,7 +59,7 @@
     <string name="bottom_bar_favorite">is ansa leat</string>
     <string name="bottom_bar_failed">teip</string>
     <string name="bottom_bar_success">d \' éirigh leis</string>
-    <string name="bottom_bar_finished">críochnaithe</string>
+    <string name="bottom_bar_build">críochnaithe</string>
     <string name="bottom_bar_running">ag rith</string>
     <string name="bug_report">Seol tuairisc faoi fhabht</string>
     <string name="share">Comhroinn</string>
@@ -82,7 +82,7 @@
     <string name="ic_share_black_24dp_label">Oscail feidhmchlár In F-Droid</string>
     <string name="ic_star_border_24px_label">Gan app is fearr leat</string>
     <string name="ic_star_24px_label">Feidhmchlár is fearr leat</string>
-    <string name="ic_history_24px_label">Críochnaithe an timthriall tógála is déanaí</string>
+    <string name="ic_build_24_label">Críochnaithe an timthriall tógála is déanaí</string>
     <string name="ic_directions_run_24px_label">Timthriall tógála á rith faoi láthair</string>
     <string name="ic_questionmark_outline_24px_label">Tóg anaithnid</string>
     <string name="ic_error_outline_24px_label">Theip ar thógáil, timthriall tógála neamhiomlán</string>

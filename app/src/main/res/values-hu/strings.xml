@@ -75,7 +75,7 @@
     <string name="max_log_lines_to_load">Logline-ok maximális száma</string>
     <string name="ic_check_24px_label">Sikeres építés</string>
     <string name="ic_star_24px_label">Kedvenc alkalmazás</string>
-    <string name="ic_history_24px_label">Utolsó befejezett építési ciklus</string>
+    <string name="ic_build_24_label">Utolsó befejezett építési ciklus</string>
     <string name="ic_directions_run_24px_label">Jelenleg futó építési ciklus</string>
     <string name="ic_questionmark_outline_24px_label">Ismeretlen felépítés</string>
     <string name="ic_share_black_24dp_label">Alkalmazás megnyitása az F-Droid</string>
@@ -98,7 +98,7 @@
     <string name="share">Megosztás</string>
     <string name="bug_report">Hiba jelentése</string>
     <string name="bottom_bar_running">futó</string>
-    <string name="bottom_bar_finished">kész</string>
+    <string name="bottom_bar_build">kész</string>
     <string name="bottom_bar_success">siker</string>
     <string name="bottom_bar_failed">hiba</string>
     <string name="bottom_bar_favorite">kedvenc</string>

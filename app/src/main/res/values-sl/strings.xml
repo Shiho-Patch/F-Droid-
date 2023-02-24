@@ -74,7 +74,7 @@
     <string name="ic_share_black_24dp_label">Odprite aplikacijo v F-Droidu</string>
     <string name="ic_star_border_24px_label">Ni najljubše aplikacije</string>
     <string name="ic_star_24px_label">Najljubša aplikacija</string>
-    <string name="ic_history_24px_label">Zadnji končani cikel gradnje</string>
+    <string name="ic_build_24_label">Zadnji končani cikel gradnje</string>
     <string name="ic_directions_run_24px_label">Trenutno teče cikel gradnje</string>
     <string name="ic_check_24px_label">Uspešna gradnja</string>
     <string name="max_log_lines_to_load">Največje število besedil</string>
@@ -98,7 +98,7 @@
     <string name="share">Delite</string>
     <string name="bug_report">Prijavite napako</string>
     <string name="bottom_bar_running">teče</string>
-    <string name="bottom_bar_finished">končano</string>
+    <string name="bottom_bar_build">končano</string>
     <string name="bottom_bar_success">uspeh</string>
     <string name="bottom_bar_failed">neuspeh</string>
     <string name="bottom_bar_favorite">najljubši</string>

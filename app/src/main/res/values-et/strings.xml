@@ -74,7 +74,7 @@
     <string name="ic_error_outline_24px_label">Ebaõnnestunud ehitamine, mittetäielik ehitustsükkel</string>
     <string name="ic_questionmark_outline_24px_label">Tundmatu ehitamine</string>
     <string name="ic_directions_run_24px_label">Praegu töötab ehitustsükkel</string>
-    <string name="ic_history_24px_label">Viimati lõpetatud ehitustsükkel</string>
+    <string name="ic_build_24_label">Viimati lõpetatud ehitustsükkel</string>
     <string name="ic_star_24px_label">Lemmikrakendus</string>
     <string name="ic_star_border_24px_label">Lemmikrakendust pole</string>
     <string name="ic_share_black_24dp_label">Avage rakendus F-Droid</string>
@@ -98,7 +98,7 @@
     <string name="share">Jaga</string>
     <string name="bug_report">Teatage veast</string>
     <string name="bottom_bar_running">töötab</string>
-    <string name="bottom_bar_finished">valmis</string>
+    <string name="bottom_bar_build">valmis</string>
     <string name="bottom_bar_success">edukus</string>
     <string name="bottom_bar_failed">rike</string>
     <string name="bottom_bar_favorite">lemmik</string>

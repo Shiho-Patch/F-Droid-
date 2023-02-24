@@ -24,7 +24,7 @@ import de.storchp.fdroidbuildstatus.adapter.db.DbAdapter;
 import de.storchp.fdroidbuildstatus.adapter.fdroid.BuildResult;
 import de.storchp.fdroidbuildstatus.model.App;
 import de.storchp.fdroidbuildstatus.model.AppNotification;
-import de.storchp.fdroidbuildstatus.model.BuildRunType;
+import de.storchp.fdroidbuildstatus.model.BuildCycle;
 import de.storchp.fdroidbuildstatus.utils.NotificationUtils;
 import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
 
@@ -65,8 +65,8 @@ public class MonitorJobService extends JobService {
         Log.i(TAG, "MonitorService job started");
         var baseApplication = (BaseApplication) getApplication();
 
-        var buildRunType = PreferenceUtils.getBuildCheckType(this);
-        if (buildRunType == BuildRunType.BUILD) {
+        var buildRunType = PreferenceUtils.getBuildCycleCheck(this);
+        if (buildRunType == BuildCycle.BUILD) {
             baseApplication.getFdroidClient().getBuild(response -> {
                 Log.d(TAG, "build response: " + response.isSuccess());
                 if (response.isSuccess()) {
@@ -76,7 +76,7 @@ public class MonitorJobService extends JobService {
                 }
                 jobFinished(params, false);
             });
-        } else if (buildRunType == BuildRunType.RUNNING) {
+        } else if (buildRunType == BuildCycle.RUNNING) {
             baseApplication.getFdroidClient().getRunning(response -> {
                 Log.d(TAG, "running response: " + response.isSuccess());
                 if (response.isSuccess()) {
@@ -95,22 +95,22 @@ public class MonitorJobService extends JobService {
         return true;
     }
 
-    private void processBuildRun(BuildResult buildRun, DbAdapter dbAdapter, BuildRunType buildRunType) {
-        var oldBuildRun = dbAdapter.loadBuildRuns().get(buildRunType);
+    private void processBuildRun(BuildResult buildRun, DbAdapter dbAdapter, BuildCycle buildCycle) {
+        var oldBuildRun = dbAdapter.loadBuildRuns().get(buildCycle);
         Log.d(TAG, "oldBuild Last-Modified: " + (oldBuildRun != null ? oldBuildRun.getLastModified() : "") + ", newBuildRun Last-Modified: " + buildRun.getLastModified());
         if (oldBuildRun == null || !oldBuildRun.getLastModified().equals(buildRun.getLastModified())) {
-            dbAdapter.saveBuildRun(buildRun, buildRunType);
+            dbAdapter.saveBuildRun(buildRun, buildCycle);
             var favourites = dbAdapter.getFavourites();
             if (PreferenceUtils.isNotifyFavouritesOnly(MonitorJobService.this)) {
-                notifyFavourites(buildRun, dbAdapter, buildRunType, favourites);
+                notifyFavourites(buildRun, dbAdapter, buildCycle, favourites);
             } else {
                 NotificationUtils.createNewBuildNotification(MonitorJobService.this, getString(R.string.new_build_notification));
             }
         }
     }
 
-    private void notifyFavourites(final BuildResult buildRun, final DbAdapter dbAdapter, final BuildRunType buildRunType, final Map<String, App> favourites) {
-        var notifiedApps = dbAdapter.getNotificationsFor(buildRunType, buildRun.getStartTimestamp());
+    private void notifyFavourites(final BuildResult buildRun, final DbAdapter dbAdapter, final BuildCycle buildCycle, final Map<String, App> favourites) {
+        var notifiedApps = dbAdapter.getNotificationsFor(buildCycle, buildRun.getStartTimestamp());
         var newFavoriteApps = buildRun.getAllBuilds().stream()
                 .map(i -> new AppNotification(i.getId(), i.getVersionCode()))
                 .filter(a -> favourites.containsKey(a.getId()) && !notifiedApps.contains(a))
@@ -127,7 +127,7 @@ public class MonitorJobService extends JobService {
                 NotificationUtils.createNewBuildNotification(MonitorJobService.this, getString(R.string.new_build_notification_favs, newFavoriteApps.size()));
             }
             notifiedApps.addAll(newFavoriteApps);
-            dbAdapter.saveNotifications(buildRunType, buildRun.getStartTimestamp(), notifiedApps);
+            dbAdapter.saveNotifications(buildCycle, buildRun.getStartTimestamp(), notifiedApps);
         }
     }
 

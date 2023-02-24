@@ -81,7 +81,7 @@
     <string name="ic_error_outline_24px_label">Epäonnistunut rakentaminen, epätäydellinen rakentamissykli</string>
     <string name="ic_questionmark_outline_24px_label">Tuntematon rakenne</string>
     <string name="ic_directions_run_24px_label">Tällä hetkellä käynnissä oleva rakennussykli</string>
-    <string name="ic_history_24px_label">Viimeisin valmis rakennussykli</string>
+    <string name="ic_build_24_label">Viimeisin valmis rakennussykli</string>
     <string name="ic_share_black_24dp_label">Avaa sovellus F-Droid</string>
     <string name="legend_title">Selite</string>
     <string name="metadata_link_type">Metatietolinkit</string>
@@ -98,7 +98,7 @@
     <string name="share">Osake</string>
     <string name="bug_report">Ilmoita vika</string>
     <string name="bottom_bar_running">käynnissä</string>
-    <string name="bottom_bar_finished">valmis</string>
+    <string name="bottom_bar_build">valmis</string>
     <string name="bottom_bar_success">menestys</string>
     <string name="bottom_bar_failed">virhe</string>
     <string name="bottom_bar_favorite">suosikki</string>

@@ -1,22 +1,10 @@
 <resources>
-    <string-array name="load_build_run_type">
-        <item>@string/build_run_type_finished</item>
-        <item>@string/build_run_type_running</item>
-        <item>@string/build_run_type_merged</item>
-    </string-array>
-
-    <string-array name="load_build_run_type_values">
-        <item>FINISHED</item>
-        <item>RUNNING</item>
-        <item>MERGED</item>
-    </string-array>
-
-    <string-array name="notify_build_run_type">
+    <string-array name="notify_build_cycle">
         <item>@string/build_run_type_finished</item>
         <item>@string/build_run_type_running</item>
     </string-array>
 
-    <string-array name="notify_build_run_type_values">
+    <string-array name="notify_build_cycle_values">
         <item>FINISHED</item>
         <item>RUNNING</item>
     </string-array>
@@ -75,7 +63,7 @@
         <item>ic_error_outline_24px</item>
         <item>ic_questionmark_outline_24px</item>
         <item>ic_directions_run_24px</item>
-        <item>ic_history_24px</item>
+        <item>ic_build_24</item>
         <item>ic_no_favourite_24px</item>
         <item>ic_favourite_24px</item>
         <item>ic_share_black_24dp</item>
@@ -93,7 +81,7 @@
         <item>@string/ic_error_outline_24px_label</item>
         <item>@string/ic_questionmark_outline_24px_label</item>
         <item>@string/ic_directions_run_24px_label</item>
-        <item>@string/ic_history_24px_label</item>
+        <item>@string/ic_build_24_label</item>
         <item>@string/ic_star_24px_label</item>
         <item>@string/ic_star_border_24px_label</item>
         <item>@string/ic_share_black_24dp_label</item>

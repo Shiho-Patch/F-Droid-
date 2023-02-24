@@ -54,7 +54,7 @@ The App uses the following F-Droid API endpoints:
 ![currently running build cycle](artwork/directions_run-24px.svg) currently running build cycle (
 running.json)
 
-![last finished build cycle](artwork/history-24px.svg) last finished build cycle (build.json)
+![last finished build cycle](artwork/build_24.svg) finished build cycle (build.json)
 
 ![successful build](artwork/check-24px.svg) successful build
 

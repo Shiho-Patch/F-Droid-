@@ -73,7 +73,7 @@
     <string name="ic_error_outline_24px_label">Mislukte bouw, onvolledige bouwcyclus</string>
     <string name="ic_questionmark_outline_24px_label">Onbekende bouw</string>
     <string name="ic_directions_run_24px_label">Momenteel lopende bouwcyclus</string>
-    <string name="ic_history_24px_label">Laatste voltooide bouwcyclus</string>
+    <string name="ic_build_24_label">Laatste voltooide bouwcyclus</string>
     <string name="ic_star_24px_label">Favoriete app</string>
     <string name="metadata_link_type">Metadata koppelingen</string>
     <string name="metadata_link_always">Altijd</string>
@@ -98,7 +98,7 @@
     <string name="share">Deel</string>
     <string name="bug_report">Rapporteer een bug</string>
     <string name="bottom_bar_running">lopen</string>
-    <string name="bottom_bar_finished">klaar</string>
+    <string name="bottom_bar_build">klaar</string>
     <string name="bottom_bar_success">succes</string>
     <string name="bottom_bar_failed">mislukking</string>
     <string name="bottom_bar_favorite">favoriete</string>

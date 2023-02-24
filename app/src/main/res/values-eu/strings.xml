@@ -74,7 +74,7 @@
     <string name="ic_error_outline_24px_label">Huts egin eraiki, osatu gabe eraiki zikloa</string>
     <string name="ic_questionmark_outline_24px_label">Generoa eraikitzeko</string>
     <string name="ic_directions_run_24px_label">Gaur egun martxan eraikitzeko zikloa</string>
-    <string name="ic_history_24px_label">Azken amaitu eraikitzeko zikloa</string>
+    <string name="ic_build_24_label">Azken amaitu eraikitzeko zikloa</string>
     <string name="ic_star_24px_label">Gogoko app</string>
     <string name="ic_star_border_24px_label">Ez gogoko app</string>
     <string name="ic_share_black_24dp_label">Ireki aplikazioa F-Droid</string>
@@ -99,7 +99,7 @@
     <string name="bug_report">Eman errorearen berri</string>
     <string name="bottom_bar_running">exekutatzen</string>
     <string name="bottom_bar_failed">hutsegitea</string>
-    <string name="bottom_bar_finished">amaituta</string>
+    <string name="bottom_bar_build">amaituta</string>
     <string name="bottom_bar_success">ongi burutu da</string>
     <string name="bottom_bar_favorite">gogokoa</string>
     <string name="build_log_not_found">Eraikitze-egunkaria ez da aurkitu</string>

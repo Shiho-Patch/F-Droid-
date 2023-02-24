@@ -73,7 +73,7 @@
     <string name="ic_check_24px_label">Úspešné vybudovanie</string>
     <string name="ic_error_outline_24px_label">Neúspešné zostavenie, nedokončený cyklus zostavenia</string>
     <string name="ic_questionmark_outline_24px_label">Neznáma konštrukcia</string>
-    <string name="ic_history_24px_label">Posledný dokončený cyklus zostavovania</string>
+    <string name="ic_build_24_label">Posledný dokončený cyklus zostavovania</string>
     <string name="ic_source_24px_label">Otvorené metaúdaje o zostavení</string>
     <string name="ic_code_24px_label">Open source repozitár</string>
     <string name="ic_disabled_by_default_black_24dp_label">Zakázaná aplikácia</string>
@@ -98,7 +98,7 @@
     <string name="share">Zdieľať</string>
     <string name="bug_report">Nahlásiť chybu</string>
     <string name="bottom_bar_running">bežiaci</string>
-    <string name="bottom_bar_finished">hotové</string>
+    <string name="bottom_bar_build">hotové</string>
     <string name="bottom_bar_success">úspech</string>
     <string name="bottom_bar_failed">zlyhanie</string>
     <string name="bottom_bar_favorite">obľúbený</string>

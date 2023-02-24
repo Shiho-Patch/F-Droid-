@@ -6,7 +6,7 @@ data class BuildRun @JvmOverloads constructor(
     var endTimestamp: Long = 0,
     var startTimestamp: Long = 0,
     var lastModified: Date = Date(),
-    var buildRunType: BuildRunType = BuildRunType.NONE,
+    var buildCycle: BuildCycle = BuildCycle.NONE,
     var lastUpdated: Date = Date(),
     var isMaxBuildTimeReached: Boolean = false,
     var subcommand: String? = null,

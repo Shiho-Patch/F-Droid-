@@ -69,7 +69,7 @@
     <string name="metadata_version_unknown">Najwyższa wersja metadanych: \?</string>
     <string name="metadata_version">Najwyższa wersja metadanych:
 \n- %s</string>
-    <string name="ic_history_24px_label">Ostatni zakończony cykl budowy</string>
+    <string name="ic_build_24_label">Ostatni zakończony cykl budowy</string>
     <string name="ic_star_24px_label">Ulubiona aplikacja</string>
     <string name="ic_star_border_24px_label">Brak ulubionej aplikacji</string>
     <string name="ic_check_24px_label">Udana budowa</string>
@@ -98,7 +98,7 @@
     <string name="share">Udostępnij</string>
     <string name="bug_report">Zgłoś błąd</string>
     <string name="bottom_bar_running">prowadzenie</string>
-    <string name="bottom_bar_finished">zakończony</string>
+    <string name="bottom_bar_build">zakończony</string>
     <string name="bottom_bar_success">sukces</string>
     <string name="bottom_bar_failed">awaria</string>
     <string name="bottom_bar_favorite">ulubiona</string>

@@ -73,7 +73,7 @@
     <string name="ic_error_outline_24px_label">Xây dựng thất bại, chu kỳ xây dựng không hoàn thành</string>
     <string name="ic_questionmark_outline_24px_label">Không rõ xây dựng</string>
     <string name="ic_directions_run_24px_label">Hiện đang chạy chu kỳ xây dựng</string>
-    <string name="ic_history_24px_label">Chu kỳ xây dựng cuối đã hoàn thành</string>
+    <string name="ic_build_24_label">Chu kỳ xây dựng cuối đã hoàn thành</string>
     <string name="ic_star_24px_label">Ứng dụng yêu thích</string>
     <string name="ic_star_border_24px_label">Không có ứng dụng yêu thích</string>
     <string name="ic_source_24px_label">Mở siêu dữ liệu xây dựng</string>
@@ -98,7 +98,7 @@
     <string name="share">Chia sẻ</string>
     <string name="bug_report">Báo cáo lỗi</string>
     <string name="bottom_bar_running">chạy</string>
-    <string name="bottom_bar_finished">đã hoàn thành</string>
+    <string name="bottom_bar_build">đã hoàn thành</string>
     <string name="bottom_bar_success">thành công</string>
     <string name="bottom_bar_failed">thất bại</string>
     <string name="bottom_bar_favorite">yêu thích</string>

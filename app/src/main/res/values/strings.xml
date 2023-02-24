@@ -83,8 +83,8 @@
     <string name="ic_check_24px_label">Successful build</string>
     <string name="ic_error_outline_24px_label">Failed build, incomplete build cycle</string>
     <string name="ic_questionmark_outline_24px_label">Missing build</string>
-    <string name="ic_directions_run_24px_label">Currently running build cycle</string>
-    <string name="ic_history_24px_label">Last finished build cycle</string>
+    <string name="ic_directions_run_24px_label">Running cycle</string>
+    <string name="ic_build_24_label">Build cycle</string>
     <string name="ic_star_24px_label">Favorite app</string>
     <string name="ic_star_border_24px_label">No favorite app</string>
     <string name="ic_share_black_24dp_label">Open app in F-Droid</string>
@@ -112,7 +112,7 @@
     <string name="bug_report">Report bug</string>
 
     <string name="bottom_bar_running">running</string>
-    <string name="bottom_bar_finished">finished</string>
+    <string name="bottom_bar_build">build</string>
     <string name="bottom_bar_success">success</string>
     <string name="bottom_bar_failed">failed</string>
     <string name="bottom_bar_favorite">favorite</string>
@@ -144,5 +144,8 @@
     <string name="archived_icon">App is archived</string>
     <string name="no_packages_icon">App has no apks</string>
     <string name="no_update_check_icon">App has update check set to none</string>
+    <string name="bottom_bar_update">update</string>
+    <string name="build_status_head_update">update</string>
+    <string name="build_status_head_build_command">build</string>
 
 </resources>

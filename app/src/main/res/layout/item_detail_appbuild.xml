@@ -22,7 +22,7 @@
         android:layout_width="24dp"
         android:layout_height="24dp"
         android:id="@+id/buildRunTypeFinished"
-        android:src="@drawable/ic_history_24px"
+        android:src="@drawable/ic_build_24"
         android:layout_toStartOf="@+id/statusIcon"
         android:contentDescription="@string/build_run_type_finished" />
 

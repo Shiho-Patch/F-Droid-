@@ -14,7 +14,7 @@ import java.util.Map;
 
 import de.storchp.fdroidbuildstatus.databinding.ItemDetailAppbuildBinding;
 import de.storchp.fdroidbuildstatus.model.AppBuild;
-import de.storchp.fdroidbuildstatus.model.BuildRunType;
+import de.storchp.fdroidbuildstatus.model.BuildCycle;
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils;
 
 public class DetailAppBuildListAdapter extends BaseAdapter {
@@ -64,15 +64,15 @@ public class DetailAppBuildListAdapter extends BaseAdapter {
         var item = appBuilds.get(0);
         binding.version.setText(item.getFullVersion());
         DrawableUtils.setIconWithTint(context, binding.statusIcon, item.getStatus().getIconRes(), binding.version.getCurrentTextColor());
-        setBuildTypIcon(binding.buildRunTypeRunning, appBuilds, BuildRunType.RUNNING, binding.version.getCurrentTextColor());
-        setBuildTypIcon(binding.buildRunTypeFinished, appBuilds, BuildRunType.BUILD, binding.version.getCurrentTextColor());
-        setBuildTypIcon(binding.buildRunTypeUpdate, appBuilds, BuildRunType.UPDATE, binding.version.getCurrentTextColor());
+        setBuildTypIcon(binding.buildRunTypeRunning, appBuilds, BuildCycle.RUNNING, binding.version.getCurrentTextColor());
+        setBuildTypIcon(binding.buildRunTypeFinished, appBuilds, BuildCycle.BUILD, binding.version.getCurrentTextColor());
+        setBuildTypIcon(binding.buildRunTypeUpdate, appBuilds, BuildCycle.UPDATE, binding.version.getCurrentTextColor());
 
         return rowView;
     }
 
-    private void setBuildTypIcon(ImageView bindingBuild, List<AppBuild> builds, BuildRunType running, int color) {
-        bindingBuild.setVisibility(builds.stream().anyMatch(a -> a.getBuildRunType() == running) ? View.VISIBLE : View.GONE);
+    private void setBuildTypIcon(ImageView bindingBuild, List<AppBuild> builds, BuildCycle running, int color) {
+        bindingBuild.setVisibility(builds.stream().anyMatch(a -> a.getBuildCycle() == running) ? View.VISIBLE : View.GONE);
         DrawableUtils.setIconWithTint(context, bindingBuild, running.getIconRes(), color);
     }
 
