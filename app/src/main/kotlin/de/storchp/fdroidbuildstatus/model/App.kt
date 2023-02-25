@@ -52,6 +52,10 @@ data class App @JvmOverloads constructor(
         return id.hashCode()
     }
 
+    fun hasNoBuildStatusProperties(): Boolean {
+        return !disabled && !archived && !noPackages && !noUpdateCheck && !needsUpdate
+    }
+
     val appBuildsByVersionCodeAndStatus: Map<String, List<AppBuild>>
         get() = appBuilds.stream()
             .collect(

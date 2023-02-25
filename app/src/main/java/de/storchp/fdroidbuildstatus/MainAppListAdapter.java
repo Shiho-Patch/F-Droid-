@@ -79,31 +79,31 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
             binding = (ItemMainAppBinding) rowView.getTag();
         }
 
-        var item = appList.get(position);
-        binding.appName.setText(item.getName());
-        binding.appId.setText(item.getId());
+        var app = appList.get(position);
+        binding.appName.setText(app.getName());
+        binding.appId.setText(app.getId());
         DrawableUtils.setIconWithTint(context, binding.disabledIcon, R.drawable.ic_disabled_24dp, binding.appName.getCurrentTextColor());
         DrawableUtils.setIconWithTint(context, binding.archivedIcon, R.drawable.ic_archive_24, binding.appName.getCurrentTextColor());
         DrawableUtils.setIconWithTint(context, binding.noPackagesIcon, R.drawable.ic_no_packages_24, binding.appName.getCurrentTextColor());
         DrawableUtils.setIconWithTint(context, binding.noUpdateCheckIcon, R.drawable.ic_no_update_check_24, binding.appName.getCurrentTextColor());
         DrawableUtils.setIconWithTint(context, binding.needsUpdateIcon, R.drawable.ic_upgrade_black_24dp, binding.appName.getCurrentTextColor());
-        DrawableUtils.setIconWithTint(context, binding.favouriteIcon, item.getFavouriteIcon(), binding.appName.getCurrentTextColor());
-        binding.disabledIcon.setVisibility(item.getDisabled() ? View.VISIBLE : View.GONE);
-        binding.archivedIcon.setVisibility(item.getArchived() ? View.VISIBLE : View.GONE);
-        binding.noPackagesIcon.setVisibility(item.getNoPackages() ? View.VISIBLE : View.GONE);
-        binding.noUpdateCheckIcon.setVisibility(item.getNoUpdateCheck() ? View.VISIBLE : View.GONE);
+        DrawableUtils.setIconWithTint(context, binding.favouriteIcon, app.getFavouriteIcon(), binding.appName.getCurrentTextColor());
+        binding.disabledIcon.setVisibility(app.getDisabled() ? View.VISIBLE : View.GONE);
+        binding.archivedIcon.setVisibility(app.getArchived() ? View.VISIBLE : View.GONE);
+        binding.noPackagesIcon.setVisibility(app.getNoPackages() ? View.VISIBLE : View.GONE);
+        binding.noUpdateCheckIcon.setVisibility(app.getNoUpdateCheck() ? View.VISIBLE : View.GONE);
 
-        binding.needsUpdateIcon.setVisibility(item.getNeedsUpdate() ? View.VISIBLE : View.GONE);
+        binding.needsUpdateIcon.setVisibility(app.getNeedsUpdate() ? View.VISIBLE : View.GONE);
 
         binding.appBuilds.removeAllViews();
-        item.getAppBuildsByVersionCodeAndStatus()
-                .forEach((key, builds) -> addAppBuild(parent, binding, inflater, builds));
+        app.getAppBuildsByVersionCodeAndStatus()
+                .forEach((key, builds) -> addAppBuild(binding, inflater, builds));
 
         return rowView;
     }
 
-    private void addAppBuild(@NonNull ViewGroup parent, ItemMainAppBinding binding, LayoutInflater inflater, List<AppBuild> builds) {
-        @NonNull var bindingBuild = ItemMainAppbuildBinding.inflate(inflater, parent, false);
+    private void addAppBuild(ItemMainAppBinding binding, LayoutInflater inflater, List<AppBuild> builds) {
+        @NonNull var bindingBuild = ItemMainAppbuildBinding.inflate(inflater, binding.appBuilds, false);
         AppBuild appBuild = builds.get(0);
         bindingBuild.version.setText(appBuild.getFullVersion());
         setBuildTypIcon(bindingBuild.buildRunTypeRunning, builds, BuildCycle.RUNNING, bindingBuild.version.getCurrentTextColor());
@@ -113,9 +113,9 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
         binding.appBuilds.addView(bindingBuild.getRoot());
     }
 
-    private void setBuildTypIcon(ImageView bindingBuild, List<AppBuild> builds, BuildCycle running, int color) {
-        bindingBuild.setVisibility(builds.stream().anyMatch(a -> a.getBuildCycle() == running) ? View.VISIBLE : View.GONE);
-        DrawableUtils.setIconWithTint(context, bindingBuild, running.getIconRes(), color);
+    private void setBuildTypIcon(ImageView bindingBuild, List<AppBuild> builds, BuildCycle buildCycle, int color) {
+        bindingBuild.setVisibility(builds.stream().anyMatch(a -> a.getBuildCycle() == buildCycle) ? View.VISIBLE : View.GONE);
+        DrawableUtils.setIconWithTint(context, bindingBuild, buildCycle.getIconRes(), color);
     }
 
     public Filter getFilter() {
@@ -190,7 +190,7 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
      * Sort favourites over running build over failed build
      */
     private void sort() {
-        appList.sort(Comparator.comparing(App::getFavourite).reversed().thenComparing(App::getId));
+        appList.sort(Comparator.comparing(App::getFavourite).reversed().thenComparing(app -> app.getAppBuilds().size()).reversed().thenComparing(App::getId));
     }
 
 }

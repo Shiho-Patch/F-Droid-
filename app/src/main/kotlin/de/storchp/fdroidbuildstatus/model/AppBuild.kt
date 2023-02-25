@@ -18,9 +18,9 @@ data class AppBuild @JvmOverloads constructor(
     }
 
     override fun compareTo(other: AppBuild): Int {
-        val buildRunTypeCompare = buildCycle.compareTo(other.buildCycle)
-        return if (buildRunTypeCompare != 0) {
-            buildRunTypeCompare
+        val buildCycleCompare = buildCycle.compareTo(other.buildCycle)
+        return if (buildCycleCompare != 0) {
+            buildCycleCompare
         } else -Integer.compare(
             versionCode.toInt(),
             other.versionCode.toInt()

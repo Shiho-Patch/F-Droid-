@@ -235,16 +235,14 @@ public class DbAdapter {
             appFilter = " AND a." + DbConstants.APPS.NO_PACKAGES + " = 1";
         } else if (statusFilter == StatusFilter.NO_UPDATE_CHECK) {
             appFilter = " AND a." + DbConstants.APPS.NO_UPDATE_CHECK + " = 1";
-        } else if (!statusFilter.isBuildFilter()) {
-            appFilter = " AND (a." + DbConstants.APPS.DISABLED + " = 1";
-            appFilter += " OR a." + DbConstants.APPS.ARCHIVED + " = 1";
-            appFilter += " OR a." + DbConstants.APPS.NEEDS_UPDATE + " = 1";
-            appFilter += " OR a." + DbConstants.APPS.NO_PACKAGES + " = 1";
-            appFilter += " OR a." + DbConstants.APPS.NO_UPDATE_CHECK + " = 1)";
         }
         var buildRunTypeFilter = "";
         if (buildCycle != BuildCycle.NONE) {
             buildRunTypeFilter = " AND b." + DbConstants.BUILDS.BUILD_RUN_TYPE + " = '" + buildCycle.name() + "'";
+        }
+        var favFilter = "";
+        if (includeFavorites) {
+            favFilter = " AND a." + DbConstants.APPS.FAVOURITE + " = 1";
         }
         try (Cursor cursor = db.rawQuery("SELECT b." + DbConstants.BUILDS.BUILD_RUN_TYPE
                 + ", a." + DbConstants.APPS.ID
@@ -267,6 +265,7 @@ public class DbAdapter {
                 + " WHERE 1 = 1 "
                 + buildRunTypeFilter
                 + appFilter
+                + favFilter
                 + " ORDER BY b." + DbConstants.BUILDS.ID, new String[]{})) {
             de.storchp.fdroidbuildstatus.model.App app = null;
             while (cursor.moveToNext()) {
@@ -295,11 +294,15 @@ public class DbAdapter {
                 if (apps.contains(app)) {
                     continue;
                 }
-                if ((!includeFavorites || app.getFavourite())
-                        && (!statusFilter.isBuildFilter() || !app.getAppBuilds().isEmpty())) {
-                    apps.add(app);
-                    favourites.remove(app.getId());
+                if (statusFilter.isBuildFilter() && app.getAppBuilds().isEmpty()) {
+                    continue;
                 }
+                if (!statusFilter.isAppFilter() && app.getAppBuilds().isEmpty() && !includeFavorites && app.hasNoBuildStatusProperties()) {
+                    continue;
+                }
+
+                apps.add(app);
+                favourites.remove(app.getId());
             }
         }
 
