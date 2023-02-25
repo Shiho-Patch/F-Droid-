@@ -6,7 +6,7 @@
         android:title="@string/build_status_all"
         android:icon="@drawable/ic_empty_24" />
     <item
-        android:id="@+id/build_status_successful"
+        android:id="@+id/build_status_builds"
         android:title="@string/bottom_bar_success"
         android:icon="@drawable/ic_check_24px" />
     <item

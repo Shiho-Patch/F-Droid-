@@ -47,7 +47,6 @@
         android:id="@+id/build_status_start"
         android:text="@string/build_status_start"
         android:textStyle="bold"
-        android:layout_marginTop="5dp"
         android:layout_gravity="start|top"
         android:layout_column="0"
         android:layout_row="1" />
@@ -77,7 +76,6 @@
         android:id="@+id/build_status_end"
         android:text="@string/build_status_end"
         android:textStyle="bold"
-        android:layout_marginTop="5dp"
         android:layout_gravity="start|top"
         android:layout_column="0"
         android:layout_row="2" />
@@ -107,7 +105,6 @@
         android:id="@+id/build_status_last_modified"
         android:text="@string/build_status_last_modified"
         android:textStyle="bold"
-        android:layout_marginTop="5dp"
         android:layout_gravity="start|top"
         android:layout_column="0"
         android:layout_row="3" />
@@ -134,57 +131,33 @@
         android:layout_row="3" />
 
     <TextView
-        android:id="@+id/build_status_successful"
-        android:text="@string/build_status_successful"
+        android:id="@+id/build_status_builds"
+        android:text="@string/build_status_builds"
         android:textStyle="bold"
-        android:layout_marginTop="5dp"
         android:layout_gravity="start|top"
         android:layout_column="0"
         android:layout_row="4" />
 
     <TextView
-        android:id="@+id/build_status_successful_running"
+        android:id="@+id/build_status_builds_running"
         android:layout_gravity="start|top"
         android:layout_marginStart="8dp"
         android:layout_column="1"
         android:layout_row="4" />
 
     <TextView
-        android:id="@+id/build_status_successful_build"
+        android:id="@+id/build_status_builds_build"
         android:layout_gravity="start|top"
         android:layout_marginStart="8dp"
         android:layout_column="2"
         android:layout_row="4" />
 
     <TextView
-        android:id="@+id/build_status_failed"
-        android:text="@string/build_status_failed"
-        android:textStyle="bold"
-        android:layout_marginTop="5dp"
-        android:layout_gravity="start|top"
-        android:layout_column="0"
-        android:layout_row="5" />
-
-    <TextView
-        android:id="@+id/build_status_failed_running"
-        android:layout_gravity="start|top"
-        android:layout_marginStart="8dp"
-        android:layout_column="1"
-        android:layout_row="5" />
-
-    <TextView
-        android:id="@+id/build_status_failed_build"
-        android:layout_gravity="start|top"
-        android:layout_marginStart="8dp"
-        android:layout_column="2"
-        android:layout_row="5" />
-
-    <TextView
-        android:id="@+id/build_status_failed_update"
+        android:id="@+id/build_status_builds_update"
         android:layout_gravity="start|top"
         android:layout_marginStart="8dp"
         android:layout_column="3"
-        android:layout_row="5" />
+        android:layout_row="4" />
 
 </GridLayout>
 

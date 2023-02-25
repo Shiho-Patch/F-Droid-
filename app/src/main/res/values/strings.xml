@@ -147,5 +147,6 @@
     <string name="bottom_bar_update">update</string>
     <string name="build_status_head_update">update</string>
     <string name="build_status_head_build_command">build</string>
+    <string name="build_status_builds">Builds:</string>
 
 </resources>

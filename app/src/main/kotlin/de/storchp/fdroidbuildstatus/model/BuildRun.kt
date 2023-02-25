@@ -12,4 +12,9 @@ data class BuildRun @JvmOverloads constructor(
     var subcommand: String? = null,
     var successCount: Int = 0,
     var failedCount: Int = 0
-)
+) {
+    fun getNumberOfBuildsText(): String {
+        return String.format("%d / %d", successCount, failedCount)
+    }
+
+}

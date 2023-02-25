@@ -166,7 +166,7 @@ public class MainActivity extends AppCompatActivity {
         popup.getMenuInflater().inflate(R.menu.menu_buildstatus, popup.getMenu());
 
         popup.setOnMenuItemClickListener(menuItem -> {
-            if (menuItem.getItemId() == R.id.build_status_successful) {
+            if (menuItem.getItemId() == R.id.build_status_builds) {
                 PreferenceUtils.setStatusFilter(this, StatusFilter.SUCCESSFUL_BUILD);
             } else if (menuItem.getItemId() == R.id.build_status_failed) {
                 PreferenceUtils.setStatusFilter(this, StatusFilter.FAILED_BUILD);
@@ -470,15 +470,13 @@ public class MainActivity extends AppCompatActivity {
             headerBinding.buildStatusStartRunning.setText(FormatUtils.formatShortDateTime(buildRunRunning.getStartTimestamp()));
             headerBinding.buildStatusEndRunning.setText(buildRunRunning.getEndTimestamp() > 0 ? FormatUtils.formatShortDateTime(buildRunRunning.getEndTimestamp()) : "");
             headerBinding.buildStatusLastModifiedRunning.setText(FormatUtils.formatShortDateTime(buildRunRunning.getLastModified().getTime()));
-            headerBinding.buildStatusSuccessfulRunning.setText(String.valueOf(buildRunRunning.getSuccessCount()));
-            headerBinding.buildStatusFailedRunning.setText(String.valueOf(buildRunRunning.getFailedCount()));
+            headerBinding.buildStatusBuildsRunning.setText(buildRunRunning.getNumberOfBuildsText());
         } else {
             headerBinding.buildStatusHeadRunning.setText(R.string.build_status_head_running);
             headerBinding.buildStatusStartRunning.setText("");
             headerBinding.buildStatusEndRunning.setText("");
             headerBinding.buildStatusLastModifiedRunning.setText("");
-            headerBinding.buildStatusSuccessfulRunning.setText("");
-            headerBinding.buildStatusFailedRunning.setText("");
+            headerBinding.buildStatusBuildsRunning.setText("");
         }
         var buildRunFinished = buildRuns.get(BuildCycle.BUILD);
         if (buildRunFinished != null) {
@@ -486,8 +484,7 @@ public class MainActivity extends AppCompatActivity {
             headerBinding.buildStatusStartBuild.setText(FormatUtils.formatShortDateTime(buildRunFinished.getStartTimestamp()));
             headerBinding.buildStatusEndBuild.setText(FormatUtils.formatShortDateTime(buildRunFinished.getEndTimestamp()));
             headerBinding.buildStatusLastModifiedBuild.setText(FormatUtils.formatShortDateTime(buildRunFinished.getLastModified().getTime()));
-            headerBinding.buildStatusSuccessfulBuild.setText(String.valueOf(buildRunFinished.getSuccessCount()));
-            headerBinding.buildStatusFailedBuild.setText(String.valueOf(buildRunFinished.getFailedCount()));
+            headerBinding.buildStatusBuildsBuild.setText(buildRunFinished.getNumberOfBuildsText());
             if (buildRunFinished.isMaxBuildTimeReached()) {
                 DrawableUtils.setCompoundDrawablesRight(this, headerBinding.buildStatusEndBuild,
                         R.drawable.ic_error_outline_24px, headerBinding.buildStatusEnd.getCurrentTextColor());
@@ -500,8 +497,7 @@ public class MainActivity extends AppCompatActivity {
             headerBinding.buildStatusEndBuild.setText("");
             headerBinding.buildStatusEndBuild.setCompoundDrawables(null, null, null, null);
             headerBinding.buildStatusLastModifiedBuild.setText("");
-            headerBinding.buildStatusSuccessfulBuild.setText("");
-            headerBinding.buildStatusFailedBuild.setText("");
+            headerBinding.buildStatusBuildsBuild.setText("");
         }
 
         var buildRunUpdate = buildRuns.get(BuildCycle.UPDATE);
@@ -509,12 +505,12 @@ public class MainActivity extends AppCompatActivity {
             headerBinding.buildStatusStartUpdate.setText(FormatUtils.formatShortDateTime(buildRunUpdate.getStartTimestamp()));
             headerBinding.buildStatusEndUpdate.setText(FormatUtils.formatShortDateTime(buildRunUpdate.getEndTimestamp()));
             headerBinding.buildStatusLastModifiedUpdate.setText(FormatUtils.formatShortDateTime(buildRunUpdate.getLastModified().getTime()));
-            headerBinding.buildStatusFailedUpdate.setText(String.valueOf(buildRunUpdate.getFailedCount()));
+            headerBinding.buildStatusBuildsUpdate.setText(buildRunUpdate.getNumberOfBuildsText());
         } else {
             headerBinding.buildStatusStartUpdate.setText("");
             headerBinding.buildStatusEndUpdate.setText("");
             headerBinding.buildStatusLastModifiedUpdate.setText("");
-            headerBinding.buildStatusFailedUpdate.setText("");
+            headerBinding.buildStatusBuildsUpdate.setText("");
         }
     }
 
