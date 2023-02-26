@@ -1,17 +1,16 @@
 package de.storchp.fdroidbuildstatus.model
 
-import android.graphics.Color
 import de.storchp.fdroidbuildstatus.R
 
-enum class BuildStatus(val iconRes: Int, private val color: Int?) {
+enum class BuildStatus(val iconRes: Int, private val colorRes: Int?) {
 
-    MISSING(R.drawable.ic_questionmark_outline_24px, Color.parseColor("#ce822b")),
+    MISSING(R.drawable.ic_questionmark_outline_24px, R.color.buildStatusMissing),
 
-    FAILED(R.drawable.ic_error_outline_24px, Color.RED),
+    FAILED(R.drawable.ic_error_outline_24px, R.color.buildStatusFailed),
 
-    SUCCESS(R.drawable.ic_check_24px, Color.parseColor("#00A000"));
+    SUCCESS(R.drawable.ic_check_24px, R.color.buildStatusSuccess);
 
-    fun getIconColor(defaultColor: Int): Int {
-        return color ?: defaultColor
+    fun getIconColorRes(defaultColor: Int): Int {
+        return colorRes ?: defaultColor
     }
 }

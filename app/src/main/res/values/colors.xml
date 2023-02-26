@@ -28,6 +28,14 @@
     <color name="listItem2">@color/teal_700</color>
     <color name="listItemSelected">#FFBB86FC</color>
 
+    <color name="buildStatusSuccess">#00A000</color>
+    <color name="buildStatusFailed">#FF0000</color>
+    <color name="buildStatusMissing">#CE822B</color>
+
+    FAILED(R.drawable.ic_error_outline_24px, Color.RED),
+
+    SUCCESS(R.drawable.ic_check_24px, Color.parseColor("#00A000"));
+
     <color name="fullTransparent">#00FFFFFF</color>
 
 </resources>
