@@ -101,7 +101,7 @@
     <string name="build_run_type_merged">Mezclar ambos (build y running.json)</string>
     <string name="load_update_failed">No se ha podido cargar update.json: %s</string>
     <string name="ic_error_outline_24px_label">No se ha podido construir, ciclo de construcción incompleto</string>
-    <string name="ic_directions_run_24px_label">Ciclo de construcción corriendo actualmente</string>
+    <string name="ic_directions_run_24px_label">Ciclo de funcionamiento</string>
     <string name="action_metadata">Metadatos</string>
     <string name="build_run_type_running">Ejecución de las compilaciones (running.json)</string>
     <string name="ic_build_24_label">Último ciclo de construcción finalizado</string>
@@ -109,7 +109,7 @@
     <string name="bottom_bar_success">éxito</string>
     <string name="bottom_bar_failed">fallo</string>
     <string name="build_status_head_finished_command">%s completado</string>
-    <string name="about_info">Esta aplicación lee el estado de compilación de <b><a href="https://f-droid.org">F-Droid</a></b> desde <b><a href="https://f-droid.org/repo/status/build.json">Terminado</a></b> y/o <b><a href="https://f-droid.org/repo/status/running.json">Ejecutando</a></b> ciclos de compilación.<br /> Tiene licencia bajo <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br /> Desarrollo de aplicaciones y problemas en Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Esta aplicación lee el estado de compilación de <b><a href="https://f-droid.org">F-Droid</a></b> desde <b><a href="https://f-droid.org/repo/status/build.json">Terminado</a></b> y/o <b><a href="https://f-droid.org/repo/status/running.json">Ejecutando</a></b> ciclos de compilación.<br/> Tiene licencia bajo <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/> Desarrollo de aplicaciones y problemas en Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="notification_permission_needed">Se necesita un permiso de notificación para activar la comprobación de antecedentes.</string>
     <string name="website_build_status_running">actualmente en curso</string>
     <string name="website_build_status_loading">cargando…</string>
@@ -134,4 +134,8 @@
     <string name="bottom_bar_disabled">desactivado</string>
     <string name="archived_icon">Aplicación archivada</string>
     <string name="no_update_check_icon">La aplicación no está actualizada</string>
+    <string name="bottom_bar_update">actualización</string>
+    <string name="build_status_head_update">actualización</string>
+    <string name="build_status_head_build_command">desarrollo</string>
+    <string name="build_status_builds">Desarrollos:</string>
 </resources>
