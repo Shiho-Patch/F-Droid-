@@ -237,7 +237,14 @@ public class DbAdapter {
             appFilter = " AND a." + DbConstants.APPS.NO_UPDATE_CHECK + " = 1";
         }
         var buildRunTypeFilter = "";
-        if (buildCycle != BuildCycle.NONE) {
+        if (buildCycle == BuildCycle.UPDATE) {
+            buildRunTypeFilter = " AND ( b." + DbConstants.BUILDS.BUILD_RUN_TYPE + " = '" + buildCycle.name() + "'";
+            buildRunTypeFilter += " OR  a." + DbConstants.APPS.DISABLED + " = 1";
+            buildRunTypeFilter += " OR  a." + DbConstants.APPS.ARCHIVED + " = 1";
+            buildRunTypeFilter += " OR  a." + DbConstants.APPS.NEEDS_UPDATE + " = 1";
+            buildRunTypeFilter += " OR  a." + DbConstants.APPS.NO_PACKAGES + " = 1";
+            buildRunTypeFilter += " OR  a." + DbConstants.APPS.NO_UPDATE_CHECK + " = 1 )";
+        } else if (buildCycle != BuildCycle.NONE) {
             buildRunTypeFilter = " AND b." + DbConstants.BUILDS.BUILD_RUN_TYPE + " = '" + buildCycle.name() + "'";
         }
         var favFilter = "";
