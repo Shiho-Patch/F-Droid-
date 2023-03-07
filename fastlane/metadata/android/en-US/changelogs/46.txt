@@ -1,0 +1,3 @@
+- Updated translations
+- Fix progressbar on mainscreen
+- Updated screenshots
