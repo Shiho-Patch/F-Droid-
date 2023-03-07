@@ -395,8 +395,8 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
+        startProgress();
         baseApplication.getFdroidClient().getUpdate(response -> {
-            startProgress();
             var result = response.value();
             if (response.status() == ApiResponse.Status.SUCCESS) {
                 baseApplication.getDbAdapter().saveUpdate(result, false);
@@ -407,8 +407,8 @@ public class MainActivity extends AppCompatActivity {
             stopProgress();
         });
 
+        startProgress();
         baseApplication.getFdroidClient().getBuild(response -> {
-            startProgress();
             var buildRun = response.value();
             if (response.status() == ApiResponse.Status.SUCCESS) {
                 baseApplication.getDbAdapter().saveBuildRun(buildRun, BuildCycle.BUILD);
@@ -419,8 +419,8 @@ public class MainActivity extends AppCompatActivity {
             stopProgress();
         });
 
+        startProgress();
         baseApplication.getFdroidClient().getRunning(response -> {
-            startProgress();
             if (response.status() == ApiResponse.Status.SUCCESS) {
                 var result = response.value();
                 if (result instanceof BuildResult) {
