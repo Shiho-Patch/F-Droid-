@@ -22,7 +22,7 @@ from <a href="https://fdroid.storchp.de/fdroid/repo?fingerprint=99985A7E73DCB0B1
   check
 - Shows published versions and highest metadata version of an app
 - Shows build log
-- Mark apps as favourite for sorting
+- Mark apps as favourite
 - Notify about new build status, optionally only of your favourite apps
 
 ## F-Droid API
@@ -82,11 +82,12 @@ maxBuildTimeReached)
 This app is translated at: <a href="https://translate.codeberg.org/projects/f-droid_build_status/">
 translate.codeberg.org</a>.
 
-## Usefull information
+## Useful information
 
-- General F-Droid documentation page: https://f-droid.org/en/docs/
-- F-Droid update processing: https://f-droid.org/en/docs/Update_Processing/
-- https://gitlab.com/fdroid/wiki/-/wikis/FAQ#how-long-does-it-take-for-my-app-to-show-up-on-website-and-client
+- [General F-Droid documentation page](https://f-droid.org/en/docs/)
+- [F-Droid update processing](https://f-droid.org/en/docs/Update_Processing/)
+- [How exactly does the building process work?](https://gitlab.com/fdroid/wiki/-/wikis/FAQ#how-exactly-does-the-building-process-work)
+- [How long does it take for my app to show up on website and client?](https://gitlab.com/fdroid/wiki/-/wikis/FAQ#how-long-does-it-take-for-my-app-to-show-up-on-website-and-client)
 
 ## Artwork
 
