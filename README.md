@@ -47,6 +47,7 @@ The App uses the following F-Droid API endpoints:
     <img width="25%" src="fastlane/metadata/android/en-US/images/phoneScreenshots/3-settings.jpg">
     <img width="25%" src="fastlane/metadata/android/en-US/images/phoneScreenshots/4-about.jpg">
     <img width="25%" src="fastlane/metadata/android/en-US/images/phoneScreenshots/5-legend.jpg">
+    <img width="25%" src="fastlane/metadata/android/en-US/images/phoneScreenshots/6-buildlog.jpg">
 </div>
 
 ## Legend
