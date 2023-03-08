@@ -190,7 +190,7 @@ public class MainAppListAdapter extends BaseAdapter implements Filterable {
      * Sort favourites over running build over failed build
      */
     private void sort() {
-        appList.sort(Comparator.comparing(App::getFavourite).reversed().thenComparing(app -> app.getAppBuilds().size()).reversed().thenComparing(App::getId));
+        appList.sort(Comparator.comparing(App::getFavourite).thenComparing(app -> app.getAppBuilds().size()).reversed().thenComparing(App::getId));
     }
 
 }
