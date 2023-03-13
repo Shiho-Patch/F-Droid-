@@ -1,0 +1,1 @@
+- Fix back navigation from Buildlog Activity

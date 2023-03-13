@@ -87,37 +87,41 @@ public class DetailActivity extends AppCompatActivity {
         var intent = getIntent();
         if (intent != null) {
             var id = intent.getStringExtra(EXTRA_BUILD_ITEM_ID);
-            app = baseApplication.getDbAdapter().loadAppBuilds(id);
+            if (id != null) {
+                app = baseApplication.getDbAdapter().loadAppBuilds(id);
 
-            if (app == null) {
-                app = baseApplication.getDbAdapter().loadApp(id);
                 if (app == null) {
-                    app = new App(id, getString(R.string.not_found_build_item_name));
+                    app = baseApplication.getDbAdapter().loadApp(id);
+                    if (app == null) {
+                        app = new App(id, getString(R.string.not_found_build_item_name));
+                    }
                 }
             }
 
-            binding.appName.setText(app.getName());
-            binding.appId.setText(app.getId());
+            if (app != null) {
+                binding.appName.setText(app.getName());
+                binding.appId.setText(app.getId());
 
-            DrawableUtils.setIconWithTint(this, binding.disabledIcon, R.drawable.ic_disabled_24dp, binding.appName.getCurrentTextColor());
-            DrawableUtils.setIconWithTint(this, binding.archivedIcon, R.drawable.ic_archive_24, binding.appName.getCurrentTextColor());
-            DrawableUtils.setIconWithTint(this, binding.noPackagesIcon, R.drawable.ic_no_packages_24, binding.appName.getCurrentTextColor());
-            DrawableUtils.setIconWithTint(this, binding.noUpdateCheckIcon, R.drawable.ic_no_update_check_24, binding.appName.getCurrentTextColor());
-            DrawableUtils.setIconWithTint(this, binding.needsUpdateIcon, R.drawable.ic_upgrade_black_24dp, binding.appName.getCurrentTextColor());
-            DrawableUtils.setIconWithTint(this, binding.favouriteIcon, app.getFavouriteIcon(), binding.appName.getCurrentTextColor());
+                DrawableUtils.setIconWithTint(this, binding.disabledIcon, R.drawable.ic_disabled_24dp, binding.appName.getCurrentTextColor());
+                DrawableUtils.setIconWithTint(this, binding.archivedIcon, R.drawable.ic_archive_24, binding.appName.getCurrentTextColor());
+                DrawableUtils.setIconWithTint(this, binding.noPackagesIcon, R.drawable.ic_no_packages_24, binding.appName.getCurrentTextColor());
+                DrawableUtils.setIconWithTint(this, binding.noUpdateCheckIcon, R.drawable.ic_no_update_check_24, binding.appName.getCurrentTextColor());
+                DrawableUtils.setIconWithTint(this, binding.needsUpdateIcon, R.drawable.ic_upgrade_black_24dp, binding.appName.getCurrentTextColor());
+                DrawableUtils.setIconWithTint(this, binding.favouriteIcon, app.getFavouriteIcon(), binding.appName.getCurrentTextColor());
 
-            binding.disabledIcon.setVisibility(app.getDisabled() ? View.VISIBLE : View.GONE);
-            binding.archivedIcon.setVisibility(app.getArchived() ? View.VISIBLE : View.GONE);
-            binding.noPackagesIcon.setVisibility(app.getNoPackages() ? View.VISIBLE : View.GONE);
-            binding.noUpdateCheckIcon.setVisibility(app.getNoUpdateCheck() ? View.VISIBLE : View.GONE);
-            binding.needsUpdateIcon.setVisibility(app.getNeedsUpdate() ? View.VISIBLE : View.GONE);
+                binding.disabledIcon.setVisibility(app.getDisabled() ? View.VISIBLE : View.GONE);
+                binding.archivedIcon.setVisibility(app.getArchived() ? View.VISIBLE : View.GONE);
+                binding.noPackagesIcon.setVisibility(app.getNoPackages() ? View.VISIBLE : View.GONE);
+                binding.noUpdateCheckIcon.setVisibility(app.getNoUpdateCheck() ? View.VISIBLE : View.GONE);
+                binding.needsUpdateIcon.setVisibility(app.getNeedsUpdate() ? View.VISIBLE : View.GONE);
 
-            detailAppBuildListAdapter = new DetailAppBuildListAdapter(this, app.getAppBuildsByVersionCodeAndStatus());
-            binding.builds.setAdapter(detailAppBuildListAdapter);
-            binding.builds.setOnItemClickListener((parent, view, position, itemId) -> onBuildSelected(detailAppBuildListAdapter.getItemForPosition(position)));
+                detailAppBuildListAdapter = new DetailAppBuildListAdapter(this, app.getAppBuildsByVersionCodeAndStatus());
+                binding.builds.setAdapter(detailAppBuildListAdapter);
+                binding.builds.setOnItemClickListener((parent, view, position, itemId) -> onBuildSelected(detailAppBuildListAdapter.getItemForPosition(position)));
 
-            fetchPublishedVersions(app.getId());
-            fetchMetadata(app.getId());
+                fetchPublishedVersions(app.getId());
+                fetchMetadata(app.getId());
+            }
         }
     }
 

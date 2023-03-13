@@ -24,8 +24,8 @@ android {
         applicationId "de.storchp.fdroidbuildstatus"
         minSdk 24
         targetSdk 33
-        versionCode 46
-        versionName "4.1.0"
+        versionCode 47
+        versionName "4.1.1"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunnerArgument("runnerBuilder", "de.mannodermaus.junit5.AndroidJUnit5Builder")

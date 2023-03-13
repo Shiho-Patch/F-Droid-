@@ -83,6 +83,9 @@ public class BuildlogActivity extends AppCompatActivity {
         if (itemId == R.id.action_download_buildlog) {
             onBuildlogDownload(PreferenceUtils.getBuildlogType(this));
             return true;
+        } else if (itemId == android.R.id.home) {
+            finish();
+            return true;
         }
         return super.onOptionsItemSelected(item);
     }
