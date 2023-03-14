@@ -53,7 +53,7 @@
     <string name="notify_favourites_title">Chỉ thông báo về các mục yêu thích</string>
     <string name="notify_favourites_summary_on">Chỉ thông báo về cập nhật trạng thái xây dựng của các ứng dụng yêu thích</string>
     <string name="about_version">Phiên bản:</string>
-    <string name="about_info">Ứng dụng này đọc trạng thái xây dựng của <b><a href="https://f-droid.org">F-Droid</a></b> từ các chu kỳ <b><a href="https://f-droid.org/repo/status/build.json">Đã hoàn thành</a></b> và/hoặc <b><a href="https://f-droid.org/repo/status/running.json">Đang chạy</a></b>.<br /> Nó được cấp phép dưới giấy phép <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br /> Sự phát triển ứng dụng và Vấn đề trên Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Ứng dụng này đọc trạng thái xây dựng của <b><a href="https://f-droid.org">F-Droid</a></b> từ các chu kỳ <b><a href="https://f-droid.org/repo/status/build.json">Đã hoàn thành</a></b> và/hoặc <b><a href="https://f-droid.org/repo/status/running.json">Đang chạy</a></b>.<br/> Nó được cấp phép dưới giấy phép <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/> Sự phát triển ứng dụng và Vấn đề trên Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="about_last_update_build_label">Lần cập nhật cuối build.json:</string>
     <string name="about_last_update_running_label">Lần cập nhật cuối running.json:</string>
     <string name="action_load_index">Tải về mục lục kho</string>
@@ -71,15 +71,15 @@
     <string name="loading_metadata_versions_failed">Không thể tải các phiên bản siêu dữ liệu từ Gitlab: %s</string>
     <string name="action_legend">Chú giải</string>
     <string name="ic_error_outline_24px_label">Xây dựng thất bại, chu kỳ xây dựng không hoàn thành</string>
-    <string name="ic_questionmark_outline_24px_label">Không rõ xây dựng</string>
-    <string name="ic_directions_run_24px_label">Hiện đang chạy chu kỳ xây dựng</string>
+    <string name="ic_questionmark_outline_24px_label">Bản dựng bị thiếu</string>
+    <string name="ic_directions_run_24px_label">Chu kỳ đang chạy</string>
     <string name="ic_build_24_label">Chu kỳ xây dựng cuối đã hoàn thành</string>
     <string name="ic_star_24px_label">Ứng dụng yêu thích</string>
     <string name="ic_star_border_24px_label">Không có ứng dụng yêu thích</string>
     <string name="ic_source_24px_label">Mở siêu dữ liệu xây dựng</string>
     <string name="ic_code_24px_label">Kho nguồn mở</string>
     <string name="ic_disabled_by_default_black_24dp_label">Ứng dụng đã tắt</string>
-    <string name="ic_upgrade_black_24dp_label">Ứng dụng cần cập nhật</string>
+    <string name="ic_upgrade_black_24dp_label">Ứng dụng cần cập nhật / chu kỳ cập nhật</string>
     <string name="legend_title">Chú giải</string>
     <string name="max_log_lines_to_load">Số dòng tối đa trong nhật ký</string>
     <string name="ic_check_24px_label">Xây dựng thành công</string>
@@ -110,4 +110,32 @@
     <string name="build_status_all">tất cả các quốc gia</string>
     <string name="build_cycle">xây dựng chu kỳ</string>
     <string name="status_filter">xây dựng trạng thái</string>
+    <string name="notification_permission_needed">Để bật kiểm tra trong nền, ứng dụng cần quyền gửi thông báo.</string>
+    <string name="action_website_build_status">Trạng thái xây dựng của website</string>
+    <string name="website_build_status_info">Trạng thái triển khai hiện tại của trang web.</string>
+    <string name="website_build_status_start_label">Dấu thời gian bắt đầu:</string>
+    <string name="website_build_status_running">hiện đang chạy</string>
+    <string name="load_website_build_status_failed">Tải trạng thái xây dựng của website thất bại: %s</string>
+    <string name="website_build_status_loading">đang tải…</string>
+    <string name="bottom_bar_update">cập nhật</string>
+    <string name="build_status_head_update">cập nhật</string>
+    <string name="build_status_head_build_command">xây dựng</string>
+    <string name="build_run_type_update">Cập nhật (update.json)</string>
+    <string name="ic_archive_24_label">Ứng dụng đã lưu trữ</string>
+    <string name="ic_no_packages_24_label">Ứng dụng không có tệp APK</string>
+    <string name="buildlog_title">Nhật ký xây dựng: %s</string>
+    <string name="bottom_bar_missing">bị thiếu</string>
+    <string name="bottom_bar_archived">đã lưu trữ</string>
+    <string name="bottom_bar_needs_update">cần cập nhật</string>
+    <string name="bottom_bar_no_packages">không có gói</string>
+    <string name="bottom_bar_no_update_check">không kiểm tra cập nhật</string>
+    <string name="bottom_bar_disabled">bị tắt</string>
+    <string name="archived_icon">Ứng dụng đã lưu trữ</string>
+    <string name="no_packages_icon">Ứng dụng không có tệp APK</string>
+    <string name="no_update_check_icon">Ứng dụng đã bị tắt kiểm tra cập nhật</string>
+    <string name="build_status_builds">Bản dựng:</string>
+    <string name="action_download_buildlog">Tải nhật ký xây dựng xuống</string>
+    <string name="ic_no_update_check_24_label">Kiểm tra cập nhật đã bị tắt cho ứng dụng này</string>
+    <string name="website_build_status_end_label">Dấu thời gian kết thúc:</string>
+    <string name="title_activity_buildlog">Nhật ký xây dựng</string>
 </resources>
