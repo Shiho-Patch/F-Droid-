@@ -36,7 +36,10 @@ public class WebsiteBuildStatusFragment extends DialogFragment {
                     binding.websiteBuildStatusEndTimestampText.setText(FormatUtils.formatShortDateTime(websiteBuildStatus.getEndTimestamp()));
                 }
             } else {
-                Toast.makeText(getContext(), getString(R.string.load_website_build_status_failed, response.errorMessage()), Toast.LENGTH_LONG).show();
+                var context = getContext();
+                if (context != null) {
+                    Toast.makeText(context, getString(R.string.load_website_build_status_failed, response.errorMessage()), Toast.LENGTH_LONG).show();
+                }
             }
         });
 

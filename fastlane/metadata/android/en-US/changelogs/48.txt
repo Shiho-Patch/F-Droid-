@@ -1,0 +1,1 @@
+- Fix: #171 IllegalStateException in WebsiteBuildStatusFragment
