@@ -84,7 +84,7 @@ public class FdroidClient {
                     callback.onResponse(ApiResponse.success(buildRun));
                 } else {
                     Log.e(TAG, "Error loading finished build status: " + response.message());
-                    callback.onResponse(ApiResponse.error(response.message()));
+                    callback.onResponse(ApiResponse.error(response.code() + " " + response.message()));
                 }
             }
 
@@ -108,7 +108,7 @@ public class FdroidClient {
                     callback.onResponse(ApiResponse.success(buildRun));
                 } else {
                     Log.e(TAG, "Error loading running build status: " + response.message());
-                    callback.onResponse(ApiResponse.error(response.message()));
+                    callback.onResponse(ApiResponse.error(response.code() + " " + response.message()));
                 }
             }
 
@@ -146,7 +146,7 @@ public class FdroidClient {
                         }
                     } else {
                         Log.e(TAG, "Error loading repo index: " + response.message());
-                        callback.onResponse(ApiResponse.error(response.message()));
+                        callback.onResponse(ApiResponse.error(response.code() + " " + response.message()));
                     }
                 }
             }
@@ -170,7 +170,7 @@ public class FdroidClient {
                     callback.onResponse(ApiResponse.success(update));
                 } else {
                     Log.e(TAG, "Error loading update: " + response.message());
-                    callback.onResponse(ApiResponse.error(response.message()));
+                    callback.onResponse(ApiResponse.error(response.code() + " " + response.message()));
                 }
             }
 
@@ -196,7 +196,7 @@ public class FdroidClient {
                     callback.onResponse(ApiResponse.error(ApiResponse.Status.NOT_FOUND, response.message()));
                 } else {
                     Log.e(TAG, "loading published versions for id " + id + " failed with: " + response.message());
-                    callback.onResponse(ApiResponse.error(response.message()));
+                    callback.onResponse(ApiResponse.error(response.code() + " " + response.message()));
                 }
             }
 
@@ -223,7 +223,7 @@ public class FdroidClient {
                         callback.onResponse(ApiResponse.error(ApiResponse.Status.NOT_FOUND, response.message()));
                     } else {
                         Log.e(TAG, "loading logfile failed: " + response.message());
-                        callback.onResponse(ApiResponse.error(response.message()));
+                        callback.onResponse(ApiResponse.error(response.code() + " " + response.message()));
                     }
                 }
             }
@@ -246,7 +246,7 @@ public class FdroidClient {
                     callback.onResponse(ApiResponse.success(update));
                 } else {
                     Log.e(TAG, "Error loading update: " + response.message());
-                    callback.onResponse(ApiResponse.error(response.message()));
+                    callback.onResponse(ApiResponse.error(response.code() + " " + response.message()));
                 }
             }
 
