@@ -14,6 +14,8 @@ import androidx.core.content.ContextCompat;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.TwoStatePreference;
 
+import de.storchp.fdroidbuildstatus.utils.PreferenceUtils;
+
 public class SettingsActivity extends AppCompatActivity {
 
     @Override
@@ -62,6 +64,13 @@ public class SettingsActivity extends AppCompatActivity {
                     updateCheckPref.setChecked(false);
                 }
             }
+
+            var nightModePref = findPreference(getString(R.string.night_mode_key));
+            assert nightModePref != null;
+            nightModePref.setOnPreferenceChangeListener(((preference, newValue) -> {
+                requireActivity().runOnUiThread(() -> PreferenceUtils.applyNightMode(Integer.parseInt((String) newValue)));
+                return true;
+            }));
         }
 
         @RequiresApi(api = Build.VERSION_CODES.TIRAMISU)

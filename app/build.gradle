@@ -25,7 +25,7 @@ android {
         minSdk 24
         targetSdk 33
         versionCode 48
-        versionName "4.2.1"
+        versionName "4.3.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunnerArgument("runnerBuilder", "de.mannodermaus.junit5.AndroidJUnit5Builder")

@@ -62,6 +62,7 @@ public class BaseApplication extends Application {
 
         NotificationUtils.createNotificationChannel(this);
         MonitorJobService.schedule(this);
+        PreferenceUtils.applyDefaultNightMode(this);
     }
 
     public DbAdapter getDbAdapter() {

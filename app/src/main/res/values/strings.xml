@@ -148,5 +148,9 @@
     <string name="build_status_head_update">update</string>
     <string name="build_status_head_build_command">build</string>
     <string name="build_status_builds">Builds:</string>
+    <string name="settings_night_mode_title">UI Theme</string>
+    <string name="settings_night_mode_option_system">System</string>
+    <string name="settings_night_mode_option_day">Day</string>
+    <string name="settings_night_mode_option_night">Night</string>
 
 </resources>

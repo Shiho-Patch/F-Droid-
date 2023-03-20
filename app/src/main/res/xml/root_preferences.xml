@@ -1,6 +1,14 @@
-<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android">
 
     <PreferenceCategory app:title="@string/general_settings_category_title">
+
+        <ListPreference
+            android:defaultValue="@string/night_mode_default"
+            android:entries="@array/night_mode_options"
+            android:entryValues="@array/night_mode_values"
+            android:key="@string/night_mode_key"
+            android:title="@string/settings_night_mode_title"
+            app:useSimpleSummaryProvider="true" />
 
         <ListPreference
             app:defaultValue="1000"

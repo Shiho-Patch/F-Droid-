@@ -3,6 +3,7 @@ package de.storchp.fdroidbuildstatus.utils;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.preference.PreferenceManager;
 
 import de.storchp.fdroidbuildstatus.R;
@@ -89,6 +90,23 @@ public class PreferenceUtils {
         } catch (Exception ignored) {
             return BuildCycle.BUILD;
         }
+    }
+
+    /**
+     * @return {@link androidx.appcompat.app.AppCompatDelegate}.MODE_*
+     */
+    public static int getDefaultNightMode(Context context) {
+        var defaultValue = context.getString(R.string.night_mode_default);
+        var value = getSharedPreferences(context).getString(context.getString(R.string.night_mode_key), defaultValue);
+        return Integer.parseInt(value);
+    }
+
+    public static void applyDefaultNightMode(Context context) {
+        applyNightMode(getDefaultNightMode(context));
+    }
+
+    public static void applyNightMode(int nightMode) {
+        AppCompatDelegate.setDefaultNightMode(nightMode);
     }
 
     private static void putBoolean(Context context, int key, boolean value) {
