@@ -49,7 +49,7 @@
     <string name="notify_favourites_summary_on">Notifier uniquement les mises à jour de l\'état de constructions des apps favorites</string>
     <string name="update_background_check_category_title">Vérification en arrière-plan</string>
     <string name="about_version">Version :</string>
-    <string name="about_info">Cette App lit l\'état de construction de <b><a href="https://f-droid.org">F-Droid</a></b> à partir du <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> et/ou <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> cycles de construction.<br /> Elle est sous licence <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br /> Développement d\'applications et problèmes sur Codeberg : <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Cette App lit l\'état de construction de <b><a href="https://f-droid.org">F-Droid</a></b> à partir du <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> et/ou <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> cycles de construction.<br/> Elle est sous licence <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/> Développement d\'applications et problèmes sur Codeberg : <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="about_last_update_build_label">Dernière mise à jour de build.json :</string>
     <string name="about_last_update_running_label">Dernière mise à jour de running.json :</string>
     <string name="load_update_failed">Impossible de charger update.json : %s</string>
@@ -118,4 +118,21 @@
     <string name="website_build_status_end_label">Horodatage de fin :</string>
     <string name="website_build_status_running">en cours d\'exécution</string>
     <string name="load_website_build_status_failed">Le chargement du site web a échoué : %s</string>
+    <string name="settings_night_mode_option_day">Jour</string>
+    <string name="settings_night_mode_option_night">Nuit</string>
+    <string name="ic_no_packages_24_label">L\'application n\'a pas de fichiers apks</string>
+    <string name="title_activity_buildlog">Journal de bord</string>
+    <string name="archived_icon">L\'applis été archivé</string>
+    <string name="settings_night_mode_option_system">Système</string>
+    <string name="build_run_type_update">Mise à jour (update.json)</string>
+    <string name="bottom_bar_update">mise à jour</string>
+    <string name="ic_archive_24_label">Application archivée</string>
+    <string name="ic_no_update_check_24_label">La vérification des mises à jour est désactivée pour cette application</string>
+    <string name="bottom_bar_missing">manquant</string>
+    <string name="bottom_bar_archived">archivé</string>
+    <string name="bottom_bar_needs_update">a besoin d\'une mise à jour</string>
+    <string name="bottom_bar_no_packages">pas de colis</string>
+    <string name="bottom_bar_disabled">désactivé</string>
+    <string name="action_download_buildlog">Télécharger le journal de bord</string>
+    <string name="buildlog_title">Journal de bord : %s</string>
 </resources>
