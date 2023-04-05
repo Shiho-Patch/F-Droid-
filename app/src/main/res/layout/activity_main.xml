@@ -17,19 +17,26 @@
         android:indeterminate="true"
         android:visibility="gone" />
 
-    <ListView
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/pullToRefresh"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:id="@+id/build_list"
         android:layout_margin="10dp"
         android:layout_below="@+id/progressBar"
-        android:layout_above="@+id/chipScrollView"
-        android:scrollX="0px"
-        android:scrollY="0px"
-        android:scrollbarAlwaysDrawVerticalTrack="true"
-        android:scrollbarSize="15dp"
-        android:scrollbarStyle="outsideOverlay"
-        android:scrollbars="vertical" />
+        android:layout_above="@+id/chipScrollView">
+
+        <ListView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:id="@+id/build_list"
+            android:scrollX="0px"
+            android:scrollY="0px"
+            android:scrollbarAlwaysDrawVerticalTrack="true"
+            android:scrollbarSize="15dp"
+            android:scrollbarStyle="outsideOverlay"
+            android:scrollbars="vertical" />
+
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
     <HorizontalScrollView
         android:id="@+id/chipScrollView"

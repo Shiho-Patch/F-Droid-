@@ -130,6 +130,11 @@ public class MainActivity extends AppCompatActivity {
         binding.chipCycle.setOnClickListener(this::showBuildCycleMenu);
         binding.chipStatus.setOnClickListener(this::showBuildStatusMenu);
         binding.chipFavourite.setCheckedIcon(DrawableUtils.getTintedDrawable(this, R.drawable.ic_favourite_24px, binding.chipStatus.getCurrentTextColor()));
+
+        binding.pullToRefresh.setOnRefreshListener(() -> {
+            refreshList();
+            binding.pullToRefresh.setRefreshing(false);
+        });
     }
 
     private void showBuildCycleMenu(View v) {

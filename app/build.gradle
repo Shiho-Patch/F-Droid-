@@ -24,8 +24,8 @@ android {
         applicationId "de.storchp.fdroidbuildstatus"
         minSdk 24
         targetSdk 33
-        versionCode 48
-        versionName "4.3.0"
+        versionCode 49
+        versionName "4.4.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunnerArgument("runnerBuilder", "de.mannodermaus.junit5.AndroidJUnit5Builder")
@@ -94,14 +94,14 @@ android {
 
 ext {
     retrofitVersion = '2.9.0'
-    lifecycle_version = "2.6.0"
+    lifecycle_version = "2.6.1"
     junitVersion = '5.9.2'
     assertJVersion = '3.24.2'
 }
 
 dependencies {
 
-    coreLibraryDesugaring "com.android.tools:desugar_jdk_libs:2.0.2"
+    coreLibraryDesugaring "com.android.tools:desugar_jdk_libs:2.0.3"
 
     implementation "com.squareup.retrofit2:retrofit:$retrofitVersion"
     implementation "com.squareup.retrofit2:converter-gson:$retrofitVersion"
@@ -120,6 +120,7 @@ dependencies {
     implementation 'androidx.localbroadcastmanager:localbroadcastmanager:1.1.0'
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'androidx.preference:preference:1.2.0'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
     implementation 'com.google.android.material:material:1.8.0'
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
     implementation 'com.google.code.gson:gson:2.10.1'
