@@ -75,14 +75,14 @@
     <string name="ic_check_24px_label">Udana budowa</string>
     <string name="ic_error_outline_24px_label">Nieudana budowa, niekompletny cykl budowy</string>
     <string name="ic_questionmark_outline_24px_label">Brakująca budowa</string>
-    <string name="ic_directions_run_24px_label">Aktualnie trwający cykl budowania</string>
+    <string name="ic_directions_run_24px_label">Uruchomiony cykl</string>
     <string name="ic_share_black_24dp_label">Otwórz aplikację w F-Droid</string>
     <string name="ic_source_24px_label">Otwarte metadane budowy</string>
     <string name="legend_title">Legenda</string>
     <string name="metadata_link_type">Linki metadanych</string>
     <string name="metadata_link_always">Zawsze</string>
     <string name="ic_disabled_by_default_black_24dp_label">Aplikacja wyłączona</string>
-    <string name="ic_upgrade_black_24dp_label">Aplikacja wymaga aktualizacji</string>
+    <string name="ic_upgrade_black_24dp_label">Aplikacja wymaga aktualizacji / cyklu aktualizacji</string>
     <string name="action_legend">Legenda</string>
     <string name="max_log_lines_to_load">Maksymalna liczba loglinów</string>
     <string name="ic_code_24px_label">Otwarte źródło repo</string>
@@ -131,4 +131,15 @@
     <string name="website_build_status_loading">wczytywanie.…</string>
     <string name="bottom_bar_missing">brakuje</string>
     <string name="build_status_builds">Budowy:</string>
+    <string name="action_website_build_status">Strona statusu budowania</string>
+    <string name="website_build_status_info">Bieżący stan wdrożenia strony internetowej.</string>
+    <string name="ic_no_update_check_24_label">Sprawdzanie aktualizacji jest wyłączone dla tej aplikacji</string>
+    <string name="website_build_status_start_label">Znacznik czasu rozpoczęcia:</string>
+    <string name="website_build_status_end_label">Znacznik czasu zakończenia:</string>
+    <string name="load_website_build_status_failed">Ładowanie statusu strony budowania nie powiodło się: %s</string>
+    <string name="no_update_check_icon">Aplikacja ma ustawioną opcję sprawdzania aktualizacji na brak</string>
+    <string name="bottom_bar_no_update_check">brak sprawdzania aktualizacji</string>
+    <string name="title_activity_buildlog">Dziennik budowania</string>
+    <string name="action_download_buildlog">Pobierz dziennik budowania</string>
+    <string name="buildlog_title">Dziennik budowania: %s</string>
 </resources>
