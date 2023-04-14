@@ -90,7 +90,7 @@
     <string name="buildlog_type_ask">Immer fragen</string>
     <string name="buildlog_type_gz">Herunterladen als .log.gz-Datei</string>
     <string name="buildlog_type_log">Herunterladen als .log-Datei</string>
-    <string name="metadata_link_gitlab">Gitlab-Seite öffnen</string>
+    <string name="metadata_link_gitlab">Öffne Gitlab-Seite</string>
     <string name="metadata_link_ask">Immer fragen</string>
     <string name="metadata_link_yaml">Öffne raw yaml Datei</string>
     <string name="buildlog_type">Buildprotokoll-Typ</string>
