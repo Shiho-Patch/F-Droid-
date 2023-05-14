@@ -101,7 +101,7 @@
     <string name="disabled_icon">Додаток вимкнено</string>
     <string name="needs_update_icon">Додаток потребує оновлення</string>
     <string name="build_log">Будівельний журнал:</string>
-    <string name="about_info">Ця програма зчитує статус складання <b><a href="https://f-droid.org">F-Droid</a></b> із <b><a href="https://f-droid.org/repo/status/build.json">Завершено</a></b> та/або<b><a href="https://f-droid.org/repo/status/running.json">Виконується</a></b> цикли збирання.<br /> Ліцензовано згідно з <b><a href="http://choosealicense.com/licenses/mit/">MIT-Ліцензія</a></b>.<br /> Розробка програм і проблеми на Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Ця програма зчитує статус складання <b><a href="https://f-droid.org">F-Droid</a></b> із <b><a href="https://f-droid.org/repo/status/build.json">Завершено</a></b> та/або<b><a href="https://f-droid.org/repo/status/running.json">Виконується</a></b> цикли збирання.<br/> Ліцензовано згідно з <b><a href="http://choosealicense.com/licenses/mit/">MIT-Ліцензія</a></b>.<br/> Розробка програм і проблеми на Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="build_log_not_found">Журнал збірки не знайдено</string>
     <string name="build_status_head_running_command">запущено %s</string>
     <string name="build_status_head_finished_command">готових %s</string>
@@ -110,4 +110,31 @@
     <string name="build_status_all">всі штати</string>
     <string name="build_cycle">цикл побудови</string>
     <string name="status_filter">статус збірки</string>
+    <string name="settings_night_mode_title">Тема інтерфейсу</string>
+    <string name="settings_night_mode_option_system">Система</string>
+    <string name="settings_night_mode_option_day">День</string>
+    <string name="settings_night_mode_option_night">Ніч</string>
+    <string name="notification_permission_needed">Щоб ввімкнути перевірку у фоні, потрібен дозвіл на сповіщення.</string>
+    <string name="build_status_head_update">оновити</string>
+    <string name="build_status_head_build_command">збірка</string>
+    <string name="ic_no_update_check_24_label">Перевірка оновлень вимкнена для цього додатку</string>
+    <string name="website_build_status_start_label">Час початку:</string>
+    <string name="website_build_status_end_label">Час закінчення:</string>
+    <string name="website_build_status_loading">завантаження…</string>
+    <string name="bottom_bar_missing">відсутній</string>
+    <string name="bottom_bar_archived">архівовано</string>
+    <string name="bottom_bar_needs_update">потрібне оновлення</string>
+    <string name="bottom_bar_no_packages">немає пакунків</string>
+    <string name="bottom_bar_disabled">вимкнено</string>
+    <string name="no_packages_icon">У додатка немає APK файлів</string>
+    <string name="title_activity_buildlog">Журнал процесу збірки</string>
+    <string name="action_download_buildlog">Завантажити журнал процесу збірки</string>
+    <string name="buildlog_title">Журнал процесу збірки: %s</string>
+    <string name="build_run_type_update">Оновити (update.json)</string>
+    <string name="ic_archive_24_label">Архівований додаток</string>
+    <string name="ic_no_packages_24_label">Додаток не має APK файлів</string>
+    <string name="website_build_status_running">Зараз працює</string>
+    <string name="archived_icon">Додаток архівовано</string>
+    <string name="bottom_bar_update">оновити</string>
+    <string name="build_status_builds">Збірки:</string>
 </resources>
