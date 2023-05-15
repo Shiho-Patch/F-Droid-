@@ -132,7 +132,7 @@
     <string name="website_build_status_running">currently running</string>
     <string name="load_website_build_status_failed">Loading Website build status failed: %s</string>
     <string name="website_build_status_loading">loading…</string>
-    <string name="title_activity_buildlog">Buildog</string>
+    <string name="title_activity_buildlog">Buildlog</string>
     <string name="action_download_buildlog">Download buildlog</string>
     <string name="buildlog_title">Buildlog: %s</string>
     <string name="bottom_bar_missing">missing</string>
