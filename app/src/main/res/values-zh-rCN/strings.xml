@@ -93,7 +93,7 @@
     <string name="metadata_link_ask">总是询问</string>
     <string name="buildlog_type_ask">总是询问</string>
     <string name="buildlog_type_always">始终</string>
-    <string name="metadata_link_yaml">打开yaml文件</string>
+    <string name="metadata_link_yaml">打开原始 yaml 文件</string>
     <string name="error_crash_title">%1$s崩溃了</string>
     <string name="share">分享</string>
     <string name="bug_report">报告错误</string>
