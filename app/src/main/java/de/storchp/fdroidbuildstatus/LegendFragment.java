@@ -2,6 +2,7 @@ package de.storchp.fdroidbuildstatus;
 
 import android.app.Dialog;
 import android.content.Context;
+import android.content.res.TypedArray;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -25,7 +26,7 @@ public class LegendFragment extends DialogFragment {
     public Dialog onCreateDialog(Bundle savedInstanceState) {
         binding = ActivityLegendBinding.inflate(getLayoutInflater(), null, false);
         binding.iconsList.setAdapter(new LegendAdapter(
-                getContext(), getResources().getStringArray(R.array.icons), getResources().getStringArray(R.array.icon_labels)));
+                getContext(), getResources().obtainTypedArray(R.array.icons), getResources().getStringArray(R.array.icon_labels)));
 
         return new AlertDialog.Builder(requireActivity())
                 .setIcon(R.mipmap.ic_launcher)
@@ -43,11 +44,11 @@ public class LegendFragment extends DialogFragment {
 
     public static class LegendAdapter extends BaseAdapter {
 
-        private final String[] icons;
+        private final TypedArray icons;
         private final String[] labels;
         private final Context context;
 
-        public LegendAdapter(Context context, String[] icons, String[] labels) {
+        public LegendAdapter(Context context, TypedArray icons, String[] labels) {
             super();
             this.icons = icons;
             this.labels = labels;
@@ -56,12 +57,12 @@ public class LegendFragment extends DialogFragment {
 
         @Override
         public int getCount() {
-            return icons.length;
+            return icons.length();
         }
 
         @Override
         public Object getItem(int position) {
-            return icons[position];
+            return icons.getDrawable(position);
         }
 
         @Override
@@ -83,9 +84,9 @@ public class LegendFragment extends DialogFragment {
             }
 
             binding.legendItem.setText(labels[position]);
-            DrawableUtils.setCompoundDrawablesLeft(context,
+            DrawableUtils.setCompoundDrawablesLeft(
                     binding.legendItem,
-                    context.getResources().getIdentifier(icons[position], "drawable", context.getPackageName()),
+                    icons.getDrawable(position),
                     binding.legendItem.getCurrentTextColor());
 
             return rowView;

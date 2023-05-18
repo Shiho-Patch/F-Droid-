@@ -58,23 +58,23 @@
         <item>GZ</item>
     </string-array>
 
-    <string-array name="icons">
-        <item>ic_check_24px</item>
-        <item>ic_error_outline_24px</item>
-        <item>ic_questionmark_outline_24px</item>
-        <item>ic_directions_run_24px</item>
-        <item>ic_build_24</item>
-        <item>ic_no_favourite_24px</item>
-        <item>ic_favourite_24px</item>
-        <item>ic_share_black_24dp</item>
-        <item>ic_source_24px</item>
-        <item>ic_code_24px</item>
-        <item>ic_disabled_24dp</item>
-        <item>ic_upgrade_black_24dp</item>
-        <item>ic_archive_24</item>
-        <item>ic_no_packages_24</item>
-        <item>ic_no_update_check_24</item>
-    </string-array>
+    <array name="icons">
+        <item>@drawable/ic_check_24px</item>
+        <item>@drawable/ic_error_outline_24px</item>
+        <item>@drawable/ic_questionmark_outline_24px</item>
+        <item>@drawable/ic_directions_run_24px</item>
+        <item>@drawable/ic_build_24</item>
+        <item>@drawable/ic_favourite_24px</item>
+        <item>@drawable/ic_no_favourite_24px</item>
+        <item>@drawable/ic_share_black_24dp</item>
+        <item>@drawable/ic_source_24px</item>
+        <item>@drawable/ic_code_24px</item>
+        <item>@drawable/ic_disabled_24dp</item>
+        <item>@drawable/ic_upgrade_black_24dp</item>
+        <item>@drawable/ic_archive_24</item>
+        <item>@drawable/ic_no_packages_24</item>
+        <item>@drawable/ic_no_update_check_24</item>
+    </array>
 
     <string-array name="icon_labels">
         <item>@string/ic_check_24px_label</item>

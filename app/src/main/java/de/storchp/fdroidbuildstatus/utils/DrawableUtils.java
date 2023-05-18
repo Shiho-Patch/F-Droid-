@@ -6,6 +6,7 @@ import android.view.Menu;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.drawable.DrawableCompat;
 
@@ -22,8 +23,8 @@ public class DrawableUtils {
         imageView.setImageDrawable(getTintedDrawable(context, imageId, color));
     }
 
-    public static void setCompoundDrawablesLeft(Context context, TextView textView, int imageId, int color) {
-        textView.setCompoundDrawablesWithIntrinsicBounds(getTintedDrawable(context, imageId, color), null, null, null);
+    public static void setCompoundDrawablesLeft(TextView textView, Drawable image, int color) {
+        textView.setCompoundDrawablesWithIntrinsicBounds(getTintedDrawable(image, color), null, null, null);
     }
 
     public static void setCompoundDrawablesRight(Context context, TextView textView, int imageId, int color) {
@@ -33,12 +34,17 @@ public class DrawableUtils {
     public static Drawable getTintedDrawable(Context context, int imageId, int color) {
         if (imageId > 0) {
             var unwrappedDrawable = ContextCompat.getDrawable(context, imageId);
-            Drawable wrappedDrawable;
-            if (unwrappedDrawable != null) {
-                wrappedDrawable = DrawableCompat.wrap(unwrappedDrawable);
-                DrawableCompat.setTint(wrappedDrawable, color);
-                return wrappedDrawable;
-            }
+            return getTintedDrawable(unwrappedDrawable, color);
+        }
+        return null;
+    }
+
+    @Nullable
+    private static Drawable getTintedDrawable(Drawable unwrappedDrawable, int color) {
+        if (unwrappedDrawable != null) {
+            var wrappedDrawable = DrawableCompat.wrap(unwrappedDrawable);
+            DrawableCompat.setTint(wrappedDrawable, color);
+            return wrappedDrawable;
         }
         return null;
     }
