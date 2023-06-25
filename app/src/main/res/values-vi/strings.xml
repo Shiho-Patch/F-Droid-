@@ -138,4 +138,8 @@
     <string name="ic_no_update_check_24_label">Kiểm tra cập nhật đã bị tắt cho ứng dụng này</string>
     <string name="website_build_status_end_label">Dấu thời gian kết thúc:</string>
     <string name="title_activity_buildlog">Nhật ký xây dựng</string>
+    <string name="settings_night_mode_option_system">Theo hệ thống</string>
+    <string name="settings_night_mode_option_day">Sáng</string>
+    <string name="settings_night_mode_option_night">Tối</string>
+    <string name="settings_night_mode_title">Giao diện</string>
 </resources>
