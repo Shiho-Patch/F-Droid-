@@ -7,7 +7,7 @@
     <string name="action_search">Căutați aplicația</string>
     <string name="favourite_icon">Indicator favorit</string>
     <string name="action_refresh">Actualizare</string>
-    <string name="search_hint">Căutați aplicația</string>
+    <string name="search_hint">Căutați aplicații</string>
     <string name="new_build_notification">Nouă compilație F-Droid disponibilă</string>
     <string name="new_build_notification_fav_names">Nouă versiune F-Droid de: %s</string>
     <string name="new_build_notification_favs">Noua versiune F-Droid a aplicațiilor favorite %d</string>
@@ -100,7 +100,7 @@
     <string name="bottom_bar_favorite">preferat</string>
     <string name="bottom_bar_failed">eșec</string>
     <string name="bottom_bar_success">succesul</string>
-    <string name="bottom_bar_build">terminat</string>
+    <string name="bottom_bar_build">construcție</string>
     <string name="bottom_bar_running">rulează</string>
     <string name="build_log_not_found">Nu s-a găsit jurnalul de compilație</string>
     <string name="build_status_head_running_command">rulează %s</string>
