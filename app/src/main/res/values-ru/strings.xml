@@ -13,7 +13,7 @@
     <string name="channel_description">F-Droid статус сборки в уведомлениях</string>
     <string name="action_about">Об F-Droid Build Status</string>
     <string name="about_version">Версия:</string>
-    <string name="about_info">Это приложение читает статус сборки из <b><a href="https://f-droid.org/repo/status/build.json">Законченных</a></b> и/или <b><a href="https://f-droid.org/repo/status/running.json">Запущенных</a></b> сборочных целей <b><a href="https://f-droid.org">F-Droid</a></b>.<br /> Распространяется под лицензией <b><a href="http://choosealicense.com/licenses/mit/">MIT</a></b>.<br /> Разработка и обсуждение приложения на Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Это приложение читает статус сборки из <b><a href="https://f-droid.org/repo/status/build.json">Законченных</a></b> и/или <b><a href="https://f-droid.org/repo/status/running.json">Запущенных</a></b> сборочных целей <b><a href="https://f-droid.org">F-Droid</a></b>.<br/> Распространяется под лицензией <b><a href="http://choosealicense.com/licenses/mit/">MIT</a></b>.<br/> Разработка и обсуждение приложения на Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="about_last_update_build_label">Последнее обновление build.json:</string>
     <string name="about_last_update_running_label">Последнее обновление running.json:</string>
     <string name="app_info_title">Об F-Droid Build Status</string>
@@ -72,7 +72,7 @@
     <string name="loading_metadata_versions_failed">Не удалось загрузить версии метаданных из Gitlab: %s</string>
     <string name="ic_build_24_label">Последний завершенный цикл сборки</string>
     <string name="ic_directions_run_24px_label">Текущий цикл сборки</string>
-    <string name="ic_questionmark_outline_24px_label">Неизвестная сборка</string>
+    <string name="ic_questionmark_outline_24px_label">Отсутствующая сборка</string>
     <string name="ic_star_border_24px_label">Нет любимого приложения</string>
     <string name="action_legend">Легенда</string>
     <string name="ic_code_24px_label">Репо с открытым кодом</string>
@@ -82,7 +82,7 @@
     <string name="ic_check_24px_label">Успешная сборка</string>
     <string name="max_log_lines_to_load">Максимальное число логлайнов</string>
     <string name="legend_title">Легенда</string>
-    <string name="ic_upgrade_black_24dp_label">Приложение требует обновления</string>
+    <string name="ic_upgrade_black_24dp_label">Приложение требует обновления / цикл обновлений</string>
     <string name="ic_share_black_24dp_label">Открыть приложение в F-Droid</string>
     <string name="ic_star_24px_label">Любимое приложение</string>
     <string name="metadata_link_type">Ссылки метаданных</string>
@@ -112,4 +112,29 @@
     <string name="build_status_all">все страны</string>
     <string name="build_cycle_all">все циклы</string>
     <string name="website_build_status_loading">загрузка…</string>
+    <string name="bottom_bar_needs_update">требует обновления</string>
+    <string name="no_packages_icon">У приложения нет APK-файлов</string>
+    <string name="settings_night_mode_title">Тема оформления</string>
+    <string name="settings_night_mode_option_system">Системная</string>
+    <string name="settings_night_mode_option_day">Дневаня</string>
+    <string name="settings_night_mode_option_night">Ночная</string>
+    <string name="notification_permission_needed">Разрешение на доступ к уведомлениям требуется для фоновой проверки.</string>
+    <string name="website_build_status_start_label">Время начала:</string>
+    <string name="website_build_status_end_label">Время конца:</string>
+    <string name="bottom_bar_update">обновить</string>
+    <string name="build_status_head_build_command">сборка</string>
+    <string name="build_run_type_update">Обновить (update.json)</string>
+    <string name="ic_archive_24_label">Архивное приложение</string>
+    <string name="ic_no_packages_24_label">У приложения нет APK-файлов</string>
+    <string name="ic_no_update_check_24_label">Проверка обновлений выключена для этого приложения</string>
+    <string name="bottom_bar_missing">отсутствует</string>
+    <string name="bottom_bar_archived">архивировано</string>
+    <string name="bottom_bar_no_packages">пакетов нет</string>
+    <string name="bottom_bar_disabled">выключено</string>
+    <string name="archived_icon">Приложение архивировано</string>
+    <string name="no_update_check_icon">Проверка обновлений приложения выставлена на none</string>
+    <string name="build_status_builds">Сборки:</string>
+    <string name="title_activity_buildlog">Лог сборки</string>
+    <string name="action_download_buildlog">Скачать лог сборки</string>
+    <string name="buildlog_title">Лог сборки: %s</string>
 </resources>
