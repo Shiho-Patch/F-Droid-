@@ -74,7 +74,7 @@
     <string name="ic_disabled_by_default_black_24dp_label">Application désactivée</string>
     <string name="ic_check_24px_label">Construction réussie</string>
     <string name="ic_error_outline_24px_label">Échec de la construction, cycle de construction incomplet</string>
-    <string name="ic_questionmark_outline_24px_label">Construction inconnue</string>
+    <string name="ic_questionmark_outline_24px_label">Construction manquant</string>
     <string name="ic_build_24_label">Dernier cycle de construction terminé</string>
     <string name="ic_star_border_24px_label">Aucune application favorite</string>
     <string name="ic_source_24px_label">Ouvrir les métadonnées de construction</string>
@@ -121,7 +121,7 @@
     <string name="settings_night_mode_option_day">Jour</string>
     <string name="settings_night_mode_option_night">Nuit</string>
     <string name="ic_no_packages_24_label">L\'application n\'a pas de fichiers apks</string>
-    <string name="title_activity_buildlog">Journal de bord</string>
+    <string name="title_activity_buildlog">Journal de construction</string>
     <string name="archived_icon">L\'applis été archivé</string>
     <string name="settings_night_mode_option_system">Système</string>
     <string name="build_run_type_update">Mise à jour (update.json)</string>
@@ -135,4 +135,11 @@
     <string name="bottom_bar_disabled">désactivé</string>
     <string name="action_download_buildlog">Télécharger le journal de bord</string>
     <string name="buildlog_title">Journal de bord : %s</string>
+    <string name="settings_night_mode_title">IU thème</string>
+    <string name="build_status_head_update">mise à jour</string>
+    <string name="build_status_head_build_command">construction</string>
+    <string name="bottom_bar_no_update_check">ne recherche pas les mises à jour</string>
+    <string name="no_packages_icon">l\'appli n\'a pas de fichiers apk</string>
+    <string name="no_update_check_icon">l\'appli a désactivé la recherche de mises à jour</string>
+    <string name="build_status_builds">Constructions:</string>
 </resources>
