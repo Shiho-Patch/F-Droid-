@@ -71,7 +71,7 @@
     <string name="metadata_version_unknown">Высшая версия метаданных: \?</string>
     <string name="loading_metadata_versions_failed">Не удалось загрузить версии метаданных из Gitlab: %s</string>
     <string name="ic_build_24_label">Последний завершенный цикл сборки</string>
-    <string name="ic_directions_run_24px_label">Текущий цикл сборки</string>
+    <string name="ic_directions_run_24px_label">Текущий цикл</string>
     <string name="ic_questionmark_outline_24px_label">Отсутствующая сборка</string>
     <string name="ic_star_border_24px_label">Нет любимого приложения</string>
     <string name="action_legend">Легенда</string>
@@ -137,4 +137,10 @@
     <string name="title_activity_buildlog">Лог сборки</string>
     <string name="action_download_buildlog">Скачать лог сборки</string>
     <string name="buildlog_title">Лог сборки: %s</string>
+    <string name="action_website_build_status">Статус сборки вебсайта</string>
+    <string name="website_build_status_info">Текущий статус развёртки вебсайта.</string>
+    <string name="website_build_status_running">текущий</string>
+    <string name="load_website_build_status_failed">Загрузка статуса сборки вебсайта провалилась: %s</string>
+    <string name="build_status_head_update">обновить</string>
+    <string name="bottom_bar_no_update_check">проверки обновлений нет</string>
 </resources>
