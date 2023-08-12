@@ -1,1 +1,1 @@
-Megjeleníti és figyeli a build állapotát az F-Droid
+Megjeleníti és figyeli az F-Droid összeállítási állapotát
