@@ -18,15 +18,15 @@ def getVersionCode = { ->
 }
 
 android {
-    compileSdk 33
 
     defaultConfig {
         testInstrumentationRunnerArguments runnerBuilder: 'de.mannodermaus.junit5.AndroidJUnit5Builder'
         applicationId "de.storchp.fdroidbuildstatus"
+        compileSdk 34
         minSdk 24
-        targetSdk 33
-        versionCode 51
-        versionName "4.6.0"
+        targetSdk 34
+        versionCode 52
+        versionName "4.6.1"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -78,11 +78,11 @@ android {
         main.java.srcDirs += 'src/main/kotlin'
     }
 
-    applicationVariants.all { variant ->
+    applicationVariants.configureEach { variant ->
         variant.resValue "string", "applicationId", variant.applicationId
 
         if (variant.buildType.name == 'nightly') {
-            variant.outputs.all {
+            variant.outputs.configureEach {
                 setVersionCodeOverride(getVersionCode())
                 setVersionNameOverride(versionName + "-" + versionCode)
                 outputFileName = "${applicationId}_${variant.versionCode}.apk"
@@ -95,7 +95,7 @@ android {
 ext {
     retrofitVersion = '2.9.0'
     lifecycle_version = "2.6.1"
-    junitVersion = '5.9.3'
+    junitVersion = '5.10.0'
     assertJVersion = '3.24.2'
 }
 
@@ -115,11 +115,10 @@ dependencies {
     implementation 'com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.13.4'
     implementation 'com.fasterxml.jackson.module:jackson-module-kotlin:2.13.4'
 
-    implementation "androidx.lifecycle:lifecycle-viewmodel:$lifecycle_version"
     implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:$lifecycle_version"
     implementation 'androidx.localbroadcastmanager:localbroadcastmanager:1.1.0'
     implementation 'androidx.appcompat:appcompat:1.6.1'
-    implementation 'androidx.preference:preference:1.2.0'
+    implementation 'androidx.preference:preference-ktx:1.2.1'
     implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
     implementation 'com.google.android.material:material:1.9.0'
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
@@ -128,7 +127,7 @@ dependencies {
     testImplementation "org.junit.jupiter:junit-jupiter-api:$junitVersion"
     testImplementation "org.junit.jupiter:junit-jupiter-params:$junitVersion"
     testImplementation "org.assertj:assertj-core:$assertJVersion"
-    testImplementation 'org.mockito:mockito-core:5.3.1'
+    testImplementation 'org.mockito:mockito-core:5.4.0'
     testImplementation 'com.squareup.okhttp3:mockwebserver:4.11.0'
     testImplementation 'org.awaitility:awaitility:4.2.0'
     testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:$junitVersion"
