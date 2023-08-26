@@ -7,7 +7,7 @@
     <string name="action_search">Поиск приложения</string>
     <string name="favourite_icon">Индикатор избранных</string>
     <string name="action_refresh">Обновить</string>
-    <string name="search_hint">Поиск приложения</string>
+    <string name="search_hint">Поиск приложений</string>
     <string name="new_build_notification">Новая F-Droid сборка доступна</string>
     <string name="channel_name">Главное</string>
     <string name="channel_description">F-Droid статус сборки в уведомлениях</string>
