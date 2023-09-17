@@ -1,2 +1,3 @@
 - Abhängigkeiten aktualisiert
 - Fix #201: Leerzeichen am Beginn und Ende des Suchtextes werden entfernt
+- Bessere Unterstützung für Suche und Teilen von anderen Android Apps

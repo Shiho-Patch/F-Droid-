@@ -9,6 +9,7 @@ import android.app.SearchManager;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.drawable.InsetDrawable;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Parcelable;
 import android.text.TextUtils;
@@ -22,6 +23,7 @@ import android.widget.Toast;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.appcompat.view.menu.MenuBuilder;
@@ -55,7 +57,6 @@ public class MainActivity extends AppCompatActivity {
     public static final String EXTRA_BUILD_ITEM_VERSION_CODE = "EXTRA_BUILD_ITEM_VERSION_CODE";
 
     private static final String TAG = MainActivity.class.getSimpleName();
-    private static final String F_DROID_ORG_PACKAGES = "://f-droid.org/packages/";
     private static final String LIST_INSTANCE_STATE = "LIST_INSTANCE_STATE";
 
     private ActivityMainBinding binding;
@@ -204,8 +205,7 @@ public class MainActivity extends AppCompatActivity {
     @SuppressLint("RestrictedApi")
     private void setPopupMenuIcons(final PopupMenu popup) {
         try {
-            if (popup.getMenu() instanceof MenuBuilder) {
-                var menuBuilder = (MenuBuilder) popup.getMenu();
+            if (popup.getMenu() instanceof MenuBuilder menuBuilder) {
                 menuBuilder.setOptionalIconsVisible(true);
                 for (var item : menuBuilder.getVisibleItems()) {
                     var iconMarginPx =
@@ -308,21 +308,22 @@ public class MainActivity extends AppCompatActivity {
         var buildCycleFilter = PreferenceUtils.getBuildCycleFilter(this);
         var cycleText = "";
         switch (buildCycleFilter) {
-            case RUNNING:
+            case RUNNING -> {
                 cycleText = getString(R.string.bottom_bar_running);
                 setChipColorWithIcon(binding.chipCycle, R.drawable.ic_directions_run_24px, true);
-                break;
-            case BUILD:
+            }
+            case BUILD -> {
                 cycleText = getString(R.string.bottom_bar_build);
                 setChipColorWithIcon(binding.chipCycle, R.drawable.ic_build_24, true);
-                break;
-            case UPDATE:
+            }
+            case UPDATE -> {
                 cycleText = getString(R.string.bottom_bar_update);
                 setChipColorWithIcon(binding.chipCycle, R.drawable.ic_upgrade_black_24dp, true);
-                break;
-            default:
+            }
+            default -> {
                 cycleText = getString(R.string.build_cycle);
                 setChipColorWithIcon(binding.chipCycle, 0, false);
+            }
         }
         binding.chipCycle.setText(cycleText);
     }
@@ -350,45 +351,49 @@ public class MainActivity extends AppCompatActivity {
         } else if (Intent.ACTION_SEND.equals(intent.getAction())) {
             var text = intent.getStringExtra(Intent.EXTRA_TEXT);
             if (text != null) {
-                int pos = text.indexOf(F_DROID_ORG_PACKAGES);
-                if (pos > 0) {
-                    lastSearch = text.substring(pos + F_DROID_ORG_PACKAGES.length());
+                try {
+                    lastSearch = getPackageNameFromUri(Uri.parse(text));
+                } catch (Exception e) {
+                    Log.e(TAG, "Error reading uri: " + text);
                 }
             }
         } else if (intent.getData() != null && Intent.ACTION_VIEW.equals(intent.getAction())) {
-            var data = intent.getData();
-            var path = data.getPath();
-            String packageName = null;
-            if (data.isHierarchical()) {
-                var host = data.getHost();
-                if (host == null) {
-                    return;
-                }
-                switch (host) {
-                    case "f-droid.org":
-                    case "www.f-droid.org":
-                    case "staging.f-droid.org":
-                        if (path.startsWith("/app/") || path.startsWith("/packages/")
-                                || path.matches("^/[a-z][a-z][a-zA-Z_-]*/packages/.*")) {
-                            // http://f-droid.org/app/packageName
-                            packageName = data.getLastPathSegment();
-                        }
-                        break;
-                    case "details":
-                        // market://details?id=app.id
-                        packageName = data.getQueryParameter("id");
-                        break;
-                }
-            } else if ("fdroid.app".equals(data.getScheme())) {
+            var uri = intent.getData();
+            if (uri.isHierarchical()) {
+                lastSearch = getPackageNameFromUri(uri);
+            } else if ("fdroid.app".equals(uri.getScheme())) {
                 // fdroid.app:app.id
-                packageName = data.getSchemeSpecificPart();
-            }
-
-            if (!TextUtils.isEmpty(packageName)) {
-                Log.d(TAG, "launched via app link for '" + packageName + "'");
-                lastSearch = packageName;
+                lastSearch = uri.getSchemeSpecificPart();
             }
         }
+
+        if (lastSearch != null && lastSearch.endsWith("/")) {
+            lastSearch = lastSearch.substring(0, lastSearch.length() - 1);
+        }
+    }
+
+    @Nullable
+    private static String getPackageNameFromUri(final Uri uri) {
+        var host = uri.getHost();
+        var path = uri.getPath();
+        if (host == null) {
+            return null;
+        }
+
+        switch (host) {
+            case "f-droid.org", "www.f-droid.org", "staging.f-droid.org" -> {
+                if (path != null && (path.startsWith("/app/") || path.startsWith("/packages/")
+                        || path.matches("^/[a-z][a-z][a-zA-Z_-]*/packages/.*"))) {
+                    // http://f-droid.org/app/packageName
+                    return uri.getLastPathSegment();
+                }
+            }
+            case "details" -> {
+                // market://details?id=app.id
+                return uri.getQueryParameter("id");
+            }
+        }
+        return null;
     }
 
     private void loadData(boolean forceUpdate) {
@@ -428,12 +433,10 @@ public class MainActivity extends AppCompatActivity {
         baseApplication.getFdroidClient().getRunning(response -> {
             if (response.status() == ApiResponse.Status.SUCCESS) {
                 var result = response.value();
-                if (result instanceof BuildResult) {
-                    var buildRun = (BuildResult) result;
+                if (result instanceof BuildResult buildRun) {
                     baseApplication.getDbAdapter().saveBuildRun(buildRun, BuildCycle.RUNNING);
                     reloadList(PreferenceUtils.getBuildCycleFilter(MainActivity.this), null);
-                } else if (result instanceof UpdateResult) {
-                    var updateResult = (UpdateResult) result;
+                } else if (result instanceof UpdateResult updateResult) {
                     baseApplication.getDbAdapter().saveUpdate(updateResult, true);
                     reloadList(PreferenceUtils.getBuildCycleFilter(MainActivity.this), null);
                 }
@@ -529,12 +532,12 @@ public class MainActivity extends AppCompatActivity {
         var searchMenu = menu.findItem(R.id.action_search);
         searchMenu.setOnActionExpandListener(new MenuItem.OnActionExpandListener() {
             @Override
-            public boolean onMenuItemActionExpand(MenuItem arg0) {
+            public boolean onMenuItemActionExpand(@NonNull MenuItem arg0) {
                 return true;
             }
 
             @Override
-            public boolean onMenuItemActionCollapse(MenuItem arg0) {
+            public boolean onMenuItemActionCollapse(@NonNull MenuItem arg0) {
                 // fix #17
                 invalidateOptionsMenu();
                 return true;
@@ -542,6 +545,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         var searchView = (SearchView) searchMenu.getActionView();
+        assert searchView != null;
         searchView.setSearchableInfo(((SearchManager) getSystemService(Context.SEARCH_SERVICE)).getSearchableInfo(getComponentName()));
         searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
 

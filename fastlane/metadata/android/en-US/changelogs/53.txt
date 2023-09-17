@@ -1,2 +1,3 @@
-- Updated dependencies
+- updated dependencies
 - fix #201 trim query on search
+- improve receiving of share and search intents
