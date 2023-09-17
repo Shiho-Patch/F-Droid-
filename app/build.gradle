@@ -25,8 +25,8 @@ android {
         compileSdk 34
         minSdk 24
         targetSdk 34
-        versionCode 52
-        versionName "4.6.1"
+        versionCode 53
+        versionName "4.6.2"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -94,7 +94,7 @@ android {
 
 ext {
     retrofitVersion = '2.9.0'
-    lifecycle_version = "2.6.1"
+    lifecycle_version = "2.6.2"
     junitVersion = '5.10.0'
     assertJVersion = '3.24.2'
 }
@@ -127,7 +127,7 @@ dependencies {
     testImplementation "org.junit.jupiter:junit-jupiter-api:$junitVersion"
     testImplementation "org.junit.jupiter:junit-jupiter-params:$junitVersion"
     testImplementation "org.assertj:assertj-core:$assertJVersion"
-    testImplementation 'org.mockito:mockito-core:5.4.0'
+    testImplementation 'org.mockito:mockito-core:5.5.0'
     testImplementation 'com.squareup.okhttp3:mockwebserver:4.11.0'
     testImplementation 'org.awaitility:awaitility:4.2.0'
     testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:$junitVersion"
