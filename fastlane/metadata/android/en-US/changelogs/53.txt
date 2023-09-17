@@ -1,1 +1,2 @@
 - Updated dependencies
+- fix #201 trim query on search

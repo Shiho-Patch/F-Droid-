@@ -565,8 +565,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void searchList(String search) {
-        this.lastSearch = search;
-        adapter.getFilter().filter(search);
+        this.lastSearch = search != null ? search.trim() : null;
+        adapter.getFilter().filter(lastSearch);
     }
 
     ActivityResultLauncher<Intent> settingsActivityResultLauncher = registerForActivityResult(

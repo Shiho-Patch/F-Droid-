@@ -1,1 +1,2 @@
 - Abhängigkeiten aktualisiert
+- Fix #201: Leerzeichen am Beginn und Ende des Suchtextes werden entfernt
