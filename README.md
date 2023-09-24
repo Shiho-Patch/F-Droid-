@@ -89,6 +89,7 @@ translate.codeberg.org</a>.
 - [F-Droid update processing](https://f-droid.org/en/docs/Update_Processing/)
 - [How exactly does the building process work?](https://gitlab.com/fdroid/wiki/-/wikis/FAQ#how-exactly-does-the-building-process-work)
 - [How long does it take for my app to show up on website and client?](https://gitlab.com/fdroid/wiki/-/wikis/FAQ#how-long-does-it-take-for-my-app-to-show-up-on-website-and-client)
+- [Buildserver chart](https://gitlab.com/fdroid/wiki/-/wikis/Buildserver)
 
 ## Artwork
 
