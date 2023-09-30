@@ -1,0 +1,24 @@
+Aplikasi Android untuk API status pembangunan F-Droid.
+
+Fitur
+
+- Menampilkan build yang gagal dan berhasil
+- Menampilkan layar detail log build di layar detail
+- Menampilkan versi aplikasi yang telah diterbitkan
+- Menunjukkan apakah sebuah aplikasi membutuhkan pembaruan atau dinonaktifkan
+- Tandai aplikasi sebagai favorit untuk disortir
+- Memberitahukan tentang status pembuatan baru, secara opsional hanya untuk aplikasi favorit Anda
+
+API F-Droid yang digunakan:
+
+Aplikasi ini menggunakan titik akhir API F-Droid berikut ini:
+
+- running.json: proses buildserver F-Droid yang sedang berjalan, https://f-droid.org/repo/status/running.json
+- build.json: siklus pembuatan F-Droid buildserver yang terakhir diselesaikan, https://f-droid.org/repo/status/build.json
+- update.json: pemeriksaan pembaruan terakhir dari buildserver F-Droid, https://f-droid.org/repo/status/update.json
+- build.log: https://f-droid.org/repo/{id}_{versionCode}.log.gz
+- info paket yang dipublikasikan: https://f-droid.org/api/v1/packages/{id}, contoh https://f-droid.org/api/v1/packages/org.fdroid.fdroid
+
+Karya Seni
+
+Logo yang diambil dari F-Droid: https://gitlab.com/fdroid/artwork
