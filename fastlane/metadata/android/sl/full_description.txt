@@ -1,0 +1,24 @@
+Aplikacija za Android za vmesnik F-Droid build status API.
+
+Značilnosti
+
+- Prikazuje neuspešne in uspešne gradnje
+- Prikazuje dnevnik gradnje v podrobnem zaslonu
+- Prikazuje objavljene različice aplikacije
+- Prikaže, ali aplikacija potrebuje posodobitev ali je onemogočena
+- Označite aplikacije kot priljubljene za razvrščanje
+- Obveščanje o novem stanju sestavljanja, po želji samo za priljubljene aplikacije
+
+Uporabljen API F-Droid:
+
+Aplikacija uporablja naslednje končne točke API F-Droid:
+
+- running.json: trenutni delujoči proces gradbenega strežnika F-Droid, https://f-droid.org/repo/status/running.json
+- build.json: zadnji dokončani cikel gradnje strežnika F-Droid buildserver, https://f-droid.org/repo/status/build.json
+- update.json: zadnje preverjanje posodobitve strežnika F-Droid buildserver, https://f-droid.org/repo/status/update.json
+- build.log: https://f-droid.org/repo/{id}_{koda različice}.log.gz
+- objavljene informacije o paketu: https://f-droid.org/api/v1/packages/{id}, primer https://f-droid.org/api/v1/packages/org.fdroid.fdroid
+
+Umetniško delo
+
+Logotip, izpeljan iz programa F-Droid: https://gitlab.com/fdroid/artwork
