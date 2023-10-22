@@ -1,0 +1,3 @@
+- migrate to Kotlin
+- update dependencies
+- update translations

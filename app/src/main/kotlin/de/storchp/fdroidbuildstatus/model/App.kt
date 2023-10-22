@@ -2,7 +2,6 @@ package de.storchp.fdroidbuildstatus.model
 
 import de.storchp.fdroidbuildstatus.R
 import de.storchp.fdroidbuildstatus.utils.FormatUtils
-import java.util.stream.Collectors
 
 data class App @JvmOverloads constructor(
     var id: String,
@@ -16,7 +15,7 @@ data class App @JvmOverloads constructor(
     var noUpdateCheck: Boolean = false,
 
     // contains all builds of an app, lazy loaded
-    var appBuilds: Set<AppBuild> = HashSet()
+    var appBuilds: MutableSet<AppBuild> = mutableSetOf()
 ) {
 
     /**
@@ -57,10 +56,7 @@ data class App @JvmOverloads constructor(
     }
 
     val appBuildsByVersionCodeAndStatus: Map<String, List<AppBuild>>
-        get() = appBuilds.stream()
-            .collect(
-                Collectors.groupingBy { obj: AppBuild -> obj.versionCodeAndStatusKey }
-            )
+        get() = appBuilds.groupBy { appBuild: AppBuild -> appBuild.versionCodeAndStatusKey }
 
     companion object {
         fun getFdroidUri(id: String?): String {

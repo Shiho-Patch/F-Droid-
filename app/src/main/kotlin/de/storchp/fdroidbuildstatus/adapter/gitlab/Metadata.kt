@@ -26,8 +26,8 @@ data class Metadata @JsonCreator constructor(
     var builds: Set<Build> = HashSet()
 ) {
 
-    val highestVersion: Optional<Build>
-        get() = builds.stream().max(Comparator.comparing { obj: Build -> obj.versionCodeAsLong })
+    val highestVersion: Build?
+        get() = builds.maxWithOrNull(Comparator.comparing { obj: Build -> obj.versionCodeAsLong })
 
     val appName: String?
         get() {

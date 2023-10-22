@@ -1,0 +1,329 @@
+package de.storchp.fdroidbuildstatus
+
+import android.content.Intent
+import android.net.Uri
+import android.os.Bundle
+import android.util.Log
+import android.view.Menu
+import android.view.MenuItem
+import android.view.View
+import android.widget.AdapterView
+import android.widget.AdapterView.OnItemClickListener
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import de.storchp.fdroidbuildstatus.adapter.ApiResponse
+import de.storchp.fdroidbuildstatus.adapter.fdroid.PublishedPackage
+import de.storchp.fdroidbuildstatus.adapter.gitlab.Metadata
+import de.storchp.fdroidbuildstatus.databinding.ActivityDetailBinding
+import de.storchp.fdroidbuildstatus.model.App
+import de.storchp.fdroidbuildstatus.model.AppBuild
+import de.storchp.fdroidbuildstatus.model.MetadataLinkType
+import de.storchp.fdroidbuildstatus.utils.DrawableUtils
+import de.storchp.fdroidbuildstatus.utils.FormatUtils
+import de.storchp.fdroidbuildstatus.utils.PreferenceUtils
+import java.util.concurrent.atomic.AtomicInteger
+
+class DetailActivity : AppCompatActivity() {
+    private lateinit var binding: ActivityDetailBinding
+    private var app: App? = null
+    private lateinit var baseApplication: BaseApplication
+    private val runningFetches = AtomicInteger(0)
+    private var publishedVersionText: String? = null
+    private var metadataVersionText: String? = null
+    private var detailAppBuildListAdapter: DetailAppBuildListAdapter? = null
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityDetailBinding.inflate(
+            layoutInflater
+        )
+        setContentView(binding.root)
+        baseApplication = application as BaseApplication
+        val actionBar = supportActionBar
+        actionBar?.setDisplayHomeAsUpEnabled(true)
+        binding.favouriteIcon.setOnClickListener { toggleFavourite() }
+        supportFragmentManager.setFragmentResultListener(
+            MetadataLinkTypeFragment.METADATA_LINK_TYPE_REQUEST,
+            this
+        ) { _: String?, bundle: Bundle ->
+            val metadataLinkType = MetadataLinkType.valueOf(
+                bundle.getString(MetadataLinkTypeFragment.METADATA_LINK_TYPE_RESULT)!!
+            )
+            if (metadataLinkType.metadataBaseUri != null) {
+                openMetadataLink(metadataLinkType)
+            }
+        }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putString(BUNDLE_PUBLISHED_VERSION, publishedVersionText)
+        outState.putString(BUNDLE_METADATA_VERSION, metadataVersionText)
+        super.onSaveInstanceState(outState)
+    }
+
+    override fun onRestoreInstanceState(savedInstanceState: Bundle) {
+        super.onRestoreInstanceState(savedInstanceState)
+        publishedVersionText = savedInstanceState.getString(BUNDLE_PUBLISHED_VERSION)
+        metadataVersionText = savedInstanceState.getString(BUNDLE_METADATA_VERSION)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        val intent = intent
+        if (intent != null) {
+            val id = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_ID)
+            if (id != null) {
+                app = baseApplication.getDbAdapter().loadAppBuilds(id)
+                if (app == null) {
+                    app = baseApplication.getDbAdapter().loadApp(id)
+                    if (app == null) {
+                        app = App(id, getString(R.string.not_found_build_item_name))
+                    }
+                }
+            }
+            app?.let {
+                binding.appName.text = it.name
+                binding.appId.text = it.id
+                DrawableUtils.setIconWithTint(
+                    this,
+                    binding.disabledIcon,
+                    R.drawable.ic_disabled_24dp,
+                    binding.appName.currentTextColor
+                )
+                DrawableUtils.setIconWithTint(
+                    this,
+                    binding.archivedIcon,
+                    R.drawable.ic_archive_24,
+                    binding.appName.currentTextColor
+                )
+                DrawableUtils.setIconWithTint(
+                    this,
+                    binding.noPackagesIcon,
+                    R.drawable.ic_no_packages_24,
+                    binding.appName.currentTextColor
+                )
+                DrawableUtils.setIconWithTint(
+                    this,
+                    binding.noUpdateCheckIcon,
+                    R.drawable.ic_no_update_check_24,
+                    binding.appName.currentTextColor
+                )
+                DrawableUtils.setIconWithTint(
+                    this,
+                    binding.needsUpdateIcon,
+                    R.drawable.ic_upgrade_black_24dp,
+                    binding.appName.currentTextColor
+                )
+                DrawableUtils.setIconWithTint(
+                    this,
+                    binding.favouriteIcon,
+                    it.favouriteIcon,
+                    binding.appName.currentTextColor
+                )
+                binding.disabledIcon.visibility = if (it.disabled) View.VISIBLE else View.GONE
+                binding.archivedIcon.visibility = if (it.archived) View.VISIBLE else View.GONE
+                binding.noPackagesIcon.visibility =
+                    if (it.noPackages) View.VISIBLE else View.GONE
+                binding.noUpdateCheckIcon.visibility =
+                    if (it.noUpdateCheck) View.VISIBLE else View.GONE
+                binding.needsUpdateIcon.visibility =
+                    if (it.needsUpdate) View.VISIBLE else View.GONE
+                detailAppBuildListAdapter =
+                    DetailAppBuildListAdapter(this, it.appBuildsByVersionCodeAndStatus)
+                binding.builds.adapter = detailAppBuildListAdapter
+                binding.builds.onItemClickListener =
+                    OnItemClickListener { _: AdapterView<*>?, _: View?, position: Int, _: Long ->
+                        onBuildSelected(
+                            detailAppBuildListAdapter!!.getItemForPosition(position)
+                        )
+                    }
+                fetchPublishedVersions(it.id)
+                fetchMetadata(it.id)
+            }
+        }
+    }
+
+    private fun fetchMetadata(id: String) {
+        if (metadataVersionText != null) {
+            binding.metadataVersion.text = metadataVersionText
+            return
+        }
+        startProgress()
+        baseApplication.getGitlabClient()
+            .getFdroidDataMetadata(id) { response: ApiResponse<Metadata?> ->
+                stopProgress()
+                if (response.status() == ApiResponse.Status.SUCCESS) {
+                    val metadata = response.value()
+                    metadata!!.highestVersion?.let { (versionCode, versionName): Metadata.Build ->
+                        metadataVersionText = getString(
+                            R.string.metadata_version, FormatUtils.formatVersion(
+                                versionCode, versionName
+                            )
+                        )
+                        binding.metadataVersion.text = metadataVersionText
+                    }
+                    app!!.name = metadata.appName
+                    binding.appName.text = app!!.name
+                    app!!.sourceCode = metadata.sourceCode
+                    baseApplication.getDbAdapter().updateApp(id, metadata)
+                    for (i in 0 until detailAppBuildListAdapter!!.count) {
+                        val appBuild = detailAppBuildListAdapter!!.getItemForPosition(i)
+                        if (appBuild!!.versionName == null) {
+                            appBuild.versionName = metadata.builds
+                                .filter { (versionCode): Metadata.Build -> versionCode == appBuild.versionCode }
+                                .map(Metadata.Build::versionName)
+                                .firstOrNull()
+                        }
+                    }
+                    detailAppBuildListAdapter!!.notifyDataSetChanged()
+                } else if (response.status() == ApiResponse.Status.NOT_FOUND) {
+                    metadataVersionText = getString(R.string.metadata_version_none)
+                    binding.metadataVersion.text = metadataVersionText
+                } else {
+                    Toast.makeText(
+                        this@DetailActivity,
+                        resources.getString(
+                            R.string.loading_metadata_versions_failed,
+                            response.errorMessage()
+                        ),
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+    }
+
+    private fun onBuildSelected(selectedAppBuild: AppBuild?) {
+        if (selectedAppBuild!!.buildCycle.isUpdatable) {
+            val buildlogIntent = Intent(this, BuildlogActivity::class.java)
+            buildlogIntent.putExtra(MainActivity.EXTRA_BUILD_ITEM_ID, app!!.id)
+            buildlogIntent.putExtra(
+                MainActivity.EXTRA_BUILD_ITEM_VERSION_CODE,
+                selectedAppBuild.versionCode
+            )
+            startActivity(buildlogIntent)
+        }
+    }
+
+    private fun fetchPublishedVersions(id: String) {
+        if (publishedVersionText != null) {
+            binding.publishedVersions.text = publishedVersionText
+            return
+        }
+        startProgress()
+        baseApplication.getFdroidClient()
+            .getPublishedVersions(id) { response: ApiResponse<PublishedPackage?> ->
+                stopProgress()
+                if (response.isSuccess) {
+                    val publishedVersions = response.value()
+                    publishedVersionText = resources.getString(R.string.published_versions) +
+                            publishedVersions!!.packages.joinToString(
+                                "\n· ",
+                                "\n· "
+                            ) { (versionName, versionCode): PublishedPackage.PublishedPackage ->
+                                FormatUtils.formatVersion(versionCode, versionName)
+                            }
+                    binding.publishedVersions.text = publishedVersionText
+                } else if (response.status() == ApiResponse.Status.NOT_FOUND) {
+                    publishedVersionText = getString(R.string.published_versions_none)
+                    binding.publishedVersions.text = publishedVersionText
+                } else {
+                    Toast.makeText(
+                        this@DetailActivity,
+                        resources.getString(
+                            R.string.loading_published_versions_failed,
+                            response.errorMessage()
+                        ),
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.menu_detail, menu)
+        DrawableUtils.setMenuIconTint(
+            this,
+            menu,
+            R.id.action_open,
+            R.color.design_default_color_on_primary
+        )
+        DrawableUtils.setMenuIconTint(
+            this,
+            menu,
+            R.id.action_metadata,
+            R.color.design_default_color_on_primary
+        )
+        DrawableUtils.setMenuIconTint(
+            this,
+            menu,
+            R.id.action_source,
+            R.color.design_default_color_on_primary
+        )
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        when (item.itemId) {
+            R.id.action_open -> {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(app!!.fdroidUri)))
+                return true
+            }
+
+            R.id.action_metadata -> {
+                val metadataLinkType = PreferenceUtils.getMetadataLinkType(this)
+                if (metadataLinkType.metadataBaseUri != null) {
+                    openMetadataLink(metadataLinkType)
+                } else {
+                    val metadataLinkTypeFragment = MetadataLinkTypeFragment()
+                    metadataLinkTypeFragment.show(
+                        supportFragmentManager,
+                        MetadataLinkTypeFragment.METADATA_LINK_TYPE_REQUEST
+                    )
+                }
+                return true
+            }
+
+            R.id.action_source -> {
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(app!!.sourceCode)))
+                    return true
+                } catch (e: Exception) {
+                    Log.e(TAG, "Failed to start activity for SourceCode: " + app!!.sourceCode)
+                }
+            }
+        }
+        return super.onOptionsItemSelected(item)
+    }
+
+    private fun openMetadataLink(metadataLinkType: MetadataLinkType?) {
+        val metadataUri = app!!.getMetadataUri(metadataLinkType!!)
+        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(metadataUri)))
+    }
+
+    private fun toggleFavourite() {
+        app!!.favourite = !app!!.favourite
+        baseApplication.getDbAdapter().toggleFavourite(app!!.id)
+        DrawableUtils.setIconWithTint(
+            this,
+            binding.favouriteIcon,
+            app!!.favouriteIcon,
+            binding.appName.currentTextColor
+        )
+    }
+
+    private fun startProgress() {
+        runningFetches.incrementAndGet()
+        binding.progressBar.visibility = View.VISIBLE
+    }
+
+    private fun stopProgress() {
+        if (runningFetches.decrementAndGet() == 0) {
+            binding.progressBar.visibility = View.GONE
+        }
+    }
+
+    companion object {
+        private val TAG = DetailActivity::class.java.simpleName
+        const val BUNDLE_PUBLISHED_VERSION = "PUBLISHED_VERSION"
+        const val BUNDLE_METADATA_VERSION = "METADATA_VERSION"
+    }
+}

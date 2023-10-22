@@ -4,12 +4,11 @@ import com.google.gson.*
 import com.google.gson.annotations.JsonAdapter
 import java.lang.reflect.Type
 import java.util.*
-import java.util.stream.Collectors
 
 @JsonAdapter(FailedBuilds.Deserializer::class)
 class FailedBuilds {
-    private val failedBuildItems: MutableSet<FailedBuildItem?> = HashSet()
-    fun getFailedBuildItems(): Set<FailedBuildItem?> {
+    private val failedBuildItems: MutableSet<FailedBuildItem> = HashSet()
+    fun getFailedBuildItems(): Set<FailedBuildItem> {
         return failedBuildItems
     }
 
@@ -36,19 +35,17 @@ class FailedBuilds {
                         }
                     }
                 } else if (json.isJsonObject) {
-                    val `object` = json.asJsonObject
-                    failedBuilds.failedBuildItems.addAll(`object`.entrySet().stream()
-                        .map { (key, element): Map.Entry<String?, JsonElement> ->
+                    val jsonObject = json.asJsonObject
+                    failedBuilds.failedBuildItems.addAll(jsonObject.entrySet()
+                        .mapNotNull { (key, element): Map.Entry<String?, JsonElement> ->
                             if (element.isJsonArray && element.asJsonArray.size() > 0) {
-                                return@map FailedBuildItem(
+                                return@mapNotNull FailedBuildItem(
                                     key!!,
                                     element.asJsonArray[0].asString
                                 )
                             }
                             null
-                        }
-                        .filter { obj: FailedBuildItem? -> Objects.nonNull(obj) }
-                        .collect(Collectors.toList()))
+                        })
                 }
                 failedBuilds
             } catch (e: Exception) {
