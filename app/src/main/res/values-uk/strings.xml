@@ -26,7 +26,7 @@
     <string name="add_not_found_app_as_favourite">Додаток за ідентифікатором \"%s\" не знайдено. Ви впевнені, що хочете додати його в обране\?</string>
     <string name="title_activity_details">Деталі збірки</string>
     <string name="build_check_type">Тип циклу побудови для фонової перевірки</string>
-    <string name="general_settings_category_title">Загальні настройки</string>
+    <string name="general_settings_category_title">Загальні налаштування</string>
     <string name="update_background_check_category_title">Перевірка біографії</string>
     <string name="build_status_start">Починай:</string>
     <string name="build_status_end">Кінець:</string>
