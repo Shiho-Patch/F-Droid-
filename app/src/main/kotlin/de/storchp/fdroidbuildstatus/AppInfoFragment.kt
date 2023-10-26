@@ -35,10 +35,6 @@ class AppInfoFragment : DialogFragment() {
         return builder.create()
     }
 
-    override fun onDestroyView() {
-        super.onDestroyView()
-    }
-
     private fun getLastUpdate(buildRuns: Map<BuildCycle, BuildRun>, runType: BuildCycle): String {
         return buildRuns[runType]?.let {
             it.lastUpdated.time.let { it1 -> FormatUtils.formatShortDateTime(it1) }

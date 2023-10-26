@@ -21,10 +21,7 @@ data class AppBuild @JvmOverloads constructor(
         val buildCycleCompare = buildCycle.compareTo(other.buildCycle)
         return if (buildCycleCompare != 0) {
             buildCycleCompare
-        } else -Integer.compare(
-            versionCode.toInt(),
-            other.versionCode.toInt()
-        )
+        } else -versionCode.toInt().compareTo(other.versionCode.toInt())
     }
 
     override fun equals(other: Any?): Boolean {
