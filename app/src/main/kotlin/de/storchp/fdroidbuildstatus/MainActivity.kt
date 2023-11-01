@@ -498,39 +498,38 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setBuildStatusText(buildRuns: Map<BuildCycle, BuildRun>?) {
-        val buildRunRunning = buildRuns?.get(BuildCycle.RUNNING)
-        if (buildRunRunning != null) {
+        buildRuns?.get(BuildCycle.RUNNING)?.apply {
             headerBinding.buildStatusHeadRunning.text =
-                getString(R.string.build_status_head_running_command, buildRunRunning.subcommand)
+                getString(R.string.build_status_head_running_command, subcommand)
             headerBinding.buildStatusStartRunning.text =
-                FormatUtils.formatShortDateTime(buildRunRunning.startTimestamp)
+                FormatUtils.formatShortDateTime(startTimestamp)
             headerBinding.buildStatusEndRunning.text =
-                if (buildRunRunning.endTimestamp > 0) FormatUtils.formatShortDateTime(
-                    buildRunRunning.endTimestamp
+                if (endTimestamp > 0) FormatUtils.formatShortDateTime(
+                    endTimestamp
                 ) else ""
             headerBinding.buildStatusLastModifiedRunning.text =
-                FormatUtils.formatShortDateTime(buildRunRunning.lastModified.time)
-            headerBinding.buildStatusBuildsRunning.text = buildRunRunning.getNumberOfBuildsText()
-        } else {
+                FormatUtils.formatShortDateTime(lastModified.time)
+            headerBinding.buildStatusBuildsRunning.text = getNumberOfBuildsText()
+        } ?: {
             headerBinding.buildStatusHeadRunning.setText(R.string.build_status_head_running)
             headerBinding.buildStatusStartRunning.text = ""
             headerBinding.buildStatusEndRunning.text = ""
             headerBinding.buildStatusLastModifiedRunning.text = ""
             headerBinding.buildStatusBuildsRunning.text = ""
         }
-        val buildRunFinished = buildRuns?.get(BuildCycle.BUILD)
-        if (buildRunFinished != null) {
+
+        buildRuns?.get(BuildCycle.BUILD)?.apply {
             headerBinding.buildStatusHeadBuild.setText(R.string.build_status_head_build_command)
             headerBinding.buildStatusStartBuild.text =
-                FormatUtils.formatShortDateTime(buildRunFinished.startTimestamp)
+                FormatUtils.formatShortDateTime(startTimestamp)
             headerBinding.buildStatusEndBuild.text =
-                FormatUtils.formatShortDateTime(buildRunFinished.endTimestamp)
+                FormatUtils.formatShortDateTime(endTimestamp)
             headerBinding.buildStatusLastModifiedBuild.text =
-                FormatUtils.formatShortDateTime(buildRunFinished.lastModified.time)
-            headerBinding.buildStatusBuildsBuild.text = buildRunFinished.getNumberOfBuildsText()
-            if (buildRunFinished.isMaxBuildTimeReached) {
+                FormatUtils.formatShortDateTime(lastModified.time)
+            headerBinding.buildStatusBuildsBuild.text = getNumberOfBuildsText()
+            if (isMaxBuildTimeReached) {
                 DrawableUtils.setCompoundDrawablesRight(
-                    this,
+                    this@MainActivity,
                     headerBinding.buildStatusEndBuild,
                     R.drawable.ic_error_outline_24px,
                     headerBinding.buildStatusEnd.currentTextColor
@@ -539,23 +538,23 @@ class MainActivity : AppCompatActivity() {
             } else {
                 headerBinding.buildStatusEndBuild.setCompoundDrawables(null, null, null, null)
             }
-        } else {
+        } ?: {
             headerBinding.buildStatusStartBuild.text = ""
             headerBinding.buildStatusEndBuild.text = ""
             headerBinding.buildStatusEndBuild.setCompoundDrawables(null, null, null, null)
             headerBinding.buildStatusLastModifiedBuild.text = ""
             headerBinding.buildStatusBuildsBuild.text = ""
         }
-        val buildRunUpdate = buildRuns?.get(BuildCycle.UPDATE)
-        if (buildRunUpdate != null) {
+
+        buildRuns?.get(BuildCycle.UPDATE)?.apply {
             headerBinding.buildStatusStartUpdate.text =
-                FormatUtils.formatShortDateTime(buildRunUpdate.startTimestamp)
+                FormatUtils.formatShortDateTime(startTimestamp)
             headerBinding.buildStatusEndUpdate.text =
-                FormatUtils.formatShortDateTime(buildRunUpdate.endTimestamp)
+                FormatUtils.formatShortDateTime(endTimestamp)
             headerBinding.buildStatusLastModifiedUpdate.text =
-                FormatUtils.formatShortDateTime(buildRunUpdate.lastModified.time)
-            headerBinding.buildStatusBuildsUpdate.text = buildRunUpdate.getNumberOfBuildsText()
-        } else {
+                FormatUtils.formatShortDateTime(lastModified.time)
+            headerBinding.buildStatusBuildsUpdate.text = getNumberOfBuildsText()
+        } ?: {
             headerBinding.buildStatusStartUpdate.text = ""
             headerBinding.buildStatusEndUpdate.text = ""
             headerBinding.buildStatusLastModifiedUpdate.text = ""
