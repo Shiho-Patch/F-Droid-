@@ -477,8 +477,8 @@ class MainActivity : AppCompatActivity() {
         baseApplication.setLastUpdate()
     }
 
-    private fun reloadList(buildCycle: BuildCycle?, cachedBuildRuns: Map<BuildCycle, BuildRun>?) {
-        setBuildStatusText(cachedBuildRuns)
+    private fun reloadList(buildCycle: BuildCycle, cachedBuildRuns: Map<BuildCycle, BuildRun>?) {
+        setBuildStatusText(cachedBuildRuns ?: baseApplication.getDbAdapter().loadBuildRuns())
         adapter = MainAppListAdapter(this@MainActivity, baseApplication.getDbAdapter(), buildCycle)
         binding.buildList.adapter = adapter
         if (!TextUtils.isEmpty(lastSearch)) {

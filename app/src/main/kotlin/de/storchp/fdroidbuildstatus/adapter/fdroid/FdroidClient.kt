@@ -23,7 +23,7 @@ import java.util.jar.JarEntry
 import java.util.jar.JarInputStream
 
 
-class FdroidClient(val baseUrl: String) {
+class FdroidClient(private val baseUrl: String) {
     private val api: FdroidApi
     private fun getLastModified(response: Response<out RunningResult?>): Date {
         var date = response.headers().getDate("Last-Modified")
@@ -57,10 +57,10 @@ class FdroidClient(val baseUrl: String) {
         api = retrofit.create(FdroidApi::class.java)
     }
 
-    fun getBuild(callback: ApiCallback<BuildResult?>) {
+    fun getBuild(callback: ApiCallback<BuildResult>) {
         val call = api.build
-        call!!.enqueue(object : Callback<BuildResult?> {
-            override fun onResponse(call: Call<BuildResult?>, response: Response<BuildResult?>) {
+        call.enqueue(object : Callback<BuildResult> {
+            override fun onResponse(call: Call<BuildResult>, response: Response<BuildResult>) {
                 val buildRun = response.body()
                 if (response.isSuccessful && buildRun != null) {
                     buildRun.lastModified = getLastModified(response)
@@ -75,19 +75,19 @@ class FdroidClient(val baseUrl: String) {
                 }
             }
 
-            override fun onFailure(call: Call<BuildResult?>, t: Throwable) {
+            override fun onFailure(call: Call<BuildResult>, t: Throwable) {
                 Log.e(TAG, "Error loading finished build status", t)
-                callback.onResponse(ApiResponse.error<BuildResult?>(t.message))
+                callback.onResponse(ApiResponse.error(t.message))
             }
         })
     }
 
-    fun getRunning(callback: ApiCallback<RunningResult?>) {
+    fun getRunning(callback: ApiCallback<RunningResult>) {
         val call = api.running
-        call!!.enqueue(object : Callback<RunningResult?> {
+        call.enqueue(object : Callback<RunningResult> {
             override fun onResponse(
-                call: Call<RunningResult?>,
-                response: Response<RunningResult?>
+                call: Call<RunningResult>,
+                response: Response<RunningResult>
             ) {
                 val buildRun = response.body()
                 if (response.isSuccessful && buildRun != null) {
@@ -96,24 +96,24 @@ class FdroidClient(val baseUrl: String) {
                 } else {
                     Log.e(TAG, "Error loading running build status: " + response.message())
                     callback.onResponse(
-                        ApiResponse.error<RunningResult?>(
+                        ApiResponse.error(
                             response.code().toString() + " " + response.message()
                         )
                     )
                 }
             }
 
-            override fun onFailure(call: Call<RunningResult?>, t: Throwable) {
+            override fun onFailure(call: Call<RunningResult>, t: Throwable) {
                 Log.e(TAG, "Error loading running build status", t)
-                callback.onResponse(ApiResponse.error<RunningResult?>(t.message))
+                callback.onResponse(ApiResponse.error(t.message))
             }
         })
     }
 
-    fun getIndex(callback: ApiCallback<Index?>) {
+    fun getIndex(callback: ApiCallback<Index>) {
         val indexCall = api.index
-        indexCall!!.enqueue(object : Callback<ResponseBody?> {
-            override fun onResponse(call: Call<ResponseBody?>, response: Response<ResponseBody?>) {
+        indexCall.enqueue(object : Callback<ResponseBody> {
+            override fun onResponse(call: Call<ResponseBody>, response: Response<ResponseBody>) {
                 response.body().use { body ->
                     if (response.isSuccessful && body != null) {
                         try {
@@ -138,7 +138,7 @@ class FdroidClient(val baseUrl: String) {
                     } else {
                         Log.e(TAG, "Error loading repo index: " + response.message())
                         callback.onResponse(
-                            ApiResponse.error<Index?>(
+                            ApiResponse.error(
                                 response.code().toString() + " " + response.message()
                             )
                         )
@@ -146,17 +146,17 @@ class FdroidClient(val baseUrl: String) {
                 }
             }
 
-            override fun onFailure(call: Call<ResponseBody?>, t: Throwable) {
+            override fun onFailure(call: Call<ResponseBody>, t: Throwable) {
                 Log.e(TAG, "Error loading repo index", t)
-                callback.onResponse(ApiResponse.error<Index?>(t.message))
+                callback.onResponse(ApiResponse.error(t.message))
             }
         })
     }
 
-    fun getUpdate(callback: ApiCallback<UpdateResult?>) {
+    fun getUpdate(callback: ApiCallback<UpdateResult>) {
         val call = api.update
-        call!!.enqueue(object : Callback<UpdateResult?> {
-            override fun onResponse(call: Call<UpdateResult?>, response: Response<UpdateResult?>) {
+        call.enqueue(object : Callback<UpdateResult> {
+            override fun onResponse(call: Call<UpdateResult>, response: Response<UpdateResult>) {
                 val update = response.body()
                 if (response.isSuccessful && update != null) {
                     update.lastModified = getLastModified(response)
@@ -164,26 +164,26 @@ class FdroidClient(val baseUrl: String) {
                 } else {
                     Log.e(TAG, "Error loading update: " + response.message())
                     callback.onResponse(
-                        ApiResponse.error<UpdateResult?>(
+                        ApiResponse.error(
                             response.code().toString() + " " + response.message()
                         )
                     )
                 }
             }
 
-            override fun onFailure(call: Call<UpdateResult?>, t: Throwable) {
+            override fun onFailure(call: Call<UpdateResult>, t: Throwable) {
                 Log.e(TAG, "Error loading update", t)
-                callback.onResponse(ApiResponse.error<UpdateResult?>(t.message))
+                callback.onResponse(ApiResponse.error(t.message))
             }
         })
     }
 
-    fun getPublishedVersions(id: String, callback: ApiCallback<PublishedPackage?>) {
+    fun getPublishedVersions(id: String, callback: ApiCallback<PublishedPackage>) {
         val call = api.getPublishedPackage(id)
-        call!!.enqueue(object : Callback<PublishedPackage?> {
+        call.enqueue(object : Callback<PublishedPackage> {
             override fun onResponse(
-                call: Call<PublishedPackage?>,
-                response: Response<PublishedPackage?>
+                call: Call<PublishedPackage>,
+                response: Response<PublishedPackage>
             ) {
                 val publishedVersions = response.body()
                 if (response.isSuccessful && publishedVersions != null) {
@@ -196,7 +196,7 @@ class FdroidClient(val baseUrl: String) {
                 } else if (response.code() == 404 || publishedVersions == null) {
                     Log.w(TAG, "published versions not found for id $id")
                     callback.onResponse(
-                        ApiResponse.error<PublishedPackage?>(
+                        ApiResponse.error(
                             ApiResponse.Status.NOT_FOUND,
                             response.message()
                         )
@@ -207,24 +207,24 @@ class FdroidClient(val baseUrl: String) {
                         "loading published versions for id " + id + " failed with: " + response.message()
                     )
                     callback.onResponse(
-                        ApiResponse.error<PublishedPackage?>(
+                        ApiResponse.error(
                             response.code().toString() + " " + response.message()
                         )
                     )
                 }
             }
 
-            override fun onFailure(call: Call<PublishedPackage?>, t: Throwable) {
+            override fun onFailure(call: Call<PublishedPackage>, t: Throwable) {
                 Log.e(TAG, "loading published versions for id $id failed$t")
-                callback.onResponse(ApiResponse.error<PublishedPackage?>(t.message))
+                callback.onResponse(ApiResponse.error(t.message))
             }
         })
     }
 
-    fun getBuildLog(id: String?, versionCode: String?, callback: ApiCallback<Reader?>) {
+    fun getBuildLog(id: String, versionCode: String, callback: ApiCallback<Reader>) {
         val call = api.getBuildLog(id, versionCode)
-        call!!.enqueue(object : Callback<ResponseBody?> {
-            override fun onResponse(call: Call<ResponseBody?>, response: Response<ResponseBody?>) {
+        call.enqueue(object : Callback<ResponseBody> {
+            override fun onResponse(call: Call<ResponseBody>, response: Response<ResponseBody>) {
                 response.body().use { body ->
                     if (response.isSuccessful && body != null) {
                         Log.d(TAG, "loaded logfile: " + call.request().url)
@@ -232,7 +232,7 @@ class FdroidClient(val baseUrl: String) {
                     } else if (response.code() == 404 || body == null) {
                         Log.w(TAG, "logfile not found" + response.message())
                         callback.onResponse(
-                            ApiResponse.error<Reader?>(
+                            ApiResponse.error(
                                 ApiResponse.Status.NOT_FOUND,
                                 response.message()
                             )
@@ -240,7 +240,7 @@ class FdroidClient(val baseUrl: String) {
                     } else {
                         Log.e(TAG, "loading logfile failed: " + response.message())
                         callback.onResponse(
-                            ApiResponse.error<Reader?>(
+                            ApiResponse.error(
                                 response.code().toString() + " " + response.message()
                             )
                         )
@@ -248,19 +248,19 @@ class FdroidClient(val baseUrl: String) {
                 }
             }
 
-            override fun onFailure(call: Call<ResponseBody?>, t: Throwable) {
+            override fun onFailure(call: Call<ResponseBody>, t: Throwable) {
                 Log.e(TAG, "loading logfile failed", t)
-                callback.onResponse(ApiResponse.error<Reader?>(t.message))
+                callback.onResponse(ApiResponse.error(t.message))
             }
         })
     }
 
-    fun getWebsiteBuildStatus(callback: ApiCallback<WebsiteBuildStatus?>) {
+    fun getWebsiteBuildStatus(callback: ApiCallback<WebsiteBuildStatus>) {
         val call = api.websiteBuildStatus
-        call!!.enqueue(object : Callback<WebsiteBuildStatus?> {
+        call.enqueue(object : Callback<WebsiteBuildStatus> {
             override fun onResponse(
-                call: Call<WebsiteBuildStatus?>,
-                response: Response<WebsiteBuildStatus?>
+                call: Call<WebsiteBuildStatus>,
+                response: Response<WebsiteBuildStatus>
             ) {
                 val update = response.body()
                 if (response.isSuccessful && update != null) {
@@ -268,16 +268,16 @@ class FdroidClient(val baseUrl: String) {
                 } else {
                     Log.e(TAG, "Error loading update: " + response.message())
                     callback.onResponse(
-                        ApiResponse.error<WebsiteBuildStatus?>(
+                        ApiResponse.error(
                             response.code().toString() + " " + response.message()
                         )
                     )
                 }
             }
 
-            override fun onFailure(call: Call<WebsiteBuildStatus?>, t: Throwable) {
+            override fun onFailure(call: Call<WebsiteBuildStatus>, t: Throwable) {
                 Log.e(TAG, "Error loading update", t)
-                callback.onResponse(ApiResponse.error<WebsiteBuildStatus?>(t.message))
+                callback.onResponse(ApiResponse.error(t.message))
             }
         })
     }

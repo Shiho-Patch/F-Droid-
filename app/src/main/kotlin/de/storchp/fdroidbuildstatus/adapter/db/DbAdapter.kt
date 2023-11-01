@@ -357,7 +357,7 @@ class DbAdapter(private val context: Context) {
     }
 
     fun loadAppBuilds(
-        buildCycle: BuildCycle?,
+        buildCycle: BuildCycle,
         includeFavorites: Boolean,
         statusFilter: StatusFilter?
     ): List<App> {
@@ -387,7 +387,7 @@ class DbAdapter(private val context: Context) {
             buildRunTypeFilter += " OR  a." + APPS.NO_UPDATE_CHECK + " = 1 )"
         } else if (buildCycle !== BuildCycle.NONE) {
             buildRunTypeFilter =
-                " AND b." + BUILDS.BUILD_RUN_TYPE + " = '" + buildCycle!!.name + "'"
+                " AND b." + BUILDS.BUILD_RUN_TYPE + " = '" + buildCycle.name + "'"
         }
         var favFilter = ""
         if (includeFavorites) {

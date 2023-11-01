@@ -18,7 +18,7 @@ import de.storchp.fdroidbuildstatus.utils.DrawableUtils
 import de.storchp.fdroidbuildstatus.utils.PreferenceUtils
 import java.util.Locale
 
-class MainAppListAdapter(context: MainActivity, dbAdapter: DbAdapter, buildCycle: BuildCycle?) :
+class MainAppListAdapter(context: MainActivity, dbAdapter: DbAdapter, buildCycle: BuildCycle) :
     BaseAdapter(), Filterable {
     private val context: Activity
     private val lock = Any()

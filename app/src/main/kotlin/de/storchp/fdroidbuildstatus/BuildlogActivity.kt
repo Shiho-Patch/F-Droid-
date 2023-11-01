@@ -26,8 +26,8 @@ import java.io.Reader
 class BuildlogActivity : AppCompatActivity() {
     private lateinit var binding: ActivityBuildlogBinding
     private lateinit var baseApplication: BaseApplication
-    private var id: String? = null
-    private var versionCode: String? = null
+    private lateinit var id: String
+    private lateinit var versionCode: String
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityBuildlogBinding.inflate(
@@ -54,9 +54,16 @@ class BuildlogActivity : AppCompatActivity() {
         super.onResume()
         val intent = intent
         if (intent != null) {
-            id = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_ID)
-            versionCode =
+            val newId = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_ID)
+            val newVersionCode =
                 intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_VERSION_CODE)
+            if (newId == null || newVersionCode == null) {
+                Log.e(TAG, "id and versionCode must not be null")
+                finish()
+                return
+            }
+            id = newId
+            versionCode = newVersionCode
             title = getString(R.string.buildlog_title, versionCode)
             fetchBuildLog(id, versionCode, UILogConsumer())
         }
@@ -92,7 +99,7 @@ class BuildlogActivity : AppCompatActivity() {
             id,
             versionCode,
             object : LogConsumer {
-                override fun consume(id: String?, versionCode: String?, reader: BufferedReader) {
+                override fun consume(id: String, versionCode: String, reader: BufferedReader) {
                     try {
                         contentResolver.openFileDescriptor(result!!, "w")
                             .use { parcelableFileDescriptor ->
@@ -152,11 +159,11 @@ class BuildlogActivity : AppCompatActivity() {
 
     private interface LogConsumer {
         @Throws(IOException::class)
-        fun consume(id: String?, versionCode: String?, reader: BufferedReader)
+        fun consume(id: String, versionCode: String, reader: BufferedReader)
     }
 
     private inner class UILogConsumer : LogConsumer {
-        override fun consume(id: String?, versionCode: String?, reader: BufferedReader) {
+        override fun consume(id: String, versionCode: String, reader: BufferedReader) {
             val buffer = LoglinesBuffer(PreferenceUtils.getMaxLogLines(this@BuildlogActivity))
             reader.lines().forEach { line: String? -> buffer.add(line) }
             val log = buffer.toString()
@@ -164,7 +171,7 @@ class BuildlogActivity : AppCompatActivity() {
         }
     }
 
-    private fun fetchBuildLog(id: String?, versionCode: String?, consumer: LogConsumer) {
+    private fun fetchBuildLog(id: String, versionCode: String, consumer: LogConsumer) {
         startProgress()
         baseApplication.getFdroidClient()
             .getBuildLog(id, versionCode) { response: ApiResponse<Reader?> ->
