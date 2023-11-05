@@ -10,6 +10,7 @@ import android.os.Build.VERSION
 import android.os.Build.VERSION_CODES
 import android.util.Log
 import androidx.core.content.ContextCompat
+import dagger.hilt.android.AndroidEntryPoint
 import de.storchp.fdroidbuildstatus.R
 import de.storchp.fdroidbuildstatus.adapter.ApiResponse
 import de.storchp.fdroidbuildstatus.adapter.db.DbAdapter
@@ -23,6 +24,7 @@ import de.storchp.fdroidbuildstatus.utils.NotificationUtils
 import de.storchp.fdroidbuildstatus.utils.PreferencesService
 import javax.inject.Inject
 
+@AndroidEntryPoint
 class MonitorJobService : JobService() {
 
     @Inject
