@@ -579,13 +579,13 @@ class MainActivity : AppCompatActivity() {
             this,
             menu,
             R.id.action_search,
-            R.color.design_default_color_on_primary
+            com.google.android.material.R.color.design_default_color_on_primary
         )
         DrawableUtils.setMenuIconTint(
             this,
             menu,
             R.id.action_refresh,
-            R.color.design_default_color_on_primary
+            com.google.android.material.R.color.design_default_color_on_primary
         )
         val searchMenu = menu.findItem(R.id.action_search)
         searchMenu.setOnActionExpandListener(object : MenuItem.OnActionExpandListener {

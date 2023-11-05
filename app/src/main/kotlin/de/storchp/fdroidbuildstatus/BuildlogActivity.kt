@@ -84,7 +84,7 @@ class BuildlogActivity : AppCompatActivity() {
             this,
             menu,
             R.id.action_download_buildlog,
-            R.color.design_default_color_on_primary
+            com.google.android.material.R.color.design_default_color_on_primary
         )
         return true
     }

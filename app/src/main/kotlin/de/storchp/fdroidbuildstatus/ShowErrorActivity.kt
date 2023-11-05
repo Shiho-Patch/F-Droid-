@@ -56,13 +56,13 @@ class ShowErrorActivity : AppCompatActivity() {
             this,
             menu,
             R.id.error_share,
-            R.color.design_default_color_on_primary
+            com.google.android.material.R.color.design_default_color_on_primary
         )
         DrawableUtils.setMenuIconTint(
             this,
             menu,
             R.id.error_report,
-            R.color.design_default_color_on_primary
+            com.google.android.material.R.color.design_default_color_on_primary
         )
         return super.onCreateOptionsMenu(menu)
     }

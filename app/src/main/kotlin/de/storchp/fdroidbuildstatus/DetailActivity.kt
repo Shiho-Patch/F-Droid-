@@ -259,19 +259,19 @@ class DetailActivity : AppCompatActivity() {
             this,
             menu,
             R.id.action_open,
-            R.color.design_default_color_on_primary
+            com.google.android.material.R.color.design_default_color_on_primary
         )
         DrawableUtils.setMenuIconTint(
             this,
             menu,
             R.id.action_metadata,
-            R.color.design_default_color_on_primary
+            com.google.android.material.R.color.design_default_color_on_primary
         )
         DrawableUtils.setMenuIconTint(
             this,
             menu,
             R.id.action_source,
-            R.color.design_default_color_on_primary
+            com.google.android.material.R.color.design_default_color_on_primary
         )
         return true
     }
