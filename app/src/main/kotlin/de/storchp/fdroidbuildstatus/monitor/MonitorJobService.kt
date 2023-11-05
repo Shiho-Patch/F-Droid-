@@ -10,40 +10,50 @@ import android.os.Build.VERSION
 import android.os.Build.VERSION_CODES
 import android.util.Log
 import androidx.core.content.ContextCompat
-import de.storchp.fdroidbuildstatus.BaseApplication
 import de.storchp.fdroidbuildstatus.R
 import de.storchp.fdroidbuildstatus.adapter.ApiResponse
 import de.storchp.fdroidbuildstatus.adapter.db.DbAdapter
 import de.storchp.fdroidbuildstatus.adapter.fdroid.BuildResult
+import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidClient
 import de.storchp.fdroidbuildstatus.adapter.fdroid.RunningResult
 import de.storchp.fdroidbuildstatus.model.App
 import de.storchp.fdroidbuildstatus.model.AppNotification
 import de.storchp.fdroidbuildstatus.model.BuildCycle
 import de.storchp.fdroidbuildstatus.utils.NotificationUtils
-import de.storchp.fdroidbuildstatus.utils.PreferenceUtils
+import de.storchp.fdroidbuildstatus.utils.PreferencesService
+import javax.inject.Inject
 
 class MonitorJobService : JobService() {
+
+    @Inject
+    lateinit var preferencesService: PreferencesService
+
+    @Inject
+    lateinit var dbAdapter: DbAdapter
+
+    @Inject
+    lateinit var fdroidClient: FdroidClient
+
     override fun onStartJob(params: JobParameters): Boolean {
         Log.i(TAG, "MonitorService job started")
-        val baseApplication = application as BaseApplication
-        val buildRunType = PreferenceUtils.getBuildCycleCheck(this)
+        val buildRunType = preferencesService.getBuildCycleCheck()
         if (buildRunType === BuildCycle.BUILD) {
-            baseApplication.getFdroidClient().getBuild { response: ApiResponse<BuildResult?> ->
+            fdroidClient.getBuild { response: ApiResponse<BuildResult?> ->
                 Log.d(TAG, "build response: " + response.isSuccess)
                 if (response.isSuccess) {
-                    processBuildRun(response.value(), baseApplication.getDbAdapter(), buildRunType)
+                    processBuildRun(response.value(), dbAdapter, buildRunType)
                 } else {
                     Log.e(TAG, "MonitorService failed: " + response.errorMessage())
                 }
                 jobFinished(params, false)
             }
         } else if (buildRunType === BuildCycle.RUNNING) {
-            baseApplication.getFdroidClient().getRunning { response: ApiResponse<RunningResult?> ->
+            fdroidClient.getRunning { response: ApiResponse<RunningResult?> ->
                 Log.d(TAG, "running response: " + response.isSuccess)
                 if (response.isSuccess) {
                     val result = response.value()
                     if (result is BuildResult) {
-                        processBuildRun(result, baseApplication.getDbAdapter(), buildRunType)
+                        processBuildRun(result, dbAdapter, buildRunType)
                     }
                 } else {
                     Log.e(TAG, "MonitorService failed: " + response.errorMessage())
@@ -68,7 +78,7 @@ class MonitorJobService : JobService() {
         if (oldBuildRun == null || oldBuildRun.lastModified != buildRun.lastModified) {
             dbAdapter.saveBuildRun(buildRun, buildCycle)
             val favourites = dbAdapter.favourites
-            if (PreferenceUtils.isNotifyFavouritesOnly(this@MonitorJobService)) {
+            if (preferencesService.isNotifyFavouritesOnly()) {
                 notifyFavourites(buildRun, dbAdapter, buildCycle, favourites)
             } else {
                 NotificationUtils.createNewBuildNotification(
@@ -127,21 +137,21 @@ class MonitorJobService : JobService() {
     companion object {
         private val TAG = MonitorJobService::class.java.simpleName
         private const val JOB_ID = 1000
-        fun schedule(context: Context) {
+        fun schedule(context: Context, preferencesService: PreferencesService) {
             val jobScheduler = ContextCompat.getSystemService(context, JobScheduler::class.java)!!
             jobScheduler.cancel(JOB_ID) // cancel previous scheduled job
-            if (!PreferenceUtils.isUpdateCheckEnabled(context)) {
+            if (!preferencesService.isUpdateCheckEnabled()) {
                 Log.i(TAG, "MonitorService disabled")
                 return
             }
             if (!NotificationUtils.areNotificationsEnabled(context)) {
                 Log.i(TAG, "Notifications diabled, disable MonitorService")
-                PreferenceUtils.setUpdateCheckEnabled(context, false)
+                preferencesService.setUpdateCheckEnabled(false)
                 return
             }
             val builder =
                 JobInfo.Builder(JOB_ID, ComponentName(context, MonitorJobService::class.java))
-            val updateInterval = PreferenceUtils.getUpdateInterval(context)
+            val updateInterval = preferencesService.getUpdateInterval()
             builder.setPeriodic(updateInterval)
                 .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
             if (VERSION.SDK_INT >= VERSION_CODES.O) {

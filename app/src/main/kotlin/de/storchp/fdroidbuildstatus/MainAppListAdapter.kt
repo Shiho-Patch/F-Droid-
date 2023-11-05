@@ -15,10 +15,15 @@ import de.storchp.fdroidbuildstatus.model.App
 import de.storchp.fdroidbuildstatus.model.AppBuild
 import de.storchp.fdroidbuildstatus.model.BuildCycle
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils
-import de.storchp.fdroidbuildstatus.utils.PreferenceUtils
+import de.storchp.fdroidbuildstatus.utils.PreferencesService
 import java.util.Locale
 
-class MainAppListAdapter(context: MainActivity, dbAdapter: DbAdapter, buildCycle: BuildCycle) :
+class MainAppListAdapter(
+    context: MainActivity,
+    dbAdapter: DbAdapter,
+    preferencesService: PreferencesService,
+    buildCycle: BuildCycle
+) :
     BaseAdapter(), Filterable {
     private val context: Activity
     private val lock = Any()
@@ -30,8 +35,8 @@ class MainAppListAdapter(context: MainActivity, dbAdapter: DbAdapter, buildCycle
     init {
         allAppList = dbAdapter.loadAppBuilds(
             buildCycle,
-            PreferenceUtils.isShowFavouritesWithoutBuildStatus(context),
-            PreferenceUtils.getStatusFilter(context)
+            preferencesService.isShowFavouritesWithoutBuildStatus(),
+            preferencesService.getStatusFilter()
         )
         appList = allAppList.toList()
         this.context = context

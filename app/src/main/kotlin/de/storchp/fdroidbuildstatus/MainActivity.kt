@@ -31,8 +31,11 @@ import androidx.appcompat.view.menu.MenuBuilder
 import androidx.appcompat.widget.PopupMenu
 import androidx.appcompat.widget.SearchView
 import com.google.android.material.chip.Chip
+import dagger.hilt.android.AndroidEntryPoint
 import de.storchp.fdroidbuildstatus.adapter.ApiResponse
+import de.storchp.fdroidbuildstatus.adapter.db.DbAdapter
 import de.storchp.fdroidbuildstatus.adapter.fdroid.BuildResult
+import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidClient
 import de.storchp.fdroidbuildstatus.adapter.fdroid.Index
 import de.storchp.fdroidbuildstatus.adapter.fdroid.RunningResult
 import de.storchp.fdroidbuildstatus.adapter.fdroid.UpdateResult
@@ -46,15 +49,26 @@ import de.storchp.fdroidbuildstatus.monitor.MonitorJobService
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils
 import de.storchp.fdroidbuildstatus.utils.FormatUtils
 import de.storchp.fdroidbuildstatus.utils.NotificationUtils
-import de.storchp.fdroidbuildstatus.utils.PreferenceUtils
+import de.storchp.fdroidbuildstatus.utils.PreferencesService
 import de.storchp.fdroidbuildstatus.utils.Time
 import java.util.concurrent.atomic.AtomicInteger
+import javax.inject.Inject
 
+@AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
+
+    @Inject
+    lateinit var preferencesService: PreferencesService
+
+    @Inject
+    lateinit var dbAdapter: DbAdapter
+
+    @Inject
+    lateinit var fdroidClient: FdroidClient
+
     private lateinit var binding: ActivityMainBinding
     private lateinit var headerBinding: MainListHeaderBinding
     private var adapter: MainAppListAdapter? = null
-    private lateinit var baseApplication: BaseApplication
     private val runningFetches = AtomicInteger(0)
     private var lastSearch: String? = null
     private var listInstanceState: Parcelable? = null
@@ -77,7 +91,6 @@ class MainActivity : AppCompatActivity() {
             layoutInflater
         )
         binding.buildList.addHeaderView(headerBinding.root)
-        baseApplication = application as BaseApplication
         binding.buildList.onItemClickListener =
             OnItemClickListener { _: AdapterView<*>?, _: View?, position: Int, _: Long ->
                 val app = adapter!!.getItemForPosition(position)
@@ -117,7 +130,7 @@ class MainActivity : AppCompatActivity() {
         if (intent != null) {
             onNewIntent(intent)
         }
-        if (!PreferenceUtils.isRepoIndexLoaded(this)) {
+        if (!preferencesService.isRepoIndexLoaded()) {
             loadIndex()
         }
         if (savedInstanceState != null) {
@@ -146,19 +159,19 @@ class MainActivity : AppCompatActivity() {
         popup.setOnMenuItemClickListener { menuItem: MenuItem ->
             when (menuItem.itemId) {
                 R.id.build_cycle_running -> {
-                    PreferenceUtils.setBuildCycleFilter(this, BuildCycle.RUNNING)
+                    preferencesService.setBuildCycleFilter(BuildCycle.RUNNING)
                 }
 
                 R.id.build_cycle_build -> {
-                    PreferenceUtils.setBuildCycleFilter(this, BuildCycle.BUILD)
+                    preferencesService.setBuildCycleFilter(BuildCycle.BUILD)
                 }
 
                 R.id.build_cycle_update -> {
-                    PreferenceUtils.setBuildCycleFilter(this, BuildCycle.UPDATE)
+                    preferencesService.setBuildCycleFilter(BuildCycle.UPDATE)
                 }
 
                 else -> {
-                    PreferenceUtils.setBuildCycleFilter(this, BuildCycle.NONE)
+                    preferencesService.setBuildCycleFilter(BuildCycle.NONE)
                 }
             }
             setChipCycle()
@@ -185,39 +198,39 @@ class MainActivity : AppCompatActivity() {
         popup.setOnMenuItemClickListener { menuItem: MenuItem ->
             when (menuItem.itemId) {
                 R.id.build_status_builds -> {
-                    PreferenceUtils.setStatusFilter(this, StatusFilter.SUCCESSFUL_BUILD)
+                    preferencesService.setStatusFilter(StatusFilter.SUCCESSFUL_BUILD)
                 }
 
                 R.id.build_status_failed -> {
-                    PreferenceUtils.setStatusFilter(this, StatusFilter.FAILED_BUILD)
+                    preferencesService.setStatusFilter(StatusFilter.FAILED_BUILD)
                 }
 
                 R.id.build_status_missing -> {
-                    PreferenceUtils.setStatusFilter(this, StatusFilter.MISSING_BUILD)
+                    preferencesService.setStatusFilter(StatusFilter.MISSING_BUILD)
                 }
 
                 R.id.status_disabled -> {
-                    PreferenceUtils.setStatusFilter(this, StatusFilter.DISABLED)
+                    preferencesService.setStatusFilter(StatusFilter.DISABLED)
                 }
 
                 R.id.status_archived -> {
-                    PreferenceUtils.setStatusFilter(this, StatusFilter.ARCHIVED)
+                    preferencesService.setStatusFilter(StatusFilter.ARCHIVED)
                 }
 
                 R.id.status_needs_update -> {
-                    PreferenceUtils.setStatusFilter(this, StatusFilter.NEEDS_UPDATE)
+                    preferencesService.setStatusFilter(StatusFilter.NEEDS_UPDATE)
                 }
 
                 R.id.status_no_packages -> {
-                    PreferenceUtils.setStatusFilter(this, StatusFilter.NO_PACKAGES)
+                    preferencesService.setStatusFilter(StatusFilter.NO_PACKAGES)
                 }
 
                 R.id.status_no_update_check -> {
-                    PreferenceUtils.setStatusFilter(this, StatusFilter.NO_UPDATE_CHECK)
+                    preferencesService.setStatusFilter(StatusFilter.NO_UPDATE_CHECK)
                 }
 
                 else -> {
-                    PreferenceUtils.setStatusFilter(this, StatusFilter.NONE)
+                    preferencesService.setStatusFilter(StatusFilter.NONE)
                 }
             }
             setChipStatus()
@@ -271,9 +284,7 @@ class MainActivity : AppCompatActivity() {
             .setTitle(R.string.app_name)
             .setMessage(R.string.load_index_question)
             .setNegativeButton(R.string.not_now) { _: DialogInterface?, _: Int ->
-                PreferenceUtils.setRepoIndexLoaded(
-                    this@MainActivity
-                )
+                preferencesService.setRepoIndexLoaded()
             }
             .setNeutralButton(R.string.download) { _: DialogInterface?, _: Int -> fetchIndex() }
             .create()
@@ -282,12 +293,12 @@ class MainActivity : AppCompatActivity() {
 
     private fun fetchIndex() {
         startProgress()
-        baseApplication.getFdroidClient().getIndex { response: ApiResponse<Index?> ->
+        fdroidClient.getIndex { response: ApiResponse<Index?> ->
             stopProgress()
             if (response.status() == ApiResponse.Status.SUCCESS) {
                 val index = response.value()
-                baseApplication.getDbAdapter().updateApps(index!!.apps)
-                PreferenceUtils.setRepoIndexLoaded(this@MainActivity)
+                dbAdapter.updateApps(index!!.apps)
+                preferencesService.setRepoIndexLoaded()
                 refreshList()
                 Toast.makeText(
                     baseContext,
@@ -308,7 +319,7 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         setChipCycle()
         setChipStatus()
-        val checked = PreferenceUtils.isShowFavouritesWithoutBuildStatus(this)
+        val checked = preferencesService.isShowFavouritesWithoutBuildStatus()
         binding.chipFavourite.isChecked = checked
         binding.chipFavourite.setOnCheckedChangeListener { _: CompoundButton?, _: Boolean -> toggleFavouriteFilter() }
         binding.chipFavourite.setTextColor(getChipForegroundColor(checked))
@@ -328,7 +339,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setChipStatus() {
-        val statusFilter = PreferenceUtils.getStatusFilter(this)
+        val statusFilter = preferencesService.getStatusFilter()
         setChipColorWithIcon(binding.chipStatus, statusFilter.iconRes, statusFilter.isActive)
         binding.chipStatus.setText(statusFilter.textRes)
     }
@@ -350,7 +361,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setChipCycle() {
-        val buildCycleFilter = PreferenceUtils.getBuildCycleFilter(this)
+        val buildCycleFilter = preferencesService.getBuildCycleFilter()
         val cycleText: String
         when (buildCycleFilter) {
             BuildCycle.RUNNING -> {
@@ -377,8 +388,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun toggleFavouriteFilter() {
-        val active = !PreferenceUtils.isShowFavouritesWithoutBuildStatus(this)
-        PreferenceUtils.setShowFavouritesWithoutBuildStatus(this, active)
+        val active = !preferencesService.isShowFavouritesWithoutBuildStatus()
+        preferencesService.setShowFavouritesWithoutBuildStatus(active)
         binding.chipFavourite.setTextColor(getChipForegroundColor(active))
         binding.chipFavourite.setChipStrokeColorResource(if (active) R.color.colorPrimary else R.color.colorForeground)
         refreshList()
@@ -386,7 +397,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun toggleFavourite(item: App) {
         item.favourite = !item.favourite
-        baseApplication.getDbAdapter().toggleFavourite(item.id)
+        dbAdapter.toggleFavourite(item.id)
         adapter!!.notifyDataSetChanged()
     }
 
@@ -418,18 +429,18 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun loadData(forceUpdate: Boolean) {
-        val buildCycle = PreferenceUtils.getBuildCycleFilter(this)
-        val buildRuns = baseApplication.getDbAdapter().loadBuildRuns()
+        val buildCycle = preferencesService.getBuildCycleFilter()
+        val buildRuns = dbAdapter.loadBuildRuns()
         reloadList(buildCycle, buildRuns)
-        if (!forceUpdate && System.currentTimeMillis() - baseApplication.getLastUpdate() < Time.ONE_HOUR) {
+        if (!forceUpdate && System.currentTimeMillis() - preferencesService.getLastUpdateLoaded() < Time.ONE_HOUR) {
             return
         }
         startProgress()
-        baseApplication.getFdroidClient().getUpdate { response: ApiResponse<UpdateResult?> ->
+        fdroidClient.getUpdate { response: ApiResponse<UpdateResult?> ->
             val result = response.value()
             if (response.status() == ApiResponse.Status.SUCCESS) {
-                baseApplication.getDbAdapter().saveUpdate(result!!, false)
-                reloadList(PreferenceUtils.getBuildCycleFilter(this@MainActivity), null)
+                dbAdapter.saveUpdate(result!!, false)
+                reloadList(preferencesService.getBuildCycleFilter(), null)
             } else {
                 Toast.makeText(
                     baseContext,
@@ -440,10 +451,10 @@ class MainActivity : AppCompatActivity() {
             stopProgress()
         }
         startProgress()
-        baseApplication.getFdroidClient().getBuild { response: ApiResponse<BuildResult?> ->
+        fdroidClient.getBuild { response: ApiResponse<BuildResult?> ->
             val buildRun = response.value()
             if (response.status() == ApiResponse.Status.SUCCESS) {
-                baseApplication.getDbAdapter().saveBuildRun(buildRun, BuildCycle.BUILD)
+                dbAdapter.saveBuildRun(buildRun, BuildCycle.BUILD)
                 reloadList(buildCycle, null)
             } else {
                 Toast.makeText(
@@ -455,15 +466,15 @@ class MainActivity : AppCompatActivity() {
             stopProgress()
         }
         startProgress()
-        baseApplication.getFdroidClient().getRunning { response: ApiResponse<RunningResult?> ->
+        fdroidClient.getRunning { response: ApiResponse<RunningResult?> ->
             if (response.status() == ApiResponse.Status.SUCCESS) {
                 val result = response.value()
                 if (result is BuildResult) {
-                    baseApplication.getDbAdapter().saveBuildRun(result, BuildCycle.RUNNING)
-                    reloadList(PreferenceUtils.getBuildCycleFilter(this@MainActivity), null)
+                    dbAdapter.saveBuildRun(result, BuildCycle.RUNNING)
+                    reloadList(preferencesService.getBuildCycleFilter(), null)
                 } else if (result is UpdateResult) {
-                    baseApplication.getDbAdapter().saveUpdate(result, true)
-                    reloadList(PreferenceUtils.getBuildCycleFilter(this@MainActivity), null)
+                    dbAdapter.saveUpdate(result, true)
+                    reloadList(preferencesService.getBuildCycleFilter(), null)
                 }
             } else {
                 Toast.makeText(
@@ -474,12 +485,12 @@ class MainActivity : AppCompatActivity() {
             }
             stopProgress()
         }
-        baseApplication.setLastUpdate()
+        preferencesService.setLastUpdateLoadedNow()
     }
 
     private fun reloadList(buildCycle: BuildCycle, cachedBuildRuns: Map<BuildCycle, BuildRun>?) {
-        setBuildStatusText(cachedBuildRuns ?: baseApplication.getDbAdapter().loadBuildRuns())
-        adapter = MainAppListAdapter(this@MainActivity, baseApplication.getDbAdapter(), buildCycle)
+        setBuildStatusText(cachedBuildRuns ?: dbAdapter.loadBuildRuns())
+        adapter = MainAppListAdapter(this@MainActivity, dbAdapter, preferencesService, buildCycle)
         binding.buildList.adapter = adapter
         if (!TextUtils.isEmpty(lastSearch)) {
             searchList(lastSearch)
@@ -621,7 +632,7 @@ class MainActivity : AppCompatActivity() {
         if (result.resultCode == RESULT_OK) {
             refreshList()
             // update monitoring service after setting changes
-            MonitorJobService.schedule(this@MainActivity)
+            MonitorJobService.schedule(this@MainActivity, preferencesService)
         }
     }
 

@@ -11,21 +11,31 @@ import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import dagger.hilt.android.AndroidEntryPoint
 import de.storchp.fdroidbuildstatus.adapter.ApiResponse
+import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidClient
 import de.storchp.fdroidbuildstatus.databinding.ActivityBuildlogBinding
 import de.storchp.fdroidbuildstatus.model.BuildlogType
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils
 import de.storchp.fdroidbuildstatus.utils.LoglinesBuffer
-import de.storchp.fdroidbuildstatus.utils.PreferenceUtils
+import de.storchp.fdroidbuildstatus.utils.PreferencesService
 import java.io.BufferedReader
 import java.io.BufferedWriter
 import java.io.FileWriter
 import java.io.IOException
 import java.io.Reader
+import javax.inject.Inject
 
+@AndroidEntryPoint
 class BuildlogActivity : AppCompatActivity() {
+
+    @Inject
+    lateinit var preferencesService: PreferencesService
+
+    @Inject
+    lateinit var fdroidClient: FdroidClient
+
     private lateinit var binding: ActivityBuildlogBinding
-    private lateinit var baseApplication: BaseApplication
     private lateinit var id: String
     private lateinit var versionCode: String
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -34,7 +44,6 @@ class BuildlogActivity : AppCompatActivity() {
             layoutInflater
         )
         setContentView(binding.root)
-        baseApplication = application as BaseApplication
         val actionBar = supportActionBar
         actionBar?.setDisplayHomeAsUpEnabled(true)
         supportFragmentManager.setFragmentResultListener(
@@ -83,7 +92,7 @@ class BuildlogActivity : AppCompatActivity() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         val itemId = item.itemId
         if (itemId == R.id.action_download_buildlog) {
-            onBuildlogDownload(PreferenceUtils.getBuildlogType(this))
+            onBuildlogDownload(preferencesService.getBuildlogType())
             return true
         } else if (itemId == android.R.id.home) {
             finish()
@@ -135,7 +144,7 @@ class BuildlogActivity : AppCompatActivity() {
             BuildlogType.GZ -> startActivity(
                 Intent(
                     Intent.ACTION_VIEW,
-                    baseApplication.getFdroidClient().logUri(id, versionCode)
+                    fdroidClient.logUri(id, versionCode)
                 )
             )
 
@@ -164,7 +173,7 @@ class BuildlogActivity : AppCompatActivity() {
 
     private inner class UILogConsumer : LogConsumer {
         override fun consume(id: String, versionCode: String, reader: BufferedReader) {
-            val buffer = LoglinesBuffer(PreferenceUtils.getMaxLogLines(this@BuildlogActivity))
+            val buffer = LoglinesBuffer(preferencesService.getMaxLogLines())
             reader.lines().forEach { line: String? -> buffer.add(line) }
             val log = buffer.toString()
             setBuildLog(log, id, versionCode, UILogConsumer())
@@ -173,37 +182,36 @@ class BuildlogActivity : AppCompatActivity() {
 
     private fun fetchBuildLog(id: String, versionCode: String, consumer: LogConsumer) {
         startProgress()
-        baseApplication.getFdroidClient()
-            .getBuildLog(id, versionCode) { response: ApiResponse<Reader?> ->
-                stopProgress()
-                if (response.isSuccess) {
-                    try {
-                        consumer.consume(id, versionCode, BufferedReader(response.value()))
-                    } catch (e: Exception) {
-                        Log.d(TAG, "reading logfile failed", e)
-                        Toast.makeText(
-                            this@BuildlogActivity,
-                            resources.getString(R.string.loading_build_log_failed, e.message),
-                            Toast.LENGTH_LONG
-                        ).show()
-                    }
-                } else if (response.status() == ApiResponse.Status.NOT_FOUND) {
+        fdroidClient.getBuildLog(id, versionCode) { response: ApiResponse<Reader?> ->
+            stopProgress()
+            if (response.isSuccess) {
+                try {
+                    consumer.consume(id, versionCode, BufferedReader(response.value()))
+                } catch (e: Exception) {
+                    Log.d(TAG, "reading logfile failed", e)
                     Toast.makeText(
                         this@BuildlogActivity,
-                        resources.getString(R.string.build_log_not_found),
-                        Toast.LENGTH_LONG
-                    ).show()
-                } else {
-                    Toast.makeText(
-                        this@BuildlogActivity,
-                        resources.getString(
-                            R.string.loading_build_log_failed,
-                            response.errorMessage()
-                        ),
+                        resources.getString(R.string.loading_build_log_failed, e.message),
                         Toast.LENGTH_LONG
                     ).show()
                 }
+            } else if (response.status() == ApiResponse.Status.NOT_FOUND) {
+                Toast.makeText(
+                    this@BuildlogActivity,
+                    resources.getString(R.string.build_log_not_found),
+                    Toast.LENGTH_LONG
+                ).show()
+            } else {
+                Toast.makeText(
+                    this@BuildlogActivity,
+                    resources.getString(
+                        R.string.loading_build_log_failed,
+                        response.errorMessage()
+                    ),
+                    Toast.LENGTH_LONG
+                ).show()
             }
+        }
     }
 
     private fun setBuildLog(

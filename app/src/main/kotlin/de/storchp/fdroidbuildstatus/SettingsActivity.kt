@@ -13,9 +13,13 @@ import androidx.core.content.ContextCompat
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.TwoStatePreference
-import de.storchp.fdroidbuildstatus.utils.PreferenceUtils
+import dagger.hilt.android.AndroidEntryPoint
+import de.storchp.fdroidbuildstatus.utils.PreferencesService
+import javax.inject.Inject
 
+@AndroidEntryPoint
 class SettingsActivity : AppCompatActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.settings_activity)
@@ -29,7 +33,12 @@ class SettingsActivity : AppCompatActivity() {
         actionBar?.setDisplayHomeAsUpEnabled(true)
     }
 
+    @AndroidEntryPoint
     class SettingsFragment : PreferenceFragmentCompat() {
+
+        @Inject
+        lateinit var preferencesService: PreferencesService
+
         private var updateCheckPref: TwoStatePreference? = null
         private val requestNotificationPermissionLauncher =
             registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted: Boolean? ->
@@ -62,7 +71,7 @@ class SettingsActivity : AppCompatActivity() {
             val nightModePref = findPreference<Preference>(getString(R.string.night_mode_key))!!
             nightModePref.onPreferenceChangeListener =
                 Preference.OnPreferenceChangeListener { _: Preference?, newValue: Any ->
-                    requireActivity().runOnUiThread { PreferenceUtils.applyNightMode((newValue as String).toInt()) }
+                    requireActivity().runOnUiThread { preferencesService.applyNightMode((newValue as String).toInt()) }
                     true
                 }
         }

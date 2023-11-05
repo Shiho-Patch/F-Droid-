@@ -1,9 +1,11 @@
 import java.io.ByteArrayOutputStream
 
 plugins {
+    kotlin("kapt")
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("de.mannodermaus.android-junit5")
+    id("com.google.dagger.hilt.android")
 }
 
 fun getGitVersionCode(): Int {
@@ -79,7 +81,7 @@ android {
     lint {
         disable.add("MissingTranslation")
     }
-    
+
     namespace = "de.storchp.fdroidbuildstatus"
 
     applicationVariants.all {
@@ -101,8 +103,13 @@ android {
 
 }
 
+// Allow references to generated code
+kapt {
+    correctErrorTypes = true
+}
+
 dependencies {
-    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.3")
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4")
 
     implementation("com.squareup.retrofit2:retrofit:2.9.0")
     implementation("com.squareup.retrofit2:converter-gson:2.9.0")
@@ -124,6 +131,9 @@ dependencies {
     implementation("com.google.android.material:material:1.10.0")
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
     implementation("com.google.code.gson:gson:2.10.1")
+    implementation("com.google.dagger:hilt-android:2.48.1")
+
+    kapt("com.google.dagger:hilt-android-compiler:2.48.1")
 
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.10.0")
     testImplementation("org.junit.jupiter:junit-jupiter-params:5.10.0")

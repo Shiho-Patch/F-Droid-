@@ -6,12 +6,18 @@ import android.widget.CheckBox
 import android.widget.ImageButton
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.DialogFragment
-import androidx.fragment.app.FragmentActivity
+import dagger.hilt.android.AndroidEntryPoint
 import de.storchp.fdroidbuildstatus.model.BuildlogType
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils
-import de.storchp.fdroidbuildstatus.utils.PreferenceUtils
+import de.storchp.fdroidbuildstatus.utils.PreferencesService
+import javax.inject.Inject
 
+@AndroidEntryPoint
 class BuildlogTypeFragment : DialogFragment() {
+
+    @Inject
+    lateinit var preferencesService: PreferencesService
+
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val fragmentActivity = requireActivity()
         val view = requireActivity().layoutInflater.inflate(R.layout.dialog_buildlog_type, null)
@@ -19,7 +25,6 @@ class BuildlogTypeFragment : DialogFragment() {
         val log = view.findViewById<ImageButton>(R.id.log)
         log.setOnClickListener {
             sendResult(
-                fragmentActivity,
                 always,
                 BuildlogType.LOG
             )
@@ -34,7 +39,6 @@ class BuildlogTypeFragment : DialogFragment() {
         val gz = view.findViewById<ImageButton>(R.id.gz)
         gz.setOnClickListener {
             sendResult(
-                fragmentActivity,
                 always,
                 BuildlogType.GZ
             )
@@ -54,12 +58,11 @@ class BuildlogTypeFragment : DialogFragment() {
     }
 
     private fun sendResult(
-        fragmentActivity: FragmentActivity,
         always: CheckBox,
         buildlogType: BuildlogType
     ) {
         if (always.isChecked) {
-            PreferenceUtils.setBuildlogType(fragmentActivity, buildlogType)
+            preferencesService.setBuildlogType(buildlogType)
         }
         val result = Bundle()
         result.putString(BUILDLOG_TYPE_RESULT, buildlogType.name)

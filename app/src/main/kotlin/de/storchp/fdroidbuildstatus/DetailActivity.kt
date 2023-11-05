@@ -11,8 +11,12 @@ import android.widget.AdapterView
 import android.widget.AdapterView.OnItemClickListener
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import dagger.hilt.android.AndroidEntryPoint
 import de.storchp.fdroidbuildstatus.adapter.ApiResponse
+import de.storchp.fdroidbuildstatus.adapter.db.DbAdapter
+import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidClient
 import de.storchp.fdroidbuildstatus.adapter.fdroid.PublishedPackage
+import de.storchp.fdroidbuildstatus.adapter.gitlab.GitlabClient
 import de.storchp.fdroidbuildstatus.adapter.gitlab.Metadata
 import de.storchp.fdroidbuildstatus.databinding.ActivityDetailBinding
 import de.storchp.fdroidbuildstatus.model.App
@@ -20,13 +24,27 @@ import de.storchp.fdroidbuildstatus.model.AppBuild
 import de.storchp.fdroidbuildstatus.model.MetadataLinkType
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils
 import de.storchp.fdroidbuildstatus.utils.FormatUtils
-import de.storchp.fdroidbuildstatus.utils.PreferenceUtils
+import de.storchp.fdroidbuildstatus.utils.PreferencesService
 import java.util.concurrent.atomic.AtomicInteger
+import javax.inject.Inject
 
+@AndroidEntryPoint
 class DetailActivity : AppCompatActivity() {
+
+    @Inject
+    lateinit var preferencesService: PreferencesService
+
+    @Inject
+    lateinit var dbAdapter: DbAdapter
+
+    @Inject
+    lateinit var fdroidClient: FdroidClient
+
+    @Inject
+    lateinit var gitlabClient: GitlabClient
+
     private lateinit var binding: ActivityDetailBinding
     private var app: App? = null
-    private lateinit var baseApplication: BaseApplication
     private val runningFetches = AtomicInteger(0)
     private var publishedVersionText: String? = null
     private var metadataVersionText: String? = null
@@ -37,7 +55,6 @@ class DetailActivity : AppCompatActivity() {
             layoutInflater
         )
         setContentView(binding.root)
-        baseApplication = application as BaseApplication
         val actionBar = supportActionBar
         actionBar?.setDisplayHomeAsUpEnabled(true)
         binding.favouriteIcon.setOnClickListener { toggleFavourite() }
@@ -72,9 +89,9 @@ class DetailActivity : AppCompatActivity() {
         if (intent != null) {
             val id = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_ID)
             if (id != null) {
-                app = baseApplication.getDbAdapter().loadAppBuilds(id)
+                app = dbAdapter.loadAppBuilds(id)
                 if (app == null) {
-                    app = baseApplication.getDbAdapter().loadApp(id)
+                    app = dbAdapter.loadApp(id)
                     if (app == null) {
                         app = App(id, getString(R.string.not_found_build_item_name))
                     }
@@ -148,47 +165,46 @@ class DetailActivity : AppCompatActivity() {
             return
         }
         startProgress()
-        baseApplication.getGitlabClient()
-            .getFdroidDataMetadata(id) { response: ApiResponse<Metadata?> ->
-                stopProgress()
-                if (response.status() == ApiResponse.Status.SUCCESS) {
-                    val metadata = response.value()
-                    metadata!!.highestVersion?.let { (versionCode, versionName): Metadata.Build ->
-                        metadataVersionText = getString(
-                            R.string.metadata_version, FormatUtils.formatVersion(
-                                versionCode, versionName
-                            )
+        gitlabClient.getFdroidDataMetadata(id) { response: ApiResponse<Metadata?> ->
+            stopProgress()
+            if (response.status() == ApiResponse.Status.SUCCESS) {
+                val metadata = response.value()
+                metadata!!.highestVersion?.let { (versionCode, versionName): Metadata.Build ->
+                    metadataVersionText = getString(
+                        R.string.metadata_version, FormatUtils.formatVersion(
+                            versionCode, versionName
                         )
-                        binding.metadataVersion.text = metadataVersionText
-                    }
-                    app!!.name = metadata.appName
-                    binding.appName.text = app!!.name
-                    app!!.sourceCode = metadata.sourceCode
-                    baseApplication.getDbAdapter().updateApp(id, metadata)
-                    for (i in 0 until detailAppBuildListAdapter!!.count) {
-                        val appBuild = detailAppBuildListAdapter!!.getItemForPosition(i)
-                        if (appBuild!!.versionName == null) {
-                            appBuild.versionName = metadata.builds
-                                .filter { (versionCode): Metadata.Build -> versionCode == appBuild.versionCode }
-                                .map(Metadata.Build::versionName)
-                                .firstOrNull()
-                        }
-                    }
-                    detailAppBuildListAdapter!!.notifyDataSetChanged()
-                } else if (response.status() == ApiResponse.Status.NOT_FOUND) {
-                    metadataVersionText = getString(R.string.metadata_version_none)
+                    )
                     binding.metadataVersion.text = metadataVersionText
-                } else {
-                    Toast.makeText(
-                        this@DetailActivity,
-                        resources.getString(
-                            R.string.loading_metadata_versions_failed,
-                            response.errorMessage()
-                        ),
-                        Toast.LENGTH_LONG
-                    ).show()
                 }
+                app!!.name = metadata.appName
+                binding.appName.text = app!!.name
+                app!!.sourceCode = metadata.sourceCode
+                dbAdapter.updateApp(id, metadata)
+                for (i in 0 until detailAppBuildListAdapter!!.count) {
+                    val appBuild = detailAppBuildListAdapter!!.getItemForPosition(i)
+                    if (appBuild!!.versionName == null) {
+                        appBuild.versionName = metadata.builds
+                            .filter { (versionCode): Metadata.Build -> versionCode == appBuild.versionCode }
+                            .map(Metadata.Build::versionName)
+                            .firstOrNull()
+                    }
+                }
+                detailAppBuildListAdapter!!.notifyDataSetChanged()
+            } else if (response.status() == ApiResponse.Status.NOT_FOUND) {
+                metadataVersionText = getString(R.string.metadata_version_none)
+                binding.metadataVersion.text = metadataVersionText
+            } else {
+                Toast.makeText(
+                    this@DetailActivity,
+                    resources.getString(
+                        R.string.loading_metadata_versions_failed,
+                        response.errorMessage()
+                    ),
+                    Toast.LENGTH_LONG
+                ).show()
             }
+        }
     }
 
     private fun onBuildSelected(selectedAppBuild: AppBuild?) {
@@ -209,33 +225,32 @@ class DetailActivity : AppCompatActivity() {
             return
         }
         startProgress()
-        baseApplication.getFdroidClient()
-            .getPublishedVersions(id) { response: ApiResponse<PublishedPackage?> ->
-                stopProgress()
-                if (response.isSuccess) {
-                    val publishedVersions = response.value()
-                    publishedVersionText = resources.getString(R.string.published_versions) +
-                            publishedVersions!!.packages.joinToString(
-                                "\n· ",
-                                "\n· "
-                            ) { (versionName, versionCode): PublishedPackage.PublishedPackage ->
-                                FormatUtils.formatVersion(versionCode, versionName)
-                            }
-                    binding.publishedVersions.text = publishedVersionText
-                } else if (response.status() == ApiResponse.Status.NOT_FOUND) {
-                    publishedVersionText = getString(R.string.published_versions_none)
-                    binding.publishedVersions.text = publishedVersionText
-                } else {
-                    Toast.makeText(
-                        this@DetailActivity,
-                        resources.getString(
-                            R.string.loading_published_versions_failed,
-                            response.errorMessage()
-                        ),
-                        Toast.LENGTH_LONG
-                    ).show()
-                }
+        fdroidClient.getPublishedVersions(id) { response: ApiResponse<PublishedPackage?> ->
+            stopProgress()
+            if (response.isSuccess) {
+                val publishedVersions = response.value()
+                publishedVersionText = resources.getString(R.string.published_versions) +
+                        publishedVersions!!.packages.joinToString(
+                            "\n· ",
+                            "\n· "
+                        ) { (versionName, versionCode): PublishedPackage.PublishedPackage ->
+                            FormatUtils.formatVersion(versionCode, versionName)
+                        }
+                binding.publishedVersions.text = publishedVersionText
+            } else if (response.status() == ApiResponse.Status.NOT_FOUND) {
+                publishedVersionText = getString(R.string.published_versions_none)
+                binding.publishedVersions.text = publishedVersionText
+            } else {
+                Toast.makeText(
+                    this@DetailActivity,
+                    resources.getString(
+                        R.string.loading_published_versions_failed,
+                        response.errorMessage()
+                    ),
+                    Toast.LENGTH_LONG
+                ).show()
             }
+        }
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -269,7 +284,7 @@ class DetailActivity : AppCompatActivity() {
             }
 
             R.id.action_metadata -> {
-                val metadataLinkType = PreferenceUtils.getMetadataLinkType(this)
+                val metadataLinkType = preferencesService.getMetadataLinkType()
                 if (metadataLinkType.metadataBaseUri != null) {
                     openMetadataLink(metadataLinkType)
                 } else {
@@ -301,7 +316,7 @@ class DetailActivity : AppCompatActivity() {
 
     private fun toggleFavourite() {
         app!!.favourite = !app!!.favourite
-        baseApplication.getDbAdapter().toggleFavourite(app!!.id)
+        dbAdapter.toggleFavourite(app!!.id)
         DrawableUtils.setIconWithTint(
             this,
             binding.favouriteIcon,

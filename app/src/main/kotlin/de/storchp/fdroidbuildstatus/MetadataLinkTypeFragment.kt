@@ -6,12 +6,18 @@ import android.widget.CheckBox
 import android.widget.ImageButton
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.DialogFragment
-import androidx.fragment.app.FragmentActivity
+import dagger.hilt.android.AndroidEntryPoint
 import de.storchp.fdroidbuildstatus.model.MetadataLinkType
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils
-import de.storchp.fdroidbuildstatus.utils.PreferenceUtils
+import de.storchp.fdroidbuildstatus.utils.PreferencesService
+import javax.inject.Inject
 
+@AndroidEntryPoint
 class MetadataLinkTypeFragment : DialogFragment() {
+
+    @Inject
+    lateinit var preferencesService: PreferencesService
+
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val fragmentActivity = requireActivity()
         val view =
@@ -20,7 +26,6 @@ class MetadataLinkTypeFragment : DialogFragment() {
         val yaml = view.findViewById<ImageButton>(R.id.yaml)
         yaml.setOnClickListener {
             sendResult(
-                fragmentActivity,
                 always,
                 MetadataLinkType.YAML
             )
@@ -35,7 +40,6 @@ class MetadataLinkTypeFragment : DialogFragment() {
         val gitlab = view.findViewById<ImageButton>(R.id.gitlab)
         gitlab.setOnClickListener {
             sendResult(
-                fragmentActivity,
                 always,
                 MetadataLinkType.GITLAB
             )
@@ -55,12 +59,11 @@ class MetadataLinkTypeFragment : DialogFragment() {
     }
 
     private fun sendResult(
-        fragmentActivity: FragmentActivity,
         always: CheckBox,
         metadataLinkType: MetadataLinkType
     ) {
         if (always.isChecked) {
-            PreferenceUtils.setMetadataLinkType(fragmentActivity, metadataLinkType)
+            preferencesService.setMetadataLinkType(metadataLinkType)
         }
         val result = Bundle()
         result.putString(METADATA_LINK_TYPE_RESULT, metadataLinkType.name)
