@@ -24,7 +24,6 @@ import android.widget.CompoundButton
 import android.widget.Toast
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.appcompat.view.menu.MenuBuilder
@@ -262,8 +261,13 @@ class MainActivity : AppCompatActivity() {
                     val icon: InsetDrawable = if (VERSION.SDK_INT >= VERSION_CODES.O) {
                         InsetDrawable(item.icon, iconMarginPx, 0f, iconMarginPx, 0f)
                     } else {
-                        @RequiresApi(VERSION_CODES.O)
-                        object : InsetDrawable(item.icon, iconMarginPx, 0f, iconMarginPx, 0f) {
+                        object : InsetDrawable(
+                            item.icon,
+                            iconMarginPx.toInt(),
+                            0,
+                            iconMarginPx.toInt(),
+                            0
+                        ) {
                             override fun getIntrinsicWidth(): Int {
                                 return (intrinsicHeight + iconMarginPx + iconMarginPx).toInt()
                             }
