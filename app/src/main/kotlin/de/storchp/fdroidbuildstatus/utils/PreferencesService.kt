@@ -140,25 +140,28 @@ class PreferencesService(private val context: Context) {
     }
 
     private fun putBoolean(key: Int, value: Boolean) {
-        val editor = preferences.edit()
-        editor.putBoolean(context.getString(key), value)
-        editor.apply()
+        with(preferences.edit()) {
+            putBoolean(context.getString(key), value)
+            apply()
+        }
     }
 
     private fun putString(key: Int, value: String?) {
-        val editor = preferences.edit()
-        if (value == null) {
-            editor.remove(context.getString(key))
-        } else {
-            editor.putString(context.getString(key), value.trim { it <= ' ' })
+        with(preferences.edit()) {
+            if (value == null) {
+                remove(context.getString(key))
+            } else {
+                putString(context.getString(key), value.trim { it <= ' ' })
+            }
+            apply()
         }
-        editor.apply()
     }
 
     private fun putLong(key: Int, value: Long) {
-        val editor = preferences.edit()
-        editor.putLong(context.getString(key), value)
-        editor.apply()
+        with(preferences.edit()) {
+            putLong(context.getString(key), value)
+            apply()
+        }
     }
 
     fun getLastUpdateLoaded(): Long {
@@ -169,11 +172,7 @@ class PreferencesService(private val context: Context) {
     }
 
     fun setLastUpdateLoadedNow() {
-        setLastUpdateLoaded(System.currentTimeMillis())
-    }
-
-    fun setLastUpdateLoaded(lastUpdateLoaded: Long) {
-        putLong(R.string.PREF_LAST_UPDATE_LOADED, lastUpdateLoaded)
+        putLong(R.string.PREF_LAST_UPDATE_LOADED, System.currentTimeMillis())
     }
 
     fun setRepoIndexLoaded() {
