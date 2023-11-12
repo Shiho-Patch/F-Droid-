@@ -29,13 +29,15 @@ import androidx.appcompat.content.res.AppCompatResources
 import androidx.appcompat.view.menu.MenuBuilder
 import androidx.appcompat.widget.PopupMenu
 import androidx.appcompat.widget.SearchView
+import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.WorkInfo
+import androidx.work.WorkManager
 import com.google.android.material.chip.Chip
 import dagger.hilt.android.AndroidEntryPoint
 import de.storchp.fdroidbuildstatus.adapter.ApiResponse
 import de.storchp.fdroidbuildstatus.adapter.db.DbAdapter
 import de.storchp.fdroidbuildstatus.adapter.fdroid.BuildResult
 import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidClient
-import de.storchp.fdroidbuildstatus.adapter.fdroid.Index
 import de.storchp.fdroidbuildstatus.adapter.fdroid.RunningResult
 import de.storchp.fdroidbuildstatus.adapter.fdroid.UpdateResult
 import de.storchp.fdroidbuildstatus.databinding.ActivityMainBinding
@@ -125,7 +127,7 @@ class MainActivity : AppCompatActivity() {
                 }
                 true
             }
-        NotificationUtils.cancelNotification(this)
+        NotificationUtils.cancelNewBuildNotification(this)
         if (intent != null) {
             onNewIntent(intent)
         }
@@ -290,36 +292,42 @@ class MainActivity : AppCompatActivity() {
             .setNegativeButton(R.string.not_now) { _: DialogInterface?, _: Int ->
                 preferencesService.setRepoIndexLoaded()
             }
-            .setNeutralButton(R.string.download) { _: DialogInterface?, _: Int -> fetchIndex() }
+            .setNeutralButton(R.string.download) { _: DialogInterface?, _: Int ->
+                fetchIndexWithWorker()
+            }
             .create()
             .show()
     }
 
-    private fun fetchIndex() {
-        if (isInProgress()) {
-            return
-        }
+    private fun fetchIndexWithWorker() {
         startProgress()
-        fdroidClient.getIndex { response: ApiResponse<Index?> ->
-            stopProgress()
-            if (response.status() == ApiResponse.Status.SUCCESS) {
-                val index = response.value()
-                dbAdapter.updateApps(index!!.apps)
-                preferencesService.setRepoIndexLoaded()
-                refreshList()
-                Toast.makeText(
-                    baseContext,
-                    getString(R.string.load_index_success, index.apps.size),
-                    Toast.LENGTH_LONG
-                ).show()
-            } else {
-                Toast.makeText(
-                    baseContext,
-                    getString(R.string.load_index_failed, response.errorMessage()),
-                    Toast.LENGTH_LONG
-                ).show()
+        val workRequest = OneTimeWorkRequestBuilder<DownloadFdroidIndexWorker>().build()
+        WorkManager.getInstance(this).enqueue(workRequest)
+        WorkManager.getInstance(this)
+            .getWorkInfoByIdLiveData(workRequest.id)
+            .observe(this) { workInfo ->
+                if (workInfo.state == WorkInfo.State.SUCCEEDED) {
+                    stopProgress()
+                    Toast.makeText(
+                        baseContext,
+                        getString(
+                            R.string.load_index_success,
+                            workInfo.outputData.getInt("appsLoaded", 0)
+                        ),
+                        Toast.LENGTH_LONG
+                    ).show()
+                } else if (workInfo.state == WorkInfo.State.FAILED) {
+                    stopProgress()
+                    Toast.makeText(
+                        baseContext,
+                        getString(
+                            R.string.load_index_failed,
+                            workInfo.outputData.getString("errorMessage")
+                        ),
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
             }
-        }
     }
 
     override fun onResume() {

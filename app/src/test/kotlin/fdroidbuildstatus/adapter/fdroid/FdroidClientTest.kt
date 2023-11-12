@@ -4,8 +4,6 @@ import de.storchp.fdroidbuildstatus.adapter.ApiResponse
 import de.storchp.fdroidbuildstatus.adapter.fdroid.BuildResult
 import de.storchp.fdroidbuildstatus.adapter.fdroid.FailedBuildItem
 import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidClient
-import de.storchp.fdroidbuildstatus.adapter.fdroid.Index
-import de.storchp.fdroidbuildstatus.adapter.fdroid.Index.LocalizedName
 import de.storchp.fdroidbuildstatus.adapter.fdroid.MissingBuildItem
 import de.storchp.fdroidbuildstatus.adapter.fdroid.PublishedPackage
 import de.storchp.fdroidbuildstatus.adapter.fdroid.RunningResult
@@ -196,12 +194,11 @@ internal class FdroidClientTest {
     @Test
     fun callGetIndex() {
         server!!.enqueue(MockResponse().setBody(TestUtils.fromFile("index-v1.jar")))
-        val response = AtomicReference<ApiResponse<Index?>>()
-        client!!.getIndex { apiResponse: ApiResponse<Index?> -> response.set(apiResponse) }
-        await().atMost(1, TimeUnit.SECONDS).until { response.get() != null }
-        val index = response.get()!!.value()
+        val response = client!!.getIndex()
         assertThat(server!!.takeRequest().path).isEqualTo("/repo/index-v1.jar")
+        val index = response.body()
         assertThat(index).isNotNull
+        /* TODO: test DownloadFdroidIndexWorker
         assertThat(index?.apps).contains(
             Index.App(
                 null,
@@ -226,7 +223,7 @@ internal class FdroidClientTest {
                     "en-US" to LocalizedName("Railway station photos (Nightly)")
                 )
             )
-        )
+        )*/
     }
 
     @Test

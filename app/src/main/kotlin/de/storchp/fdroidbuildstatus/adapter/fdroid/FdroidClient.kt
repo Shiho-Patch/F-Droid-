@@ -16,11 +16,8 @@ import retrofit2.Callback
 import retrofit2.Response
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
-import java.io.InputStreamReader
 import java.io.Reader
 import java.util.Date
-import java.util.jar.JarEntry
-import java.util.jar.JarInputStream
 
 
 class FdroidClient(private val baseUrl: String) {
@@ -110,47 +107,9 @@ class FdroidClient(private val baseUrl: String) {
         })
     }
 
-    fun getIndex(callback: ApiCallback<Index>) {
+    fun getIndex(): Response<ResponseBody> {
         val indexCall = api.index
-        indexCall.enqueue(object : Callback<ResponseBody> {
-            override fun onResponse(call: Call<ResponseBody>, response: Response<ResponseBody>) {
-                response.body().use { body ->
-                    if (response.isSuccessful && body != null) {
-                        try {
-                            JarInputStream(body.byteStream(), true).use { jarFile ->
-                                var indexEntry: JarEntry? = null
-                                var entry = jarFile.nextJarEntry
-                                do {
-                                    if (entry!!.name == DATA_FILE_NAME) {
-                                        indexEntry = entry
-                                    } else {
-                                        entry = jarFile.nextJarEntry
-                                    }
-                                } while (indexEntry == null && entry != null)
-                                val index = GsonBuilder().create()
-                                    .fromJson(InputStreamReader(jarFile), Index::class.java)
-                                callback.onResponse(ApiResponse.success(index))
-                            }
-                        } catch (e: Exception) {
-                            Log.e(TAG, "Error loading repo index: " + response.message())
-                            callback.onResponse(ApiResponse.error<Index?>(e.message))
-                        }
-                    } else {
-                        Log.e(TAG, "Error loading repo index: " + response.message())
-                        callback.onResponse(
-                            ApiResponse.error(
-                                response.code().toString() + " " + response.message()
-                            )
-                        )
-                    }
-                }
-            }
-
-            override fun onFailure(call: Call<ResponseBody>, t: Throwable) {
-                Log.e(TAG, "Error loading repo index", t)
-                callback.onResponse(ApiResponse.error(t.message))
-            }
-        })
+        return indexCall.execute()
     }
 
     fun getUpdate(callback: ApiCallback<UpdateResult>) {
@@ -284,6 +243,5 @@ class FdroidClient(private val baseUrl: String) {
 
     companion object {
         private val TAG = FdroidClient::class.java.simpleName
-        private const val DATA_FILE_NAME = "index-v1.json"
     }
 }

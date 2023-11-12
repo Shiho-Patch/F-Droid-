@@ -12,9 +12,14 @@ import androidx.core.app.NotificationCompat
 import de.storchp.fdroidbuildstatus.MainActivity
 import de.storchp.fdroidbuildstatus.R
 
+
 object NotificationUtils {
-    private const val CHANNEL_ID = "general"
+
     private val TAG = NotificationUtils::class.java.simpleName
+    private const val CHANNEL_ID = "general"
+
+    const val NEW_BUILD_NOTIFICATION_ID = 0
+
     fun createNewBuildNotification(context: Context, text: String) {
         Log.d(TAG, "new notification: $text")
         val notificationManager = getNotificationManager(context)
@@ -34,11 +39,11 @@ object NotificationUtils {
             .setSmallIcon(R.drawable.ic_fdroid_buildstatus)
             .setContentIntent(pIntent)
             .setAutoCancel(true)
-        notificationManager.notify(0, builder.build())
+        notificationManager.notify(NEW_BUILD_NOTIFICATION_ID, builder.build())
     }
 
-    fun cancelNotification(context: Context) {
-        getNotificationManager(context).cancel(0)
+    fun cancelNewBuildNotification(context: Context) {
+        getNotificationManager(context).cancel(NEW_BUILD_NOTIFICATION_ID)
     }
 
     private fun getNotificationManager(context: Context): NotificationManager {

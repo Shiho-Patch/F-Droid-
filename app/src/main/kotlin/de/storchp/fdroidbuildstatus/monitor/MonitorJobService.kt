@@ -10,6 +10,8 @@ import android.os.Build.VERSION
 import android.os.Build.VERSION_CODES
 import android.util.Log
 import androidx.core.content.ContextCompat
+import androidx.work.Configuration
+import dagger.assisted.AssistedInject
 import dagger.hilt.android.AndroidEntryPoint
 import de.storchp.fdroidbuildstatus.R
 import de.storchp.fdroidbuildstatus.adapter.ApiResponse
@@ -29,12 +31,17 @@ class MonitorJobService : JobService() {
 
     @Inject
     lateinit var preferencesService: PreferencesService
-
+    
     @Inject
     lateinit var dbAdapter: DbAdapter
 
     @Inject
     lateinit var fdroidClient: FdroidClient
+
+    init {
+        val builder: Configuration.Builder = Configuration.Builder()
+        builder.setJobSchedulerJobIdRange(0, 1000)
+    }
 
     override fun onStartJob(params: JobParameters): Boolean {
         Log.i(TAG, "MonitorService job started")
@@ -147,7 +154,7 @@ class MonitorJobService : JobService() {
                 return
             }
             if (!NotificationUtils.areNotificationsEnabled(context)) {
-                Log.i(TAG, "Notifications diabled, disable MonitorService")
+                Log.i(TAG, "Notifications disabled, disable MonitorService")
                 preferencesService.setUpdateCheckEnabled(false)
                 return
             }
