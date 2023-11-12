@@ -296,6 +296,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun fetchIndex() {
+        if (isInProgress()) {
+            return
+        }
         startProgress()
         fdroidClient.getIndex { response: ApiResponse<Index?> ->
             stopProgress()
@@ -433,6 +436,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun loadData(forceUpdate: Boolean) {
+        if (isInProgress()) {
+            return
+        }
         val buildCycle = preferencesService.getBuildCycleFilter()
         val buildRuns = dbAdapter.loadBuildRuns()
         reloadList(buildCycle, buildRuns)
@@ -504,11 +510,23 @@ class MainActivity : AppCompatActivity() {
     private fun startProgress() {
         runningFetches.incrementAndGet()
         binding.progressBar.visibility = View.VISIBLE
+        binding.pullToRefresh.isEnabled = false
+        binding.chipCycle.isEnabled = false
+        binding.chipStatus.isEnabled = false
+        binding.chipFavourite.isEnabled = false
+    }
+
+    private fun isInProgress(): Boolean {
+        return runningFetches.get() > 0
     }
 
     private fun stopProgress() {
         if (runningFetches.decrementAndGet() == 0) {
             binding.progressBar.visibility = View.GONE
+            binding.pullToRefresh.isEnabled = true
+            binding.chipCycle.isEnabled = true
+            binding.chipStatus.isEnabled = true
+            binding.chipFavourite.isEnabled = true
         }
     }
 
