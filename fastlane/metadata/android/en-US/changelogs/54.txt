@@ -1,3 +1,5 @@
 - migrate to Kotlin
 - update dependencies
 - update translations
+- fix compatibility with Android SDK 24
+- move download F-Droid index to background worker to prevent ANR

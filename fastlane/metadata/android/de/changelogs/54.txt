@@ -1,3 +1,5 @@
 - Migration zu Kotlin
 - Abhängigkeiten aktualisiert
 - Übersetzungen aktualisiert
+- Kompatibilität mit Android SDK 24 wieder hergestellt
+- Download des F-Droid Index in einen Hintergrundprozess verschoben, um ANRs zu verhindern
