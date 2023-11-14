@@ -16,8 +16,11 @@ import retrofit2.Callback
 import retrofit2.Response
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import java.io.InputStreamReader
 import java.io.Reader
 import java.util.Date
+import java.util.jar.JarEntry
+import java.util.jar.JarInputStream
 
 
 class FdroidClient(private val baseUrl: String) {
@@ -107,9 +110,34 @@ class FdroidClient(private val baseUrl: String) {
         })
     }
 
-    fun getIndex(): Response<ResponseBody> {
-        val indexCall = api.index
-        return indexCall.execute()
+    fun getIndex(): ApiResponse<Index?> {
+        val response = api.index.execute()
+        response.body().use { body ->
+            if (response.isSuccessful && body != null) {
+                try {
+                    JarInputStream(body.byteStream(), true).use { jarFile ->
+                        var indexEntry: JarEntry? = null
+                        var entry = jarFile.nextJarEntry
+                        do {
+                            if (entry!!.name == DATA_FILE_NAME) {
+                                indexEntry = entry
+                            } else {
+                                entry = jarFile.nextJarEntry
+                            }
+                        } while (indexEntry == null && entry != null)
+                        val index = GsonBuilder().create()
+                            .fromJson(InputStreamReader(jarFile), Index::class.java)
+                        return ApiResponse.success(index)
+                    }
+                } catch (e: Exception) {
+                    Log.e(TAG, "Loading index failed", e)
+                    ApiResponse.error<Index?>(e.message)
+                }
+            }
+        }
+        return ApiResponse.error(
+            response.code().toString() + " " + response.message()
+        )
     }
 
     fun getUpdate(callback: ApiCallback<UpdateResult>) {
@@ -243,5 +271,6 @@ class FdroidClient(private val baseUrl: String) {
 
     companion object {
         private val TAG = FdroidClient::class.java.simpleName
+        private const val DATA_FILE_NAME = "index-v1.json"
     }
 }
