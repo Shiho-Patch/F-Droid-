@@ -1,0 +1,2 @@
+- fix #205 crash when refreshing
+- update dependencies

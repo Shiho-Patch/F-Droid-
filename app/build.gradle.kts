@@ -30,8 +30,8 @@ android {
         compileSdk = 34
         minSdk = 24
         targetSdk = 34
-        versionCode = 54
-        versionName = "5.0.0"
+        versionCode = 55
+        versionName = "5.0.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -58,7 +58,7 @@ android {
             applicationIdSuffix = ".nightly"
         }
         getByName("release") {
-            isMinifyEnabled = true
+            isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -138,20 +138,20 @@ dependencies {
     kapt("androidx.hilt:hilt-compiler:1.1.0")
     kapt("com.google.dagger:hilt-android-compiler:2.48.1")
 
-    testImplementation("org.junit.jupiter:junit-jupiter-api:5.10.0")
-    testImplementation("org.junit.jupiter:junit-jupiter-params:5.10.0")
+    testImplementation("org.junit.jupiter:junit-jupiter-api:5.10.1")
+    testImplementation("org.junit.jupiter:junit-jupiter-params:5.10.1")
     testImplementation("org.assertj:assertj-core:3.24.2")
     testImplementation("org.mockito:mockito-core:5.6.0")
     testImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
     testImplementation("org.awaitility:awaitility:4.2.0")
-    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.10.0")
+    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.10.1")
 
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
     androidTestImplementation("androidx.test:runner:1.5.2")
-    androidTestImplementation("de.mannodermaus.junit5:android-test-core:1.3.0")
-    androidTestImplementation("org.junit.jupiter:junit-jupiter-api:5.10.0")
-    androidTestImplementation("org.junit.jupiter:junit-jupiter-params:5.10.0")
+    androidTestImplementation("de.mannodermaus.junit5:android-test-core:1.4.0")
+    androidTestImplementation("org.junit.jupiter:junit-jupiter-api:5.10.1")
+    androidTestImplementation("org.junit.jupiter:junit-jupiter-params:5.10.1")
     androidTestImplementation("org.assertj:assertj-core:3.24.2")
-    androidTestRuntimeOnly("de.mannodermaus.junit5:android-test-runner:1.3.0")
+    androidTestRuntimeOnly("de.mannodermaus.junit5:android-test-runner:1.4.0")
 }
