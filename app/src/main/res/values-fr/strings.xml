@@ -22,7 +22,7 @@
     <string name="update_interval_12_hours">12 heures</string>
     <string name="update_interval_24_hours">24 heures</string>
     <string name="update_interval_48_hours">48 heures</string>
-    <string name="build_status_head_finished">terminé</string>
+    <string name="build_status_head_finished">fini</string>
     <string name="build_status_head_running">en cours</string>
     <string name="build_status_start">Début :</string>
     <string name="build_status_end">Fin :</string>
@@ -141,5 +141,5 @@
     <string name="bottom_bar_no_update_check">ne recherche pas les mises à jour</string>
     <string name="no_packages_icon">l\'appli n\'a pas de fichiers apk</string>
     <string name="no_update_check_icon">l\'appli a désactivé la recherche de mises à jour</string>
-    <string name="build_status_builds">Constructions:</string>
+    <string name="build_status_builds">Bâtiments :</string>
 </resources>
