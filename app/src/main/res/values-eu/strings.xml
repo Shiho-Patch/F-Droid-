@@ -18,7 +18,7 @@
     <string name="build_status_last_modified">Aldatuta:</string>
     <string name="build_status_end">Amaiera:</string>
     <string name="build_status_start">Hasiera:</string>
-    <string name="build_status_head_finished">amaituta</string>
+    <string name="build_status_head_finished">bukatuta</string>
     <string name="update_interval_48_hours">48 ordu</string>
     <string name="update_interval_24_hours">24 ordu</string>
     <string name="update_interval_12_hours">12 ordu</string>
@@ -99,7 +99,7 @@
     <string name="bug_report">Eman errorearen berri</string>
     <string name="bottom_bar_running">martxan</string>
     <string name="bottom_bar_failed">hutsegitea</string>
-    <string name="bottom_bar_build">amaituta</string>
+    <string name="bottom_bar_build">eraiki</string>
     <string name="bottom_bar_success">arrakasta</string>
     <string name="bottom_bar_favorite">gogokoa</string>
     <string name="build_log_not_found">Konpilazio-erregistroa ez da aurkitu</string>
