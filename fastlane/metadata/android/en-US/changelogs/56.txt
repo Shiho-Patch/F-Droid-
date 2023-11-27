@@ -1,0 +1,3 @@
+- fix #216 crash after boot
+- update dependencies
+- update translations

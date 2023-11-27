@@ -1,0 +1,3 @@
+- fix #216 Absturz nach Neustart des Gerätes
+- Abhängigkeiten aktualisiert
+- Übersetzungen aktualisiert
