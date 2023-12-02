@@ -149,7 +149,7 @@ class MainActivity : AppCompatActivity() {
             binding.chipStatus.currentTextColor
         )
         binding.pullToRefresh.setOnRefreshListener {
-            refreshList()
+            loadData(true)
             binding.pullToRefresh.isRefreshing = false
         }
     }
@@ -176,7 +176,7 @@ class MainActivity : AppCompatActivity() {
                 }
             }
             setChipCycle()
-            refreshList()
+            loadData()
             false
         }
         setPopupMenuIcons(popup)
@@ -235,7 +235,7 @@ class MainActivity : AppCompatActivity() {
                 }
             }
             setChipStatus()
-            refreshList()
+            loadData()
             false
         }
         setPopupMenuIcons(popup)
@@ -339,7 +339,7 @@ class MainActivity : AppCompatActivity() {
         binding.chipFavourite.setOnCheckedChangeListener { _: CompoundButton?, _: Boolean -> toggleFavouriteFilter() }
         binding.chipFavourite.setTextColor(getChipForegroundColor(checked))
         binding.chipFavourite.setChipStrokeColorResource(if (checked) R.color.colorPrimary else R.color.colorForeground)
-        refreshList()
+        loadData()
         if (listInstanceState != null) {
             binding.buildList.onRestoreInstanceState(listInstanceState)
         }
@@ -407,7 +407,7 @@ class MainActivity : AppCompatActivity() {
         preferencesService.setShowFavouritesWithoutBuildStatus(active)
         binding.chipFavourite.setTextColor(getChipForegroundColor(active))
         binding.chipFavourite.setChipStrokeColorResource(if (active) R.color.colorPrimary else R.color.colorForeground)
-        refreshList()
+        loadData()
     }
 
     private fun toggleFavourite(item: App) {
@@ -443,7 +443,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun loadData(forceUpdate: Boolean) {
+    private fun loadData(forceUpdate: Boolean = false) {
         if (isInProgress()) {
             return
         }
@@ -660,7 +660,7 @@ class MainActivity : AppCompatActivity() {
         ActivityResultContracts.StartActivityForResult()
     ) { result: ActivityResult ->
         if (result.resultCode == RESULT_OK) {
-            refreshList()
+            loadData()
             // update monitoring service after setting changes
             MonitorJobService.schedule(this@MainActivity, preferencesService)
         }
@@ -701,10 +701,6 @@ class MainActivity : AppCompatActivity() {
             }
         }
         return super.onOptionsItemSelected(item)
-    }
-
-    private fun refreshList() {
-        loadData(false)
     }
 
     public override fun onSaveInstanceState(outState: Bundle) {

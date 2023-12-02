@@ -1,0 +1,1 @@
+- fix #217 pull to refresh not working
