@@ -30,7 +30,7 @@
     <string name="update_interval_5_hours">5 hodín</string>
     <string name="update_interval_2_hours">2 hodiny</string>
     <string name="update_interval_1_hour">1 hod</string>
-    <string name="build_status_head_finished">hotové</string>
+    <string name="build_status_head_finished">dokončené</string>
     <string name="build_status_head_running">bežiaci</string>
     <string name="build_status_start">Začnite:</string>
     <string name="build_status_end">Koniec:</string>
@@ -62,7 +62,7 @@
     <string name="update_failed">Aktualizácia stavu zostavenia zlyhala: %1s</string>
     <string name="search_hint">Hľadanie aplikácií</string>
     <string name="about_version">Verzia:</string>
-    <string name="about_info">Táto aplikácia číta stav zostavenia <b><a href="https://f-droid.org">F-Droid</a></b> z <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> a/alebo <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> cyklov zostavenia.<br /> Je licencovaná pod <b><a href="http://choosealicense.com/licenses/mit/">Licenciou MIT</a></b>.<br /> Vývoj aplikácie a problémy na Codebergu: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Táto aplikácia číta stav zostavenia <b><a href="https://f-droid.org">F-Droid</a></b> z <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> a/alebo <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> cyklov zostavenia.<br/> Je licencovaná pod <b><a href="http://choosealicense.com/licenses/mit/">Licenciou MIT</a></b>.<br/> Vývoj aplikácie a problémy na Codebergu: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="about_last_update_build_label">Posledná aktualizácia build.json:</string>
     <string name="about_last_update_running_label">Posledná aktualizácia running.json:</string>
     <string name="metadata_version_none">Najvyššia verzia metadát: nenájdená</string>
@@ -72,17 +72,17 @@
     <string name="ic_star_24px_label">Obľúbené aplikácie</string>
     <string name="ic_check_24px_label">Úspešné vybudovanie</string>
     <string name="ic_error_outline_24px_label">Neúspešné zostavenie, nedokončený cyklus zostavenia</string>
-    <string name="ic_questionmark_outline_24px_label">Neznáma konštrukcia</string>
+    <string name="ic_questionmark_outline_24px_label">Chýbajúce zostavenie</string>
     <string name="ic_build_24_label">Posledný dokončený cyklus zostavovania</string>
     <string name="ic_source_24px_label">Otvorené metaúdaje o zostavení</string>
     <string name="ic_code_24px_label">Open source repozitár</string>
     <string name="ic_disabled_by_default_black_24dp_label">Zakázaná aplikácia</string>
-    <string name="ic_upgrade_black_24dp_label">App potrebuje aktualizáciu</string>
+    <string name="ic_upgrade_black_24dp_label">Aplikácia potrebuje aktualizáciu / cyklus aktualizácií</string>
     <string name="legend_title">Legenda</string>
     <string name="action_legend">Legenda</string>
     <string name="ic_share_black_24dp_label">Otvorenie aplikácie vo F-Droid</string>
     <string name="max_log_lines_to_load">Maximálny počet loglineov</string>
-    <string name="ic_directions_run_24px_label">Aktuálne prebiehajúci cyklus zostavovania</string>
+    <string name="ic_directions_run_24px_label">Bežecký cyklus</string>
     <string name="ic_star_border_24px_label">Žiadne obľúbené aplikácie</string>
     <string name="metadata_link_always">Vždy</string>
     <string name="metadata_link_type">Odkazy na metadáta</string>
@@ -98,7 +98,7 @@
     <string name="share">Zdieľať</string>
     <string name="bug_report">Nahlásiť chybu</string>
     <string name="bottom_bar_running">bežiaci</string>
-    <string name="bottom_bar_build">hotové</string>
+    <string name="bottom_bar_build">zostaviť</string>
     <string name="bottom_bar_success">úspech</string>
     <string name="bottom_bar_failed">zlyhanie</string>
     <string name="bottom_bar_favorite">obľúbený</string>
@@ -110,4 +110,36 @@
     <string name="build_status_all">všetky štáty</string>
     <string name="build_cycle">cyklus výstavby</string>
     <string name="status_filter">stav stavby</string>
+    <string name="ic_archive_24_label">Archívna aplikácia</string>
+    <string name="website_build_status_end_label">Časová značka konca:</string>
+    <string name="action_download_buildlog">Stiahnuť buildlog</string>
+    <string name="title_activity_buildlog">Denník zostavenia</string>
+    <string name="settings_night_mode_option_day">Deň</string>
+    <string name="load_website_build_status_failed">Načítanie stavu zostavenia webovej lokality sa nepodarilo: %s</string>
+    <string name="settings_night_mode_title">Motiv používateľského rozhrania</string>
+    <string name="website_build_status_running">momentálne beží</string>
+    <string name="action_website_build_status">Stav zostavenia webovej lokality</string>
+    <string name="no_update_check_icon">Aplikácia má kontrolu aktualizácií nastavenú na žiadnu</string>
+    <string name="bottom_bar_no_packages">žiadne balíky</string>
+    <string name="website_build_status_start_label">Časová značka začiatku:</string>
+    <string name="website_build_status_loading">načítanie…</string>
+    <string name="website_build_status_info">Aktuálny stav nasadenia webovej stránky.</string>
+    <string name="bottom_bar_no_update_check">žiadna kontrola aktualizácií</string>
+    <string name="settings_night_mode_option_night">Noc</string>
+    <string name="ic_no_update_check_24_label">Kontrola aktualizácie je pre túto aplikáciu vypnutá</string>
+    <string name="bottom_bar_update">aktualizácia</string>
+    <string name="archived_icon">Aplikácia je archivovaná</string>
+    <string name="settings_night_mode_option_system">Systém</string>
+    <string name="bottom_bar_disabled">vypnuté</string>
+    <string name="build_status_head_build_command">zostaviť</string>
+    <string name="ic_no_packages_24_label">Aplikácia nemá apky</string>
+    <string name="bottom_bar_archived">archivované</string>
+    <string name="bottom_bar_missing">chýbajúce</string>
+    <string name="bottom_bar_needs_update">potrebuje aktualizáciu</string>
+    <string name="no_packages_icon">Aplikácia nemá apky</string>
+    <string name="build_status_builds">Zostavy:</string>
+    <string name="build_status_head_update">aktualizácia</string>
+    <string name="build_run_type_update">Aktualizácia (update.json)</string>
+    <string name="buildlog_title">zostaviť denník %s</string>
+    <string name="notification_permission_needed">Na zapnutie kontroly minulosti je potrebné povolenie na oznámenie.</string>
 </resources>

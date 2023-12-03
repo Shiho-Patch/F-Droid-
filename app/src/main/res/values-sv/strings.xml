@@ -123,4 +123,23 @@
     <string name="buildlog_title">Bygglogg: %s</string>
     <string name="build_run_type_update">Uppdatera (update.json)</string>
     <string name="ic_archive_24_label">Arkiverad app</string>
+    <string name="settings_night_mode_option_day">Dag</string>
+    <string name="settings_night_mode_title">UI Tema</string>
+    <string name="no_update_check_icon">Appen har uppdateringskontroll inställd på ingen</string>
+    <string name="bottom_bar_no_packages">inga paket</string>
+    <string name="bottom_bar_no_update_check">ingen uppdateringskontroll</string>
+    <string name="settings_night_mode_option_night">Natt</string>
+    <string name="ic_no_update_check_24_label">Uppdateringskontroll är inaktiverad för denna app</string>
+    <string name="bottom_bar_update">uppdatera</string>
+    <string name="archived_icon">Appen är arkiverad</string>
+    <string name="settings_night_mode_option_system">System</string>
+    <string name="bottom_bar_disabled">Inaktiverad</string>
+    <string name="build_status_head_build_command">bygga</string>
+    <string name="ic_no_packages_24_label">App har inga apks</string>
+    <string name="bottom_bar_archived">arkiverad</string>
+    <string name="bottom_bar_missing">saknas</string>
+    <string name="bottom_bar_needs_update">behöver uppdateras</string>
+    <string name="no_packages_icon">App har inga apks</string>
+    <string name="build_status_builds">Byggnader:</string>
+    <string name="build_status_head_update">uppdatera</string>
 </resources>
