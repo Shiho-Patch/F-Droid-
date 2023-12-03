@@ -1,1 +1,2 @@
 - fix #217 Ziehen zum aktualisieren aktualisiert nicht
+- Übersetzungen aktualisiert
