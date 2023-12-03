@@ -1,0 +1,24 @@
+Aplikácia pre Android pre F-Droid build status API.
+
+Funkcia
+
+- Ukazuje neúspešné a úspešné zostavenie
+- Zobrazuje zostavenie denníka v detailnej obrazovke
+- Zobrazuje publikované verzie aplikácie
+- Zobrazuje, či aplikácia potrebuje aktualizáciu alebo je zakázaná
+- Označte aplikácie ako obľúbené pre triedenie
+- Informujte o novom stave zostavenia, voliteľne iba o vašich obľúbených aplikáciách
+
+Použité F-Droid API:
+
+Aplikácia používa nasledujúce koncové body API F-Droid:
+
+- spustený.json: aktuálne bežiaci proces F-Droid buildserver, https://f-droid.org/repo/status/running.json
+- vybudovať.json: Posledný dokončený cyklus zostavovania servera F-Droid buildserver, https://f-droid.org/repo/status/build.json
+- aktualizácia.json: Posledná kontrola aktualizácie servera F-Droid buildserver, https://f-droid.org/repo/status/update.json
+- vybudovať.prihlásiť sa https://f-droid.org/repo/{id}_{kód verzie}.log.gz
+- zverejnené informácie o balíku: https://f-droid.org/api/v1/packages / {id}, príklad https://f-droid.org/api/v1/packages/org.fdroid.fdroid
+
+Umelecké
+
+Logo odvodené od F-Droid: https://gitlab.com/fdroid/artwork
