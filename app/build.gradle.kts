@@ -1,4 +1,5 @@
 import java.io.ByteArrayOutputStream
+import java.nio.charset.Charset
 
 plugins {
     kotlin("kapt")
@@ -8,16 +9,17 @@ plugins {
     id("com.google.dagger.hilt.android")
 }
 
-fun getGitVersionCode(): Int {
-    return try {
-        val stdout = ByteArrayOutputStream()
-        exec {
+abstract class GitVersionValueSource : ValueSource<Int, ValueSourceParameters.None> {
+    @get:Inject
+    abstract val execOperations: ExecOperations
+
+    override fun obtain(): Int {
+        val output = ByteArrayOutputStream()
+        execOperations.exec {
             commandLine("git", "rev-list", "HEAD", "--count")
-            standardOutput = stdout
+            standardOutput = output
         }
-        Integer.valueOf(stdout.toString().trim())
-    } catch (ignored: Exception) {
-        0
+        return Integer.valueOf(String(output.toByteArray(), Charset.defaultCharset()).trim())
     }
 }
 
@@ -82,6 +84,8 @@ android {
     }
 
     namespace = "de.storchp.fdroidbuildstatus"
+    val gitVersionProvider = providers.of(GitVersionValueSource::class) {}
+    val gitVersion = gitVersionProvider.get()
 
     applicationVariants.all {
         resValue("string", "applicationId", applicationId)
@@ -89,7 +93,7 @@ android {
         if (name == "nightly") {
             outputs.forEach { output ->
                 output as com.android.build.gradle.internal.api.ApkVariantOutputImpl
-                output.versionCodeOverride = getGitVersionCode()
+                output.versionCodeOverride = gitVersion
                 output.versionNameOverride = "${applicationId}_${output.versionCode}"
                 output.outputFileName = "${applicationId}_${versionCode}.apk"
             }
@@ -130,12 +134,12 @@ dependencies {
     implementation("com.google.android.material:material:1.11.0")
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
     implementation("com.google.code.gson:gson:2.10.1")
-    implementation("com.google.dagger:hilt-android:2.48.1")
+    implementation("com.google.dagger:hilt-android:2.49")
     implementation("androidx.hilt:hilt-work:1.1.0")
     implementation("androidx.work:work-runtime-ktx:2.9.0")
 
     kapt("androidx.hilt:hilt-compiler:1.1.0")
-    kapt("com.google.dagger:hilt-android-compiler:2.48.1")
+    kapt("com.google.dagger:hilt-android-compiler:2.49")
 
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.10.1")
     testImplementation("org.junit.jupiter:junit-jupiter-params:5.10.1")
