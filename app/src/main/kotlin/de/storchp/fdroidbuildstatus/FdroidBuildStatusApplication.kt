@@ -34,10 +34,8 @@ class FdroidBuildStatusApplication : Application(), Configuration.Provider {
         preferencesService.applyDefaultNightMode()
     }
 
-    override fun getWorkManagerConfiguration(): Configuration {
-        return Configuration.Builder()
-            .setWorkerFactory(hiltWorkerFactory)
-            .build()
-    }
+    override val workManagerConfiguration: Configuration = Configuration.Builder()
+        .setWorkerFactory(hiltWorkerFactory)
+        .build()
 
 }
