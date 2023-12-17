@@ -23,6 +23,9 @@ abstract class GitVersionValueSource : ValueSource<Int, ValueSourceParameters.No
     }
 }
 
+val gitVersionProvider = providers.of(GitVersionValueSource::class) {}
+val gitVersion = gitVersionProvider.get()
+
 android {
 
     defaultConfig {
@@ -85,8 +88,6 @@ android {
     }
 
     namespace = "de.storchp.fdroidbuildstatus"
-    val gitVersionProvider = providers.of(GitVersionValueSource::class) {}
-    val gitVersion = gitVersionProvider.get()
 
     applicationVariants.all {
         resValue("string", "applicationId", applicationId)
@@ -141,6 +142,7 @@ dependencies {
 
     kapt("androidx.hilt:hilt-compiler:1.1.0")
     kapt("com.google.dagger:hilt-android-compiler:2.49")
+    kapt("com.google.dagger:hilt-compiler:2.49")
 
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.10.1")
     testImplementation("org.junit.jupiter:junit-jupiter-params:5.10.1")
