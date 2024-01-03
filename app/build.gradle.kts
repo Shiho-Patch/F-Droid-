@@ -34,8 +34,8 @@ android {
         compileSdk = 34
         minSdk = 24
         targetSdk = 34
-        versionCode = 57
-        versionName = "5.0.3"
+        versionCode = 58
+        versionName = "5.0.4"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

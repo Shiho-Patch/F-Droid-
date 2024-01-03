@@ -25,6 +25,7 @@ import de.storchp.fdroidbuildstatus.model.BuildCycle
 import de.storchp.fdroidbuildstatus.model.BuildRun
 import de.storchp.fdroidbuildstatus.model.BuildStatus
 import de.storchp.fdroidbuildstatus.model.StatusFilter
+import okio.use
 import java.util.Date
 
 
@@ -108,9 +109,18 @@ class DbAdapter(private val context: Context) {
             valuesBuild.put(BUILDS.VERSION_CODE, item.versionCode)
             valuesBuild.put(BUILDS.STATUS, item.status.name)
             db.insert(DATABASE_TABLE_BUILDS, null, valuesBuild)
+            insertAppIfMissing(item.id)
         }
         db.setTransactionSuccessful()
         db.endTransaction()
+    }
+
+    private fun insertAppIfMissing(id: String) {
+        val cursor = db.rawQuery(
+            "INSERT OR IGNORE INTO " + DATABASE_TABLE_APPS + " (" + APPS.ID + ") VALUES (?)",
+            arrayOf(id)
+        )
+        cursor.close()
     }
 
     fun toggleFavourite(id: String) {

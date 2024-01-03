@@ -1,0 +1,3 @@
+- fix #221 builds of new apps not shown
+- updated translations
+- update dependencies

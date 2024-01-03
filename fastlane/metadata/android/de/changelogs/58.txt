@@ -1,0 +1,3 @@
+- Fix #221 Builds von neuen Apps wurden nicht angezeigt
+- Übersetzungen aktualisiert
+- Abhängigkeiten aktualisiert
