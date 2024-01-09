@@ -34,8 +34,8 @@ android {
         compileSdk = 34
         minSdk = 24
         targetSdk = 34
-        versionCode = 58
-        versionName = "5.0.4"
+        versionCode = 59
+        versionName = "5.0.5"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -126,7 +126,7 @@ dependencies {
     // https://github.com/FasterXML/jackson/wiki/Jackson-Releases
     //noinspection GradleDependency
     implementation("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.13.4")
-    implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.13.4")
+    implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.15.3")
 
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.2")
     implementation("androidx.localbroadcastmanager:localbroadcastmanager:1.1.0")
@@ -147,7 +147,7 @@ dependencies {
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.10.1")
     testImplementation("org.junit.jupiter:junit-jupiter-params:5.10.1")
     testImplementation("org.assertj:assertj-core:3.24.2")
-    testImplementation("org.mockito:mockito-core:5.7.0")
+    testImplementation("org.mockito:mockito-core:5.8.0")
     testImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
     testImplementation("org.awaitility:awaitility:4.2.0")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.10.1")

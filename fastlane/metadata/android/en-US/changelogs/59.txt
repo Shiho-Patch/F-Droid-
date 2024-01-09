@@ -1,0 +1,2 @@
+- fix #222 Unable to start receiver de.storchp.fdroidbuildstatus.monitor.StartupReceiver
+- update dependencies
