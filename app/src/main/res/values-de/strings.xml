@@ -72,7 +72,7 @@
     <string name="ic_check_24px_label">Erfolgreicher Build</string>
     <string name="ic_error_outline_24px_label">Fehlgeschlagener Build, unfertiger Buildzyklus</string>
     <string name="max_log_lines_to_load">Maximale Anzahl Logzeilen</string>
-    <string name="ic_upgrade_black_24dp_label">App benötigt Aktualisierung</string>
+    <string name="ic_upgrade_black_24dp_label">App benötigt Aktualisierung / Aktualisierungszyklus</string>
     <string name="legend_title">Legende</string>
     <string name="action_legend">Legende</string>
     <string name="ic_questionmark_outline_24px_label">Fehlender Build</string>
