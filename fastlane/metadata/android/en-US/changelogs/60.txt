@@ -1,0 +1,3 @@
+- fix #224 search for apps without current build
+- Updated translations
+- Updated dependencies

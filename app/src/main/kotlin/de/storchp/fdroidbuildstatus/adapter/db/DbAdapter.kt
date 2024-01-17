@@ -556,20 +556,17 @@ class DbAdapter(private val context: Context) {
         db.endTransaction()
     }
 
-    fun findApps(search: String?): List<App>? {
-        if (search == null) {
-            return null
-        }
-        val apps = ArrayList<App>()
-        db.rawQuery(
-            "SELECT * FROM " + DATABASE_TABLE_APPS + " WHERE " + APPS.ID + " = ? OR " + APPS.NAME + " LIKE ?",
-            arrayOf(search, "$search%")
-        ).use { cursor ->
-            while (cursor.moveToNext()) {
-                apps.add(createAppFromCursor(cursor))
+    fun findApps(search: String): List<App> {
+        return buildList() {
+            db.rawQuery(
+                "SELECT * FROM " + DATABASE_TABLE_APPS + " WHERE " + APPS.ID + " LIKE ? OR " + APPS.NAME + " LIKE ?",
+                arrayOf("%$search%", "%$search%")
+            ).use { cursor ->
+                while (cursor.moveToNext()) {
+                    add(createAppFromCursor(cursor))
+                }
             }
         }
-        return apps
     }
 
     companion object {

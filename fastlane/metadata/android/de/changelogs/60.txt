@@ -1,0 +1,3 @@
+- fix #224 Suche nach Apps ohne aktuellen Build
+- Übersetzungen aktualisiert
+- Abhängigkeiten aktualisiert
