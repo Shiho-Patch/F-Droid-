@@ -198,29 +198,29 @@ class MainAppListAdapter(
                 }
             } else {
                 val searchString = search.toString().lowercase(Locale.getDefault())
-                val newValues = ArrayList<Any?>(
-                    allAppList.size
-                )
-                allAppList
-                    .filter { app: App? ->
-                        if (app!!.name != null && app.name!!.lowercase(Locale.getDefault())
-                                .contains(searchString)
-                        ) return@filter true
-                        app.id
-                        app.id.lowercase(Locale.getDefault()).contains(searchString)
-                    }
-                    .forEach { e: App? -> newValues.add(e) }
-                if (newValues.isEmpty()) {
-                    val apps = dbAdapter.findApps(search.toString())
-                    if (apps!!.isEmpty()) {
-                        newValues.add(
-                            App(
-                                search.toString(),
-                                context.getString(R.string.not_found_build_item_name)
+                val newValues = buildList {
+                    addAll(allAppList
+                        .filter { app ->
+                            if (app.name?.lowercase(Locale.getDefault())
+                                    ?.contains(searchString) == true
+                            ) {
+                                return@filter true
+                            }
+                            app.id
+                            app.id.lowercase(Locale.getDefault()).contains(searchString)
+                        })
+                    if (isEmpty()) {
+                        val apps = dbAdapter.findApps(search.toString())
+                        if (apps.isEmpty()) {
+                            add(
+                                App(
+                                    search.toString(),
+                                    context.getString(R.string.not_found_build_item_name)
+                                )
                             )
-                        )
-                    } else {
-                        newValues.addAll(apps)
+                        } else {
+                            addAll(apps)
+                        }
                     }
                 }
                 results.values = newValues
