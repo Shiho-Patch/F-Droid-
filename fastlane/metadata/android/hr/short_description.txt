@@ -1,0 +1,1 @@
+Prikazuje i prati status gradnje pomoću F-Droid
