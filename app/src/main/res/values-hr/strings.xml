@@ -47,4 +47,23 @@
     <string name="build_status_successful">Uspješno:</string>
     <string name="action_source">Izvorni kod</string>
     <string name="action_metadata">Metapodaci</string>
+    <string name="build_run_type_running">Pokretanje sklopova (running.json)</string>
+    <string name="load_index_question">Da biste poboljšali rezultate pretraživanja i prikazane nazive aplikacija, možete preuzeti F-Droid indeks spremišta (&gt;5 MB). To se može učiniti kasnije putem izbornika.</string>
+    <string name="action_load_index">Preuzmite repo indeks</string>
+    <string name="load_update_failed">Učitavanje bumbara nije update.json: %s</string>
+    <string name="metadata_version">Najviša verzija metapodataka:
+\n· %s</string>
+    <string name="load_index_success">Natovaren %d aplikacije iz indeksa spremišta.</string>
+    <string name="download">Preuzmi</string>
+    <string name="ic_check_24px_label">Uspješna gradnja</string>
+    <string name="load_index_failed">Pogreška učitavanja indeksa spremišta: %s</string>
+    <string name="disabled_icon">Aplikacija je onemogućena</string>
+    <string name="ic_error_outline_24px_label">Neuspjela gradnja, nepotpuna petlja gradnje</string>
+    <string name="build_log">Dnevnik gradnje:</string>
+    <string name="max_log_lines_to_load">Maksimalan broj dnevnika</string>
+    <string name="not_now">Ne sada</string>
+    <string name="build_run_type_finished">Gotovi sklopovi (build.json)</string>
+    <string name="needs_update_icon">Aplikacija treba ažuriranje</string>
+    <string name="build_run_type_update">Ažuriraj (update.json)</string>
+    <string name="build_run_type_merged">Kombinirajte i jedno i drugo (build and running.json)</string>
 </resources>
