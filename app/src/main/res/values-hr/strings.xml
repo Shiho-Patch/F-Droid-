@@ -45,4 +45,6 @@
     <string name="favourite_icon">Omiljeni pokazatelj</string>
     <string name="app_info_title">O</string>
     <string name="build_status_successful">Uspješno:</string>
+    <string name="action_source">Izvorni kod</string>
+    <string name="action_metadata">Metapodaci</string>
 </resources>
