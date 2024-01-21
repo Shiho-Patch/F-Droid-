@@ -2,7 +2,7 @@
 <resources>
     <string name="action_settings">Настройки</string>
     <string name="update_failed">Обновление статуса сборки неудачно: %1s</string>
-    <string name="status_icon">Статус иконки</string>
+    <string name="status_icon">Иконка статуса</string>
     <string name="action_open">Открыть детали приложения</string>
     <string name="action_search">Поиск приложения</string>
     <string name="favourite_icon">Индикатор избранных</string>
@@ -11,24 +11,24 @@
     <string name="new_build_notification">Новая F-Droid сборка доступна</string>
     <string name="channel_name">Главное</string>
     <string name="channel_description">F-Droid статус сборки в уведомлениях</string>
-    <string name="action_about">Об F-Droid Build Status</string>
+    <string name="action_about">О программе</string>
     <string name="about_version">Версия:</string>
     <string name="about_info">Это приложение читает статус сборки из <b><a href="https://f-droid.org/repo/status/build.json">Законченных</a></b> и/или <b><a href="https://f-droid.org/repo/status/running.json">Запущенных</a></b> сборочных целей <b><a href="https://f-droid.org">F-Droid</a></b>.<br/> Распространяется под лицензией <b><a href="http://choosealicense.com/licenses/mit/">MIT</a></b>.<br/> Разработка и обсуждение приложения на Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="about_last_update_build_label">Последнее обновление build.json:</string>
     <string name="about_last_update_running_label">Последнее обновление running.json:</string>
-    <string name="app_info_title">Об F-Droid Build Status</string>
+    <string name="app_info_title">О программе</string>
     <string name="title_activity_settings">Настройки</string>
-    <string name="not_found_build_item_name">Приложение не обнаружено</string>
-    <string name="add_not_found_app_as_favourite">Приложения индификатор \"%s\" не обнаружен. Вы уверены что хотите добавить это в избранные\?</string>
+    <string name="not_found_build_item_name">Приложение не найдено</string>
+    <string name="add_not_found_app_as_favourite">Идентификатор приложения \"%s\" не найден. Вы действительно хотите добавить его в избранные?</string>
     <string name="title_activity_details">Детали сборки</string>
-    <string name="build_check_type">Проверка цели сборки в фоне</string>
+    <string name="build_check_type">Тип циклов сборки, проверяемых в фоне</string>
     <!-- Preferences -->
-    <string name="general_settings_category_title">Главные настройки</string>
+    <string name="general_settings_category_title">Основные настройки</string>
     <string name="update_background_check_category_title">Фоновая проверка</string>
     <string name="update_check_title">Проверять статус сборки периодически</string>
     <string name="update_interval_title">Интервал обновления</string>
     <string name="notify_favourites_title">Уведомления только избранных</string>
-    <string name="notify_favourites_summary_off">Уведомления всех статусов обновлений</string>
+    <string name="notify_favourites_summary_off">Уведомлять о всех обновлениях статусов сборки</string>
     <string name="notify_favourites_summary_on">Только уведомления избранных приложений обновляют статус сборки</string>
     <string name="update_interval_1_hour">1 час</string>
     <string name="update_interval_2_hours">2 часа</string>
@@ -43,19 +43,19 @@
     <string name="build_status_last_modified">Изменился:</string>
     <string name="build_status_successful">Успешный:</string>
     <string name="build_status_failed">Неудачно:</string>
-    <string name="published_versions">Опубликованая версия:</string>
-    <string name="published_versions_unknown">Опубликованые версии: \?</string>
-    <string name="published_versions_none">Опубликованной версии: не найдена</string>
-    <string name="loading_published_versions_failed">Не может загрузить публичную версию из F-Droid: %s</string>
-    <string name="loading_build_log_failed">Загрузить лог неудачной сборки: %s</string>
+    <string name="published_versions">Опубликованные версии:</string>
+    <string name="published_versions_unknown">Опубликованные версии: ?</string>
+    <string name="published_versions_none">Опубликованные версии: не найдены</string>
+    <string name="loading_published_versions_failed">Невозможно загрузить опубликованные версии из F-Droid: %s</string>
+    <string name="loading_build_log_failed">Ошибка загрузки журнала сборки: %s</string>
     <string name="action_metadata">Метаданные</string>
     <string name="action_source">Исходный код</string>
     <string name="build_run_type_finished">Завершенные сборки (build.json)</string>
-    <string name="build_run_type_running">Запущеные сборки (running.json)</string>
-    <string name="build_run_type_merged">Соединить оба (собраные и running.json)</string>
-    <string name="load_update_failed">Не загрузил update.json: %s</string>
-    <string name="disabled_icon">App отключен</string>
-    <string name="needs_update_icon">Обновление приложения</string>
+    <string name="build_run_type_running">Запущенные сборки (running.json)</string>
+    <string name="build_run_type_merged">Соединить оба (build и running.json)</string>
+    <string name="load_update_failed">Ошибка загрузки update.json: %s</string>
+    <string name="disabled_icon">Приложение отключено</string>
+    <string name="needs_update_icon">Требуется обновить приложение</string>
     <string name="build_log">Билдлог:</string>
     <string name="new_build_notification_fav_names">Новая сборка F-Droid от: %s</string>
     <string name="download">Скачать</string>
@@ -64,7 +64,7 @@
     <string name="load_index_failed">Загрузка индекса репо не удалась: %s</string>
     <string name="action_load_index">Скачать индекс репо</string>
     <string name="load_index_question">Для улучшения результатов поиска и отображения названий приложений можно загрузить индекс репо F-Droid (&gt; 5 МБ). Это можно сделать позже через меню.</string>
-    <string name="new_build_notification_favs">Новая сборка F-Droid с %d любимых приложений</string>
+    <string name="new_build_notification_favs">Новая сборка F-Droid %d избранных приложений</string>
     <string name="metadata_version_none">Самая высокая версия метаданных: не найдено</string>
     <string name="metadata_version">Самая высокая версия метаданных:
 \n- %s</string>
