@@ -75,7 +75,7 @@
     <string name="ic_questionmark_outline_24px_label">Отсутствующая сборка</string>
     <string name="ic_star_border_24px_label">Нет любимого приложения</string>
     <string name="action_legend">Легенда</string>
-    <string name="ic_code_24px_label">Репозиторий с открытым кодом</string>
+    <string name="ic_code_24px_label">Репозиторий с открытым исходным кодом</string>
     <string name="ic_disabled_by_default_black_24dp_label">Выключенное приложение</string>
     <string name="ic_source_24px_label">Открыть метаданные о сборке</string>
     <string name="ic_error_outline_24px_label">Неудачная сборка, неполный цикл сборки</string>
