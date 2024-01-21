@@ -46,7 +46,7 @@
     <string name="published_versions">Опубликованные версии:</string>
     <string name="published_versions_unknown">Опубликованные версии: ?</string>
     <string name="published_versions_none">Опубликованные версии: не найдены</string>
-    <string name="loading_published_versions_failed">Невозможно загрузить опубликованные версии из F-Droid: %s</string>
+    <string name="loading_published_versions_failed">Не удалось загрузить опубликованные версии из F-Droid: %s</string>
     <string name="loading_build_log_failed">Ошибка загрузки журнала сборки: %s</string>
     <string name="action_metadata">Метаданные</string>
     <string name="action_source">Исходный код</string>
