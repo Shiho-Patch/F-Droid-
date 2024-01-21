@@ -85,14 +85,14 @@
     <string name="ic_upgrade_black_24dp_label">Приложение требует обновления / цикл обновлений</string>
     <string name="ic_share_black_24dp_label">Открыть приложение в F-Droid</string>
     <string name="ic_star_24px_label">Избранное приложение</string>
-    <string name="metadata_link_type">Ссылки метаданных</string>
+    <string name="metadata_link_type">Ссылка на метаданные</string>
     <string name="metadata_link_always">Всегда</string>
     <string name="buildlog_type">Тип журнала сборки</string>
     <string name="buildlog_type_gz">Загрузите файл .log.gz</string>
     <string name="buildlog_type_log">Загрузить как файл .log</string>
     <string name="metadata_link_gitlab">Открыть страницу Gitlab</string>
     <string name="metadata_link_yaml">Открыть необработанный yaml-файл</string>
-    <string name="metadata_link_ask">Всегда просите</string>
+    <string name="metadata_link_ask">Всегда спрашивать</string>
     <string name="buildlog_type_ask">Всегда просите</string>
     <string name="buildlog_type_always">Всегда</string>
     <string name="share">Поделиться</string>
@@ -102,14 +102,14 @@
     <string name="bottom_bar_build">готово</string>
     <string name="bottom_bar_success">успех</string>
     <string name="bottom_bar_failed">отказ</string>
-    <string name="bottom_bar_favorite">любимый</string>
-    <string name="build_log_not_found">Журнал сборки не обнаружен</string>
+    <string name="bottom_bar_favorite">избранные</string>
+    <string name="build_log_not_found">Журнал сборки не найден</string>
     <string name="build_status_head_running_command">работает %s</string>
     <string name="build_status_head_finished_command">закончил %s</string>
     <string name="clear_filter">очистить фильтр</string>
     <string name="build_cycle">цикл сборки</string>
     <string name="status_filter">статус сборки</string>
-    <string name="build_status_all">все страны</string>
+    <string name="build_status_all">все состояния</string>
     <string name="build_cycle_all">все циклы</string>
     <string name="website_build_status_loading">загрузка…</string>
     <string name="bottom_bar_needs_update">требует обновления</string>
@@ -140,7 +140,7 @@
     <string name="action_website_build_status">Статус сборки вебсайта</string>
     <string name="website_build_status_info">Текущий статус развёртки вебсайта.</string>
     <string name="website_build_status_running">текущий</string>
-    <string name="load_website_build_status_failed">Загрузка статуса сборки вебсайта провалилась: %s</string>
+    <string name="load_website_build_status_failed">Ошибка загрузки статуса сборки сайта: %s</string>
     <string name="build_status_head_update">обновить</string>
     <string name="bottom_bar_no_update_check">проверки обновлений нет</string>
 </resources>
