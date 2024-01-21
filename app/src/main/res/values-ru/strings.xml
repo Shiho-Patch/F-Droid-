@@ -140,7 +140,7 @@
     <string name="action_website_build_status">Статус сборки вебсайта</string>
     <string name="website_build_status_info">Текущий статус развёртки вебсайта.</string>
     <string name="website_build_status_running">текущий</string>
-    <string name="load_website_build_status_failed">Ошибка загрузки статуса сборки сайта: %s</string>
+    <string name="load_website_build_status_failed">Ошибка загрузки статуса сборки вебсайта: %s</string>
     <string name="build_status_head_update">обновить</string>
     <string name="bottom_bar_no_update_check">проверки обновлений нет</string>
 </resources>
