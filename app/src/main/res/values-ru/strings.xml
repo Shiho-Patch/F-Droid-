@@ -55,7 +55,7 @@
     <string name="build_run_type_merged">Соединить оба (build и running.json)</string>
     <string name="load_update_failed">Ошибка загрузки update.json: %s</string>
     <string name="disabled_icon">Приложение отключено</string>
-    <string name="needs_update_icon">Требуется обновить приложение</string>
+    <string name="needs_update_icon">Приложение требует обновления</string>
     <string name="build_log">Билдлог:</string>
     <string name="new_build_notification_fav_names">Новая сборка F-Droid от: %s</string>
     <string name="download">Скачать</string>
