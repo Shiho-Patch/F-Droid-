@@ -116,7 +116,7 @@
     <string name="no_packages_icon">У приложения нет APK-файлов</string>
     <string name="settings_night_mode_title">Тема оформления</string>
     <string name="settings_night_mode_option_system">Системная</string>
-    <string name="settings_night_mode_option_day">Дневаня</string>
+    <string name="settings_night_mode_option_day">День</string>
     <string name="settings_night_mode_option_night">Ночная</string>
     <string name="notification_permission_needed">Разрешение на доступ к уведомлениям требуется для фоновой проверки.</string>
     <string name="website_build_status_start_label">Время начала:</string>
@@ -132,11 +132,11 @@
     <string name="bottom_bar_no_packages">пакетов нет</string>
     <string name="bottom_bar_disabled">выключено</string>
     <string name="archived_icon">Приложение архивировано</string>
-    <string name="no_update_check_icon">Проверка обновлений приложения выставлена на none</string>
+    <string name="no_update_check_icon">Проверка обновлений приложения отключена</string>
     <string name="build_status_builds">Сборки:</string>
-    <string name="title_activity_buildlog">Лог сборки</string>
-    <string name="action_download_buildlog">Скачать лог сборки</string>
-    <string name="buildlog_title">Лог сборки: %s</string>
+    <string name="title_activity_buildlog">Журнал сборки</string>
+    <string name="action_download_buildlog">Скачать журнал сборки</string>
+    <string name="buildlog_title">Журнал сборки: %s</string>
     <string name="action_website_build_status">Статус сборки вебсайта</string>
     <string name="website_build_status_info">Текущий статус развёртки вебсайта.</string>
     <string name="website_build_status_running">текущий</string>
