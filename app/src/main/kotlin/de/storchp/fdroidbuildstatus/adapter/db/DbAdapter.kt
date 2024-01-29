@@ -121,8 +121,27 @@ class DbAdapter(private val context: Context) {
         db.insertWithOnConflict(DATABASE_TABLE_APPS, null, values, SQLiteDatabase.CONFLICT_IGNORE)
     }
 
+    fun saveFavourite(id: String) {
+        db.query(DATABASE_TABLE_APPS, null, APPS.ID + " = ?", arrayOf(id), null, null, null)
+            .use { cursor ->
+                val values = ContentValues()
+                values.put(APPS.FAVOURITE, 1)
+                if (cursor.moveToFirst()) {
+                    db.update(
+                        DATABASE_TABLE_APPS,
+                        values,
+                        APPS.ID + " = ?",
+                        arrayOf(id)
+                    )
+                    return
+                }
+                values.put(APPS.ID, id)
+                db.insert(DATABASE_TABLE_APPS, null, values)
+            }
+    }
+
     fun toggleFavourite(id: String) {
-        db.query(DATABASE_TABLE_APPS, null, APPS.ID + "=?", arrayOf(id), null, null, null)
+        db.query(DATABASE_TABLE_APPS, null, APPS.ID + " = ?", arrayOf(id), null, null, null)
             .use { cursor ->
                 val values = ContentValues()
                 if (cursor.moveToFirst()) {

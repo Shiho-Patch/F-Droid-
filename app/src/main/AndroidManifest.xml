@@ -168,6 +168,18 @@
             android:finishOnTaskLaunch="true"
             android:launchMode="singleInstance"
             android:process=":crash" />
+        <activity
+            android:name=".ImportAppsAsFavouritesActivity"
+            android:parentActivityName=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+
+                <data android:mimeType="text/csv" />
+            </intent-filter>
+        </activity>
 
         <receiver
             android:name=".monitor.StartupReceiver"

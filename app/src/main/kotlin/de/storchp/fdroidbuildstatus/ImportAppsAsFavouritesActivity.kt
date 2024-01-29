@@ -1,0 +1,96 @@
+package de.storchp.fdroidbuildstatus
+
+import android.content.Intent
+import android.os.Bundle
+import android.util.SparseBooleanArray
+import android.widget.ArrayAdapter
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import dagger.hilt.android.AndroidEntryPoint
+import de.storchp.fdroidbuildstatus.adapter.db.DbAdapter
+import de.storchp.fdroidbuildstatus.databinding.ActivityImportFavouritesBinding
+import de.storchp.fdroidbuildstatus.utils.PreferencesService
+import javax.inject.Inject
+
+
+@AndroidEntryPoint
+class ImportAppsAsFavouritesActivity : AppCompatActivity() {
+
+    @Inject
+    lateinit var preferencesService: PreferencesService
+
+    @Inject
+    lateinit var dbAdapter: DbAdapter
+
+    private lateinit var binding: ActivityImportFavouritesBinding
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityImportFavouritesBinding.inflate(
+            layoutInflater
+        )
+        setContentView(binding.root)
+        val actionBar = supportActionBar
+        actionBar?.setDisplayHomeAsUpEnabled(true)
+        onNewIntent(intent)
+
+        binding.importButton.setOnClickListener {
+            val checked: SparseBooleanArray = binding.appIdList.checkedItemPositions
+            var importCount = 0
+            for (i in 0 until binding.appIdList.adapter.count) {
+                if (checked[i]) {
+                    val packageName = binding.appIdList.adapter.getItem(i) as String
+                    dbAdapter.saveFavourite(packageName)
+                    importCount++
+                }
+            }
+            Toast.makeText(
+                baseContext,
+                getString(R.string.import_result, importCount),
+                Toast.LENGTH_LONG
+            )
+                .show()
+        }
+
+        binding.cbSelectAll.setOnClickListener {
+            val checked = binding.cbSelectAll.isChecked
+            for (i in 0 until binding.appIdList.adapter.count) {
+                binding.appIdList.setItemChecked(i, checked)
+            }
+
+        }
+    }
+
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        intent?.clipData?.let {
+            val appList = buildList {
+                val lines = it.getItemAt(0).text.split("\n")
+                val columns = lines[0].split(",")
+                val colIndex = columns.indexOf("packageName")
+                if (colIndex >= 0) {
+                    lines.drop(1).forEach { line ->
+                        val packageName = line.split(",")[colIndex]
+                        if (packageName.isNotEmpty()) {
+                            add(packageName)
+                        }
+                    }
+                }
+            }
+
+            binding.appIdList.adapter =
+                ArrayAdapter(this, android.R.layout.simple_list_item_multiple_choice, appList)
+
+            for (i in appList.indices) {
+                binding.appIdList.setItemChecked(i, true)
+            }
+        }
+
+        if (binding.appIdList.adapter.isEmpty) {
+            Toast.makeText(baseContext, getString(R.string.import_no_data), Toast.LENGTH_LONG)
+                .show()
+            finish()
+        }
+
+    }
+}

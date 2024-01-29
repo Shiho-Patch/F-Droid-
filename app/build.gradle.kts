@@ -34,8 +34,8 @@ android {
         compileSdk = 34
         minSdk = 24
         targetSdk = 34
-        versionCode = 60
-        versionName = "5.0.6"
+        versionCode = 61
+        versionName = "5.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -136,7 +136,7 @@ dependencies {
     implementation("com.google.android.material:material:1.11.0")
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
     implementation("com.google.code.gson:gson:2.10.1")
-    implementation("com.google.dagger:hilt-android:2.49")
+    implementation("com.google.dagger:hilt-android:2.50")
     implementation("androidx.hilt:hilt-work:1.1.0")
     implementation("androidx.work:work-runtime-ktx:2.9.0")
 
@@ -146,7 +146,7 @@ dependencies {
 
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.10.1")
     testImplementation("org.junit.jupiter:junit-jupiter-params:5.10.1")
-    testImplementation("org.assertj:assertj-core:3.24.2")
+    testImplementation("org.assertj:assertj-core:3.25.2")
     testImplementation("org.mockito:mockito-core:5.8.0")
     testImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
     testImplementation("org.awaitility:awaitility:4.2.0")
@@ -158,6 +158,6 @@ dependencies {
     androidTestImplementation("de.mannodermaus.junit5:android-test-core:1.4.0")
     androidTestImplementation("org.junit.jupiter:junit-jupiter-api:5.10.1")
     androidTestImplementation("org.junit.jupiter:junit-jupiter-params:5.10.1")
-    androidTestImplementation("org.assertj:assertj-core:3.24.2")
+    androidTestImplementation("org.assertj:assertj-core:3.25.2")
     androidTestRuntimeOnly("de.mannodermaus.junit5:android-test-runner:1.4.0")
 }

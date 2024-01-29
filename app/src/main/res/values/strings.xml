@@ -152,5 +152,8 @@
     <string name="settings_night_mode_option_system">System</string>
     <string name="settings_night_mode_option_day">Day</string>
     <string name="settings_night_mode_option_night">Night</string>
+    <string name="import_no_data">No data found to import</string>
+    <string name="import_as_favourites">Import as favourites</string>
+    <string name="import_result">Imported %d apps as favourite</string>
 
 </resources>
