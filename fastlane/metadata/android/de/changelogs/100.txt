@@ -1,3 +1,4 @@
 - Neu: import Apps von F-Droid Client als Favoriten
 - Übersetzungen aktualisiert
 - Abhängigkeiten aktualisiert
+- Erhöhe minSdk auf 26
