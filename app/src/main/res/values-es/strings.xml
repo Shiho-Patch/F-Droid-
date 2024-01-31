@@ -142,4 +142,7 @@
     <string name="settings_night_mode_option_night">Oscuro</string>
     <string name="settings_night_mode_title">Tema de la interfaz de usuario</string>
     <string name="settings_night_mode_option_day">Día</string>
+    <string name="import_as_favourites">Importar como favoritos</string>
+    <string name="import_result">%d aplicaciones importadas como favoritas</string>
+    <string name="import_no_data">No se han encontrado datos para importar</string>
 </resources>
