@@ -1,0 +1,3 @@
+- Update dependencies
+- Downgrade jackson-module-kotlin to 2.13.4 for minSdk 24 compatibility
+- Set maxSdk to 25

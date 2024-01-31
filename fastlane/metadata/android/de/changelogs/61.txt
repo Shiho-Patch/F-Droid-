@@ -1,0 +1,3 @@
+- Abhängigkeiten aktualisiert
+- Downgrade jackson-module-kotlin auf 2.13.4, um minSdk 24 Kompatibilität wieder herzustellen
+- maxSdk wurde auf 25 gesetzt
