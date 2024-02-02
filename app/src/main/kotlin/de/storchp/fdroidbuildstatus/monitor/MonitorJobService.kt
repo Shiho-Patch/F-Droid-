@@ -6,12 +6,9 @@ import android.app.job.JobScheduler
 import android.app.job.JobService
 import android.content.ComponentName
 import android.content.Context
-import android.os.Build.VERSION
-import android.os.Build.VERSION_CODES
 import android.util.Log
 import androidx.core.content.ContextCompat
 import androidx.work.Configuration
-import dagger.assisted.AssistedInject
 import dagger.hilt.android.AndroidEntryPoint
 import de.storchp.fdroidbuildstatus.R
 import de.storchp.fdroidbuildstatus.adapter.ApiResponse
@@ -31,7 +28,7 @@ class MonitorJobService : JobService() {
 
     @Inject
     lateinit var preferencesService: PreferencesService
-    
+
     @Inject
     lateinit var dbAdapter: DbAdapter
 
@@ -163,9 +160,7 @@ class MonitorJobService : JobService() {
             val updateInterval = preferencesService.getUpdateInterval()
             builder.setPeriodic(updateInterval)
                 .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
-            if (VERSION.SDK_INT >= VERSION_CODES.O) {
-                builder.setRequiresBatteryNotLow(true)
-            }
+            builder.setRequiresBatteryNotLow(true)
             jobScheduler.schedule(builder.build())
             Log.i(TAG, "MonitorService scheduled for $updateInterval millis interval")
         }

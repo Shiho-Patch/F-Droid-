@@ -1,4 +1,4 @@
-package de.bahnhoefe.deutschlands.bahnhofsfotos.di
+package de.storchp.fdroidbuildstatus.di
 
 import dagger.Module
 import dagger.Provides

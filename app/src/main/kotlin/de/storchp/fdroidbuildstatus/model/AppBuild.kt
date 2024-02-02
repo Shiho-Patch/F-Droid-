@@ -31,9 +31,7 @@ data class AppBuild @JvmOverloads constructor(
         other as AppBuild
 
         if (versionCode != other.versionCode) return false
-        if (buildCycle != other.buildCycle) return false
-
-        return true
+        return buildCycle == other.buildCycle
     }
 
     override fun hashCode(): Int {

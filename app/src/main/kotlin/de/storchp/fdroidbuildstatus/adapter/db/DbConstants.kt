@@ -1,7 +1,7 @@
 package de.storchp.fdroidbuildstatus.adapter.db
 
 interface DbConstants {
-    interface APPS {
+    interface Apps {
         companion object {
             const val ID = "id"
             const val NAME = "name"
@@ -15,7 +15,7 @@ interface DbConstants {
         }
     }
 
-    interface BUILDS {
+    interface Builds {
         companion object {
             const val BUILD_RUN_TYPE = "buildRunType"
             const val ID = "id"
@@ -26,7 +26,7 @@ interface DbConstants {
         }
     }
 
-    interface VERSIONS {
+    interface Versions {
         companion object {
             const val ID = "id"
             const val VERSION_CODE = "versionCode"
@@ -34,7 +34,7 @@ interface DbConstants {
         }
     }
 
-    interface BUILD_RUNS {
+    interface BuildRuns {
         companion object {
             const val BUILD_RUN_TYPE = "buildRunType"
             const val START = "start"
@@ -47,19 +47,19 @@ interface DbConstants {
         }
     }
 
-    interface DISABLED {
+    interface Disabled {
         companion object {
             const val ID = "id"
         }
     }
 
-    interface NEEDS_UPDATE {
+    interface NeedsUpdate {
         companion object {
             const val ID = "id"
         }
     }
 
-    interface NOTIFICATIONS {
+    interface Notifications {
         companion object {
             const val BUILD_RUN_TYPE = "buildRunType"
             const val START = "start"

@@ -42,9 +42,7 @@ data class App @JvmOverloads constructor(
 
         other as App
 
-        if (id != other.id) return false
-
-        return true
+        return id == other.id
     }
 
     override fun hashCode(): Int {

@@ -260,21 +260,8 @@ class MainActivity : AppCompatActivity() {
                         0f,
                         resources.displayMetrics
                     )
-                    val icon: InsetDrawable = if (VERSION.SDK_INT >= VERSION_CODES.O) {
+                    val icon =
                         InsetDrawable(item.icon, iconMarginPx, 0f, iconMarginPx, 0f)
-                    } else {
-                        object : InsetDrawable(
-                            item.icon,
-                            iconMarginPx.toInt(),
-                            0,
-                            iconMarginPx.toInt(),
-                            0
-                        ) {
-                            override fun getIntrinsicWidth(): Int {
-                                return (intrinsicHeight + iconMarginPx + iconMarginPx).toInt()
-                            }
-                        }
-                    }
                     icon.setTint(resources.getColor(R.color.colorSurface, null))
                     item.icon = icon
                 }
