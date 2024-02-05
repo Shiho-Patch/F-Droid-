@@ -142,4 +142,7 @@
     <string name="settings_night_mode_option_day">Sáng</string>
     <string name="settings_night_mode_option_night">Tối</string>
     <string name="settings_night_mode_title">Giao diện</string>
+    <string name="import_as_favourites">Nhập khẩu như yêu thích</string>
+    <string name="import_result">Nhập khẩu %d ứng dụng như yêu thích</string>
+    <string name="import_no_data">Không tìm thấy dữ liệu để nhập</string>
 </resources>

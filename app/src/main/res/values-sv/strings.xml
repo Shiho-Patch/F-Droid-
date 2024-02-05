@@ -142,4 +142,7 @@
     <string name="no_packages_icon">App har inga apks</string>
     <string name="build_status_builds">Byggnader:</string>
     <string name="build_status_head_update">uppdatera</string>
+    <string name="import_as_favourites">Importera som favoriter</string>
+    <string name="import_result">Importerat %d appar som favorit</string>
+    <string name="import_no_data">Inga uppgifter för import</string>
 </resources>
