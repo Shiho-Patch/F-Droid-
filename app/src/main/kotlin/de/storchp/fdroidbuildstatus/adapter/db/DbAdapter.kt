@@ -386,7 +386,7 @@ class DbAdapter(private val context: Context) {
     fun loadAppBuilds(
         buildCycle: BuildCycle,
         includeFavorites: Boolean,
-        statusFilter: StatusFilter?
+        statusFilter: StatusFilter,
     ): List<App> {
         val favourites: MutableMap<String, App> =
             if (includeFavorites) favourites.toMutableMap() else mutableMapOf()
@@ -411,7 +411,7 @@ class DbAdapter(private val context: Context) {
             buildRunTypeFilter += " OR  a." + Apps.NEEDS_UPDATE + " = 1"
             buildRunTypeFilter += " OR  a." + Apps.NO_PACKAGES + " = 1"
             buildRunTypeFilter += " OR  a." + Apps.NO_UPDATE_CHECK + " = 1 )"
-        } else if (buildCycle !== BuildCycle.NONE) {
+        } else if (buildCycle.isAppBuildFilter) {
             buildRunTypeFilter =
                 " AND b." + Builds.BUILD_RUN_TYPE + " = '" + buildCycle.name + "'"
         }
@@ -463,16 +463,16 @@ class DbAdapter(private val context: Context) {
                         )
                     }
                     val appBuild = createAppBuildFromCursor(cursor)
-                    if (appBuild != null && (!statusFilter!!.isBuildFilter || statusFilter === StatusFilter.SUCCESSFUL_BUILD && appBuild.status === BuildStatus.SUCCESS || statusFilter === StatusFilter.FAILED_BUILD && appBuild.status === BuildStatus.FAILED || statusFilter === StatusFilter.MISSING_BUILD && appBuild.status === BuildStatus.MISSING)) {
+                    if (appBuild != null && (!statusFilter.isBuildFilter || statusFilter === StatusFilter.SUCCESSFUL_BUILD && appBuild.status === BuildStatus.SUCCESS || statusFilter === StatusFilter.FAILED_BUILD && appBuild.status === BuildStatus.FAILED || statusFilter === StatusFilter.MISSING_BUILD && appBuild.status === BuildStatus.MISSING)) {
                         app.appBuilds.add(appBuild)
                     }
                     if (contains(app)) {
                         continue
                     }
-                    if (statusFilter!!.isBuildFilter && app.appBuilds.isEmpty()) {
+                    if (statusFilter.isBuildFilter && app.appBuilds.isEmpty()) {
                         continue
                     }
-                    if (!statusFilter.isAppFilter && app.appBuilds.isEmpty() && !includeFavorites && app.hasNoBuildStatusProperties()) {
+                    if (!statusFilter.isAppFilter && app.appBuilds.isEmpty() && !includeFavorites && buildCycle != BuildCycle.NONE && app.hasNoBuildStatusProperties()) {
                         continue
                     }
                     add(app)

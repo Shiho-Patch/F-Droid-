@@ -171,6 +171,10 @@ class MainActivity : AppCompatActivity() {
                     preferencesService.setBuildCycleFilter(BuildCycle.UPDATE)
                 }
 
+                R.id.build_cycle_any_buildinfo -> {
+                    preferencesService.setBuildCycleFilter(BuildCycle.ANY)
+                }
+
                 else -> {
                     preferencesService.setBuildCycleFilter(BuildCycle.NONE)
                 }
@@ -364,29 +368,8 @@ class MainActivity : AppCompatActivity() {
 
     private fun setChipCycle() {
         val buildCycleFilter = preferencesService.getBuildCycleFilter()
-        val cycleText: String
-        when (buildCycleFilter) {
-            BuildCycle.RUNNING -> {
-                cycleText = getString(R.string.bottom_bar_running)
-                setChipColorWithIcon(binding.chipCycle, R.drawable.ic_directions_run_24px, true)
-            }
-
-            BuildCycle.BUILD -> {
-                cycleText = getString(R.string.bottom_bar_build)
-                setChipColorWithIcon(binding.chipCycle, R.drawable.ic_build_24, true)
-            }
-
-            BuildCycle.UPDATE -> {
-                cycleText = getString(R.string.bottom_bar_update)
-                setChipColorWithIcon(binding.chipCycle, R.drawable.ic_upgrade_black_24dp, true)
-            }
-
-            else -> {
-                cycleText = getString(R.string.build_cycle)
-                setChipColorWithIcon(binding.chipCycle, 0, false)
-            }
-        }
-        binding.chipCycle.text = cycleText
+        setChipColorWithIcon(binding.chipCycle, buildCycleFilter.iconRes, buildCycleFilter.isFilter)
+        binding.chipCycle.text = getString(buildCycleFilter.labelRes)
     }
 
     private fun toggleFavouriteFilter() {

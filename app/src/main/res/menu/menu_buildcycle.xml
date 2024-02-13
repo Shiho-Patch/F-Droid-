@@ -2,9 +2,13 @@
     xmlns:tools="http://schemas.android.com/tools"
     tools:context="de.storchp.fdroidbuildstatus.MainActivity">
     <item
-        android:id="@+id/build_cycle_all"
-        android:title="@string/build_cycle_all"
+        android:id="@+id/build_cycle_no_filter"
+        android:title="@string/build_cycle_no_filter"
         android:icon="@drawable/ic_empty_24" />
+    <item
+        android:id="@+id/build_cycle_any_buildinfo"
+        android:title="@string/bottom_bar_any_buildinfo"
+        android:icon="@drawable/ic_question_mark_24" />
     <item
         android:id="@+id/build_cycle_running"
         android:title="@string/bottom_bar_running"
