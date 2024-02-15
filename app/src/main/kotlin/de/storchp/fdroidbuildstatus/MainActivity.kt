@@ -7,8 +7,6 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.graphics.drawable.InsetDrawable
 import android.net.Uri
-import android.os.Build.VERSION
-import android.os.Build.VERSION_CODES
 import android.os.Bundle
 import android.os.Parcelable
 import android.text.TextUtils
@@ -55,6 +53,7 @@ import de.storchp.fdroidbuildstatus.utils.Time
 import java.util.concurrent.atomic.AtomicInteger
 import javax.inject.Inject
 
+
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
 
@@ -72,7 +71,7 @@ class MainActivity : AppCompatActivity() {
     private var adapter: MainAppListAdapter? = null
     private val runningFetches = AtomicInteger(0)
     private var lastSearch: String? = null
-    private var listInstanceState: Parcelable? = null
+    private var recyclerViewState: Bundle? = null
 
     private val detailActivityResultLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -91,55 +90,13 @@ class MainActivity : AppCompatActivity() {
         headerBinding = MainListHeaderBinding.inflate(
             layoutInflater
         )
-        binding.buildList.addHeaderView(headerBinding.root)
-        binding.buildList.onItemClickListener =
-            OnItemClickListener { _: AdapterView<*>?, _: View?, position: Int, _: Long ->
-                val app = adapter!!.getItemForPosition(position)
-                if (app != null) {
-                    val detailIntent = Intent(this, DetailActivity::class.java)
-                    detailIntent.putExtra(EXTRA_BUILD_ITEM_ID, app.id)
-                    detailActivityResultLauncher.launch(detailIntent)
-                }
-            }
-        binding.buildList.onItemLongClickListener =
-            OnItemLongClickListener { _: AdapterView<*>?, _: View?, position: Int, _: Long ->
-                val app = adapter!!.getItemForPosition(position)
-                if (app != null) {
-                    if (getString(R.string.not_found_build_item_name) == app.name) {
-                        AlertDialog.Builder(this@MainActivity)
-                            .setIcon(R.mipmap.ic_launcher)
-                            .setTitle(R.string.app_name)
-                            .setMessage(
-                                applicationContext.getString(
-                                    R.string.add_not_found_app_as_favourite,
-                                    app.id
-                                )
-                            )
-                            .setNeutralButton(android.R.string.ok) { _: DialogInterface?, _: Int ->
-                                toggleFavourite(
-                                    app
-                                )
-                            }
-                            .create().show()
-                    } else {
-                        toggleFavourite(app)
-                    }
-                }
-                true
-            }
+        // TODO: binding.buildList.addHeaderView(headerBinding.root)
         NotificationUtils.cancelNewBuildNotification(this)
         if (intent != null) {
             onNewIntent(intent)
         }
         if (!preferencesService.isRepoIndexLoaded()) {
             loadIndex()
-        }
-        if (savedInstanceState != null) {
-            listInstanceState = if (VERSION.SDK_INT >= VERSION_CODES.TIRAMISU) {
-                savedInstanceState.getParcelable(LIST_INSTANCE_STATE, Parcelable::class.java)
-            } else {
-                @Suppress("DEPRECATION") savedInstanceState.getParcelable(LIST_INSTANCE_STATE)
-            }
         }
         binding.chipCycle.setOnClickListener { v: View -> showBuildCycleMenu(v) }
         binding.chipStatus.setOnClickListener { v: View -> showBuildStatusMenu(v) }
@@ -153,6 +110,40 @@ class MainActivity : AppCompatActivity() {
             binding.pullToRefresh.isRefreshing = false
         }
     }
+
+    private val onItemClickListener =
+        OnItemClickListener { _: AdapterView<*>?, _: View?, position: Int, _: Long ->
+            val app = adapter!!.getItemForPosition(position)
+            if (app != null) {
+                val detailIntent = Intent(this, DetailActivity::class.java)
+                detailIntent.putExtra(EXTRA_BUILD_ITEM_ID, app.id)
+                detailActivityResultLauncher.launch(detailIntent)
+            }
+        }
+    private val onItemLongClickListener =
+        OnItemLongClickListener { _: AdapterView<*>?, _: View?, position: Int, _: Long ->
+            val app = adapter!!.getItemForPosition(position)
+            if (app != null) {
+                if (getString(R.string.not_found_build_item_name) == app.name) {
+                    AlertDialog.Builder(this@MainActivity)
+                        .setIcon(R.mipmap.ic_launcher)
+                        .setTitle(R.string.app_name)
+                        .setMessage(
+                            applicationContext.getString(
+                                R.string.add_not_found_app_as_favourite,
+                                app.id
+                            )
+                        )
+                        .setNeutralButton(android.R.string.ok) { _: DialogInterface?, _: Int ->
+                            toggleFavourite(app, position)
+                        }
+                        .create().show()
+                } else {
+                    toggleFavourite(app, position)
+                }
+            }
+            true
+        }
 
     private fun showBuildCycleMenu(v: View) {
         val popup = PopupMenu(this, v)
@@ -331,8 +322,9 @@ class MainActivity : AppCompatActivity() {
         binding.chipFavourite.setTextColor(getChipForegroundColor(checked))
         binding.chipFavourite.setChipStrokeColorResource(if (checked) R.color.colorPrimary else R.color.colorForeground)
         loadData()
-        if (listInstanceState != null) {
-            binding.buildList.onRestoreInstanceState(listInstanceState)
+        if (recyclerViewState != null) {
+            val listState: Parcelable? = recyclerViewState!!.getParcelable(LIST_INSTANCE_STATE)
+            binding.buildList.layoutManager?.onRestoreInstanceState(listState)
         }
     }
 
@@ -380,10 +372,10 @@ class MainActivity : AppCompatActivity() {
         loadData()
     }
 
-    private fun toggleFavourite(item: App) {
+    private fun toggleFavourite(item: App, position: Int) {
         item.favourite = !item.favourite
         dbAdapter.toggleFavourite(item.id)
-        adapter!!.notifyDataSetChanged()
+        adapter!!.notifyItemChanged(position)
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -478,7 +470,14 @@ class MainActivity : AppCompatActivity() {
 
     private fun reloadList(buildCycle: BuildCycle, cachedBuildRuns: Map<BuildCycle, BuildRun>?) {
         setBuildStatusText(cachedBuildRuns ?: dbAdapter.loadBuildRuns())
-        adapter = MainAppListAdapter(this@MainActivity, dbAdapter, preferencesService, buildCycle)
+        adapter = MainAppListAdapter(
+            this@MainActivity,
+            dbAdapter,
+            preferencesService,
+            buildCycle,
+            onItemClickListener,
+            onItemLongClickListener
+        )
         binding.buildList.adapter = adapter
         if (!TextUtils.isEmpty(lastSearch)) {
             searchList(lastSearch)
@@ -675,12 +674,15 @@ class MainActivity : AppCompatActivity() {
 
     public override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        outState.putParcelable(LIST_INSTANCE_STATE, binding.buildList.onSaveInstanceState())
+        //outState.putParcelable(LIST_INSTANCE_STATE, binding.buildList.onSaveInstanceState())
     }
 
     override fun onPause() {
         super.onPause()
-        listInstanceState = binding.buildList.onSaveInstanceState()
+
+        recyclerViewState = Bundle()
+        val listState: Parcelable? = binding.buildList.layoutManager?.onSaveInstanceState()
+        recyclerViewState!!.putParcelable(LIST_INSTANCE_STATE, listState)
     }
 
     companion object {

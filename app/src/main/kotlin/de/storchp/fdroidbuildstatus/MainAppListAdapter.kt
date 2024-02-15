@@ -4,12 +4,14 @@ import android.app.Activity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.BaseAdapter
+import android.widget.AdapterView
 import android.widget.Filter
 import android.widget.Filterable
 import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
 import de.storchp.fdroidbuildstatus.adapter.db.DbAdapter
-import de.storchp.fdroidbuildstatus.databinding.ItemMainAppBinding
 import de.storchp.fdroidbuildstatus.databinding.ItemMainAppbuildBinding
 import de.storchp.fdroidbuildstatus.model.App
 import de.storchp.fdroidbuildstatus.model.AppBuild
@@ -22,9 +24,11 @@ class MainAppListAdapter(
     context: MainActivity,
     dbAdapter: DbAdapter,
     preferencesService: PreferencesService,
-    buildCycle: BuildCycle
+    buildCycle: BuildCycle,
+    private val onItemClickListener: AdapterView.OnItemClickListener,
+    private val onItemLongClickListener: AdapterView.OnItemLongClickListener
 ) :
-    BaseAdapter(), Filterable {
+    RecyclerView.Adapter<MainAppListAdapter.ViewHolder>(), Filterable {
     private val context: Activity
     private val lock = Any()
     private val allAppList: List<App>
@@ -44,94 +48,111 @@ class MainAppListAdapter(
         sort()
     }
 
+    class ViewHolder(val view: View) : RecyclerView.ViewHolder(view) {
+        fun setListeners(
+            onItemClickListener: AdapterView.OnItemClickListener,
+            onItemLongClickListener: AdapterView.OnItemLongClickListener
+        ) {
+            view.setOnClickListener {
+                onItemClickListener.onItemClick(null, it, layoutPosition, itemId)
+            }
+            view.setOnLongClickListener {
+                onItemLongClickListener.onItemLongClick(null, it, layoutPosition, itemId)
+                true
+            }
+        }
+
+        val favouriteIcon: ImageView = view.findViewById(R.id.favouriteIcon)
+        val disabledIcon: ImageView = view.findViewById(R.id.disabledIcon)
+        val needsUpdateIcon: ImageView = view.findViewById(R.id.needsUpdateIcon)
+        val archivedIcon: ImageView = view.findViewById(R.id.archivedIcon)
+        val noPackagesIcon: ImageView = view.findViewById(R.id.noPackagesIcon)
+        val noUpdateCheckIcon: ImageView = view.findViewById(R.id.noUpdateCheckIcon)
+        val appName: TextView = view.findViewById(R.id.app_name)
+        val appId: TextView = view.findViewById(R.id.app_id)
+        val appBuilds: LinearLayout = view.findViewById(R.id.app_builds)
+
+    }
+
     fun getItemForPosition(position: Int): App? {
         return if (position == 0) {
             null
         } else appList[position - 1]
     }
 
-    override fun getCount(): Int {
-        return appList.size
-    }
-
-    override fun getItem(position: Int): Any {
-        return position
-    }
-
     override fun getItemId(position: Int): Long {
         return position.toLong()
     }
 
-    override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
-        var rowView = convertView
-        val binding: ItemMainAppBinding
-        val inflater = context.layoutInflater
-        if (rowView == null) {
-            binding = ItemMainAppBinding.inflate(inflater, parent, false)
-            rowView = binding.root
-            rowView.setTag(binding)
-        } else {
-            binding = rowView.tag as ItemMainAppBinding
-        }
+    override fun onCreateViewHolder(viewGroup: ViewGroup, viewType: Int): ViewHolder {
+        val view = LayoutInflater.from(viewGroup.context)
+            .inflate(R.layout.item_main_app, viewGroup, false)
 
+        return ViewHolder(view)
+    }
+
+    override fun onBindViewHolder(viewHolder: ViewHolder, position: Int) {
         val app = appList[position]
-        binding.appName.text = app.name
-        binding.appId.text = app.id
+        viewHolder.appName.text = app.name
+        viewHolder.appId.text = app.id
         DrawableUtils.setIconWithTint(
             context,
-            binding.disabledIcon,
+            viewHolder.disabledIcon,
             R.drawable.ic_disabled_24dp,
-            binding.appName.currentTextColor
+            viewHolder.appName.currentTextColor
         )
         DrawableUtils.setIconWithTint(
             context,
-            binding.archivedIcon,
+            viewHolder.archivedIcon,
             R.drawable.ic_archive_24,
-            binding.appName.currentTextColor
+            viewHolder.appName.currentTextColor
         )
         DrawableUtils.setIconWithTint(
             context,
-            binding.noPackagesIcon,
+            viewHolder.noPackagesIcon,
             R.drawable.ic_no_packages_24,
-            binding.appName.currentTextColor
+            viewHolder.appName.currentTextColor
         )
         DrawableUtils.setIconWithTint(
             context,
-            binding.noUpdateCheckIcon,
+            viewHolder.noUpdateCheckIcon,
             R.drawable.ic_no_update_check_24,
-            binding.appName.currentTextColor
+            viewHolder.appName.currentTextColor
         )
         DrawableUtils.setIconWithTint(
             context,
-            binding.needsUpdateIcon,
+            viewHolder.needsUpdateIcon,
             R.drawable.ic_upgrade_black_24dp,
-            binding.appName.currentTextColor
+            viewHolder.appName.currentTextColor
         )
         DrawableUtils.setIconWithTint(
             context,
-            binding.favouriteIcon,
+            viewHolder.favouriteIcon,
             app.favouriteIcon,
-            binding.appName.currentTextColor
+            viewHolder.appName.currentTextColor
         )
-        binding.disabledIcon.visibility = if (app.disabled) View.VISIBLE else View.GONE
-        binding.archivedIcon.visibility = if (app.archived) View.VISIBLE else View.GONE
-        binding.noPackagesIcon.visibility = if (app.noPackages) View.VISIBLE else View.GONE
-        binding.noUpdateCheckIcon.visibility = if (app.noUpdateCheck) View.VISIBLE else View.GONE
-        binding.needsUpdateIcon.visibility = if (app.needsUpdate) View.VISIBLE else View.GONE
-        binding.appBuilds.removeAllViews()
+        viewHolder.disabledIcon.visibility = if (app.disabled) View.VISIBLE else View.GONE
+        viewHolder.archivedIcon.visibility = if (app.archived) View.VISIBLE else View.GONE
+        viewHolder.noPackagesIcon.visibility = if (app.noPackages) View.VISIBLE else View.GONE
+        viewHolder.noUpdateCheckIcon.visibility = if (app.noUpdateCheck) View.VISIBLE else View.GONE
+        viewHolder.needsUpdateIcon.visibility = if (app.needsUpdate) View.VISIBLE else View.GONE
+        viewHolder.appBuilds.removeAllViews()
         app.appBuildsByVersionCodeAndStatus
             .forEach { (_: String?, builds: List<AppBuild>) ->
                 addAppBuild(
-                    binding,
-                    inflater,
+                    viewHolder,
+                    context.layoutInflater,
                     builds
                 )
             }
-        return rowView
+        viewHolder.setListeners(onItemClickListener, onItemLongClickListener)
     }
 
+    // Return the size of your dataset (invoked by the layout manager)
+    override fun getItemCount() = appList.size
+
     private fun addAppBuild(
-        binding: ItemMainAppBinding,
+        binding: ViewHolder,
         inflater: LayoutInflater,
         builds: List<AppBuild>
     ) {
@@ -199,28 +220,23 @@ class MainAppListAdapter(
             } else {
                 val searchString = search.toString().lowercase(Locale.getDefault())
                 val newValues = buildList {
-                    addAll(allAppList
-                        .filter { app ->
-                            if (app.name?.lowercase(Locale.getDefault())
-                                    ?.contains(searchString) == true
-                            ) {
-                                return@filter true
-                            }
+                    addAll(allAppList.filter { app ->
+                        if (app.name?.lowercase(Locale.getDefault())
+                                ?.contains(searchString) == true
+                        ) {
+                            true
+                        } else {
                             app.id
                             app.id.lowercase(Locale.getDefault()).contains(searchString)
-                        })
-                    if (isEmpty()) {
-                        val apps = dbAdapter.findApps(search.toString())
-                        if (apps.isEmpty()) {
-                            add(
-                                App(
-                                    search.toString(),
-                                    context.getString(R.string.not_found_build_item_name)
-                                )
-                            )
-                        } else {
-                            addAll(apps)
                         }
+                    })
+                    if (isEmpty()) {
+                        add(
+                            App(
+                                search.toString(),
+                                context.getString(R.string.not_found_build_item_name)
+                            )
+                        )
                     }
                 }
                 results.values = newValues
@@ -232,17 +248,8 @@ class MainAppListAdapter(
         override fun publishResults(constraint: CharSequence, results: FilterResults) {
             @Suppress("UNCHECKED_CAST")
             appList = results.values as List<App>
-            if (results.count > 0) {
-                notifyDataSetChanged()
-            } else {
-                notifyDataSetInvalidated()
-            }
+            notifyDataSetChanged()
         }
-    }
-
-    override fun notifyDataSetChanged() {
-        sort()
-        super.notifyDataSetChanged()
     }
 
     /**
