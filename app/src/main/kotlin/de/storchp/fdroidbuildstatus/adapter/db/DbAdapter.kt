@@ -28,6 +28,7 @@ import de.storchp.fdroidbuildstatus.model.StatusFilter
 import okio.use
 import java.util.Date
 
+private val TAG = DbAdapter::class.java.simpleName
 
 class DbAdapter(private val context: Context) {
     private lateinit var dbHelper: DbOpenHelper
@@ -388,8 +389,7 @@ class DbAdapter(private val context: Context) {
         includeFavorites: Boolean,
         statusFilter: StatusFilter,
     ): List<App> {
-        val favourites: MutableMap<String, App> =
-            if (includeFavorites) favourites.toMutableMap() else mutableMapOf()
+        Log.i(TAG, "loadAppBuilds")
         var appFilter = ""
         if (statusFilter === StatusFilter.DISABLED) {
             appFilter = " AND a." + Apps.DISABLED + " = 1"
@@ -444,7 +444,7 @@ class DbAdapter(private val context: Context) {
                         + buildRunTypeFilter
                         + appFilter
                         + favFilter
-                        + " ORDER BY b." + Builds.ID, arrayOf<String>()
+                        + " ORDER BY a." + Apps.ID, arrayOf<String>()
             ).use { cursor ->
                 var app: App? = null
                 while (cursor.moveToNext()) {
@@ -476,54 +476,43 @@ class DbAdapter(private val context: Context) {
                         continue
                     }
                     add(app)
-                    favourites.remove(app.id)
                 }
             }
-
-            // include rest of the favorites if no other filter is set
-            if (statusFilter === StatusFilter.NONE && buildCycle === BuildCycle.NONE) {
-                addAll(favourites.values)
-            }
         }
+        Log.i(TAG, "loadAppBuilds finish")
         return apps
     }
 
     private fun createAppBuildFromCursor(cursor: Cursor): AppBuild? {
-        getBuildRunTypeFromCursor(cursor) ?: return null
-        return AppBuild(
-            cursor.getString(cursor.getColumnIndexOrThrow(Builds.VERSION_CODE)),
-            cursor.getString(cursor.getColumnIndexOrThrow(Versions.VERSION_NAME)),
-            BuildCycle.valueOf(cursor.getString(cursor.getColumnIndexOrThrow(Builds.BUILD_RUN_TYPE))),
-            BuildStatus.valueOf(cursor.getString(cursor.getColumnIndexOrThrow(Builds.STATUS))),
-            cursor.getString(cursor.getColumnIndexOrThrow(BuildRuns.DATA_COMMIT_ID))
-        )
+        return getBuildRunTypeFromCursor(cursor)?.let {
+            AppBuild(
+                versionCode = cursor.getString(cursor.getColumnIndexOrThrow(Builds.VERSION_CODE)),
+                versionName = cursor.getString(cursor.getColumnIndexOrThrow(Versions.VERSION_NAME)),
+                buildCycle = it,
+                status = BuildStatus.valueOf(cursor.getString(cursor.getColumnIndexOrThrow(Builds.STATUS))),
+                dataCommitId = cursor.getString(cursor.getColumnIndexOrThrow(BuildRuns.DATA_COMMIT_ID))
+            )
+        }
     }
 
     private fun createBuildRunFromCursor(cursor: Cursor): BuildRun? {
-        val buildRunType = getBuildRunTypeFromCursor(cursor) ?: return null
-        val buildRun = BuildRun()
-        buildRun.buildCycle = buildRunType
-        buildRun.startTimestamp =
-            cursor.getLong(cursor.getColumnIndexOrThrow(BuildRuns.START))
-        buildRun.endTimestamp =
-            cursor.getLong(cursor.getColumnIndexOrThrow(BuildRuns.END))
-        buildRun.lastModified =
-            Date(cursor.getLong(cursor.getColumnIndexOrThrow(BuildRuns.LAST_MODIFIED)))
-        buildRun.lastUpdated =
-            Date(cursor.getLong(cursor.getColumnIndexOrThrow(BuildRuns.LAST_UPDATED)))
-        buildRun.isMaxBuildTimeReached =
-            cursor.getInt(cursor.getColumnIndexOrThrow(BuildRuns.MAX_BUILD_TIME_REACHED)) == 1
-        buildRun.subcommand =
-            cursor.getString(cursor.getColumnIndexOrThrow(BuildRuns.SUBCOMMAND))
-        return buildRun
+        return getBuildRunTypeFromCursor(cursor)?.let {
+            BuildRun(
+                buildCycle = it,
+                startTimestamp = cursor.getLong(cursor.getColumnIndexOrThrow(BuildRuns.START)),
+                endTimestamp = cursor.getLong(cursor.getColumnIndexOrThrow(BuildRuns.END)),
+                lastModified = Date(cursor.getLong(cursor.getColumnIndexOrThrow(BuildRuns.LAST_MODIFIED))),
+                lastUpdated = Date(cursor.getLong(cursor.getColumnIndexOrThrow(BuildRuns.LAST_UPDATED))),
+                isMaxBuildTimeReached = cursor.getInt(cursor.getColumnIndexOrThrow(BuildRuns.MAX_BUILD_TIME_REACHED)) == 1,
+                subcommand = cursor.getString(cursor.getColumnIndexOrThrow(BuildRuns.SUBCOMMAND)),
+            )
+        }
     }
 
     private fun getBuildRunTypeFromCursor(cursor: Cursor): BuildCycle? {
-        try {
-            return BuildCycle.valueOf(cursor.getString(cursor.getColumnIndexOrThrow(BuildRuns.BUILD_RUN_TYPE)))
-        } catch (ignored: Exception) {
+        return cursor.getString(cursor.getColumnIndexOrThrow(BuildRuns.BUILD_RUN_TYPE))?.let {
+            BuildCycle.valueOf(it)
         }
-        return null
     }
 
     fun getNotificationsFor(
@@ -543,8 +532,8 @@ class DbAdapter(private val context: Context) {
             while (cursor.moveToNext()) {
                 notifiedApps.add(
                     AppNotification(
-                        cursor.getString(cursor.getColumnIndexOrThrow(Notifications.ID)),
-                        cursor.getString(cursor.getColumnIndexOrThrow(Notifications.VERSION_CODE))
+                        id = cursor.getString(cursor.getColumnIndexOrThrow(Notifications.ID)),
+                        versionCode = cursor.getString(cursor.getColumnIndexOrThrow(Notifications.VERSION_CODE))
                     )
                 )
             }
@@ -564,31 +553,16 @@ class DbAdapter(private val context: Context) {
             arrayOf(buildCycle.name)
         )
         for (appNotification in notifiedApps!!) {
-            val values = ContentValues()
-            values.put(Notifications.BUILD_RUN_TYPE, buildCycle.name)
-            values.put(Notifications.START, startTimestamp)
-            values.put(Notifications.ID, appNotification!!.id)
-            values.put(Notifications.VERSION_CODE, appNotification.versionCode)
+            val values = ContentValues().apply {
+                put(Notifications.BUILD_RUN_TYPE, buildCycle.name)
+                put(Notifications.START, startTimestamp)
+                put(Notifications.ID, appNotification!!.id)
+                put(Notifications.VERSION_CODE, appNotification.versionCode)
+            }
             db.insert(DbConstants.DATABASE_TABLE_NOTIFICATIONS, null, values)
         }
         db.setTransactionSuccessful()
         db.endTransaction()
     }
 
-    fun findApps(search: String): List<App> {
-        return buildList {
-            db.rawQuery(
-                "SELECT * FROM " + DATABASE_TABLE_APPS + " WHERE " + Apps.ID + " LIKE ? OR " + Apps.NAME + " LIKE ?",
-                arrayOf("%$search%", "%$search%")
-            ).use { cursor ->
-                while (cursor.moveToNext()) {
-                    add(createAppFromCursor(cursor))
-                }
-            }
-        }
-    }
-
-    companion object {
-        private val TAG = DbAdapter::class.java.simpleName
-    }
 }

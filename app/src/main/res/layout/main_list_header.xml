@@ -27,7 +27,7 @@
 
     <TextView
         android:id="@+id/build_status_head_build"
-        android:text="@string/build_status_head_finished"
+        android:text="@string/build_status_head_build_command"
         android:textStyle="bold"
         android:layout_gravity="start|top"
         android:layout_marginStart="8dp"

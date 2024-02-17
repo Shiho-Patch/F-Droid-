@@ -11,44 +11,75 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import de.storchp.fdroidbuildstatus.adapter.db.DbAdapter
 import de.storchp.fdroidbuildstatus.databinding.ItemMainAppbuildBinding
 import de.storchp.fdroidbuildstatus.model.App
 import de.storchp.fdroidbuildstatus.model.AppBuild
 import de.storchp.fdroidbuildstatus.model.BuildCycle
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils
-import de.storchp.fdroidbuildstatus.utils.PreferencesService
 import java.util.Locale
 
 class MainAppListAdapter(
-    context: MainActivity,
-    dbAdapter: DbAdapter,
-    preferencesService: PreferencesService,
-    buildCycle: BuildCycle,
+    private val context: Activity,
     private val onItemClickListener: AdapterView.OnItemClickListener,
     private val onItemLongClickListener: AdapterView.OnItemLongClickListener
 ) :
     RecyclerView.Adapter<MainAppListAdapter.ViewHolder>(), Filterable {
-    private val context: Activity
     private val lock = Any()
-    private val allAppList: List<App>
-    private val dbAdapter: DbAdapter
-    private var appList: List<App>
+    private var appList: List<App> = listOf()
     private var filter: ArrayFilter? = null
 
-    init {
-        allAppList = dbAdapter.loadAppBuilds(
-            buildCycle,
-            preferencesService.isShowFavouritesWithoutBuildStatus(),
-            preferencesService.getStatusFilter()
-        )
-        appList = allAppList.toList()
-        this.context = context
-        this.dbAdapter = dbAdapter
-        sort()
-    }
+    var allAppList: List<App> = listOf()
+        set(value) {
+            field = value
+            appList = value
+            notifyDataSetChanged()
+        }
 
     class ViewHolder(val view: View) : RecyclerView.ViewHolder(view) {
+
+        val favouriteIcon: ImageView = view.findViewById(R.id.favouriteIcon)
+        val disabledIcon: ImageView = view.findViewById(R.id.disabledIcon)
+        val needsUpdateIcon: ImageView = view.findViewById(R.id.needsUpdateIcon)
+        val archivedIcon: ImageView = view.findViewById(R.id.archivedIcon)
+        val noPackagesIcon: ImageView = view.findViewById(R.id.noPackagesIcon)
+        val noUpdateCheckIcon: ImageView = view.findViewById(R.id.noUpdateCheckIcon)
+        val appName: TextView = view.findViewById(R.id.app_name)
+        val appId: TextView = view.findViewById(R.id.app_id)
+        val appBuilds: LinearLayout = view.findViewById(R.id.app_builds)
+
+        init {
+            DrawableUtils.setIconWithTint(
+                view.context,
+                disabledIcon,
+                R.drawable.ic_disabled_24dp,
+                appName.currentTextColor
+            )
+            DrawableUtils.setIconWithTint(
+                view.context,
+                archivedIcon,
+                R.drawable.ic_archive_24,
+                appName.currentTextColor
+            )
+            DrawableUtils.setIconWithTint(
+                view.context,
+                noPackagesIcon,
+                R.drawable.ic_no_packages_24,
+                appName.currentTextColor
+            )
+            DrawableUtils.setIconWithTint(
+                view.context,
+                noUpdateCheckIcon,
+                R.drawable.ic_no_update_check_24,
+                appName.currentTextColor
+            )
+            DrawableUtils.setIconWithTint(
+                view.context,
+                needsUpdateIcon,
+                R.drawable.ic_upgrade_black_24dp,
+                appName.currentTextColor
+            )
+        }
+
         fun setListeners(
             onItemClickListener: AdapterView.OnItemClickListener,
             onItemLongClickListener: AdapterView.OnItemLongClickListener
@@ -62,15 +93,6 @@ class MainAppListAdapter(
             }
         }
 
-        val favouriteIcon: ImageView = view.findViewById(R.id.favouriteIcon)
-        val disabledIcon: ImageView = view.findViewById(R.id.disabledIcon)
-        val needsUpdateIcon: ImageView = view.findViewById(R.id.needsUpdateIcon)
-        val archivedIcon: ImageView = view.findViewById(R.id.archivedIcon)
-        val noPackagesIcon: ImageView = view.findViewById(R.id.noPackagesIcon)
-        val noUpdateCheckIcon: ImageView = view.findViewById(R.id.noUpdateCheckIcon)
-        val appName: TextView = view.findViewById(R.id.app_name)
-        val appId: TextView = view.findViewById(R.id.app_id)
-        val appBuilds: LinearLayout = view.findViewById(R.id.app_builds)
 
     }
 
@@ -95,42 +117,6 @@ class MainAppListAdapter(
         val app = appList[position]
         viewHolder.appName.text = app.name
         viewHolder.appId.text = app.id
-        DrawableUtils.setIconWithTint(
-            context,
-            viewHolder.disabledIcon,
-            R.drawable.ic_disabled_24dp,
-            viewHolder.appName.currentTextColor
-        )
-        DrawableUtils.setIconWithTint(
-            context,
-            viewHolder.archivedIcon,
-            R.drawable.ic_archive_24,
-            viewHolder.appName.currentTextColor
-        )
-        DrawableUtils.setIconWithTint(
-            context,
-            viewHolder.noPackagesIcon,
-            R.drawable.ic_no_packages_24,
-            viewHolder.appName.currentTextColor
-        )
-        DrawableUtils.setIconWithTint(
-            context,
-            viewHolder.noUpdateCheckIcon,
-            R.drawable.ic_no_update_check_24,
-            viewHolder.appName.currentTextColor
-        )
-        DrawableUtils.setIconWithTint(
-            context,
-            viewHolder.needsUpdateIcon,
-            R.drawable.ic_upgrade_black_24dp,
-            viewHolder.appName.currentTextColor
-        )
-        DrawableUtils.setIconWithTint(
-            context,
-            viewHolder.favouriteIcon,
-            app.favouriteIcon,
-            viewHolder.appName.currentTextColor
-        )
         viewHolder.disabledIcon.visibility = if (app.disabled) View.VISIBLE else View.GONE
         viewHolder.archivedIcon.visibility = if (app.archived) View.VISIBLE else View.GONE
         viewHolder.noPackagesIcon.visibility = if (app.noPackages) View.VISIBLE else View.GONE
@@ -146,9 +132,15 @@ class MainAppListAdapter(
                 )
             }
         viewHolder.setListeners(onItemClickListener, onItemLongClickListener)
+
+        DrawableUtils.setIconWithTint(
+            context,
+            viewHolder.favouriteIcon,
+            app.favouriteIcon,
+            viewHolder.appName.currentTextColor
+        )
     }
 
-    // Return the size of your dataset (invoked by the layout manager)
     override fun getItemCount() = appList.size
 
     private fun addAppBuild(
@@ -190,19 +182,18 @@ class MainAppListAdapter(
         bindingBuild: ImageView,
         builds: List<AppBuild>,
         buildCycle: BuildCycle,
-        color: Int
+        color: Int,
     ) {
-        bindingBuild.visibility = if (builds
-                .any { (_, _, buildCycle1): AppBuild -> buildCycle1 === buildCycle }
-        ) View.VISIBLE else View.GONE
-        DrawableUtils.setIconWithTint(context, bindingBuild, buildCycle.iconRes, color)
+        if (builds.any { (_, _, appBuildCycle): AppBuild -> appBuildCycle === buildCycle }) {
+            bindingBuild.visibility = View.VISIBLE
+            DrawableUtils.setIconWithTint(context, bindingBuild, buildCycle.iconRes, color)
+        } else {
+            bindingBuild.visibility = View.GONE
+        }
     }
 
     override fun getFilter(): Filter {
-        if (filter == null) {
-            filter = ArrayFilter()
-        }
-        return filter!!
+        return filter ?: ArrayFilter()
     }
 
     /**
@@ -252,13 +243,4 @@ class MainAppListAdapter(
         }
     }
 
-    /**
-     * Sort favourites over running build over failed build
-     */
-    private fun sort() {
-        appList = appList.sortedWith(
-            Comparator.comparing(App::favourite)
-                .thenComparing { (_, _, _, _, _, _, _, _, _, appBuilds): App -> appBuilds.size }
-                .reversed().thenComparing(App::id))
-    }
 }

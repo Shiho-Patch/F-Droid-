@@ -27,6 +27,7 @@ import androidx.appcompat.content.res.AppCompatResources
 import androidx.appcompat.view.menu.MenuBuilder
 import androidx.appcompat.widget.PopupMenu
 import androidx.appcompat.widget.SearchView
+import androidx.recyclerview.widget.ConcatAdapter
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
@@ -39,14 +40,12 @@ import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidClient
 import de.storchp.fdroidbuildstatus.adapter.fdroid.RunningResult
 import de.storchp.fdroidbuildstatus.adapter.fdroid.UpdateResult
 import de.storchp.fdroidbuildstatus.databinding.ActivityMainBinding
-import de.storchp.fdroidbuildstatus.databinding.MainListHeaderBinding
 import de.storchp.fdroidbuildstatus.model.App
 import de.storchp.fdroidbuildstatus.model.BuildCycle
 import de.storchp.fdroidbuildstatus.model.BuildRun
 import de.storchp.fdroidbuildstatus.model.StatusFilter
 import de.storchp.fdroidbuildstatus.monitor.MonitorJobService
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils
-import de.storchp.fdroidbuildstatus.utils.FormatUtils
 import de.storchp.fdroidbuildstatus.utils.NotificationUtils
 import de.storchp.fdroidbuildstatus.utils.PreferencesService
 import de.storchp.fdroidbuildstatus.utils.Time
@@ -67,8 +66,8 @@ class MainActivity : AppCompatActivity() {
     lateinit var fdroidClient: FdroidClient
 
     private lateinit var binding: ActivityMainBinding
-    private lateinit var headerBinding: MainListHeaderBinding
-    private var adapter: MainAppListAdapter? = null
+    private lateinit var headerAdapter: MainAppListHeaderAdapter
+    private lateinit var appListAdapter: MainAppListAdapter
     private val runningFetches = AtomicInteger(0)
     private var lastSearch: String? = null
     private var recyclerViewState: Bundle? = null
@@ -76,9 +75,7 @@ class MainActivity : AppCompatActivity() {
     private val detailActivityResultLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { _: ActivityResult? ->
-        if (adapter != null) {
-            adapter!!.notifyDataSetChanged()
-        }
+        appListAdapter.notifyDataSetChanged()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -87,10 +84,12 @@ class MainActivity : AppCompatActivity() {
             layoutInflater
         )
         setContentView(binding.root)
-        headerBinding = MainListHeaderBinding.inflate(
-            layoutInflater
-        )
-        // TODO: binding.buildList.addHeaderView(headerBinding.root)
+
+        headerAdapter = MainAppListHeaderAdapter()
+        appListAdapter = MainAppListAdapter(this, onItemClickListener, onItemLongClickListener)
+        val concatAdapter = ConcatAdapter(headerAdapter, appListAdapter)
+        binding.buildList.adapter = concatAdapter
+
         NotificationUtils.cancelNewBuildNotification(this)
         if (intent != null) {
             onNewIntent(intent)
@@ -113,7 +112,7 @@ class MainActivity : AppCompatActivity() {
 
     private val onItemClickListener =
         OnItemClickListener { _: AdapterView<*>?, _: View?, position: Int, _: Long ->
-            val app = adapter!!.getItemForPosition(position)
+            val app = appListAdapter.getItemForPosition(position)
             if (app != null) {
                 val detailIntent = Intent(this, DetailActivity::class.java)
                 detailIntent.putExtra(EXTRA_BUILD_ITEM_ID, app.id)
@@ -122,7 +121,7 @@ class MainActivity : AppCompatActivity() {
         }
     private val onItemLongClickListener =
         OnItemLongClickListener { _: AdapterView<*>?, _: View?, position: Int, _: Long ->
-            val app = adapter!!.getItemForPosition(position)
+            val app = appListAdapter.getItemForPosition(position)
             if (app != null) {
                 if (getString(R.string.not_found_build_item_name) == app.name) {
                     AlertDialog.Builder(this@MainActivity)
@@ -375,7 +374,7 @@ class MainActivity : AppCompatActivity() {
     private fun toggleFavourite(item: App, position: Int) {
         item.favourite = !item.favourite
         dbAdapter.toggleFavourite(item.id)
-        adapter!!.notifyItemChanged(position)
+        appListAdapter.notifyItemChanged(position - 1)
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -469,16 +468,13 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun reloadList(buildCycle: BuildCycle, cachedBuildRuns: Map<BuildCycle, BuildRun>?) {
-        setBuildStatusText(cachedBuildRuns ?: dbAdapter.loadBuildRuns())
-        adapter = MainAppListAdapter(
-            this@MainActivity,
-            dbAdapter,
-            preferencesService,
+        headerAdapter.setBuildStatusText(cachedBuildRuns ?: dbAdapter.loadBuildRuns())
+
+        appListAdapter.allAppList = dbAdapter.loadAppBuilds(
             buildCycle,
-            onItemClickListener,
-            onItemLongClickListener
+            preferencesService.isShowFavouritesWithoutBuildStatus(),
+            preferencesService.getStatusFilter()
         )
-        binding.buildList.adapter = adapter
         if (!TextUtils.isEmpty(lastSearch)) {
             searchList(lastSearch)
         }
@@ -507,70 +503,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun setBuildStatusText(buildRuns: Map<BuildCycle, BuildRun>?) {
-        buildRuns?.get(BuildCycle.RUNNING)?.apply {
-            headerBinding.buildStatusHeadRunning.text =
-                getString(R.string.build_status_head_running_command, subcommand)
-            headerBinding.buildStatusStartRunning.text =
-                FormatUtils.formatShortDateTime(startTimestamp)
-            headerBinding.buildStatusEndRunning.text =
-                if (endTimestamp > 0) FormatUtils.formatShortDateTime(
-                    endTimestamp
-                ) else ""
-            headerBinding.buildStatusLastModifiedRunning.text =
-                FormatUtils.formatShortDateTime(lastModified.time)
-            headerBinding.buildStatusBuildsRunning.text = getNumberOfBuildsText()
-        } ?: {
-            headerBinding.buildStatusHeadRunning.setText(R.string.build_status_head_running)
-            headerBinding.buildStatusStartRunning.text = ""
-            headerBinding.buildStatusEndRunning.text = ""
-            headerBinding.buildStatusLastModifiedRunning.text = ""
-            headerBinding.buildStatusBuildsRunning.text = ""
-        }
-
-        buildRuns?.get(BuildCycle.BUILD)?.apply {
-            headerBinding.buildStatusHeadBuild.setText(R.string.build_status_head_build_command)
-            headerBinding.buildStatusStartBuild.text =
-                FormatUtils.formatShortDateTime(startTimestamp)
-            headerBinding.buildStatusEndBuild.text =
-                FormatUtils.formatShortDateTime(endTimestamp)
-            headerBinding.buildStatusLastModifiedBuild.text =
-                FormatUtils.formatShortDateTime(lastModified.time)
-            headerBinding.buildStatusBuildsBuild.text = getNumberOfBuildsText()
-            if (isMaxBuildTimeReached) {
-                DrawableUtils.setCompoundDrawablesRight(
-                    this@MainActivity,
-                    headerBinding.buildStatusEndBuild,
-                    R.drawable.ic_error_outline_24px,
-                    headerBinding.buildStatusEnd.currentTextColor
-                )
-                headerBinding.buildStatusEndBuild.compoundDrawablePadding = 5
-            } else {
-                headerBinding.buildStatusEndBuild.setCompoundDrawables(null, null, null, null)
-            }
-        } ?: {
-            headerBinding.buildStatusStartBuild.text = ""
-            headerBinding.buildStatusEndBuild.text = ""
-            headerBinding.buildStatusEndBuild.setCompoundDrawables(null, null, null, null)
-            headerBinding.buildStatusLastModifiedBuild.text = ""
-            headerBinding.buildStatusBuildsBuild.text = ""
-        }
-
-        buildRuns?.get(BuildCycle.UPDATE)?.apply {
-            headerBinding.buildStatusStartUpdate.text =
-                FormatUtils.formatShortDateTime(startTimestamp)
-            headerBinding.buildStatusEndUpdate.text =
-                FormatUtils.formatShortDateTime(endTimestamp)
-            headerBinding.buildStatusLastModifiedUpdate.text =
-                FormatUtils.formatShortDateTime(lastModified.time)
-            headerBinding.buildStatusBuildsUpdate.text = getNumberOfBuildsText()
-        } ?: {
-            headerBinding.buildStatusStartUpdate.text = ""
-            headerBinding.buildStatusEndUpdate.text = ""
-            headerBinding.buildStatusLastModifiedUpdate.text = ""
-            headerBinding.buildStatusBuildsUpdate.text = ""
-        }
-    }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.menu_main, menu)
@@ -622,7 +554,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun searchList(search: String?) {
         lastSearch = search?.trim { it <= ' ' }
-        adapter!!.filter.filter(lastSearch)
+        appListAdapter.filter.filter(lastSearch)
     }
 
     private var settingsActivityResultLauncher = registerForActivityResult(
