@@ -9,7 +9,6 @@ import android.graphics.drawable.InsetDrawable
 import android.net.Uri
 import android.os.Bundle
 import android.os.Parcelable
-import android.text.TextUtils
 import android.util.Log
 import android.util.TypedValue
 import android.view.Menu
@@ -42,7 +41,6 @@ import de.storchp.fdroidbuildstatus.adapter.fdroid.UpdateResult
 import de.storchp.fdroidbuildstatus.databinding.ActivityMainBinding
 import de.storchp.fdroidbuildstatus.model.App
 import de.storchp.fdroidbuildstatus.model.BuildCycle
-import de.storchp.fdroidbuildstatus.model.BuildRun
 import de.storchp.fdroidbuildstatus.model.StatusFilter
 import de.storchp.fdroidbuildstatus.monitor.MonitorJobService
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils
@@ -75,7 +73,7 @@ class MainActivity : AppCompatActivity() {
     private val detailActivityResultLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { _: ActivityResult? ->
-        appListAdapter.notifyDataSetChanged()
+        reloadList()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -408,9 +406,7 @@ class MainActivity : AppCompatActivity() {
         if (isInProgress()) {
             return
         }
-        val buildCycle = preferencesService.getBuildCycleFilter()
-        val buildRuns = dbAdapter.loadBuildRuns()
-        reloadList(buildCycle, buildRuns)
+        reloadList()
         if (!forceUpdate && System.currentTimeMillis() - preferencesService.getLastUpdateLoaded() < Time.ONE_HOUR) {
             return
         }
@@ -419,7 +415,7 @@ class MainActivity : AppCompatActivity() {
             val result = response.value()
             if (response.status() == ApiResponse.Status.SUCCESS) {
                 dbAdapter.saveUpdate(result!!, false)
-                reloadList(preferencesService.getBuildCycleFilter(), null)
+                reloadList()
             } else {
                 Toast.makeText(
                     baseContext,
@@ -434,7 +430,7 @@ class MainActivity : AppCompatActivity() {
             val buildRun = response.value()
             if (response.status() == ApiResponse.Status.SUCCESS) {
                 dbAdapter.saveBuildRun(buildRun, BuildCycle.BUILD)
-                reloadList(buildCycle, null)
+                reloadList()
             } else {
                 Toast.makeText(
                     baseContext,
@@ -450,10 +446,10 @@ class MainActivity : AppCompatActivity() {
                 val result = response.value()
                 if (result is BuildResult) {
                     dbAdapter.saveBuildRun(result, BuildCycle.RUNNING)
-                    reloadList(preferencesService.getBuildCycleFilter(), null)
+                    reloadList()
                 } else if (result is UpdateResult) {
                     dbAdapter.saveUpdate(result, true)
-                    reloadList(preferencesService.getBuildCycleFilter(), null)
+                    reloadList()
                 }
             } else {
                 Toast.makeText(
@@ -467,17 +463,15 @@ class MainActivity : AppCompatActivity() {
         preferencesService.setLastUpdateLoadedNow()
     }
 
-    private fun reloadList(buildCycle: BuildCycle, cachedBuildRuns: Map<BuildCycle, BuildRun>?) {
-        headerAdapter.setBuildStatusText(cachedBuildRuns ?: dbAdapter.loadBuildRuns())
+    private fun reloadList() {
+        headerAdapter.setBuildStatusText(dbAdapter.loadBuildRuns())
 
-        appListAdapter.allAppList = dbAdapter.loadAppBuilds(
-            buildCycle,
+        appListAdapter.appList = dbAdapter.loadAppBuilds(
+            preferencesService.getBuildCycleFilter(),
             preferencesService.isShowFavouritesWithoutBuildStatus(),
-            preferencesService.getStatusFilter()
+            preferencesService.getStatusFilter(),
+            lastSearch,
         )
-        if (!TextUtils.isEmpty(lastSearch)) {
-            searchList(lastSearch)
-        }
     }
 
     private fun startProgress() {
@@ -554,7 +548,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun searchList(search: String?) {
         lastSearch = search?.trim { it <= ' ' }
-        appListAdapter.filter.filter(lastSearch)
+        reloadList()
     }
 
     private var settingsActivityResultLauncher = registerForActivityResult(

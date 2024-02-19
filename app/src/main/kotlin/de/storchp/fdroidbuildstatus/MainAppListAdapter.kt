@@ -1,12 +1,11 @@
 package de.storchp.fdroidbuildstatus
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.AdapterView
-import android.widget.Filter
-import android.widget.Filterable
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -16,22 +15,17 @@ import de.storchp.fdroidbuildstatus.model.App
 import de.storchp.fdroidbuildstatus.model.AppBuild
 import de.storchp.fdroidbuildstatus.model.BuildCycle
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils
-import java.util.Locale
 
 class MainAppListAdapter(
     private val context: Activity,
     private val onItemClickListener: AdapterView.OnItemClickListener,
     private val onItemLongClickListener: AdapterView.OnItemLongClickListener
 ) :
-    RecyclerView.Adapter<MainAppListAdapter.ViewHolder>(), Filterable {
-    private val lock = Any()
-    private var appList: List<App> = listOf()
-    private var filter: ArrayFilter? = null
-
-    var allAppList: List<App> = listOf()
+    RecyclerView.Adapter<MainAppListAdapter.ViewHolder>() {
+    var appList: List<App> = listOf()
+        @SuppressLint("NotifyDataSetChanged")
         set(value) {
             field = value
-            appList = value
             notifyDataSetChanged()
         }
 
@@ -92,7 +86,6 @@ class MainAppListAdapter(
                 true
             }
         }
-
 
     }
 
@@ -189,57 +182,6 @@ class MainAppListAdapter(
             DrawableUtils.setIconWithTint(context, bindingBuild, buildCycle.iconRes, color)
         } else {
             bindingBuild.visibility = View.GONE
-        }
-    }
-
-    override fun getFilter(): Filter {
-        return filter ?: ArrayFilter()
-    }
-
-    /**
-     * An array filters constrains the content of the array adapter with a prefix. Each
-     * item that does not start with the supplied prefix is removed from the list.
-     */
-    private inner class ArrayFilter : Filter() {
-        override fun performFiltering(search: CharSequence): FilterResults {
-            val results = FilterResults()
-            if (search.isEmpty()) {
-                synchronized(lock) {
-                    results.values = allAppList.toList()
-                    results.count = allAppList.size
-                }
-            } else {
-                val searchString = search.toString().lowercase(Locale.getDefault())
-                val newValues = buildList {
-                    addAll(allAppList.filter { app ->
-                        if (app.name?.lowercase(Locale.getDefault())
-                                ?.contains(searchString) == true
-                        ) {
-                            true
-                        } else {
-                            app.id
-                            app.id.lowercase(Locale.getDefault()).contains(searchString)
-                        }
-                    })
-                    if (isEmpty()) {
-                        add(
-                            App(
-                                search.toString(),
-                                context.getString(R.string.not_found_build_item_name)
-                            )
-                        )
-                    }
-                }
-                results.values = newValues
-                results.count = newValues.size
-            }
-            return results
-        }
-
-        override fun publishResults(constraint: CharSequence, results: FilterResults) {
-            @Suppress("UNCHECKED_CAST")
-            appList = results.values as List<App>
-            notifyDataSetChanged()
         }
     }
 

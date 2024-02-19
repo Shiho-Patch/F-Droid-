@@ -4,6 +4,7 @@ import android.content.ContentValues
 import android.content.Context
 import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
+import android.text.TextUtils
 import android.util.Log
 import de.storchp.fdroidbuildstatus.adapter.db.DbConstants.Apps
 import de.storchp.fdroidbuildstatus.adapter.db.DbConstants.BuildRuns
@@ -388,6 +389,7 @@ class DbAdapter(private val context: Context) {
         buildCycle: BuildCycle,
         includeFavorites: Boolean,
         statusFilter: StatusFilter,
+        search: String?,
     ): List<App> {
         Log.i(TAG, "loadAppBuilds")
         var appFilter = ""
@@ -419,6 +421,13 @@ class DbAdapter(private val context: Context) {
         if (includeFavorites) {
             favFilter = " AND a." + Apps.FAVOURITE + " = 1"
         }
+        val selectionArgs = mutableListOf<String>()
+        var searchFilter = ""
+        if (!TextUtils.isEmpty(search)) {
+            searchFilter = " AND (a." + Apps.NAME + " LIKE ? OR a." + Apps.ID + " LIKE ?)"
+            selectionArgs.add("%$search%")
+            selectionArgs.add("%$search%")
+        }
 
         val apps = buildList {
             db.rawQuery(
@@ -444,7 +453,8 @@ class DbAdapter(private val context: Context) {
                         + buildRunTypeFilter
                         + appFilter
                         + favFilter
-                        + " ORDER BY a." + Apps.ID, arrayOf<String>()
+                        + searchFilter
+                        + " ORDER BY a." + Apps.ID, selectionArgs.toTypedArray()
             ).use { cursor ->
                 var app: App? = null
                 while (cursor.moveToNext()) {
