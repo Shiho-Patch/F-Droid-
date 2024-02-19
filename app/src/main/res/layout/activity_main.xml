@@ -25,10 +25,11 @@
         android:layout_below="@+id/progressBar"
         android:layout_above="@+id/chipScrollView">
 
-        <ListView
+        <androidx.recyclerview.widget.RecyclerView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:id="@+id/build_list"
+            app:layoutManager="LinearLayoutManager"
             android:scrollX="0px"
             android:scrollY="0px"
             android:scrollbarAlwaysDrawVerticalTrack="true"

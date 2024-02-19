@@ -7,11 +7,8 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.graphics.drawable.InsetDrawable
 import android.net.Uri
-import android.os.Build.VERSION
-import android.os.Build.VERSION_CODES
 import android.os.Bundle
 import android.os.Parcelable
-import android.text.TextUtils
 import android.util.Log
 import android.util.TypedValue
 import android.view.Menu
@@ -29,6 +26,9 @@ import androidx.appcompat.content.res.AppCompatResources
 import androidx.appcompat.view.menu.MenuBuilder
 import androidx.appcompat.widget.PopupMenu
 import androidx.appcompat.widget.SearchView
+import androidx.recyclerview.widget.ConcatAdapter
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
@@ -41,19 +41,18 @@ import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidClient
 import de.storchp.fdroidbuildstatus.adapter.fdroid.RunningResult
 import de.storchp.fdroidbuildstatus.adapter.fdroid.UpdateResult
 import de.storchp.fdroidbuildstatus.databinding.ActivityMainBinding
-import de.storchp.fdroidbuildstatus.databinding.MainListHeaderBinding
 import de.storchp.fdroidbuildstatus.model.App
 import de.storchp.fdroidbuildstatus.model.BuildCycle
-import de.storchp.fdroidbuildstatus.model.BuildRun
 import de.storchp.fdroidbuildstatus.model.StatusFilter
 import de.storchp.fdroidbuildstatus.monitor.MonitorJobService
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils
-import de.storchp.fdroidbuildstatus.utils.FormatUtils
 import de.storchp.fdroidbuildstatus.utils.NotificationUtils
 import de.storchp.fdroidbuildstatus.utils.PreferencesService
 import de.storchp.fdroidbuildstatus.utils.Time
 import java.util.concurrent.atomic.AtomicInteger
 import javax.inject.Inject
+
+private val VISIBLE_THRESHOLD = 10
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
@@ -68,18 +67,16 @@ class MainActivity : AppCompatActivity() {
     lateinit var fdroidClient: FdroidClient
 
     private lateinit var binding: ActivityMainBinding
-    private lateinit var headerBinding: MainListHeaderBinding
-    private var adapter: MainAppListAdapter? = null
+    private lateinit var headerAdapter: MainAppListHeaderAdapter
+    private lateinit var appListAdapter: MainAppListAdapter
     private val runningFetches = AtomicInteger(0)
     private var lastSearch: String? = null
-    private var listInstanceState: Parcelable? = null
+    private var recyclerViewState: Bundle? = null
 
     private val detailActivityResultLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { _: ActivityResult? ->
-        if (adapter != null) {
-            adapter!!.notifyDataSetChanged()
-        }
+        reloadList()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -88,58 +85,31 @@ class MainActivity : AppCompatActivity() {
             layoutInflater
         )
         setContentView(binding.root)
-        headerBinding = MainListHeaderBinding.inflate(
-            layoutInflater
-        )
-        binding.buildList.addHeaderView(headerBinding.root)
-        binding.buildList.onItemClickListener =
-            OnItemClickListener { _: AdapterView<*>?, _: View?, position: Int, _: Long ->
-                val app = adapter!!.getItemForPosition(position)
-                if (app != null) {
-                    val detailIntent = Intent(this, DetailActivity::class.java)
-                    detailIntent.putExtra(EXTRA_BUILD_ITEM_ID, app.id)
-                    detailActivityResultLauncher.launch(detailIntent)
+
+        headerAdapter = MainAppListHeaderAdapter()
+        appListAdapter = MainAppListAdapter(this, onItemClickListener, onItemLongClickListener)
+        val concatAdapter = ConcatAdapter(headerAdapter, appListAdapter)
+        binding.buildList.adapter = concatAdapter
+        binding.buildList.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                super.onScrolled(recyclerView, dx, dy)
+
+                val layoutManager = recyclerView.layoutManager as LinearLayoutManager
+                val totalItemCount = layoutManager.itemCount
+                val lastVisibleItem = layoutManager.findLastVisibleItemPosition()
+
+                if (totalItemCount <= lastVisibleItem + VISIBLE_THRESHOLD) {
+                    loadMoreItems()
                 }
             }
-        binding.buildList.onItemLongClickListener =
-            OnItemLongClickListener { _: AdapterView<*>?, _: View?, position: Int, _: Long ->
-                val app = adapter!!.getItemForPosition(position)
-                if (app != null) {
-                    if (getString(R.string.not_found_build_item_name) == app.name) {
-                        AlertDialog.Builder(this@MainActivity)
-                            .setIcon(R.mipmap.ic_launcher)
-                            .setTitle(R.string.app_name)
-                            .setMessage(
-                                applicationContext.getString(
-                                    R.string.add_not_found_app_as_favourite,
-                                    app.id
-                                )
-                            )
-                            .setNeutralButton(android.R.string.ok) { _: DialogInterface?, _: Int ->
-                                toggleFavourite(
-                                    app
-                                )
-                            }
-                            .create().show()
-                    } else {
-                        toggleFavourite(app)
-                    }
-                }
-                true
-            }
+        })
+
         NotificationUtils.cancelNewBuildNotification(this)
         if (intent != null) {
             onNewIntent(intent)
         }
         if (!preferencesService.isRepoIndexLoaded()) {
             loadIndex()
-        }
-        if (savedInstanceState != null) {
-            listInstanceState = if (VERSION.SDK_INT >= VERSION_CODES.TIRAMISU) {
-                savedInstanceState.getParcelable(LIST_INSTANCE_STATE, Parcelable::class.java)
-            } else {
-                @Suppress("DEPRECATION") savedInstanceState.getParcelable(LIST_INSTANCE_STATE)
-            }
         }
         binding.chipCycle.setOnClickListener { v: View -> showBuildCycleMenu(v) }
         binding.chipStatus.setOnClickListener { v: View -> showBuildStatusMenu(v) }
@@ -153,6 +123,40 @@ class MainActivity : AppCompatActivity() {
             binding.pullToRefresh.isRefreshing = false
         }
     }
+
+    private val onItemClickListener =
+        OnItemClickListener { _: AdapterView<*>?, _: View?, position: Int, _: Long ->
+            val app = appListAdapter.getItemForPosition(position)
+            if (app != null) {
+                val detailIntent = Intent(this, DetailActivity::class.java)
+                detailIntent.putExtra(EXTRA_BUILD_ITEM_ID, app.id)
+                detailActivityResultLauncher.launch(detailIntent)
+            }
+        }
+    private val onItemLongClickListener =
+        OnItemLongClickListener { _: AdapterView<*>?, _: View?, position: Int, _: Long ->
+            val app = appListAdapter.getItemForPosition(position)
+            if (app != null) {
+                if (getString(R.string.not_found_build_item_name) == app.name) {
+                    AlertDialog.Builder(this@MainActivity)
+                        .setIcon(R.mipmap.ic_launcher)
+                        .setTitle(R.string.app_name)
+                        .setMessage(
+                            applicationContext.getString(
+                                R.string.add_not_found_app_as_favourite,
+                                app.id
+                            )
+                        )
+                        .setNeutralButton(android.R.string.ok) { _: DialogInterface?, _: Int ->
+                            toggleFavourite(app, position)
+                        }
+                        .create().show()
+                } else {
+                    toggleFavourite(app, position)
+                }
+            }
+            true
+        }
 
     private fun showBuildCycleMenu(v: View) {
         val popup = PopupMenu(this, v)
@@ -327,8 +331,9 @@ class MainActivity : AppCompatActivity() {
         binding.chipFavourite.setTextColor(getChipForegroundColor(checked))
         binding.chipFavourite.setChipStrokeColorResource(if (checked) R.color.colorPrimary else R.color.colorForeground)
         loadData()
-        if (listInstanceState != null) {
-            binding.buildList.onRestoreInstanceState(listInstanceState)
+        if (recyclerViewState != null) {
+            val listState: Parcelable? = recyclerViewState!!.getParcelable(LIST_INSTANCE_STATE)
+            binding.buildList.layoutManager?.onRestoreInstanceState(listState)
         }
     }
 
@@ -364,29 +369,8 @@ class MainActivity : AppCompatActivity() {
 
     private fun setChipCycle() {
         val buildCycleFilter = preferencesService.getBuildCycleFilter()
-        val cycleText: String
-        when (buildCycleFilter) {
-            BuildCycle.RUNNING -> {
-                cycleText = getString(R.string.bottom_bar_running)
-                setChipColorWithIcon(binding.chipCycle, R.drawable.ic_directions_run_24px, true)
-            }
-
-            BuildCycle.BUILD -> {
-                cycleText = getString(R.string.bottom_bar_build)
-                setChipColorWithIcon(binding.chipCycle, R.drawable.ic_build_24, true)
-            }
-
-            BuildCycle.UPDATE -> {
-                cycleText = getString(R.string.bottom_bar_update)
-                setChipColorWithIcon(binding.chipCycle, R.drawable.ic_upgrade_black_24dp, true)
-            }
-
-            else -> {
-                cycleText = getString(R.string.build_cycle)
-                setChipColorWithIcon(binding.chipCycle, 0, false)
-            }
-        }
-        binding.chipCycle.text = cycleText
+        setChipColorWithIcon(binding.chipCycle, buildCycleFilter.iconRes, buildCycleFilter.isFilter)
+        binding.chipCycle.text = getString(buildCycleFilter.labelRes)
     }
 
     private fun toggleFavouriteFilter() {
@@ -397,10 +381,10 @@ class MainActivity : AppCompatActivity() {
         loadData()
     }
 
-    private fun toggleFavourite(item: App) {
+    private fun toggleFavourite(item: App, position: Int) {
         item.favourite = !item.favourite
         dbAdapter.toggleFavourite(item.id)
-        adapter!!.notifyDataSetChanged()
+        appListAdapter.notifyItemChanged(position - 1)
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -434,9 +418,7 @@ class MainActivity : AppCompatActivity() {
         if (isInProgress()) {
             return
         }
-        val buildCycle = preferencesService.getBuildCycleFilter()
-        val buildRuns = dbAdapter.loadBuildRuns()
-        reloadList(buildCycle, buildRuns)
+        reloadList()
         if (!forceUpdate && System.currentTimeMillis() - preferencesService.getLastUpdateLoaded() < Time.ONE_HOUR) {
             return
         }
@@ -445,7 +427,7 @@ class MainActivity : AppCompatActivity() {
             val result = response.value()
             if (response.status() == ApiResponse.Status.SUCCESS) {
                 dbAdapter.saveUpdate(result!!, false)
-                reloadList(preferencesService.getBuildCycleFilter(), null)
+                reloadList()
             } else {
                 Toast.makeText(
                     baseContext,
@@ -460,7 +442,7 @@ class MainActivity : AppCompatActivity() {
             val buildRun = response.value()
             if (response.status() == ApiResponse.Status.SUCCESS) {
                 dbAdapter.saveBuildRun(buildRun, BuildCycle.BUILD)
-                reloadList(buildCycle, null)
+                reloadList()
             } else {
                 Toast.makeText(
                     baseContext,
@@ -476,10 +458,10 @@ class MainActivity : AppCompatActivity() {
                 val result = response.value()
                 if (result is BuildResult) {
                     dbAdapter.saveBuildRun(result, BuildCycle.RUNNING)
-                    reloadList(preferencesService.getBuildCycleFilter(), null)
+                    reloadList()
                 } else if (result is UpdateResult) {
                     dbAdapter.saveUpdate(result, true)
-                    reloadList(preferencesService.getBuildCycleFilter(), null)
+                    reloadList()
                 }
             } else {
                 Toast.makeText(
@@ -493,13 +475,28 @@ class MainActivity : AppCompatActivity() {
         preferencesService.setLastUpdateLoadedNow()
     }
 
-    private fun reloadList(buildCycle: BuildCycle, cachedBuildRuns: Map<BuildCycle, BuildRun>?) {
-        setBuildStatusText(cachedBuildRuns ?: dbAdapter.loadBuildRuns())
-        adapter = MainAppListAdapter(this@MainActivity, dbAdapter, preferencesService, buildCycle)
-        binding.buildList.adapter = adapter
-        if (!TextUtils.isEmpty(lastSearch)) {
-            searchList(lastSearch)
-        }
+    private fun reloadList() {
+        headerAdapter.setBuildStatusText(dbAdapter.loadBuildRuns())
+
+        appListAdapter.appList = dbAdapter.loadAppBuilds(
+            preferencesService.getBuildCycleFilter(),
+            preferencesService.isShowFavouritesWithoutBuildStatus(),
+            preferencesService.getStatusFilter(),
+            lastSearch,
+            null,
+        )
+    }
+
+    private fun loadMoreItems() {
+        appListAdapter.addItems(
+            dbAdapter.loadAppBuilds(
+                preferencesService.getBuildCycleFilter(),
+                preferencesService.isShowFavouritesWithoutBuildStatus(),
+                preferencesService.getStatusFilter(),
+                lastSearch,
+                appListAdapter.lastAppId
+            ),
+        )
     }
 
     private fun startProgress() {
@@ -525,70 +522,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun setBuildStatusText(buildRuns: Map<BuildCycle, BuildRun>?) {
-        buildRuns?.get(BuildCycle.RUNNING)?.apply {
-            headerBinding.buildStatusHeadRunning.text =
-                getString(R.string.build_status_head_running_command, subcommand)
-            headerBinding.buildStatusStartRunning.text =
-                FormatUtils.formatShortDateTime(startTimestamp)
-            headerBinding.buildStatusEndRunning.text =
-                if (endTimestamp > 0) FormatUtils.formatShortDateTime(
-                    endTimestamp
-                ) else ""
-            headerBinding.buildStatusLastModifiedRunning.text =
-                FormatUtils.formatShortDateTime(lastModified.time)
-            headerBinding.buildStatusBuildsRunning.text = getNumberOfBuildsText()
-        } ?: {
-            headerBinding.buildStatusHeadRunning.setText(R.string.build_status_head_running)
-            headerBinding.buildStatusStartRunning.text = ""
-            headerBinding.buildStatusEndRunning.text = ""
-            headerBinding.buildStatusLastModifiedRunning.text = ""
-            headerBinding.buildStatusBuildsRunning.text = ""
-        }
-
-        buildRuns?.get(BuildCycle.BUILD)?.apply {
-            headerBinding.buildStatusHeadBuild.setText(R.string.build_status_head_build_command)
-            headerBinding.buildStatusStartBuild.text =
-                FormatUtils.formatShortDateTime(startTimestamp)
-            headerBinding.buildStatusEndBuild.text =
-                FormatUtils.formatShortDateTime(endTimestamp)
-            headerBinding.buildStatusLastModifiedBuild.text =
-                FormatUtils.formatShortDateTime(lastModified.time)
-            headerBinding.buildStatusBuildsBuild.text = getNumberOfBuildsText()
-            if (isMaxBuildTimeReached) {
-                DrawableUtils.setCompoundDrawablesRight(
-                    this@MainActivity,
-                    headerBinding.buildStatusEndBuild,
-                    R.drawable.ic_error_outline_24px,
-                    headerBinding.buildStatusEnd.currentTextColor
-                )
-                headerBinding.buildStatusEndBuild.compoundDrawablePadding = 5
-            } else {
-                headerBinding.buildStatusEndBuild.setCompoundDrawables(null, null, null, null)
-            }
-        } ?: {
-            headerBinding.buildStatusStartBuild.text = ""
-            headerBinding.buildStatusEndBuild.text = ""
-            headerBinding.buildStatusEndBuild.setCompoundDrawables(null, null, null, null)
-            headerBinding.buildStatusLastModifiedBuild.text = ""
-            headerBinding.buildStatusBuildsBuild.text = ""
-        }
-
-        buildRuns?.get(BuildCycle.UPDATE)?.apply {
-            headerBinding.buildStatusStartUpdate.text =
-                FormatUtils.formatShortDateTime(startTimestamp)
-            headerBinding.buildStatusEndUpdate.text =
-                FormatUtils.formatShortDateTime(endTimestamp)
-            headerBinding.buildStatusLastModifiedUpdate.text =
-                FormatUtils.formatShortDateTime(lastModified.time)
-            headerBinding.buildStatusBuildsUpdate.text = getNumberOfBuildsText()
-        } ?: {
-            headerBinding.buildStatusStartUpdate.text = ""
-            headerBinding.buildStatusEndUpdate.text = ""
-            headerBinding.buildStatusLastModifiedUpdate.text = ""
-            headerBinding.buildStatusBuildsUpdate.text = ""
-        }
-    }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.menu_main, menu)
@@ -640,7 +573,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun searchList(search: String?) {
         lastSearch = search?.trim { it <= ' ' }
-        adapter!!.filter.filter(lastSearch)
+        reloadList()
     }
 
     private var settingsActivityResultLauncher = registerForActivityResult(
@@ -692,12 +625,15 @@ class MainActivity : AppCompatActivity() {
 
     public override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        outState.putParcelable(LIST_INSTANCE_STATE, binding.buildList.onSaveInstanceState())
+        //outState.putParcelable(LIST_INSTANCE_STATE, binding.buildList.onSaveInstanceState())
     }
 
     override fun onPause() {
         super.onPause()
-        listInstanceState = binding.buildList.onSaveInstanceState()
+
+        recyclerViewState = Bundle()
+        val listState: Parcelable? = binding.buildList.layoutManager?.onSaveInstanceState()
+        recyclerViewState!!.putParcelable(LIST_INSTANCE_STATE, listState)
     }
 
     companion object {
