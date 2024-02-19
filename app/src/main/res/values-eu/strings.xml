@@ -142,4 +142,7 @@
     <string name="build_status_builds">Konpilazioak:</string>
     <string name="settings_night_mode_title">Erabiltzaile-interfazearen gaia</string>
     <string name="notification_permission_needed">Jakinarazpenaren baimena behar da bigarren planoko behaketa gaitzeko.</string>
+    <string name="import_as_favourites">Inportatu gogokoen gisa</string>
+    <string name="import_result">Inportatutako %d aplikazioak gogokoen gisa</string>
+    <string name="import_no_data">Ez da daturik aurkitu inportatzeko</string>
 </resources>

@@ -143,4 +143,7 @@
     <string name="load_website_build_status_failed">Ошибка загрузки статуса сборки вебсайта: %s</string>
     <string name="build_status_head_update">обновить</string>
     <string name="bottom_bar_no_update_check">проверки обновлений нет</string>
+    <string name="import_as_favourites">Импортировать в избранное</string>
+    <string name="import_result">Импортировано %d приложений в качестве любимых</string>
+    <string name="import_no_data">Не найдено данных для импорта</string>
 </resources>

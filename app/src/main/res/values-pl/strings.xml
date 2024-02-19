@@ -29,8 +29,8 @@
     <string name="update_interval_2_hours">2 godziny</string>
     <string name="update_interval_5_hours">5 godzin</string>
     <string name="update_interval_12_hours">12 godz</string>
-    <string name="update_interval_24_hours">24 godz</string>
-    <string name="update_interval_48_hours">24 godz</string>
+    <string name="update_interval_24_hours">24 godziny</string>
+    <string name="update_interval_48_hours">48 godzin</string>
     <string name="build_status_head_running">bieganie</string>
     <string name="build_status_start">Zaczynaj:</string>
     <string name="build_status_end">Koniec:</string>
@@ -142,4 +142,7 @@
     <string name="title_activity_buildlog">Dziennik budowania</string>
     <string name="action_download_buildlog">Pobierz dziennik budowania</string>
     <string name="buildlog_title">Dziennik budowania: %s</string>
+    <string name="import_as_favourites">Importuj jako ulubione</string>
+    <string name="import_result">Zaimportowano %d aplikacji jako ulubione</string>
+    <string name="import_no_data">Nie znaleziono danych do zaimportowania</string>
 </resources>
