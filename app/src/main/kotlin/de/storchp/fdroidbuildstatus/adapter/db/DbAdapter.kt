@@ -461,8 +461,7 @@ class DbAdapter(private val context: Context) {
                     + favFilter
                     + lastAppIdFilter
                     + searchFilter
-                    + " ORDER BY a." + Apps.ID
-                    + " LIMIT 100", selectionArgs.toTypedArray()
+                    + " ORDER BY a." + Apps.ID, selectionArgs.toTypedArray()
         ).use { cursor ->
             var app: App? = null
             while (cursor.moveToNext()) {
@@ -481,7 +480,13 @@ class DbAdapter(private val context: Context) {
                     )
                 }
                 val appBuild = createAppBuildFromCursor(cursor)
-                if (appBuild != null && (!statusFilter.isBuildFilter || statusFilter === StatusFilter.SUCCESSFUL_BUILD && appBuild.status === BuildStatus.SUCCESS || statusFilter === StatusFilter.FAILED_BUILD && appBuild.status === BuildStatus.FAILED || statusFilter === StatusFilter.MISSING_BUILD && appBuild.status === BuildStatus.MISSING)) {
+                if (appBuild != null && (
+                            !statusFilter.isBuildFilter ||
+                                    (statusFilter === StatusFilter.SUCCESSFUL_BUILD && appBuild.status === BuildStatus.SUCCESS) ||
+                                    (statusFilter === StatusFilter.FAILED_BUILD && appBuild.status === BuildStatus.FAILED) ||
+                                    (statusFilter === StatusFilter.MISSING_BUILD && appBuild.status === BuildStatus.MISSING)
+                            )
+                ) {
                     app.appBuilds.add(appBuild)
                 }
                 if (apps.contains(app)) {
@@ -494,6 +499,9 @@ class DbAdapter(private val context: Context) {
                     continue
                 }
                 apps.add(app)
+                if (apps.size == 100) {
+                    break
+                }
             }
         }
         Log.i(TAG, "loadAppBuilds finish")
