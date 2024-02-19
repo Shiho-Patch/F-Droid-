@@ -27,6 +27,8 @@ import androidx.appcompat.view.menu.MenuBuilder
 import androidx.appcompat.widget.PopupMenu
 import androidx.appcompat.widget.SearchView
 import androidx.recyclerview.widget.ConcatAdapter
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
@@ -50,6 +52,7 @@ import de.storchp.fdroidbuildstatus.utils.Time
 import java.util.concurrent.atomic.AtomicInteger
 import javax.inject.Inject
 
+private val VISIBLE_THRESHOLD = 10
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
@@ -87,6 +90,19 @@ class MainActivity : AppCompatActivity() {
         appListAdapter = MainAppListAdapter(this, onItemClickListener, onItemLongClickListener)
         val concatAdapter = ConcatAdapter(headerAdapter, appListAdapter)
         binding.buildList.adapter = concatAdapter
+        binding.buildList.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                super.onScrolled(recyclerView, dx, dy)
+
+                val layoutManager = recyclerView.layoutManager as LinearLayoutManager
+                val totalItemCount = layoutManager.itemCount
+                val lastVisibleItem = layoutManager.findLastVisibleItemPosition()
+
+                if (totalItemCount <= lastVisibleItem + VISIBLE_THRESHOLD) {
+                    loadMoreItems()
+                }
+            }
+        })
 
         NotificationUtils.cancelNewBuildNotification(this)
         if (intent != null) {
@@ -471,6 +487,19 @@ class MainActivity : AppCompatActivity() {
             preferencesService.isShowFavouritesWithoutBuildStatus(),
             preferencesService.getStatusFilter(),
             lastSearch,
+            null,
+        )
+    }
+
+    private fun loadMoreItems() {
+        appListAdapter.addItems(
+            dbAdapter.loadAppBuilds(
+                preferencesService.getBuildCycleFilter(),
+                preferencesService.isShowFavouritesWithoutBuildStatus(),
+                preferencesService.getStatusFilter(),
+                lastSearch,
+                appListAdapter.lastAppId
+            ),
         )
     }
 

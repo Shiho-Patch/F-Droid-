@@ -22,12 +22,23 @@ class MainAppListAdapter(
     private val onItemLongClickListener: AdapterView.OnItemLongClickListener
 ) :
     RecyclerView.Adapter<MainAppListAdapter.ViewHolder>() {
-    var appList: List<App> = listOf()
+    var appList: MutableList<App> = mutableListOf()
         @SuppressLint("NotifyDataSetChanged")
         set(value) {
             field = value
             notifyDataSetChanged()
         }
+
+    val lastAppId: String?
+        get() {
+            return appList.lastOrNull()?.id
+        }
+
+    fun addItems(newItems: List<App>) {
+        val oldSize = appList.size
+        appList.addAll(newItems)
+        notifyItemRangeInserted(oldSize, newItems.size)
+    }
 
     class ViewHolder(val view: View) : RecyclerView.ViewHolder(view) {
 

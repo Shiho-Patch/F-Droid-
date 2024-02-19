@@ -390,7 +390,8 @@ class DbAdapter(private val context: Context) {
         includeFavorites: Boolean,
         statusFilter: StatusFilter,
         search: String?,
-    ): List<App> {
+        lastAppId: String?,
+    ): MutableList<App> {
         Log.i(TAG, "loadAppBuilds")
         var appFilter = ""
         if (statusFilter === StatusFilter.DISABLED) {
@@ -422,6 +423,11 @@ class DbAdapter(private val context: Context) {
             favFilter = " AND a." + Apps.FAVOURITE + " = 1"
         }
         val selectionArgs = mutableListOf<String>()
+        var lastAppIdFilter = ""
+        if (lastAppId != null) {
+            lastAppIdFilter = " AND a." + Apps.ID + " > ?"
+            selectionArgs.add(lastAppId)
+        }
         var searchFilter = ""
         if (!TextUtils.isEmpty(search)) {
             searchFilter = " AND (a." + Apps.NAME + " LIKE ? OR a." + Apps.ID + " LIKE ?)"
@@ -429,64 +435,65 @@ class DbAdapter(private val context: Context) {
             selectionArgs.add("%$search%")
         }
 
-        val apps = buildList {
-            db.rawQuery(
-                "SELECT b." + Builds.BUILD_RUN_TYPE
-                        + ", a." + Apps.ID
-                        + ", b." + Builds.STATUS
-                        + ", v." + Versions.VERSION_NAME
-                        + ", b." + Builds.VERSION_CODE
-                        + ", a." + Apps.SOURCE_CODE
-                        + ", a." + Apps.NAME
-                        + ", a." + Apps.FAVOURITE
-                        + ", r." + BuildRuns.DATA_COMMIT_ID
-                        + ", a." + Apps.DISABLED
-                        + ", a." + Apps.NEEDS_UPDATE
-                        + ", a." + Apps.ARCHIVED
-                        + ", a." + Apps.NO_PACKAGES
-                        + ", a." + Apps.NO_UPDATE_CHECK
-                        + " FROM " + DATABASE_TABLE_APPS + " a "
-                        + " LEFT JOIN " + DATABASE_TABLE_BUILDS + " b ON b." + Builds.ID + " = a." + Apps.ID
-                        + " LEFT JOIN " + DATABASE_TABLE_VERSIONS + " v ON b." + Builds.ID + " = v." + Versions.ID + " AND b." + Builds.VERSION_CODE + " = v." + Versions.VERSION_CODE
-                        + " LEFT JOIN " + DATABASE_TABLE_BUILD_RUNS + " r ON r." + BuildRuns.BUILD_RUN_TYPE + " = b." + BuildRuns.BUILD_RUN_TYPE
-                        + " WHERE 1 = 1 "
-                        + buildRunTypeFilter
-                        + appFilter
-                        + favFilter
-                        + searchFilter
-                        + " ORDER BY a." + Apps.ID, selectionArgs.toTypedArray()
-            ).use { cursor ->
-                var app: App? = null
-                while (cursor.moveToNext()) {
-                    val id = cursor.getString(cursor.getColumnIndexOrThrow(Apps.ID))
-                    if (app == null || app.id != id) {
-                        app = App(
-                            id = id,
-                            name = cursor.getString(cursor.getColumnIndexOrThrow(Apps.NAME)),
-                            favourite = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.FAVOURITE)) == 1,
-                            sourceCode = cursor.getString(cursor.getColumnIndexOrThrow(Apps.SOURCE_CODE)),
-                            disabled = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.DISABLED)) == 1,
-                            needsUpdate = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.NEEDS_UPDATE)) == 1,
-                            archived = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.ARCHIVED)) == 1,
-                            noPackages = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.NO_PACKAGES)) == 1,
-                            noUpdateCheck = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.NO_UPDATE_CHECK)) == 1
-                        )
-                    }
-                    val appBuild = createAppBuildFromCursor(cursor)
-                    if (appBuild != null && (!statusFilter.isBuildFilter || statusFilter === StatusFilter.SUCCESSFUL_BUILD && appBuild.status === BuildStatus.SUCCESS || statusFilter === StatusFilter.FAILED_BUILD && appBuild.status === BuildStatus.FAILED || statusFilter === StatusFilter.MISSING_BUILD && appBuild.status === BuildStatus.MISSING)) {
-                        app.appBuilds.add(appBuild)
-                    }
-                    if (contains(app)) {
-                        continue
-                    }
-                    if (statusFilter.isBuildFilter && app.appBuilds.isEmpty()) {
-                        continue
-                    }
-                    if (!statusFilter.isAppFilter && app.appBuilds.isEmpty() && !includeFavorites && buildCycle != BuildCycle.NONE && app.hasNoBuildStatusProperties()) {
-                        continue
-                    }
-                    add(app)
+        val apps = mutableListOf<App>()
+        db.rawQuery(
+            "SELECT b." + Builds.BUILD_RUN_TYPE
+                    + ", a." + Apps.ID
+                    + ", b." + Builds.STATUS
+                    + ", v." + Versions.VERSION_NAME
+                    + ", b." + Builds.VERSION_CODE
+                    + ", a." + Apps.SOURCE_CODE
+                    + ", a." + Apps.NAME
+                    + ", a." + Apps.FAVOURITE
+                    + ", r." + BuildRuns.DATA_COMMIT_ID
+                    + ", a." + Apps.DISABLED
+                    + ", a." + Apps.NEEDS_UPDATE
+                    + ", a." + Apps.ARCHIVED
+                    + ", a." + Apps.NO_PACKAGES
+                    + ", a." + Apps.NO_UPDATE_CHECK
+                    + " FROM " + DATABASE_TABLE_APPS + " a "
+                    + " LEFT JOIN " + DATABASE_TABLE_BUILDS + " b ON b." + Builds.ID + " = a." + Apps.ID
+                    + " LEFT JOIN " + DATABASE_TABLE_VERSIONS + " v ON b." + Builds.ID + " = v." + Versions.ID + " AND b." + Builds.VERSION_CODE + " = v." + Versions.VERSION_CODE
+                    + " LEFT JOIN " + DATABASE_TABLE_BUILD_RUNS + " r ON r." + BuildRuns.BUILD_RUN_TYPE + " = b." + BuildRuns.BUILD_RUN_TYPE
+                    + " WHERE 1 = 1 "
+                    + buildRunTypeFilter
+                    + appFilter
+                    + favFilter
+                    + lastAppIdFilter
+                    + searchFilter
+                    + " ORDER BY a." + Apps.ID
+                    + " LIMIT 100", selectionArgs.toTypedArray()
+        ).use { cursor ->
+            var app: App? = null
+            while (cursor.moveToNext()) {
+                val id = cursor.getString(cursor.getColumnIndexOrThrow(Apps.ID))
+                if (app == null || app.id != id) {
+                    app = App(
+                        id = id,
+                        name = cursor.getString(cursor.getColumnIndexOrThrow(Apps.NAME)),
+                        favourite = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.FAVOURITE)) == 1,
+                        sourceCode = cursor.getString(cursor.getColumnIndexOrThrow(Apps.SOURCE_CODE)),
+                        disabled = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.DISABLED)) == 1,
+                        needsUpdate = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.NEEDS_UPDATE)) == 1,
+                        archived = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.ARCHIVED)) == 1,
+                        noPackages = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.NO_PACKAGES)) == 1,
+                        noUpdateCheck = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.NO_UPDATE_CHECK)) == 1
+                    )
                 }
+                val appBuild = createAppBuildFromCursor(cursor)
+                if (appBuild != null && (!statusFilter.isBuildFilter || statusFilter === StatusFilter.SUCCESSFUL_BUILD && appBuild.status === BuildStatus.SUCCESS || statusFilter === StatusFilter.FAILED_BUILD && appBuild.status === BuildStatus.FAILED || statusFilter === StatusFilter.MISSING_BUILD && appBuild.status === BuildStatus.MISSING)) {
+                    app.appBuilds.add(appBuild)
+                }
+                if (apps.contains(app)) {
+                    continue
+                }
+                if (statusFilter.isBuildFilter && app.appBuilds.isEmpty()) {
+                    continue
+                }
+                if (!statusFilter.isAppFilter && app.appBuilds.isEmpty() && !includeFavorites && buildCycle != BuildCycle.NONE && app.hasNoBuildStatusProperties()) {
+                    continue
+                }
+                apps.add(app)
             }
         }
         Log.i(TAG, "loadAppBuilds finish")
