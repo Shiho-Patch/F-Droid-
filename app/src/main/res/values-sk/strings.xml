@@ -142,4 +142,7 @@
     <string name="build_run_type_update">Aktualizácia (update.json)</string>
     <string name="buildlog_title">zostaviť denník %s</string>
     <string name="notification_permission_needed">Na zapnutie kontroly minulosti je potrebné povolenie na oznámenie.</string>
+    <string name="import_as_favourites">Import ako obľúbené položky</string>
+    <string name="import_result">Importovaných %d aplikácií ako obľúbených</string>
+    <string name="import_no_data">Nenašli sa žiadne údaje na import</string>
 </resources>

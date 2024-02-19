@@ -100,7 +100,7 @@
     <string name="bottom_bar_build">terminé</string>
     <string name="bottom_bar_success">réussite</string>
     <string name="bottom_bar_failed">échec</string>
-    <string name="bottom_bar_running">en cours d\'exécution</string>
+    <string name="bottom_bar_running">en cours de route</string>
     <string name="bottom_bar_favorite">favori</string>
     <string name="build_log_not_found">Journal de construction non trouvé</string>
     <string name="build_status_head_running_command">%s en cours</string>
@@ -142,4 +142,7 @@
     <string name="no_packages_icon">l\'appli n\'a pas de fichiers apk</string>
     <string name="no_update_check_icon">l\'appli a désactivé la recherche de mises à jour</string>
     <string name="build_status_builds">Bâtiments :</string>
+    <string name="import_as_favourites">Importer dans les favoris</string>
+    <string name="import_result">Applications importées en tant que favorites (%d apps)</string>
+    <string name="import_no_data">Aucune donnée n\'a été trouvée pour l\'importation</string>
 </resources>

@@ -142,4 +142,7 @@
     <string name="title_activity_buildlog">Registru de compilație</string>
     <string name="action_download_buildlog">Descărcați registrul de compilație</string>
     <string name="buildlog_title">Registru de compilație: %s</string>
+    <string name="import_as_favourites">Importați ca favorite</string>
+    <string name="import_result">Ați importat %d aplicații ca favorite</string>
+    <string name="import_no_data">Nu s-au găsit date pentru import</string>
 </resources>

@@ -82,7 +82,7 @@
     <string name="ic_source_24px_label">Összeállítási metaadatok megnyitása</string>
     <string name="ic_star_border_24px_label">Nincs kedvenc alkalmazás</string>
     <string name="legend_title">Jelmagyarázat</string>
-    <string name="ic_upgrade_black_24dp_label">Az alkalmazás frissítésre szorul</string>
+    <string name="ic_upgrade_black_24dp_label">Az alkalmazásnak frissítésre / frissítési ciklusra van szüksége</string>
     <string name="ic_error_outline_24px_label">Sikertelen összeállítás, befejezetlen összeállítási ciklus</string>
     <string name="metadata_link_type">Metaadat-hivatkozás</string>
     <string name="metadata_link_always">Mindig</string>
@@ -142,4 +142,7 @@
     <string name="build_status_head_update">frissítés</string>
     <string name="build_status_head_build_command">összeállítás</string>
     <string name="build_status_builds">Összeállítások:</string>
+    <string name="import_as_favourites">Importálás kedvencekként</string>
+    <string name="import_result">Importált %d alkalmazás kedvencként</string>
+    <string name="import_no_data">Nem találtak importálható adatot</string>
 </resources>

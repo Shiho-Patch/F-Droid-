@@ -53,7 +53,7 @@
     <string name="build_run_type_merged">Yhdistä molemmat (build ja running.json)</string>
     <string name="load_update_failed">update.json in lataaminen epäonnistui: %s</string>
     <string name="about_version">Versio:</string>
-    <string name="about_info">Tämä sovellus lukee <b><a href="https://f-droid.org">F-Droid</a></b> build-statuksen <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> ja/tai <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> build cycles.<br /> Se on lisensoitu <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>:n alaisuudessa.<br /> Sovelluksen kehitys ja ongelmat Codebergissä: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Tämä sovellus lukee <b><a href="https://f-droid.org">F-Droid</a></b> build-statuksen <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> ja/tai <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> build cycles.<br/> Se on lisensoitu <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>:n alaisuudessa.<br/> Sovelluksen kehitys ja ongelmat Codebergissä: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="about_last_update_build_label">Viimeisin päivitys build.json:</string>
     <string name="about_last_update_running_label">Viimeisin päivitys running.json:</string>
     <string name="load_index_success">Ladattu %d sovellusta arkiston indeksistä.</string>
@@ -85,14 +85,14 @@
     <string name="ic_share_black_24dp_label">Avaa sovellus F-Droid</string>
     <string name="legend_title">Selite</string>
     <string name="metadata_link_type">Metatietolinkit</string>
-    <string name="metadata_link_always">Aina</string>
+    <string name="metadata_link_always">Ainahan</string>
     <string name="buildlog_type_ask">Kysy aina</string>
-    <string name="metadata_link_ask">Aina</string>
+    <string name="metadata_link_ask">Ainahan kysy</string>
     <string name="metadata_link_yaml">Avaa raaka yaml tiedosto</string>
     <string name="metadata_link_gitlab">Avaa Gitlab sivu</string>
     <string name="buildlog_type_log">Lataa .log tiedostona</string>
     <string name="buildlog_type_gz">Lataa .log.gz tiedostona</string>
-    <string name="buildlog_type_always">Aina</string>
+    <string name="buildlog_type_always">Ainahan</string>
     <string name="buildlog_type">Buildlogin tyyppi</string>
     <string name="error_crash_title">%1$s kaatui</string>
     <string name="share">Osake</string>

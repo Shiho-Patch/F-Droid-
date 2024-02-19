@@ -33,7 +33,7 @@
     <string name="build_status_end">Konec:</string>
     <string name="build_status_start">Začetek:</string>
     <string name="build_status_head_running">teče</string>
-    <string name="build_status_head_finished">končano</string>
+    <string name="build_status_head_finished">končan</string>
     <string name="update_interval_48_hours">48 ur</string>
     <string name="update_interval_24_hours">24 ur</string>
     <string name="update_interval_12_hours">12 ur</string>
@@ -98,7 +98,7 @@
     <string name="share">Delite</string>
     <string name="bug_report">Prijavite napako</string>
     <string name="bottom_bar_running">teče</string>
-    <string name="bottom_bar_build">končano</string>
+    <string name="bottom_bar_build">zgraditi</string>
     <string name="bottom_bar_success">uspeh</string>
     <string name="bottom_bar_failed">neuspeh</string>
     <string name="bottom_bar_favorite">najljubši</string>
@@ -142,4 +142,7 @@
     <string name="no_update_check_icon">Aplikacija ima preverjanje posodobitev nastavljeno na brez preverjanja</string>
     <string name="bottom_bar_update">posodobitev</string>
     <string name="build_status_builds">Gradnje:</string>
+    <string name="import_as_favourites">Uvozite kot priljubljene</string>
+    <string name="import_result">Uvoženih %d aplikacij kot priljubljenih</string>
+    <string name="import_no_data">Za uvoz ni bilo najdenih podatkov</string>
 </resources>

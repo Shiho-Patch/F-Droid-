@@ -142,4 +142,7 @@
     <string name="settings_night_mode_option_system">跟随系统</string>
     <string name="settings_night_mode_option_day">日间</string>
     <string name="settings_night_mode_option_night">夜间</string>
+    <string name="import_as_favourites">导入收藏夹</string>
+    <string name="import_result">导入 %d 应用程序为收藏夹</string>
+    <string name="import_no_data">未找到可导入的数据</string>
 </resources>

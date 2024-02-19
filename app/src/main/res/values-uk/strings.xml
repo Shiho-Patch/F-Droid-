@@ -142,4 +142,7 @@
     <string name="no_update_check_icon">У додатку не встановлено перевірку оновлення</string>
     <string name="website_build_status_info">Поточний статус розгортання веб-сайту.</string>
     <string name="bottom_bar_no_update_check">не перевірено оновлення</string>
+    <string name="import_as_favourites">Імпорт до обраного</string>
+    <string name="import_result">Імпортовані програми %d як вибрані</string>
+    <string name="import_no_data">Не знайдено даних для імпорту</string>
 </resources>

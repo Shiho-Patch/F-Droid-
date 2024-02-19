@@ -142,4 +142,7 @@
     <string name="about_info">このアプリは <b><a href="https://f-droid.org">F-Droid</a></b> のビルドステータスを <b><a href="https://f-droid.org/repo/status/build.json">完了</a></b> 及び/または <b><a href="https://f-droid.org/repo/status/running.json">実行中</a></b> のビルドサイクルから読み取ります。<br/>アプリは <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b> の下で提供されています。<br/>アプリ開発と問題報告は Codeberg の <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b> で行っています。 </string>
     <string name="published_versions_unknown">公開中のバージョン: \?</string>
     <string name="status_icon">ステータスアイコン</string>
+    <string name="import_as_favourites">お気に入りとしてインポートする</string>
+    <string name="import_result">インポート %d お気に入りアプリ</string>
+    <string name="import_no_data">インポートするデータが見つからない</string>
 </resources>

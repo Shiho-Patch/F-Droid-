@@ -142,4 +142,7 @@
     <string name="buildlog_title">Дневник за изграждане: %s</string>
     <string name="build_status_successful">Успешно:</string>
     <string name="notification_permission_needed">Необходимо е разрешение за уведомяване, за да се активира проверката на миналото.</string>
+    <string name="import_as_favourites">Импортиране като любими</string>
+    <string name="import_result">Внесени %d приложения като любими</string>
+    <string name="import_no_data">Не са намерени данни за внос</string>
 </resources>

@@ -142,4 +142,7 @@
     <string name="ic_code_24px_label">Spremište otvorenog koda</string>
     <string name="buildlog_title">Dnevnik izrade: %s</string>
     <string name="notification_permission_needed">Za omogućavanje provjere pozadine potrebno je dopuštenje za obavijest.</string>
+    <string name="import_as_favourites">Uvezi kao favorite</string>
+    <string name="import_result">Uvezeno %d aplikacije kao favoriti</string>
+    <string name="import_no_data">Nisu pronađeni podaci za uvoz</string>
 </resources>
