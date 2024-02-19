@@ -48,11 +48,11 @@ class PreferencesService(private val context: Context) {
             BuildCycle.valueOf(
                 preferences.getString(
                     context.getString(R.string.PREF_BUILD_CYCLE_FILTER),
-                    BuildCycle.ANY.toString()
+                    BuildCycle.BUILD.toString()
                 )!!
             )
         } catch (ignored: Exception) {
-            BuildCycle.ANY
+            BuildCycle.BUILD
         }
     }
 

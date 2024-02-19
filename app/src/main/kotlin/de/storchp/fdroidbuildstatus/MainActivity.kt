@@ -175,10 +175,6 @@ class MainActivity : AppCompatActivity() {
                     preferencesService.setBuildCycleFilter(BuildCycle.UPDATE)
                 }
 
-                R.id.build_cycle_any_buildinfo -> {
-                    preferencesService.setBuildCycleFilter(BuildCycle.ANY)
-                }
-
                 else -> {
                     preferencesService.setBuildCycleFilter(BuildCycle.NONE)
                 }
