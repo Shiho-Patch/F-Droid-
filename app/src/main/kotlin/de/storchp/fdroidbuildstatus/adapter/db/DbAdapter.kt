@@ -536,7 +536,11 @@ class DbAdapter(private val context: Context) {
 
     private fun getBuildRunTypeFromCursor(cursor: Cursor): BuildCycle? {
         return cursor.getString(cursor.getColumnIndexOrThrow(BuildRuns.BUILD_RUN_TYPE))?.let {
-            BuildCycle.valueOf(it)
+            return try {
+                BuildCycle.valueOf(it)
+            } catch (ignored: Exception) {
+                null
+            }
         }
     }
 
