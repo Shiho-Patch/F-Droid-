@@ -1,0 +1,3 @@
+- Fix: #237 Suche findet immer noch nicht alle Apps zuverlässig (Umbau der Haupt App Liste)
+- Übersetzungen aktualisiert
+- Abhängigkeiten aktualisiert

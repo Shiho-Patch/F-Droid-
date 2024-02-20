@@ -1,0 +1,3 @@
+- Fix: #237 Search still not finding apps correctly (refactor main app list)
+- Updated translations
+- Updated dependencies
