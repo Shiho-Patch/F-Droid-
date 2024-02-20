@@ -32,15 +32,15 @@ class PreferencesService(private val context: Context) {
         )
     }
 
-    fun isShowFavouritesWithoutBuildStatus(): Boolean {
+    fun isFavouritesFilter(): Boolean {
         return preferences.getBoolean(
-            context.getString(R.string.PREF_SHOW_UNKNWON_FAVOURITE_BUILDS),
-            true
+            context.getString(R.string.PREF_FAVOURITES_FILTER),
+            false
         )
     }
 
-    fun setShowFavouritesWithoutBuildStatus(show: Boolean) {
-        putBoolean(R.string.PREF_SHOW_UNKNWON_FAVOURITE_BUILDS, show)
+    fun setFavouritesFilter(show: Boolean) {
+        putBoolean(R.string.PREF_FAVOURITES_FILTER, show)
     }
 
     fun getBuildCycleFilter(): BuildCycle {

@@ -325,7 +325,7 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         setChipCycle()
         setChipStatus()
-        val checked = preferencesService.isShowFavouritesWithoutBuildStatus()
+        val checked = preferencesService.isFavouritesFilter()
         binding.chipFavourite.isChecked = checked
         binding.chipFavourite.setOnCheckedChangeListener { _: CompoundButton?, _: Boolean -> toggleFavouriteFilter() }
         binding.chipFavourite.setTextColor(getChipForegroundColor(checked))
@@ -374,8 +374,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun toggleFavouriteFilter() {
-        val active = !preferencesService.isShowFavouritesWithoutBuildStatus()
-        preferencesService.setShowFavouritesWithoutBuildStatus(active)
+        val active = !preferencesService.isFavouritesFilter()
+        preferencesService.setFavouritesFilter(active)
         binding.chipFavourite.setTextColor(getChipForegroundColor(active))
         binding.chipFavourite.setChipStrokeColorResource(if (active) R.color.colorPrimary else R.color.colorForeground)
         loadData()
@@ -480,7 +480,7 @@ class MainActivity : AppCompatActivity() {
 
         appListAdapter.appList = dbAdapter.loadAppBuilds(
             preferencesService.getBuildCycleFilter(),
-            preferencesService.isShowFavouritesWithoutBuildStatus(),
+            preferencesService.isFavouritesFilter(),
             preferencesService.getStatusFilter(),
             lastSearch,
             null,
@@ -491,7 +491,7 @@ class MainActivity : AppCompatActivity() {
         appListAdapter.addItems(
             dbAdapter.loadAppBuilds(
                 preferencesService.getBuildCycleFilter(),
-                preferencesService.isShowFavouritesWithoutBuildStatus(),
+                preferencesService.isFavouritesFilter(),
                 preferencesService.getStatusFilter(),
                 lastSearch,
                 appListAdapter.lastAppId
