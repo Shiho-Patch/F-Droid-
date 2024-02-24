@@ -97,7 +97,7 @@
     <string name="error_crash_title">%1$s abgestürzt</string>
     <string name="share">Teilen</string>
     <string name="bug_report">Fehler melden</string>
-    <string name="bottom_bar_build">beendet</string>
+    <string name="bottom_bar_build">Build</string>
     <string name="bottom_bar_success">erfolgreich</string>
     <string name="bottom_bar_favorite">Favoriten</string>
     <string name="bottom_bar_running">laufend</string>
@@ -142,4 +142,7 @@
     <string name="title_activity_buildlog">Build-Protokoll</string>
     <string name="action_download_buildlog">Build-Protokoll herunterladen</string>
     <string name="buildlog_title">Build-Protokoll: %s</string>
+    <string name="import_as_favourites">Als Favoriten importieren</string>
+    <string name="import_result">%d Apps als Favoriten importiert</string>
+    <string name="import_no_data">Keine Daten zum importieren gefunden</string>
 </resources>
