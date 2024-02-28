@@ -92,7 +92,7 @@
     <string name="favourite_icon">Indicador favorito</string>
     <string name="channel_name">General</string>
     <string name="build_check_type">Tipo del ciclo de la compilación para verificar en segundo plano</string>
-    <string name="build_status_head_finished">terminado</string>
+    <string name="build_status_head_finished">acabado</string>
     <string name="loading_build_log_failed">Error al cargar el registro de compilación: %s</string>
     <string name="update_failed">Error al actualizar el estado de la compilación: %1s</string>
     <string name="channel_description">Canal de notificaciones del estado de F-Droid build</string>
