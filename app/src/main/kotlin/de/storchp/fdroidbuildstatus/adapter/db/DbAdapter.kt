@@ -49,7 +49,7 @@ class DbAdapter(private val context: Context) {
         get() {
             val apps = mutableMapOf<String, App>()
             db.rawQuery(
-                "SELECT * FROM " + DATABASE_TABLE_APPS + " WHERE " + Apps.FAVOURITE + " = 1",
+                "SELECT * FROM $DATABASE_TABLE_APPS WHERE ${Apps.FAVOURITE} = 1",
                 null
             ).use { cursor ->
                 while (cursor.moveToNext()) {
@@ -62,54 +62,57 @@ class DbAdapter(private val context: Context) {
 
     private fun createAppFromCursor(cursor: Cursor): App {
         return App(
-            cursor.getString(cursor.getColumnIndexOrThrow(Apps.ID)),
-            cursor.getString(cursor.getColumnIndexOrThrow(Apps.NAME)),
-            cursor.getInt(cursor.getColumnIndexOrThrow(Apps.FAVOURITE)) == 1,
-            cursor.getString(cursor.getColumnIndexOrThrow(Apps.SOURCE_CODE)),
-            cursor.getInt(cursor.getColumnIndexOrThrow(Apps.DISABLED)) == 1,
-            cursor.getInt(cursor.getColumnIndexOrThrow(Apps.NEEDS_UPDATE)) == 1,
-            cursor.getInt(cursor.getColumnIndexOrThrow(Apps.ARCHIVED)) == 1,
-            cursor.getInt(cursor.getColumnIndexOrThrow(Apps.NO_PACKAGES)) == 1,
-            cursor.getInt(cursor.getColumnIndexOrThrow(Apps.NO_UPDATE_CHECK)) == 1
+            id = cursor.getString(cursor.getColumnIndexOrThrow(Apps.ID)),
+            name = cursor.getString(cursor.getColumnIndexOrThrow(Apps.NAME)),
+            favourite = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.FAVOURITE)) == 1,
+            sourceCode = cursor.getString(cursor.getColumnIndexOrThrow(Apps.SOURCE_CODE)),
+            disabled = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.DISABLED)) == 1,
+            needsUpdate = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.NEEDS_UPDATE)) == 1,
+            archived = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.ARCHIVED)) == 1,
+            noPackages = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.NO_PACKAGES)) == 1,
+            noUpdateCheck = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.NO_UPDATE_CHECK)) == 1
         )
     }
 
     fun saveBuildRun(buildRun: RunningResult?, buildCycle: BuildCycle) {
-        Log.i(TAG, "Save new buildRun " + buildCycle + " " + buildRun!!.lastModified)
+        Log.i(TAG, "Save new buildRun $buildCycle ${buildRun!!.lastModified}")
         db.beginTransaction()
         db.delete(
             DATABASE_TABLE_BUILD_RUNS,
-            BuildRuns.BUILD_RUN_TYPE + " = ?",
+            "${BuildRuns.BUILD_RUN_TYPE} = ?",
             arrayOf(buildCycle.name)
         )
-        val valuesBuildRun = ContentValues()
-        valuesBuildRun.put(BuildRuns.BUILD_RUN_TYPE, buildCycle.name)
-        valuesBuildRun.put(BuildRuns.START, buildRun.startTimestamp)
-        valuesBuildRun.put(BuildRuns.END, buildRun.endTimestamp)
-        valuesBuildRun.put(
-            BuildRuns.LAST_MODIFIED,
-            if (buildRun.lastModified != null) buildRun.lastModified!!.time else null
-        )
-        valuesBuildRun.put(BuildRuns.LAST_UPDATED, System.currentTimeMillis())
-        valuesBuildRun.put(
-            BuildRuns.MAX_BUILD_TIME_REACHED,
-            if (buildRun.getMaxBuildTimeReached()) 1 else 0
-        )
-        valuesBuildRun.put(BuildRuns.SUBCOMMAND, buildRun.subcommand)
-        valuesBuildRun.put(BuildRuns.DATA_COMMIT_ID, buildRun.fdroiddata.commitId)
+        val valuesBuildRun = ContentValues().apply {
+            put(BuildRuns.BUILD_RUN_TYPE, buildCycle.name)
+            put(BuildRuns.START, buildRun.startTimestamp)
+            put(BuildRuns.END, buildRun.endTimestamp)
+            put(
+                BuildRuns.LAST_MODIFIED,
+                if (buildRun.lastModified != null) buildRun.lastModified!!.time else null
+            )
+            put(BuildRuns.LAST_UPDATED, System.currentTimeMillis())
+            put(
+                BuildRuns.MAX_BUILD_TIME_REACHED,
+                if (buildRun.getMaxBuildTimeReached()) 1 else 0
+            )
+            put(BuildRuns.SUBCOMMAND, buildRun.subcommand)
+            put(BuildRuns.DATA_COMMIT_ID, buildRun.fdroiddata.commitId)
+        }
+
         db.insert(DATABASE_TABLE_BUILD_RUNS, null, valuesBuildRun)
         db.delete(
             DATABASE_TABLE_BUILDS,
-            Builds.BUILD_RUN_TYPE + " = ?",
+            "${Builds.BUILD_RUN_TYPE} = ?",
             arrayOf(buildCycle.name)
         )
         for (item in buildRun.getBuildItems()) {
             item!!.id
-            val valuesBuild = ContentValues()
-            valuesBuild.put(Builds.BUILD_RUN_TYPE, buildCycle.name)
-            valuesBuild.put(Builds.ID, item.id)
-            valuesBuild.put(Builds.VERSION_CODE, item.versionCode)
-            valuesBuild.put(Builds.STATUS, item.status.name)
+            val valuesBuild = ContentValues().apply {
+                put(Builds.BUILD_RUN_TYPE, buildCycle.name)
+                put(Builds.ID, item.id)
+                put(Builds.VERSION_CODE, item.versionCode)
+                put(Builds.STATUS, item.status.name)
+            }
             db.insert(DATABASE_TABLE_BUILDS, null, valuesBuild)
             insertAppIfMissing(item.id)
         }
@@ -124,7 +127,7 @@ class DbAdapter(private val context: Context) {
     }
 
     fun saveFavourite(id: String) {
-        db.query(DATABASE_TABLE_APPS, null, Apps.ID + " = ?", arrayOf(id), null, null, null)
+        db.query(DATABASE_TABLE_APPS, null, "${Apps.ID} = ?", arrayOf(id), null, null, null)
             .use { cursor ->
                 val values = ContentValues()
                 values.put(Apps.FAVOURITE, 1)
@@ -132,7 +135,7 @@ class DbAdapter(private val context: Context) {
                     db.update(
                         DATABASE_TABLE_APPS,
                         values,
-                        Apps.ID + " = ?",
+                        "${Apps.ID} = ?",
                         arrayOf(id)
                     )
                     return
@@ -143,7 +146,7 @@ class DbAdapter(private val context: Context) {
     }
 
     fun toggleFavourite(id: String) {
-        db.query(DATABASE_TABLE_APPS, null, Apps.ID + " = ?", arrayOf(id), null, null, null)
+        db.query(DATABASE_TABLE_APPS, null, "${Apps.ID} = ?", arrayOf(id), null, null, null)
             .use { cursor ->
                 val values = ContentValues()
                 if (cursor.moveToFirst()) {
@@ -153,7 +156,7 @@ class DbAdapter(private val context: Context) {
                     db.update(
                         DATABASE_TABLE_APPS,
                         values,
-                        Apps.ID + " = ?",
+                        "${Apps.ID} = ?",
                         arrayOf(id)
                     )
                     return
@@ -165,7 +168,7 @@ class DbAdapter(private val context: Context) {
     }
 
     fun saveUpdate(updateResult: UpdateResult, running: Boolean) {
-        Log.i(TAG, "Save new update " + updateResult.lastModified)
+        Log.i(TAG, "Save new update ${updateResult.lastModified}")
         db.beginTransaction()
         updateAppFeature(Apps.DISABLED, running, updateResult.disabled)
         updateAppFeature(Apps.NEEDS_UPDATE, running, updateResult.needsUpdate)
@@ -186,7 +189,7 @@ class DbAdapter(private val context: Context) {
         updateValues.put(column, true)
         for (id in appIds) {
             val updated =
-                db.update(DATABASE_TABLE_APPS, updateValues, Apps.ID + " = ?", arrayOf(id))
+                db.update(DATABASE_TABLE_APPS, updateValues, "${Apps.ID} = ?", arrayOf(id))
             if (updated == 0) {
                 val insertValues = ContentValues()
                 insertValues.put(Apps.ID, id)
@@ -201,7 +204,7 @@ class DbAdapter(private val context: Context) {
             db.query(
                 DATABASE_TABLE_APPS,
                 null,
-                Apps.ID + "=?",
+                "${Apps.ID}=?",
                 arrayOf(app.packageName.toString()),
                 null,
                 null,
@@ -216,7 +219,7 @@ class DbAdapter(private val context: Context) {
                     db.update(
                         DATABASE_TABLE_APPS,
                         values,
-                        Apps.ID + " = ?",
+                        "${Apps.ID} = ?",
                         arrayOf(app.packageName)
                     )
                 } else {
@@ -240,7 +243,12 @@ class DbAdapter(private val context: Context) {
                 if (buildRun != null) {
                     buildRuns[buildRun.buildCycle] = buildRun
                     db.rawQuery(
-                        "SELECT " + Builds.STATUS + ", COUNT(*) AS " + DbConstants.COUNTER + " FROM " + DATABASE_TABLE_BUILDS + " WHERE " + Builds.BUILD_RUN_TYPE + " = ? GROUP BY " + Builds.STATUS,
+                        """
+                                SELECT ${Builds.STATUS}, COUNT(*) AS ${DbConstants.COUNTER} 
+                                FROM $DATABASE_TABLE_BUILDS 
+                                WHERE ${Builds.BUILD_RUN_TYPE} = ? 
+                                GROUP BY ${Builds.STATUS}
+                         """.trimIndent(),
                         arrayOf(buildRun.buildCycle.name)
                     ).use { cursorBuildCount ->
                         while (cursorBuildCount.moveToNext()) {
@@ -268,7 +276,7 @@ class DbAdapter(private val context: Context) {
 
     fun loadApp(id: String): App? {
         db.rawQuery(
-            "SELECT * FROM $DATABASE_TABLE_APPS" + " WHERE " + Apps.ID + " = ?",
+            "SELECT * FROM $DATABASE_TABLE_APPS WHERE ${Apps.ID} = ?",
             arrayOf(id)
         ).use { cursor ->
             if (cursor.moveToFirst()) {
@@ -279,7 +287,7 @@ class DbAdapter(private val context: Context) {
     }
 
     fun updateApp(id: String, metadata: Metadata) {
-        db.query(DATABASE_TABLE_APPS, null, Apps.ID + "=?", arrayOf(id), null, null, null)
+        db.query(DATABASE_TABLE_APPS, null, "${Apps.ID}=?", arrayOf(id), null, null, null)
             .use { cursor ->
                 val values = ContentValues()
                 if (cursor.moveToFirst()) {
@@ -290,7 +298,7 @@ class DbAdapter(private val context: Context) {
                     db.update(
                         DATABASE_TABLE_APPS,
                         values,
-                        Apps.ID + " = ?",
+                        "${Apps.ID} = ?",
                         arrayOf(id)
                     )
                 } else {
@@ -301,11 +309,7 @@ class DbAdapter(private val context: Context) {
                 }
             }
         metadata.builds.forEach { build ->
-            upsertVersion(
-                id,
-                build.versionCode,
-                build.versionName,
-            )
+            upsertVersion(id, build.versionCode, build.versionName)
         }
     }
 
@@ -313,7 +317,7 @@ class DbAdapter(private val context: Context) {
         db.query(
             DATABASE_TABLE_VERSIONS,
             null,
-            Builds.ID + " = ? AND " + Builds.VERSION_CODE + " = ?",
+            "${Builds.ID} = ? AND ${Builds.VERSION_CODE} = ?",
             arrayOf(id, versionCode),
             null,
             null,
@@ -325,7 +329,7 @@ class DbAdapter(private val context: Context) {
                 db.update(
                     DATABASE_TABLE_VERSIONS,
                     values,
-                    Builds.ID + " = ? AND " + Builds.VERSION_CODE + " = ?",
+                    "${Builds.ID} = ? AND ${Builds.VERSION_CODE} = ?",
                     arrayOf(id, versionCode)
                 )
             } else {
@@ -339,41 +343,41 @@ class DbAdapter(private val context: Context) {
 
     fun loadAppBuilds(id: String): App? {
         var app: App? = null
-        val selectionArgs = ArrayList<String>()
-        selectionArgs.add(id)
         db.rawQuery(
-            (((("SELECT b." + Builds.BUILD_RUN_TYPE
-                    + ", b." + Builds.ID
-                    + ", b." + Builds.STATUS
-                    + ", v." + Versions.VERSION_NAME
-                    + ", b." + Builds.VERSION_CODE
-                    + ", a." + Apps.SOURCE_CODE
-                    + ", a." + Apps.NAME
-                    + ", a." + Apps.FAVOURITE
-                    + ", r." + BuildRuns.DATA_COMMIT_ID
-                    + ", a." + Apps.DISABLED
-                    + ", a." + Apps.NEEDS_UPDATE
-                    + ", a." + Apps.ARCHIVED
-                    + ", a." + Apps.NO_PACKAGES
-                    + ", a." + Apps.NO_UPDATE_CHECK
-                    + " FROM " + DATABASE_TABLE_APPS) + " a "
-                    + " LEFT JOIN " + DATABASE_TABLE_BUILDS) + " b ON b." + Builds.ID + " = a." + Apps.ID
-                    + " LEFT JOIN " + DATABASE_TABLE_VERSIONS) + " v ON b." + Builds.ID + " = v." + Versions.ID + " AND b." + Builds.VERSION_CODE + " = v." + Versions.VERSION_CODE
-                    + " LEFT JOIN " + DATABASE_TABLE_BUILD_RUNS) + " r ON r." + BuildRuns.BUILD_RUN_TYPE + " = b." + BuildRuns.BUILD_RUN_TYPE
-                    + " WHERE b." + Builds.ID + " = ?", selectionArgs.toTypedArray()
+            """
+                    SELECT b.${Builds.BUILD_RUN_TYPE}, 
+                        b.${Builds.ID}, 
+                        b.${Builds.STATUS}, 
+                        v.${Versions.VERSION_NAME}, 
+                        b.${Builds.VERSION_CODE}, 
+                        a.${Apps.SOURCE_CODE}, 
+                        a.${Apps.NAME}, 
+                        a.${Apps.FAVOURITE}, 
+                        r.${BuildRuns.DATA_COMMIT_ID}, 
+                        a.${Apps.DISABLED}, 
+                        a.${Apps.NEEDS_UPDATE}, 
+                        a.${Apps.ARCHIVED}, 
+                        a.${Apps.NO_PACKAGES}, 
+                        a.${Apps.NO_UPDATE_CHECK} 
+                    FROM $DATABASE_TABLE_APPS a  
+                        LEFT JOIN $DATABASE_TABLE_BUILDS b ON b.${Builds.ID} = a.${Apps.ID} 
+                        LEFT JOIN $DATABASE_TABLE_VERSIONS v ON b.${Builds.ID} = v.${Versions.ID} AND b.${Builds.VERSION_CODE} = v.${Versions.VERSION_CODE} 
+                        LEFT JOIN $DATABASE_TABLE_BUILD_RUNS r ON r.${BuildRuns.BUILD_RUN_TYPE} = b.${BuildRuns.BUILD_RUN_TYPE} 
+                    WHERE b.${Builds.ID} = ?
+                    """.trimIndent(), listOf(id).toTypedArray()
         ).use { cursor ->
             while (cursor.moveToNext()) {
                 if (app == null) {
                     app = App(
-                        cursor.getString(cursor.getColumnIndexOrThrow(Builds.ID)),
-                        cursor.getString(cursor.getColumnIndexOrThrow(Apps.NAME)),
-                        cursor.getInt(cursor.getColumnIndexOrThrow(Apps.FAVOURITE)) == 1,
-                        cursor.getString(cursor.getColumnIndexOrThrow(Apps.SOURCE_CODE)),
-                        cursor.getInt(cursor.getColumnIndexOrThrow(Apps.DISABLED)) == 1,
-                        cursor.getInt(cursor.getColumnIndexOrThrow(Apps.NEEDS_UPDATE)) == 1,
-                        cursor.getInt(cursor.getColumnIndexOrThrow(Apps.ARCHIVED)) == 1,
-                        cursor.getInt(cursor.getColumnIndexOrThrow(Apps.NO_PACKAGES)) == 1,
-                        cursor.getInt(cursor.getColumnIndexOrThrow(Apps.NO_UPDATE_CHECK)) == 1
+                        id = cursor.getString(cursor.getColumnIndexOrThrow(Builds.ID)),
+                        name = cursor.getString(cursor.getColumnIndexOrThrow(Apps.NAME)),
+                        favourite = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.FAVOURITE)) == 1,
+                        sourceCode = cursor.getString(cursor.getColumnIndexOrThrow(Apps.SOURCE_CODE)),
+                        disabled = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.DISABLED)) == 1,
+                        needsUpdate = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.NEEDS_UPDATE)) == 1,
+                        archived = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.ARCHIVED)) == 1,
+                        noPackages = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.NO_PACKAGES)) == 1,
+                        noUpdateCheck = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.NO_UPDATE_CHECK)) == 1
                     )
                 }
                 val appBuild = createAppBuildFromCursor(cursor)
@@ -393,75 +397,69 @@ class DbAdapter(private val context: Context) {
         lastAppId: String?,
     ): MutableList<App> {
         Log.i(TAG, "loadAppBuilds")
-        var appFilter = ""
-        if (statusFilter === StatusFilter.DISABLED) {
-            appFilter = " AND a." + Apps.DISABLED + " = 1"
-        } else if (statusFilter === StatusFilter.ARCHIVED) {
-            appFilter = " AND a." + Apps.ARCHIVED + " = 1"
-        } else if (statusFilter === StatusFilter.NEEDS_UPDATE) {
-            appFilter = " AND a." + Apps.NEEDS_UPDATE + " = 1"
-        } else if (statusFilter === StatusFilter.NO_PACKAGES) {
-            appFilter = " AND a." + Apps.NO_PACKAGES + " = 1"
-        } else if (statusFilter === StatusFilter.NO_UPDATE_CHECK) {
-            appFilter = " AND a." + Apps.NO_UPDATE_CHECK + " = 1"
+        val appFilter = when {
+            statusFilter === StatusFilter.DISABLED -> " AND a.${Apps.DISABLED} = 1"
+            statusFilter === StatusFilter.ARCHIVED -> " AND a.${Apps.ARCHIVED} = 1"
+            statusFilter === StatusFilter.NEEDS_UPDATE -> " AND a.${Apps.NEEDS_UPDATE} = 1"
+            statusFilter === StatusFilter.NO_PACKAGES -> " AND a.${Apps.NO_PACKAGES} = 1"
+            statusFilter === StatusFilter.NO_UPDATE_CHECK -> " AND a.${Apps.NO_UPDATE_CHECK} = 1"
+            else -> ""
         }
-        var buildRunTypeFilter = ""
-        if (buildCycle === BuildCycle.UPDATE) {
-            buildRunTypeFilter =
-                " AND ( b." + Builds.BUILD_RUN_TYPE + " = '" + buildCycle.name + "'"
-            buildRunTypeFilter += " OR  a." + Apps.DISABLED + " = 1"
-            buildRunTypeFilter += " OR  a." + Apps.ARCHIVED + " = 1"
-            buildRunTypeFilter += " OR  a." + Apps.NEEDS_UPDATE + " = 1"
-            buildRunTypeFilter += " OR  a." + Apps.NO_PACKAGES + " = 1"
-            buildRunTypeFilter += " OR  a." + Apps.NO_UPDATE_CHECK + " = 1 )"
-        } else if (buildCycle.isAppBuildFilter) {
-            buildRunTypeFilter =
-                " AND b." + Builds.BUILD_RUN_TYPE + " = '" + buildCycle.name + "'"
+        val buildRunTypeFilter = buildString {
+            if (buildCycle === BuildCycle.UPDATE) {
+                append(" AND ( b.${Builds.BUILD_RUN_TYPE} = '${buildCycle.name}'")
+                append(" OR  a.${Apps.DISABLED} = 1")
+                append(" OR  a.${Apps.ARCHIVED} = 1")
+                append(" OR  a.${Apps.NEEDS_UPDATE} = 1")
+                append(" OR  a.${Apps.NO_PACKAGES} = 1")
+                append(" OR  a.${Apps.NO_UPDATE_CHECK} = 1 )")
+            } else if (buildCycle.isAppBuildFilter) {
+                append(" AND b.${Builds.BUILD_RUN_TYPE} = '${buildCycle.name}'")
+            }
         }
-        var favFilter = ""
-        if (includeFavorites) {
-            favFilter = " AND a." + Apps.FAVOURITE + " = 1"
+
+        val favFilter = when {
+            includeFavorites -> " AND a.${Apps.FAVOURITE} = 1"
+            else -> ""
         }
         val selectionArgs = mutableListOf<String>()
         var lastAppIdFilter = ""
         if (lastAppId != null) {
-            lastAppIdFilter = " AND a." + Apps.ID + " > ?"
+            lastAppIdFilter = " AND a.${Apps.ID} > ?"
             selectionArgs.add(lastAppId)
         }
         var searchFilter = ""
         if (!TextUtils.isEmpty(search)) {
-            searchFilter = " AND (a." + Apps.NAME + " LIKE ? OR a." + Apps.ID + " LIKE ?)"
+            searchFilter = " AND (a.${Apps.NAME} LIKE ? OR a.${Apps.ID} LIKE ?)"
             selectionArgs.add("%$search%")
             selectionArgs.add("%$search%")
         }
 
         val apps = mutableListOf<App>()
         db.rawQuery(
-            "SELECT b." + Builds.BUILD_RUN_TYPE
-                    + ", a." + Apps.ID
-                    + ", b." + Builds.STATUS
-                    + ", v." + Versions.VERSION_NAME
-                    + ", b." + Builds.VERSION_CODE
-                    + ", a." + Apps.SOURCE_CODE
-                    + ", a." + Apps.NAME
-                    + ", a." + Apps.FAVOURITE
-                    + ", r." + BuildRuns.DATA_COMMIT_ID
-                    + ", a." + Apps.DISABLED
-                    + ", a." + Apps.NEEDS_UPDATE
-                    + ", a." + Apps.ARCHIVED
-                    + ", a." + Apps.NO_PACKAGES
-                    + ", a." + Apps.NO_UPDATE_CHECK
-                    + " FROM " + DATABASE_TABLE_APPS + " a "
-                    + " LEFT JOIN " + DATABASE_TABLE_BUILDS + " b ON b." + Builds.ID + " = a." + Apps.ID
-                    + " LEFT JOIN " + DATABASE_TABLE_VERSIONS + " v ON b." + Builds.ID + " = v." + Versions.ID + " AND b." + Builds.VERSION_CODE + " = v." + Versions.VERSION_CODE
-                    + " LEFT JOIN " + DATABASE_TABLE_BUILD_RUNS + " r ON r." + BuildRuns.BUILD_RUN_TYPE + " = b." + BuildRuns.BUILD_RUN_TYPE
-                    + " WHERE 1 = 1 "
-                    + buildRunTypeFilter
-                    + appFilter
-                    + favFilter
-                    + lastAppIdFilter
-                    + searchFilter
-                    + " ORDER BY a." + Apps.ID, selectionArgs.toTypedArray()
+            """
+                SELECT b.${Builds.BUILD_RUN_TYPE}, 
+                    a.${Apps.ID}, 
+                    b.${Builds.STATUS}, 
+                    v.${Versions.VERSION_NAME}, 
+                    b.${Builds.VERSION_CODE}, 
+                    a.${Apps.SOURCE_CODE}, 
+                    a.${Apps.NAME}, 
+                    a.${Apps.FAVOURITE}, 
+                    r.${BuildRuns.DATA_COMMIT_ID}, 
+                    a.${Apps.DISABLED}, 
+                    a.${Apps.NEEDS_UPDATE}, 
+                    a.${Apps.ARCHIVED}, 
+                    a.${Apps.NO_PACKAGES}, 
+                    a.${Apps.NO_UPDATE_CHECK} 
+                FROM $DATABASE_TABLE_APPS a  
+                    LEFT JOIN $DATABASE_TABLE_BUILDS b ON b.${Builds.ID} = a.${Apps.ID} 
+                    LEFT JOIN $DATABASE_TABLE_VERSIONS v ON b.${Builds.ID} = v.${Versions.ID} AND b.${Builds.VERSION_CODE} = v.${Versions.VERSION_CODE} 
+                    LEFT JOIN $DATABASE_TABLE_BUILD_RUNS r ON r.${BuildRuns.BUILD_RUN_TYPE} = b.${BuildRuns.BUILD_RUN_TYPE} 
+                WHERE 1 = 1 $buildRunTypeFilter$appFilter$favFilter$lastAppIdFilter$searchFilter 
+                ORDER BY a.${Apps.ID}
+                """.trimIndent(),
+            selectionArgs.toTypedArray()
         ).use { cursor ->
             var app: App? = null
             while (cursor.moveToNext()) {
@@ -552,7 +550,7 @@ class DbAdapter(private val context: Context) {
         db.query(
             DbConstants.DATABASE_TABLE_NOTIFICATIONS,
             arrayOf(Notifications.ID, Notifications.VERSION_CODE),
-            Notifications.BUILD_RUN_TYPE + " = ? AND " + Notifications.START + " = ?",
+            "${Notifications.BUILD_RUN_TYPE} = ? AND ${Notifications.START} = ?",
             arrayOf(buildCycle.name, startTimestamp.toString()),
             null,
             null,
@@ -578,7 +576,7 @@ class DbAdapter(private val context: Context) {
         db.beginTransaction()
         db.delete(
             DbConstants.DATABASE_TABLE_NOTIFICATIONS,
-            Notifications.BUILD_RUN_TYPE + " = ?",
+            "${Notifications.BUILD_RUN_TYPE} = ?",
             arrayOf(buildCycle.name)
         )
         for (appNotification in notifiedApps!!) {
