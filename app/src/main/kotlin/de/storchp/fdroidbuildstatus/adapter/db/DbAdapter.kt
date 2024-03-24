@@ -159,11 +159,11 @@ class DbAdapter(private val context: Context) {
                         "${Apps.ID} = ?",
                         arrayOf(id)
                     )
-                    return
+                } else {
+                    values.put(Apps.ID, id)
+                    values.put(Apps.FAVOURITE, 1)
+                    db.insert(DATABASE_TABLE_APPS, null, values)
                 }
-                values.put(Apps.ID, id)
-                values.put(Apps.FAVOURITE, 1)
-                db.insert(DATABASE_TABLE_APPS, null, values)
             }
     }
 
@@ -391,10 +391,11 @@ class DbAdapter(private val context: Context) {
 
     fun loadAppBuilds(
         buildCycle: BuildCycle,
-        includeFavorites: Boolean,
+        favouritesFilter: Boolean,
         statusFilter: StatusFilter,
         search: String?,
         lastAppId: String?,
+        limit: Int,
     ): MutableList<App> {
         Log.i(TAG, "loadAppBuilds")
         val appFilter = when {
@@ -418,9 +419,10 @@ class DbAdapter(private val context: Context) {
             }
         }
 
-        val favFilter = when {
-            includeFavorites -> " AND a.${Apps.FAVOURITE} = 1"
-            else -> ""
+        val favFilter = if (favouritesFilter) {
+            " AND a.${Apps.FAVOURITE} = 1"
+        } else {
+            " AND (a.${Apps.FAVOURITE} = 0 OR a.${Apps.FAVOURITE} IS NULL)"
         }
         val selectionArgs = mutableListOf<String>()
         var lastAppIdFilter = ""
@@ -493,11 +495,11 @@ class DbAdapter(private val context: Context) {
                 if (statusFilter.isBuildFilter && app.appBuilds.isEmpty()) {
                     continue
                 }
-                if (!statusFilter.isAppFilter && app.appBuilds.isEmpty() && !includeFavorites && buildCycle != BuildCycle.NONE && app.hasNoBuildStatusProperties()) {
+                if (!statusFilter.isAppFilter && app.appBuilds.isEmpty() && buildCycle != BuildCycle.NONE && app.hasNoBuildStatusProperties()) {
                     continue
                 }
                 apps.add(app)
-                if (apps.size == 100) {
+                if (apps.size == limit) {
                     break
                 }
             }

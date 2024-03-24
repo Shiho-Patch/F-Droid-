@@ -52,7 +52,8 @@ import de.storchp.fdroidbuildstatus.utils.Time
 import java.util.concurrent.atomic.AtomicInteger
 import javax.inject.Inject
 
-private val VISIBLE_THRESHOLD = 10
+private const val VISIBLE_THRESHOLD = 10
+private const val APP_LIST_PAGE_SIZE = 100
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
@@ -478,25 +479,44 @@ class MainActivity : AppCompatActivity() {
     private fun reloadList() {
         headerAdapter.setBuildStatusText(dbAdapter.loadBuildRuns())
 
-        appListAdapter.appList = dbAdapter.loadAppBuilds(
-            preferencesService.getBuildCycleFilter(),
-            preferencesService.isFavouritesFilter(),
-            preferencesService.getStatusFilter(),
-            lastSearch,
-            null,
+        // load all favourites at once
+        val appList = dbAdapter.loadAppBuilds(
+            buildCycle = preferencesService.getBuildCycleFilter(),
+            favouritesFilter = true,
+            statusFilter = preferencesService.getStatusFilter(),
+            search = lastSearch,
+            lastAppId = null,
+            limit = Int.MAX_VALUE,
         )
+        // page over non-favourites
+        if (!preferencesService.isFavouritesFilter()) {
+            appList.addAll(
+                dbAdapter.loadAppBuilds(
+                    buildCycle = preferencesService.getBuildCycleFilter(),
+                    favouritesFilter = false,
+                    statusFilter = preferencesService.getStatusFilter(),
+                    search = lastSearch,
+                    lastAppId = null,
+                    limit = APP_LIST_PAGE_SIZE,
+                )
+            )
+        }
+        appListAdapter.appList = appList
     }
 
     private fun loadMoreItems() {
-        appListAdapter.addItems(
-            dbAdapter.loadAppBuilds(
-                preferencesService.getBuildCycleFilter(),
-                preferencesService.isFavouritesFilter(),
-                preferencesService.getStatusFilter(),
-                lastSearch,
-                appListAdapter.lastAppId
-            ),
-        )
+        if (!preferencesService.isFavouritesFilter()) {
+            appListAdapter.addItems(
+                dbAdapter.loadAppBuilds(
+                    buildCycle = preferencesService.getBuildCycleFilter(),
+                    favouritesFilter = false,
+                    statusFilter = preferencesService.getStatusFilter(),
+                    search = lastSearch,
+                    lastAppId = appListAdapter.lastAppId,
+                    limit = APP_LIST_PAGE_SIZE
+                ),
+            )
+        }
     }
 
     private fun startProgress() {

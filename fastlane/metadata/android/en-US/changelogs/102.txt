@@ -1,0 +1,3 @@
+- Fix: #245 favorites not listed first
+- Updated translations
+- Updated dependencies

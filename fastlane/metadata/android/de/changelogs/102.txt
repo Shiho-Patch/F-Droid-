@@ -1,0 +1,3 @@
+- Fix: #245 Favoriten nicht als erstes angezeigt
+- Übersetzungen aktualisiert
+- Abhängigkeiten aktualisiert
