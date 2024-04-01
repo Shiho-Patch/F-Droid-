@@ -8,8 +8,8 @@ assertjCore = "3.25.3"
 constraintlayout = "2.1.4"
 desugar_jdk_libs = "2.0.4"
 espressoCore = "3.5.1"
-hiltWork = "1.2.0"
-hiltAndroid = "2.51"
+hilt = "2.51.1"
+hiltAndroid = "1.2.0"
 gson = "2.10.1"
 jackson = "2.17.0"
 junit = "1.1.5"
@@ -36,13 +36,13 @@ assertj-core = { module = "org.assertj:assertj-core", version.ref = "assertjCore
 constraintlayout = { module = "androidx.constraintlayout:constraintlayout", version.ref = "constraintlayout" }
 converter-gson = { module = "com.squareup.retrofit2:converter-gson", version.ref = "retrofit" }
 converter-jackson = { module = "com.squareup.retrofit2:converter-jackson", version.ref = "retrofit" }
-dagger-hilt-compiler = { module = "com.google.dagger:hilt-compiler", version.ref = "hiltAndroid" }
+dagger-hilt-compiler = { module = "com.google.dagger:hilt-compiler", version.ref = "hilt" }
 desugar_jdk_libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugar_jdk_libs" }
 espresso-core = { module = "androidx.test.espresso:espresso-core", version.ref = "espressoCore" }
-hilt-android-compiler = { module = "com.google.dagger:hilt-android-compiler", version.ref = "hiltAndroid" }
-hilt-compiler = { module = "androidx.hilt:hilt-compiler", version.ref = "hiltWork" }
-hilt-work = { module = "androidx.hilt:hilt-work", version.ref = "hiltWork" }
-hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hiltAndroid" }
+hilt-android-compiler = { module = "com.google.dagger:hilt-android-compiler", version.ref = "hilt" }
+hilt-compiler = { module = "androidx.hilt:hilt-compiler", version.ref = "hiltAndroid" }
+hilt-work = { module = "androidx.hilt:hilt-work", version.ref = "hiltAndroid" }
+hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
 gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
 jackson-dataformat-yaml = { module = "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml", version.ref = "jackson" }
 jackson-module-kotlin = { module = "com.fasterxml.jackson.module:jackson-module-kotlin", version.ref = "jackson" }
@@ -67,5 +67,5 @@ work-runtime-ktx = { module = "androidx.work:work-runtime-ktx", version.ref = "w
 android-application = { id = "com.android.application", version.ref = "androidGradlePlugin" }
 android-junit5 = { id = "de.mannodermaus.android-junit5", version.ref = "androidJunit5" }
 android-library = { id = "com.android.library", version.ref = "androidGradlePlugin" }
-hilt-android = { id = "com.google.dagger.hilt.android", version.ref = "hiltAndroid" }
+hilt-android = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
