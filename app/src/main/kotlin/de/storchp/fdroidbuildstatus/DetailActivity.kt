@@ -279,7 +279,7 @@ class DetailActivity : AppCompatActivity() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.action_open -> {
-                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(app!!.fdroidUri)))
+                openUrl(app!!.fdroidUri)
                 return true
             }
 
@@ -298,11 +298,12 @@ class DetailActivity : AppCompatActivity() {
             }
 
             R.id.action_source -> {
+                val sourceCodeUrl = app!!.sourceCode
                 try {
-                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(app!!.sourceCode)))
+                    openUrl(sourceCodeUrl)
                     return true
                 } catch (e: Exception) {
-                    Log.e(TAG, "Failed to start activity for SourceCode: " + app!!.sourceCode)
+                    Log.e(TAG, "Failed to start activity for SourceCode: $sourceCodeUrl")
                 }
             }
         }
@@ -310,8 +311,18 @@ class DetailActivity : AppCompatActivity() {
     }
 
     private fun openMetadataLink(metadataLinkType: MetadataLinkType?) {
-        val metadataUri = app!!.getMetadataUri(metadataLinkType!!)
-        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(metadataUri)))
+        openUrl(app!!.getMetadataUri(metadataLinkType!!))
+    }
+
+    private fun openUrl(sourceCodeUrl: String?) {
+        startActivity(
+            Intent.createChooser(
+                Intent(
+                    Intent.ACTION_VIEW,
+                    Uri.parse(sourceCodeUrl)
+                ), getString(R.string.open_URL, sourceCodeUrl)
+            )
+        )
     }
 
     private fun toggleFavourite() {
