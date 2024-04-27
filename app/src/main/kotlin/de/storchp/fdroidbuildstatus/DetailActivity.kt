@@ -322,11 +322,7 @@ class DetailActivity : AppCompatActivity() {
         } else {
             intent.setData(uri)
         }
-        startActivity(
-            Intent.createChooser(
-                intent, getString(R.string.open_URL, uriString)
-            )
-        )
+        startActivity(intent)
     }
 
     private fun toggleFavourite() {
