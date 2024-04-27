@@ -300,7 +300,7 @@ class DetailActivity : AppCompatActivity() {
             R.id.action_source -> {
                 val sourceCodeUrl = app!!.sourceCode
                 try {
-                    openUrl(sourceCodeUrl)
+                    openUrl(sourceCodeUrl!!)
                     return true
                 } catch (e: Exception) {
                     Log.e(TAG, "Failed to start activity for SourceCode: $sourceCodeUrl")
@@ -310,17 +310,21 @@ class DetailActivity : AppCompatActivity() {
         return super.onOptionsItemSelected(item)
     }
 
-    private fun openMetadataLink(metadataLinkType: MetadataLinkType?) {
-        openUrl(app!!.getMetadataUri(metadataLinkType!!))
+    private fun openMetadataLink(metadataLinkType: MetadataLinkType) {
+        openUrl(app!!.getMetadataUri(metadataLinkType), metadataLinkType.mimeType)
     }
 
-    private fun openUrl(sourceCodeUrl: String?) {
+    private fun openUrl(uriString: String, type: String? = null) {
+        val intent = Intent(Intent.ACTION_VIEW)
+        val uri = Uri.parse(uriString)
+        if (type != null) {
+            intent.setDataAndType(uri, type)
+        } else {
+            intent.setData(uri)
+        }
         startActivity(
             Intent.createChooser(
-                Intent(
-                    Intent.ACTION_VIEW,
-                    Uri.parse(sourceCodeUrl)
-                ), getString(R.string.open_URL, sourceCodeUrl)
+                intent, getString(R.string.open_URL, uriString)
             )
         )
     }
