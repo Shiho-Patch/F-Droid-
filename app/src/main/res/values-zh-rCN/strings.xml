@@ -66,7 +66,7 @@
     <string name="loading_metadata_versions_failed">无法从 Gitlab 加载元数据版本：%s</string>
     <string name="loading_published_versions_failed">无法从 F-Droid 加载已发布的版本：%s</string>
     <string name="about_version">版本：</string>
-    <string name="about_info">本应用从 <b><a href="https://f-droid.org">F-Droid</a></b> <b><a href="https://f-droid.org/repo/status/build.json">已完成</a></b>和/或<b><a href="https://f-droid.org/repo/status/running.json">正在运行</a></b> 构建周期中读取构建状态。<br/>其遵循 <b><a href="http://choosealicense.com/licenses/mit/">MIT 许可证</a></b>。<br/>应用开发和问题报告托管于 Codeberg：<b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>。 </string>
+    <string name="about_info">本应用从 <b><a href="https://f-droid.org">F-Droid</a></b> <b><a href="https://f-droid.org/repo/status/build.json">已完成</a></b>和/或<b><a href="https://f-droid.org/repo/status/running.json">正在运行</a></b> 构建周期中读取构建状态。<br/>其遵循 <b><a href="http://choosealicense.com/licenses/mit/">MIT 许可证</a></b>。<br/> 应用开发和问题报告托管于 Codeberg：<b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>。 \u0020</string>
     <string name="about_last_update_build_label">最后更新 build.json：</string>
     <string name="about_last_update_running_label">最后更新 running.json：</string>
     <string name="ic_disabled_by_default_black_24dp_label">已禁用应用</string>
@@ -145,4 +145,5 @@
     <string name="import_as_favourites">导入收藏夹</string>
     <string name="import_result">导入 %d 应用程序为收藏夹</string>
     <string name="import_no_data">未找到可导入的数据</string>
+    <string name="open_URL">打开 URL：%s</string>
 </resources>
