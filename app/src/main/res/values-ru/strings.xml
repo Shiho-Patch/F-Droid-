@@ -8,9 +8,9 @@
     <string name="favourite_icon">Индикатор избранных</string>
     <string name="action_refresh">Обновить</string>
     <string name="search_hint">Поиск приложений</string>
-    <string name="new_build_notification">Новая F-Droid сборка доступна</string>
+    <string name="new_build_notification">Новая сборка F-Droid доступна</string>
     <string name="channel_name">Главное</string>
-    <string name="channel_description">F-Droid статус сборки в уведомлениях</string>
+    <string name="channel_description">Статус сборки F-Droid в уведомлениях</string>
     <string name="action_about">О программе</string>
     <string name="about_version">Версия:</string>
     <string name="about_info">Это приложение читает статус сборки из <b><a href="https://f-droid.org/repo/status/build.json">Законченных</a></b> и/или <b><a href="https://f-droid.org/repo/status/running.json">Запущенных</a></b> сборочных целей <b><a href="https://f-droid.org">F-Droid</a></b>.<br/> Распространяется под лицензией <b><a href="http://choosealicense.com/licenses/mit/">MIT</a></b>.<br/> Разработка и обсуждение приложения на Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
@@ -27,9 +27,9 @@
     <string name="update_background_check_category_title">Фоновая проверка</string>
     <string name="update_check_title">Проверять статус сборки периодически</string>
     <string name="update_interval_title">Интервал обновления</string>
-    <string name="notify_favourites_title">Уведомления только избранных</string>
+    <string name="notify_favourites_title">Уведомлять только об избранных</string>
     <string name="notify_favourites_summary_off">Уведомлять о всех обновлениях статусов сборки</string>
-    <string name="notify_favourites_summary_on">Только уведомления избранных приложений обновляют статус сборки</string>
+    <string name="notify_favourites_summary_on">Уведомлять только об обновлении статуса сборки избранных приложений</string>
     <string name="update_interval_1_hour">1 час</string>
     <string name="update_interval_2_hours">2 часа</string>
     <string name="update_interval_5_hours">5 часов</string>
@@ -63,12 +63,12 @@
     <string name="load_index_success">Загружено %d приложений из индекса репозитория.</string>
     <string name="load_index_failed">Ошибка загрузки индекса репозитория: %s</string>
     <string name="action_load_index">Скачать индекс репо</string>
-    <string name="load_index_question">Для улучшения результатов поиска и отображения названий приложений можно загрузить индекс репо F-Droid (&gt; 5 МБ). Это можно сделать позже через меню.</string>
+    <string name="load_index_question">Для улучшения результатов поиска и отображения названий приложений можно загрузить индекс репозитория F-Droid (&gt; 5 МБ). Это можно сделать позже через меню.</string>
     <string name="new_build_notification_favs">Новая сборка F-Droid %d избранных приложений</string>
     <string name="metadata_version_none">Самая высокая версия метаданных: не найдено</string>
     <string name="metadata_version">Самая высокая версия метаданных:
-\n- %s</string>
-    <string name="metadata_version_unknown">Высшая версия метаданных: \?</string>
+\n· %s</string>
+    <string name="metadata_version_unknown">Самая высокая версия метаданных: ?</string>
     <string name="loading_metadata_versions_failed">Не удалось загрузить версии метаданных из Gitlab: %s</string>
     <string name="ic_build_24_label">Последний завершенный цикл сборки</string>
     <string name="ic_directions_run_24px_label">Текущий цикл</string>
@@ -76,7 +76,7 @@
     <string name="ic_star_border_24px_label">Нет любимого приложения</string>
     <string name="action_legend">Легенда</string>
     <string name="ic_code_24px_label">Репозиторий с открытым исходным кодом</string>
-    <string name="ic_disabled_by_default_black_24dp_label">Выключенное приложение</string>
+    <string name="ic_disabled_by_default_black_24dp_label">Отключённое приложение</string>
     <string name="ic_source_24px_label">Открыть метаданные о сборке</string>
     <string name="ic_error_outline_24px_label">Неудачная сборка, неполный цикл сборки</string>
     <string name="ic_check_24px_label">Успешная сборка</string>
@@ -88,23 +88,23 @@
     <string name="metadata_link_type">Ссылка на метаданные</string>
     <string name="metadata_link_always">Всегда</string>
     <string name="buildlog_type">Тип журнала сборки</string>
-    <string name="buildlog_type_gz">Загрузите файл .log.gz</string>
+    <string name="buildlog_type_gz">Загрузить как файл .log.gz</string>
     <string name="buildlog_type_log">Загрузить как файл .log</string>
     <string name="metadata_link_gitlab">Открыть страницу Gitlab</string>
     <string name="metadata_link_yaml">Открыть необработанный yaml-файл</string>
     <string name="metadata_link_ask">Всегда спрашивать</string>
-    <string name="buildlog_type_ask">Всегда просите</string>
+    <string name="buildlog_type_ask">Всегда спрашивать</string>
     <string name="buildlog_type_always">Всегда</string>
     <string name="share">Поделиться</string>
     <string name="bug_report">Сообщить об ошибке</string>
-    <string name="error_crash_title">%1$s - неожиданная ошибка</string>
-    <string name="bottom_bar_running">работает</string>
-    <string name="bottom_bar_build">готово</string>
+    <string name="error_crash_title">%1$s — неожиданная ошибка</string>
+    <string name="bottom_bar_running">текущий</string>
+    <string name="bottom_bar_build">завершенный</string>
     <string name="bottom_bar_success">успех</string>
     <string name="bottom_bar_failed">отказ</string>
     <string name="bottom_bar_favorite">избранные</string>
     <string name="build_log_not_found">Журнал сборки не найден</string>
-    <string name="build_status_head_running_command">работает %s</string>
+    <string name="build_status_head_running_command">текущий %s</string>
     <string name="build_status_head_finished_command">закончил %s</string>
     <string name="clear_filter">очистить фильтр</string>
     <string name="build_cycle">цикл сборки</string>
@@ -146,4 +146,5 @@
     <string name="import_as_favourites">Импортировать в избранное</string>
     <string name="import_result">Импортировано %d приложений в качестве любимых</string>
     <string name="import_no_data">Не найдено данных для импорта</string>
+    <string name="open_URL">Открыть URL: %s</string>
 </resources>
