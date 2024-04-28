@@ -98,13 +98,13 @@
     <string name="share">Поделиться</string>
     <string name="bug_report">Сообщить об ошибке</string>
     <string name="error_crash_title">%1$s - неожиданная ошибка</string>
-    <string name="bottom_bar_running">работает</string>
-    <string name="bottom_bar_build">готово</string>
+    <string name="bottom_bar_running">текущий</string>
+    <string name="bottom_bar_build">завершенный</string>
     <string name="bottom_bar_success">успех</string>
     <string name="bottom_bar_failed">отказ</string>
     <string name="bottom_bar_favorite">избранные</string>
     <string name="build_log_not_found">Журнал сборки не найден</string>
-    <string name="build_status_head_running_command">работает %s</string>
+    <string name="build_status_head_running_command">текущий %s</string>
     <string name="build_status_head_finished_command">закончил %s</string>
     <string name="clear_filter">очистить фильтр</string>
     <string name="build_cycle">цикл сборки</string>
