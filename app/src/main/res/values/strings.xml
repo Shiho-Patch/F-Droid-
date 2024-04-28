@@ -155,6 +155,5 @@
     <string name="import_no_data">No data found to import</string>
     <string name="import_as_favourites">Import as favourites</string>
     <string name="import_result">Imported %d apps as favourite</string>
-    <string name="open_URL">Open URL: %s</string>
 
 </resources>
