@@ -1,0 +1,3 @@
+- Fix: #246 browser not detected for metadata links
+- Updated translations
+- Updated dependencies

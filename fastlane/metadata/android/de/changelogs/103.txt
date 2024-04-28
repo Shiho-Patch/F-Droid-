@@ -1,0 +1,3 @@
+- Fix: #246 Browser für Metadatalinks nicht erkannt
+- Übersetzungen aktualisiert
+- Abhängigkeiten aktualisiert
