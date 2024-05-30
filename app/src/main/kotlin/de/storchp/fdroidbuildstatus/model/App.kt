@@ -56,9 +56,8 @@ data class App @JvmOverloads constructor(
     val appBuildsByVersionCodeAndStatus: Map<String, List<AppBuild>>
         get() = appBuilds.groupBy { appBuild: AppBuild -> appBuild.versionCodeAndStatusKey }
 
-    companion object {
-        fun getFdroidUri(id: String?): String {
-            return "https://f-droid.org/packages/$id"
-        }
-    }
+}
+
+private fun getFdroidUri(id: String?): String {
+    return "https://f-droid.org/packages/$id"
 }

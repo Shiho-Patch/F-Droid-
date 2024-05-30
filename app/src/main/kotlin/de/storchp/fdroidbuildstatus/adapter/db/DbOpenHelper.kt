@@ -101,57 +101,55 @@ internal class DbOpenHelper(context: Context?) :
             } else false
         }
     }
-
-    companion object {
-        private val TAG = DbOpenHelper::class.java.simpleName
-        private const val DATABASE_VERSION = 14
-        private const val CREATE_STATEMENT_APPS =
-            ("CREATE TABLE " + DbConstants.DATABASE_TABLE_APPS + " ("
-                    + Apps.ID + " TEXT PRIMARY KEY,"
-                    + Apps.NAME + " TEXT,"
-                    + Apps.FAVOURITE + " INTEGER,"
-                    + Apps.DISABLED + " INTEGER,"
-                    + Apps.NEEDS_UPDATE + " INTEGER,"
-                    + Apps.SOURCE_CODE + " TEXT,"
-                    + Apps.ARCHIVED + " INTEGER,"
-                    + Apps.NO_PACKAGES + " INTEGER,"
-                    + Apps.NO_UPDATE_CHECK + " INTEGER)")
-        private const val CREATE_STATEMENT_BUILD_RUNS =
-            ("CREATE TABLE " + DbConstants.DATABASE_TABLE_BUILD_RUNS + " ("
-                    + BuildRuns.BUILD_RUN_TYPE + " TEXT PRIMARY KEY,"
-                    + BuildRuns.START + " INTEGER,"
-                    + "\"" + BuildRuns.END + "\"" + " INTEGER,"
-                    + BuildRuns.LAST_MODIFIED + " INTEGER,"
-                    + BuildRuns.LAST_UPDATED + " INTEGER,"
-                    + BuildRuns.MAX_BUILD_TIME_REACHED + " INTEGER,"
-                    + BuildRuns.SUBCOMMAND + " TEXT,"
-                    + BuildRuns.DATA_COMMIT_ID + " TEXT)")
-        private const val CREATE_STATEMENT_BUILDS =
-            ("CREATE TABLE " + DbConstants.DATABASE_TABLE_BUILDS + " ("
-                    + Builds.BUILD_RUN_TYPE + " TEXT,"
-                    + Builds.ID + " TEXT,"
-                    + Builds.VERSION_CODE + " TEXT,"
-                    + Builds.STATUS + " TEXT,"
-                    + Builds.LOG + " TEXT,"
-                    + "PRIMARY KEY (" + Builds.BUILD_RUN_TYPE + ", " + Builds.ID + ", " + Builds.VERSION_CODE + "))")
-        private const val CREATE_STATEMENT_VERSIONS =
-            ("CREATE TABLE " + DbConstants.DATABASE_TABLE_VERSIONS + " ("
-                    + Versions.ID + " TEXT,"
-                    + Versions.VERSION_CODE + " TEXT,"
-                    + Versions.VERSION_NAME + " TEXT,"
-                    + "PRIMARY KEY (" + Versions.ID + ", " + Versions.VERSION_CODE + "))")
-        private const val CREATE_STATEMENT_DISABLED =
-            ("CREATE TABLE " + DbConstants.DATABASE_TABLE_DISABLED + " ("
-                    + Apps.ID + " TEXT PRIMARY KEY)")
-        private const val CREATE_STATEMENT_NEEDS_UPDATE =
-            ("CREATE TABLE " + DbConstants.DATABASE_TABLE_NEEDS_UPDATE + " ("
-                    + Apps.ID + " TEXT PRIMARY KEY)")
-        private const val CREATE_STATEMENT_NOTIFICATIONS =
-            ("CREATE TABLE " + DbConstants.DATABASE_TABLE_NOTIFICATIONS + " ("
-                    + Notifications.BUILD_RUN_TYPE + " TEXT,"
-                    + Notifications.START + " INTEGER,"
-                    + Notifications.ID + " TEXT,"
-                    + Notifications.VERSION_CODE + " TEXT,"
-                    + "PRIMARY KEY (" + Notifications.BUILD_RUN_TYPE + ", " + Notifications.START + ", " + Notifications.ID + ", " + Notifications.VERSION_CODE + "))")
-    }
 }
+
+private val TAG = DbOpenHelper::class.java.simpleName
+private const val DATABASE_VERSION = 14
+private const val CREATE_STATEMENT_APPS =
+    ("CREATE TABLE " + DbConstants.DATABASE_TABLE_APPS + " ("
+            + Apps.ID + " TEXT PRIMARY KEY,"
+            + Apps.NAME + " TEXT,"
+            + Apps.FAVOURITE + " INTEGER,"
+            + Apps.DISABLED + " INTEGER,"
+            + Apps.NEEDS_UPDATE + " INTEGER,"
+            + Apps.SOURCE_CODE + " TEXT,"
+            + Apps.ARCHIVED + " INTEGER,"
+            + Apps.NO_PACKAGES + " INTEGER,"
+            + Apps.NO_UPDATE_CHECK + " INTEGER)")
+private const val CREATE_STATEMENT_BUILD_RUNS =
+    ("CREATE TABLE " + DbConstants.DATABASE_TABLE_BUILD_RUNS + " ("
+            + BuildRuns.BUILD_RUN_TYPE + " TEXT PRIMARY KEY,"
+            + BuildRuns.START + " INTEGER,"
+            + "\"" + BuildRuns.END + "\"" + " INTEGER,"
+            + BuildRuns.LAST_MODIFIED + " INTEGER,"
+            + BuildRuns.LAST_UPDATED + " INTEGER,"
+            + BuildRuns.MAX_BUILD_TIME_REACHED + " INTEGER,"
+            + BuildRuns.SUBCOMMAND + " TEXT,"
+            + BuildRuns.DATA_COMMIT_ID + " TEXT)")
+private const val CREATE_STATEMENT_BUILDS =
+    ("CREATE TABLE " + DbConstants.DATABASE_TABLE_BUILDS + " ("
+            + Builds.BUILD_RUN_TYPE + " TEXT,"
+            + Builds.ID + " TEXT,"
+            + Builds.VERSION_CODE + " TEXT,"
+            + Builds.STATUS + " TEXT,"
+            + Builds.LOG + " TEXT,"
+            + "PRIMARY KEY (" + Builds.BUILD_RUN_TYPE + ", " + Builds.ID + ", " + Builds.VERSION_CODE + "))")
+private const val CREATE_STATEMENT_VERSIONS =
+    ("CREATE TABLE " + DbConstants.DATABASE_TABLE_VERSIONS + " ("
+            + Versions.ID + " TEXT,"
+            + Versions.VERSION_CODE + " TEXT,"
+            + Versions.VERSION_NAME + " TEXT,"
+            + "PRIMARY KEY (" + Versions.ID + ", " + Versions.VERSION_CODE + "))")
+private const val CREATE_STATEMENT_DISABLED =
+    ("CREATE TABLE " + DbConstants.DATABASE_TABLE_DISABLED + " ("
+            + Apps.ID + " TEXT PRIMARY KEY)")
+private const val CREATE_STATEMENT_NEEDS_UPDATE =
+    ("CREATE TABLE " + DbConstants.DATABASE_TABLE_NEEDS_UPDATE + " ("
+            + Apps.ID + " TEXT PRIMARY KEY)")
+private const val CREATE_STATEMENT_NOTIFICATIONS =
+    ("CREATE TABLE " + DbConstants.DATABASE_TABLE_NOTIFICATIONS + " ("
+            + Notifications.BUILD_RUN_TYPE + " TEXT,"
+            + Notifications.START + " INTEGER,"
+            + Notifications.ID + " TEXT,"
+            + Notifications.VERSION_CODE + " TEXT,"
+            + "PRIMARY KEY (" + Notifications.BUILD_RUN_TYPE + ", " + Notifications.START + ", " + Notifications.ID + ", " + Notifications.VERSION_CODE + "))")

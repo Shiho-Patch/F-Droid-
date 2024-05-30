@@ -22,6 +22,8 @@ import java.util.Date
 import java.util.jar.JarEntry
 import java.util.jar.JarInputStream
 
+private val TAG = FdroidClient::class.java.simpleName
+private const val DATA_FILE_NAME = "index-v1.json"
 
 class FdroidClient(private val baseUrl: String) {
     private val api: FdroidApi
@@ -269,8 +271,4 @@ class FdroidClient(private val baseUrl: String) {
         })
     }
 
-    companion object {
-        private val TAG = FdroidClient::class.java.simpleName
-        private const val DATA_FILE_NAME = "index-v1.json"
-    }
 }

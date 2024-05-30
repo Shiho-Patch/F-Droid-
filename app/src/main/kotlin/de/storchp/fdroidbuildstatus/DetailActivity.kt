@@ -28,6 +28,10 @@ import de.storchp.fdroidbuildstatus.utils.PreferencesService
 import java.util.concurrent.atomic.AtomicInteger
 import javax.inject.Inject
 
+private val TAG = DetailActivity::class.java.simpleName
+const val BUNDLE_PUBLISHED_VERSION = "PUBLISHED_VERSION"
+const val BUNDLE_METADATA_VERSION = "METADATA_VERSION"
+
 @AndroidEntryPoint
 class DetailActivity : AppCompatActivity() {
 
@@ -59,11 +63,11 @@ class DetailActivity : AppCompatActivity() {
         actionBar?.setDisplayHomeAsUpEnabled(true)
         binding.favouriteIcon.setOnClickListener { toggleFavourite() }
         supportFragmentManager.setFragmentResultListener(
-            MetadataLinkTypeFragment.METADATA_LINK_TYPE_REQUEST,
+            METADATA_LINK_TYPE_REQUEST,
             this
         ) { _: String?, bundle: Bundle ->
             val metadataLinkType = MetadataLinkType.valueOf(
-                bundle.getString(MetadataLinkTypeFragment.METADATA_LINK_TYPE_RESULT)!!
+                bundle.getString(METADATA_LINK_TYPE_RESULT)!!
             )
             if (metadataLinkType.metadataBaseUri != null) {
                 openMetadataLink(metadataLinkType)
@@ -87,7 +91,7 @@ class DetailActivity : AppCompatActivity() {
         super.onResume()
         val intent = intent
         if (intent != null) {
-            val id = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_ID)
+            val id = intent.getStringExtra(EXTRA_BUILD_ITEM_ID)
             if (id != null) {
                 app = dbAdapter.loadAppBuilds(id)
                 if (app == null) {
@@ -185,7 +189,7 @@ class DetailActivity : AppCompatActivity() {
                     val appBuild = detailAppBuildListAdapter!!.getItemForPosition(i)
                     if (appBuild!!.versionName == null) {
                         appBuild.versionName = metadata.builds
-                            .filter { (versionCode): Metadata.Build -> versionCode == appBuild.versionCode }
+                            .filter { it.versionCode == appBuild.versionCode }
                             .map(Metadata.Build::versionName)
                             .firstOrNull()
                     }
@@ -209,13 +213,14 @@ class DetailActivity : AppCompatActivity() {
 
     private fun onBuildSelected(selectedAppBuild: AppBuild?) {
         if (selectedAppBuild!!.buildCycle.isUpdatable) {
-            val buildlogIntent = Intent(this, BuildlogActivity::class.java)
-            buildlogIntent.putExtra(MainActivity.EXTRA_BUILD_ITEM_ID, app!!.id)
-            buildlogIntent.putExtra(
-                MainActivity.EXTRA_BUILD_ITEM_VERSION_CODE,
-                selectedAppBuild.versionCode
+            startActivity(
+                Intent(this, BuildlogActivity::class.java)
+                    .putExtra(EXTRA_BUILD_ITEM_ID, app!!.id)
+                    .putExtra(
+                        EXTRA_BUILD_ITEM_VERSION_CODE,
+                        selectedAppBuild.versionCode
+                    )
             )
-            startActivity(buildlogIntent)
         }
     }
 
@@ -291,7 +296,7 @@ class DetailActivity : AppCompatActivity() {
                     val metadataLinkTypeFragment = MetadataLinkTypeFragment()
                     metadataLinkTypeFragment.show(
                         supportFragmentManager,
-                        MetadataLinkTypeFragment.METADATA_LINK_TYPE_REQUEST
+                        METADATA_LINK_TYPE_REQUEST
                     )
                 }
                 return true
@@ -347,9 +352,4 @@ class DetailActivity : AppCompatActivity() {
         }
     }
 
-    companion object {
-        private val TAG = DetailActivity::class.java.simpleName
-        const val BUNDLE_PUBLISHED_VERSION = "PUBLISHED_VERSION"
-        const val BUNDLE_METADATA_VERSION = "METADATA_VERSION"
-    }
 }

@@ -26,6 +26,8 @@ import java.io.IOException
 import java.io.Reader
 import javax.inject.Inject
 
+private val TAG = BuildlogActivity::class.java.simpleName
+
 @AndroidEntryPoint
 class BuildlogActivity : AppCompatActivity() {
 
@@ -47,11 +49,11 @@ class BuildlogActivity : AppCompatActivity() {
         val actionBar = supportActionBar
         actionBar?.setDisplayHomeAsUpEnabled(true)
         supportFragmentManager.setFragmentResultListener(
-            BuildlogTypeFragment.BUILDLOG_TYPE_REQUEST,
+            BUILDLOG_TYPE_REQUEST,
             this
         ) { _: String?, bundle: Bundle ->
             val buildlogType = BuildlogType.valueOf(
-                bundle.getString(BuildlogTypeFragment.BUILDLOG_TYPE_RESULT)!!
+                bundle.getString(BUILDLOG_TYPE_RESULT)!!
             )
             if (buildlogType.extension != null) {
                 onBuildlogDownload(buildlogType)
@@ -63,9 +65,9 @@ class BuildlogActivity : AppCompatActivity() {
         super.onResume()
         val intent = intent
         if (intent != null) {
-            val newId = intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_ID)
+            val newId = intent.getStringExtra(EXTRA_BUILD_ITEM_ID)
             val newVersionCode =
-                intent.getStringExtra(MainActivity.EXTRA_BUILD_ITEM_VERSION_CODE)
+                intent.getStringExtra(EXTRA_BUILD_ITEM_VERSION_CODE)
             if (newId == null || newVersionCode == null) {
                 Log.e(TAG, "id and versionCode must not be null")
                 finish()
@@ -160,7 +162,7 @@ class BuildlogActivity : AppCompatActivity() {
                 val buildlogTypeFragment = BuildlogTypeFragment()
                 buildlogTypeFragment.show(
                     supportFragmentManager,
-                    BuildlogTypeFragment.BUILDLOG_TYPE_REQUEST
+                    BUILDLOG_TYPE_REQUEST
                 )
             }
         }
@@ -237,7 +239,4 @@ class BuildlogActivity : AppCompatActivity() {
         binding.progressBar.visibility = View.GONE
     }
 
-    companion object {
-        private val TAG = BuildlogActivity::class.java.simpleName
-    }
 }

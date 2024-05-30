@@ -9,10 +9,10 @@ import android.util.Log
 import de.storchp.fdroidbuildstatus.adapter.db.DbConstants.Apps
 import de.storchp.fdroidbuildstatus.adapter.db.DbConstants.BuildRuns
 import de.storchp.fdroidbuildstatus.adapter.db.DbConstants.Builds
-import de.storchp.fdroidbuildstatus.adapter.db.DbConstants.Companion.DATABASE_TABLE_APPS
-import de.storchp.fdroidbuildstatus.adapter.db.DbConstants.Companion.DATABASE_TABLE_BUILDS
-import de.storchp.fdroidbuildstatus.adapter.db.DbConstants.Companion.DATABASE_TABLE_BUILD_RUNS
-import de.storchp.fdroidbuildstatus.adapter.db.DbConstants.Companion.DATABASE_TABLE_VERSIONS
+import de.storchp.fdroidbuildstatus.adapter.db.DbConstants.DATABASE_TABLE_APPS
+import de.storchp.fdroidbuildstatus.adapter.db.DbConstants.DATABASE_TABLE_BUILDS
+import de.storchp.fdroidbuildstatus.adapter.db.DbConstants.DATABASE_TABLE_BUILD_RUNS
+import de.storchp.fdroidbuildstatus.adapter.db.DbConstants.DATABASE_TABLE_VERSIONS
 import de.storchp.fdroidbuildstatus.adapter.db.DbConstants.Notifications
 import de.storchp.fdroidbuildstatus.adapter.db.DbConstants.Versions
 import de.storchp.fdroidbuildstatus.adapter.fdroid.Index

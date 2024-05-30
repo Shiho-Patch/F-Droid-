@@ -13,6 +13,8 @@ import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidClient
 import de.storchp.fdroidbuildstatus.utils.PreferencesService
 
 
+private val TAG = DownloadFdroidIndexWorker::class.java.simpleName
+
 @HiltWorker
 class DownloadFdroidIndexWorker @AssistedInject constructor(
     @Assisted context: Context,
@@ -21,10 +23,6 @@ class DownloadFdroidIndexWorker @AssistedInject constructor(
     private val dbAdapter: DbAdapter,
     private val fdroidClient: FdroidClient,
 ) : CoroutineWorker(context, workerParams) {
-
-    companion object {
-        private val TAG = DownloadFdroidIndexWorker::class.java.simpleName
-    }
 
     /**
      * Execute the worker

@@ -1,2 +1,3 @@
+- Fix #256 dedupliziere Apps in den Benachrichtigungen
 - Übersetzungen aktualisiert
 - Abhängigkeiten aktualisiert

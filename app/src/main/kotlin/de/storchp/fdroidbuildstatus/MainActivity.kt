@@ -44,7 +44,7 @@ import de.storchp.fdroidbuildstatus.databinding.ActivityMainBinding
 import de.storchp.fdroidbuildstatus.model.App
 import de.storchp.fdroidbuildstatus.model.BuildCycle
 import de.storchp.fdroidbuildstatus.model.StatusFilter
-import de.storchp.fdroidbuildstatus.monitor.MonitorJobService
+import de.storchp.fdroidbuildstatus.monitor.scheduleMonitorJob
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils
 import de.storchp.fdroidbuildstatus.utils.NotificationUtils
 import de.storchp.fdroidbuildstatus.utils.PreferencesService
@@ -54,6 +54,11 @@ import javax.inject.Inject
 
 private const val VISIBLE_THRESHOLD = 10
 private const val APP_LIST_PAGE_SIZE = 100
+
+const val EXTRA_BUILD_ITEM_ID = "EXTRA_BUILD_ITEM_ID"
+const val EXTRA_BUILD_ITEM_VERSION_CODE = "EXTRA_BUILD_ITEM_VERSION_CODE"
+private val TAG = MainActivity::class.java.simpleName
+private const val LIST_INSTANCE_STATE = "LIST_INSTANCE_STATE"
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
@@ -602,7 +607,7 @@ class MainActivity : AppCompatActivity() {
         if (result.resultCode == RESULT_OK) {
             loadData()
             // update monitoring service after setting changes
-            MonitorJobService.schedule(this@MainActivity, preferencesService)
+            scheduleMonitorJob(this@MainActivity, preferencesService)
         }
     }
 
@@ -652,37 +657,34 @@ class MainActivity : AppCompatActivity() {
         super.onPause()
 
         recyclerViewState = Bundle()
-        val listState: Parcelable? = binding.buildList.layoutManager?.onSaveInstanceState()
-        recyclerViewState!!.putParcelable(LIST_INSTANCE_STATE, listState)
+        recyclerViewState!!.putParcelable(
+            LIST_INSTANCE_STATE,
+            binding.buildList.layoutManager?.onSaveInstanceState()
+        )
     }
 
-    companion object {
-        const val EXTRA_BUILD_ITEM_ID = "EXTRA_BUILD_ITEM_ID"
-        const val EXTRA_BUILD_ITEM_VERSION_CODE = "EXTRA_BUILD_ITEM_VERSION_CODE"
-        private val TAG = MainActivity::class.java.simpleName
-        private const val LIST_INSTANCE_STATE = "LIST_INSTANCE_STATE"
-        private fun getPackageNameFromUri(uri: Uri?): String? {
-            val host = uri!!.host
-            val path = uri.path
-            if (host == null) {
-                return null
-            }
-            when (host) {
-                "f-droid.org", "www.f-droid.org", "staging.f-droid.org" -> {
-                    if (path != null && (path.startsWith("/app/") || path.startsWith("/packages/")
-                                || path.matches("^/[a-z][a-z][a-zA-Z_-]*/packages/.*".toRegex()))
-                    ) {
-                        // http://f-droid.org/app/packageName
-                        return uri.lastPathSegment
-                    }
-                }
+}
 
-                "details" -> {
-                    // market://details?id=app.id
-                    return uri.getQueryParameter("id")
-                }
+private fun getPackageNameFromUri(uri: Uri?): String? {
+    val host = uri!!.host
+    val path = uri.path
+    if (host == null) {
+        return null
+    }
+    when (host) {
+        "f-droid.org", "www.f-droid.org", "staging.f-droid.org" -> {
+            if (path != null && (path.startsWith("/app/") || path.startsWith("/packages/")
+                        || path.matches("^/[a-z][a-z][a-zA-Z_-]*/packages/.*".toRegex()))
+            ) {
+                // http://f-droid.org/app/packageName
+                return uri.lastPathSegment
             }
-            return null
+        }
+
+        "details" -> {
+            // market://details?id=app.id
+            return uri.getQueryParameter("id")
         }
     }
+    return null
 }

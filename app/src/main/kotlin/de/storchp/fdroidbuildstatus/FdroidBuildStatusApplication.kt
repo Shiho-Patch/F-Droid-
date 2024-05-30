@@ -10,10 +10,10 @@ import dagger.hilt.EntryPoints
 import dagger.hilt.InstallIn
 import dagger.hilt.android.HiltAndroidApp
 import dagger.hilt.components.SingletonComponent
-import de.storchp.fdroidbuildstatus.monitor.MonitorJobService
-import de.storchp.fdroidbuildstatus.utils.ExceptionHandler
+import de.storchp.fdroidbuildstatus.monitor.scheduleMonitorJob
 import de.storchp.fdroidbuildstatus.utils.NotificationUtils
 import de.storchp.fdroidbuildstatus.utils.PreferencesService
+import de.storchp.fdroidbuildstatus.utils.attachExceptionHandler
 import javax.inject.Inject
 
 @HiltAndroidApp
@@ -29,7 +29,7 @@ class FdroidBuildStatusApplication : Application(), Configuration.Provider {
 
     override fun attachBaseContext(base: Context) {
         super.attachBaseContext(base)
-        ExceptionHandler.attach(this)
+        attachExceptionHandler(this)
     }
 
 
@@ -37,7 +37,7 @@ class FdroidBuildStatusApplication : Application(), Configuration.Provider {
         super.onCreate()
         DynamicColors.applyToActivitiesIfAvailable(this)
         NotificationUtils.createNotificationChannel(this)
-        MonitorJobService.schedule(this, preferencesService)
+        scheduleMonitorJob(this, preferencesService)
         preferencesService.applyDefaultNightMode()
     }
 

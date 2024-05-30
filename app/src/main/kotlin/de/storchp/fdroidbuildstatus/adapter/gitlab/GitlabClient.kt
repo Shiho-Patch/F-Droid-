@@ -16,6 +16,8 @@ import retrofit2.Retrofit
 import retrofit2.converter.jackson.JacksonConverterFactory
 import retrofit2.http.Path
 
+private val TAG = GitlabClient::class.java.simpleName
+
 class GitlabClient(baseUrl: String) {
     private val api: GitlabAPI
 
@@ -64,7 +66,4 @@ class GitlabClient(baseUrl: String) {
         })
     }
 
-    companion object {
-        private val TAG = GitlabClient::class.java.simpleName
-    }
 }

@@ -12,6 +12,9 @@ import de.storchp.fdroidbuildstatus.utils.DrawableUtils
 import de.storchp.fdroidbuildstatus.utils.PreferencesService
 import javax.inject.Inject
 
+const val BUILDLOG_TYPE_REQUEST = "buildlogTypeRequest"
+const val BUILDLOG_TYPE_RESULT = "buildlogTypeResult"
+
 @AndroidEntryPoint
 class BuildlogTypeFragment : DialogFragment() {
 
@@ -70,8 +73,4 @@ class BuildlogTypeFragment : DialogFragment() {
         dismiss()
     }
 
-    companion object {
-        const val BUILDLOG_TYPE_REQUEST = "buildlogTypeRequest"
-        const val BUILDLOG_TYPE_RESULT = "buildlogTypeResult"
-    }
 }

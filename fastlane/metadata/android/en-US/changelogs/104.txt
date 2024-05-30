@@ -1,2 +1,3 @@
+- fix #256 dedupe apps in notification
 - Updated translations
 - Updated dependencies

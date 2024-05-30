@@ -12,6 +12,9 @@ import de.storchp.fdroidbuildstatus.utils.DrawableUtils
 import de.storchp.fdroidbuildstatus.utils.PreferencesService
 import javax.inject.Inject
 
+const val METADATA_LINK_TYPE_REQUEST = "metadataLinkTypeRequest"
+const val METADATA_LINK_TYPE_RESULT = "metadataLinkTypeResult"
+
 @AndroidEntryPoint
 class MetadataLinkTypeFragment : DialogFragment() {
 
@@ -71,8 +74,4 @@ class MetadataLinkTypeFragment : DialogFragment() {
         dismiss()
     }
 
-    companion object {
-        const val METADATA_LINK_TYPE_REQUEST = "metadataLinkTypeRequest"
-        const val METADATA_LINK_TYPE_RESULT = "metadataLinkTypeResult"
-    }
 }

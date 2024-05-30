@@ -7,6 +7,7 @@ import android.content.Intent
 import android.os.Build
 import android.os.Build.VERSION
 import de.storchp.fdroidbuildstatus.BuildConfig
+import de.storchp.fdroidbuildstatus.EXTRA_ERROR_TEXT
 import de.storchp.fdroidbuildstatus.FdroidBuildStatusApplication
 import de.storchp.fdroidbuildstatus.ShowErrorActivity
 import java.io.PrintWriter
@@ -20,7 +21,7 @@ class ExceptionHandler(
         try {
             val errorReport = generateErrorReport(formatException(thread, exception))
             val intent = Intent(context, ShowErrorActivity::class.java)
-            intent.putExtra(ShowErrorActivity.EXTRA_ERROR_TEXT, errorReport)
+            intent.putExtra(EXTRA_ERROR_TEXT, errorReport)
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
             context.startActivity(intent)
             // Pass exception to OS for graceful handling - OS will report it via ADB
@@ -72,35 +73,34 @@ $stackTrace
 """
     }
 
-    companion object {
-        fun attach(fdroidBuildStatusApplication: FdroidBuildStatusApplication) {
-            // handle crashes only outside the crash reporter activity/process
-            if (!isCrashReportingProcess) {
-                Thread.setDefaultUncaughtExceptionHandler(
-                    Thread.getDefaultUncaughtExceptionHandler()
-                        ?.let { ExceptionHandler(fdroidBuildStatusApplication, it) }
-                )
-            }
-        }
+}
 
-        private val isCrashReportingProcess: Boolean
-            get() {
-                var processName: String? = ""
-                if (VERSION.SDK_INT < Build.VERSION_CODES.P) {
-                    // Using the same technique as Application.getProcessName() for older devices
-                    // Using reflection since ActivityThread is an internal API
-                    try {
-                        @SuppressLint("PrivateApi") val activityThread =
-                            Class.forName("android.app.ActivityThread")
-                        @SuppressLint("DiscouragedPrivateApi") val getProcessName =
-                            activityThread.getDeclaredMethod("currentProcessName")
-                        processName = getProcessName.invoke(null) as String
-                    } catch (ignored: Exception) {
-                    }
-                } else {
-                    processName = Application.getProcessName()
-                }
-                return (processName != null) && processName.endsWith(":crash")
-            }
+fun attachExceptionHandler(fdroidBuildStatusApplication: FdroidBuildStatusApplication) {
+    // handle crashes only outside the crash reporter activity/process
+    if (!isCrashReportingProcess) {
+        Thread.setDefaultUncaughtExceptionHandler(
+            Thread.getDefaultUncaughtExceptionHandler()
+                ?.let { ExceptionHandler(fdroidBuildStatusApplication, it) }
+        )
     }
 }
+
+private val isCrashReportingProcess: Boolean
+    get() {
+        var processName: String? = ""
+        if (VERSION.SDK_INT < Build.VERSION_CODES.P) {
+            // Using the same technique as Application.getProcessName() for older devices
+            // Using reflection since ActivityThread is an internal API
+            try {
+                @SuppressLint("PrivateApi") val activityThread =
+                    Class.forName("android.app.ActivityThread")
+                @SuppressLint("DiscouragedPrivateApi") val getProcessName =
+                    activityThread.getDeclaredMethod("currentProcessName")
+                processName = getProcessName.invoke(null) as String
+            } catch (ignored: Exception) {
+            }
+        } else {
+            processName = Application.getProcessName()
+        }
+        return (processName != null) && processName.endsWith(":crash")
+    }
