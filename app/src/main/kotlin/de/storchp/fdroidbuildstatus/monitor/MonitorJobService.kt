@@ -34,8 +34,7 @@ class MonitorJobService : JobService() {
     lateinit var fdroidClient: FdroidClient
 
     init {
-        val builder: Configuration.Builder = Configuration.Builder()
-        builder.setJobSchedulerJobIdRange(0, 1000)
+        Configuration.Builder().setJobSchedulerJobIdRange(0, 1000)
     }
 
     override fun onStartJob(params: JobParameters): Boolean {
@@ -98,35 +97,31 @@ class MonitorJobService : JobService() {
     }
 
     private fun notifyFavourites(
-        buildRun: BuildResult?,
-        dbAdapter: DbAdapter?,
+        buildRun: BuildResult,
+        dbAdapter: DbAdapter,
         buildCycle: BuildCycle,
         favourites: Map<String, App>
     ) {
-        val notifiedApps = dbAdapter!!.getNotificationsFor(buildCycle, buildRun!!.startTimestamp)
+        val notifiedApps = dbAdapter.getNotificationsFor(buildCycle, buildRun.startTimestamp)
         val newFavoriteApps = buildRun.allBuilds()
             .map { AppNotification(it.id, it.versionCode) }
             .filter { favourites.containsKey(it.id) && !notifiedApps.contains(it) }
             .toSet()
         if (newFavoriteApps.isNotEmpty()) {
-            if (newFavoriteApps.size <= 3) {
-                val names = newFavoriteApps
-                    .mapNotNull { favourites[it.id] }
-                    .map(App::displayName)
-                    .distinct()
-                    .joinToString(", ")
-                NotificationUtils.createNewBuildNotification(
-                    this@MonitorJobService,
-                    getString(R.string.new_build_notification_fav_names, names)
-                )
-            } else {
-                NotificationUtils.createNewBuildNotification(
-                    this@MonitorJobService,
-                    getString(R.string.new_build_notification_favs, newFavoriteApps.size)
-                )
-            }
-            notifiedApps.addAll(newFavoriteApps)
-            dbAdapter.saveNotifications(buildCycle, buildRun.startTimestamp, notifiedApps)
+            val names = newFavoriteApps
+                .mapNotNull { favourites[it.id] }
+                .map(App::displayName)
+                .distinct()
+            NotificationUtils.createNewBuildFavoritesNotification(
+                this@MonitorJobService,
+                getString(R.string.new_build_notification_favs, newFavoriteApps.size),
+                names,
+            )
+            dbAdapter.saveNotifications(
+                buildCycle,
+                buildRun.startTimestamp,
+                notifiedApps + newFavoriteApps
+            )
         }
     }
 

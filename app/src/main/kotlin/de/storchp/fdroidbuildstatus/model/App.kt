@@ -21,10 +21,10 @@ data class App @JvmOverloads constructor(
     /**
      * Returns the name if given otherwise the id
      */
-    val displayName: String?
+    val displayName: String
         get() = if (FormatUtils.isEmpty(name)) {
             id
-        } else name
+        } else name!!
 
     val favouriteIcon: Int
         get() = if (favourite) R.drawable.ic_favourite_24px else R.drawable.ic_no_favourite_24px

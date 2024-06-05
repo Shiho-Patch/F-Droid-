@@ -60,19 +60,17 @@ class DbAdapter(private val context: Context) {
             return apps
         }
 
-    private fun createAppFromCursor(cursor: Cursor): App {
-        return App(
-            id = cursor.getString(cursor.getColumnIndexOrThrow(Apps.ID)),
-            name = cursor.getString(cursor.getColumnIndexOrThrow(Apps.NAME)),
-            favourite = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.FAVOURITE)) == 1,
-            sourceCode = cursor.getString(cursor.getColumnIndexOrThrow(Apps.SOURCE_CODE)),
-            disabled = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.DISABLED)) == 1,
-            needsUpdate = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.NEEDS_UPDATE)) == 1,
-            archived = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.ARCHIVED)) == 1,
-            noPackages = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.NO_PACKAGES)) == 1,
-            noUpdateCheck = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.NO_UPDATE_CHECK)) == 1
-        )
-    }
+    private fun createAppFromCursor(cursor: Cursor) = App(
+        id = cursor.getString(cursor.getColumnIndexOrThrow(Apps.ID)),
+        name = cursor.getString(cursor.getColumnIndexOrThrow(Apps.NAME)),
+        favourite = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.FAVOURITE)) == 1,
+        sourceCode = cursor.getString(cursor.getColumnIndexOrThrow(Apps.SOURCE_CODE)),
+        disabled = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.DISABLED)) == 1,
+        needsUpdate = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.NEEDS_UPDATE)) == 1,
+        archived = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.ARCHIVED)) == 1,
+        noPackages = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.NO_PACKAGES)) == 1,
+        noUpdateCheck = cursor.getInt(cursor.getColumnIndexOrThrow(Apps.NO_UPDATE_CHECK)) == 1
+    )
 
     fun saveBuildRun(buildRun: RunningResult?, buildCycle: BuildCycle) {
         Log.i(TAG, "Save new buildRun $buildCycle ${buildRun!!.lastModified}")
@@ -232,8 +230,7 @@ class DbAdapter(private val context: Context) {
         }
     }
 
-    fun loadBuildRuns(): Map<BuildCycle, BuildRun> {
-        val buildRuns = HashMap<BuildCycle, BuildRun>()
+    fun loadBuildRuns() = buildMap {
         db.rawQuery(
             "SELECT * FROM $DATABASE_TABLE_BUILD_RUNS",
             arrayOf<String>()
@@ -241,14 +238,14 @@ class DbAdapter(private val context: Context) {
             while (cursorBuildRuns.moveToNext()) {
                 val buildRun = createBuildRunFromCursor(cursorBuildRuns)
                 if (buildRun != null) {
-                    buildRuns[buildRun.buildCycle] = buildRun
+                    put(buildRun.buildCycle, buildRun)
                     db.rawQuery(
                         """
-                                SELECT ${Builds.STATUS}, COUNT(*) AS ${DbConstants.COUNTER} 
-                                FROM $DATABASE_TABLE_BUILDS 
-                                WHERE ${Builds.BUILD_RUN_TYPE} = ? 
-                                GROUP BY ${Builds.STATUS}
-                         """.trimIndent(),
+                            SELECT ${Builds.STATUS}, COUNT(*) AS ${DbConstants.COUNTER} 
+                            FROM $DATABASE_TABLE_BUILDS 
+                            WHERE ${Builds.BUILD_RUN_TYPE} = ? 
+                            GROUP BY ${Builds.STATUS}
+                     """.trimIndent(),
                         arrayOf(buildRun.buildCycle.name)
                     ).use { cursorBuildCount ->
                         while (cursorBuildCount.moveToNext()) {
@@ -271,7 +268,6 @@ class DbAdapter(private val context: Context) {
                 }
             }
         }
-        return buildRuns
     }
 
     fun loadApp(id: String): App? {
@@ -504,12 +500,11 @@ class DbAdapter(private val context: Context) {
                 }
             }
         }
-        Log.i(TAG, "loadAppBuilds finish")
         return apps
     }
 
-    private fun createAppBuildFromCursor(cursor: Cursor): AppBuild? {
-        return getBuildRunTypeFromCursor(cursor)?.let {
+    private fun createAppBuildFromCursor(cursor: Cursor) =
+        getBuildRunTypeFromCursor(cursor)?.let {
             AppBuild(
                 versionCode = cursor.getString(cursor.getColumnIndexOrThrow(Builds.VERSION_CODE)),
                 versionName = cursor.getString(cursor.getColumnIndexOrThrow(Versions.VERSION_NAME)),
@@ -518,10 +513,9 @@ class DbAdapter(private val context: Context) {
                 dataCommitId = cursor.getString(cursor.getColumnIndexOrThrow(BuildRuns.DATA_COMMIT_ID))
             )
         }
-    }
 
-    private fun createBuildRunFromCursor(cursor: Cursor): BuildRun? {
-        return getBuildRunTypeFromCursor(cursor)?.let {
+    private fun createBuildRunFromCursor(cursor: Cursor) =
+        getBuildRunTypeFromCursor(cursor)?.let {
             BuildRun(
                 buildCycle = it,
                 startTimestamp = cursor.getLong(cursor.getColumnIndexOrThrow(BuildRuns.START)),
@@ -532,23 +526,20 @@ class DbAdapter(private val context: Context) {
                 subcommand = cursor.getString(cursor.getColumnIndexOrThrow(BuildRuns.SUBCOMMAND)),
             )
         }
-    }
 
-    private fun getBuildRunTypeFromCursor(cursor: Cursor): BuildCycle? {
-        return cursor.getString(cursor.getColumnIndexOrThrow(BuildRuns.BUILD_RUN_TYPE))?.let {
-            return try {
+    private fun getBuildRunTypeFromCursor(cursor: Cursor) =
+        cursor.getString(cursor.getColumnIndexOrThrow(BuildRuns.BUILD_RUN_TYPE))?.let {
+            try {
                 BuildCycle.valueOf(it)
             } catch (ignored: Exception) {
                 null
             }
         }
-    }
 
     fun getNotificationsFor(
         buildCycle: BuildCycle,
         startTimestamp: Long
-    ): MutableSet<AppNotification> {
-        val notifiedApps = HashSet<AppNotification>()
+    ) = buildSet {
         db.query(
             DbConstants.DATABASE_TABLE_NOTIFICATIONS,
             arrayOf(Notifications.ID, Notifications.VERSION_CODE),
@@ -559,15 +550,18 @@ class DbAdapter(private val context: Context) {
             null
         ).use { cursor ->
             while (cursor.moveToNext()) {
-                notifiedApps.add(
+                add(
                     AppNotification(
                         id = cursor.getString(cursor.getColumnIndexOrThrow(Notifications.ID)),
-                        versionCode = cursor.getString(cursor.getColumnIndexOrThrow(Notifications.VERSION_CODE))
+                        versionCode = cursor.getString(
+                            cursor.getColumnIndexOrThrow(
+                                Notifications.VERSION_CODE
+                            )
+                        )
                     )
                 )
             }
         }
-        return notifiedApps
     }
 
     fun saveNotifications(

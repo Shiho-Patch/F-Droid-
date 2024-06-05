@@ -18,8 +18,22 @@ object NotificationUtils {
 
     private const val NEW_BUILD_NOTIFICATION_ID = 0
 
-    fun createNewBuildNotification(context: Context, text: String) {
-        Log.d(TAG, "new notification: $text")
+    fun createNewBuildFavoritesNotification(context: Context, text: String, names: List<String>) {
+        var style = NotificationCompat.InboxStyle()
+        names.take(5).forEach {
+            style = style.addLine(it)
+        }
+        if (names.size > 5) {
+            style = style.addLine("…")
+        }
+        createNewBuildNotification(context, text, style)
+    }
+
+    private fun createNewBuildNotification(
+        context: Context,
+        text: String,
+        style: NotificationCompat.InboxStyle?
+    ) {
         val notificationManager = getNotificationManager(context)
         if (!notificationManager.areNotificationsEnabled()) {
             Log.w(TAG, "notifications disabled")
@@ -32,12 +46,17 @@ object NotificationUtils {
             PendingIntent.FLAG_IMMUTABLE
         )
         val builder = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setContentTitle(context.getString(R.string.app_name))
-            .setContentText(text)
+            .setContentTitle(text)
             .setSmallIcon(R.drawable.ic_fdroid_buildstatus)
             .setContentIntent(pIntent)
             .setAutoCancel(true)
+            .setStyle(style)
+
         notificationManager.notify(NEW_BUILD_NOTIFICATION_ID, builder.build())
+    }
+
+    fun createNewBuildNotification(context: Context, text: String) {
+        createNewBuildNotification(context, text, null)
     }
 
     fun cancelNewBuildNotification(context: Context) {
@@ -62,4 +81,5 @@ object NotificationUtils {
         channel.enableVibration(true)
         getNotificationManager(context).createNotificationChannel(channel)
     }
+
 }

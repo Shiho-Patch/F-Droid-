@@ -115,7 +115,7 @@ kapt {
 
 dependencies {
     coreLibraryDesugaring(libs.desugar.jdk.libs)
-
+    
     implementation(libs.retrofit)
     implementation(libs.converter.gson)
     implementation(libs.converter.jackson)
