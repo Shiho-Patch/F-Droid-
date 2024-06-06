@@ -44,8 +44,9 @@ class MonitorJobService : JobService() {
             buildRunType === BuildCycle.BUILD -> {
                 fdroidClient.getBuild { response ->
                     Log.d(TAG, "build response: " + response.isSuccess)
-                    if (response.isSuccess) {
-                        processBuildRun(response.value(), dbAdapter, buildRunType)
+                    val buildRun = response.value()
+                    if (response.isSuccess && buildRun != null) {
+                        processBuildRun(buildRun, dbAdapter, buildRunType)
                     } else {
                         Log.e(TAG, "MonitorService failed: " + response.errorMessage())
                     }
@@ -72,20 +73,20 @@ class MonitorJobService : JobService() {
     }
 
     private fun processBuildRun(
-        buildRun: BuildResult?,
-        dbAdapter: DbAdapter?,
+        buildRun: BuildResult,
+        dbAdapter: DbAdapter,
         buildCycle: BuildCycle
     ) {
-        val oldBuildRun = dbAdapter!!.loadBuildRuns()[buildCycle]
+        val oldBuildRun = dbAdapter.loadBuildRuns()[buildCycle]
         Log.d(
             TAG,
             "oldBuild Last-Modified: " + (oldBuildRun?.lastModified
-                ?: "") + ", newBuildRun Last-Modified: " + buildRun!!.lastModified
+                ?: "") + ", newBuildRun Last-Modified: " + buildRun.lastModified
         )
         if (oldBuildRun == null || oldBuildRun.lastModified != buildRun.lastModified) {
             dbAdapter.saveBuildRun(buildRun, buildCycle)
-            val favourites = dbAdapter.favourites
             if (preferencesService.isNotifyFavouritesOnly()) {
+                val favourites = dbAdapter.loadFavourites()
                 notifyFavourites(buildRun, dbAdapter, buildCycle, favourites)
             } else {
                 NotificationUtils.createNewBuildNotification(
@@ -114,7 +115,7 @@ class MonitorJobService : JobService() {
                 .distinct()
             NotificationUtils.createNewBuildFavoritesNotification(
                 this@MonitorJobService,
-                getString(R.string.new_build_notification_favs, newFavoriteApps.size),
+                getString(R.string.new_build_notification_favs, names.size),
                 names,
             )
             dbAdapter.saveNotifications(

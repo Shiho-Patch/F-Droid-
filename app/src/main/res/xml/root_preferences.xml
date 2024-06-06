@@ -14,7 +14,7 @@
             app:defaultValue="1000"
             app:entries="@array/max_log_lines"
             app:entryValues="@array/max_log_lines"
-            app:key="PREF_MAX_LOG_LINES"
+            app:key="@string/PREF_MAX_LOG_LINES"
             app:title="@string/max_log_lines_to_load"
             app:useSimpleSummaryProvider="true" />
 
@@ -22,7 +22,7 @@
             app:defaultValue="ASK"
             app:entries="@array/metadata_link_types"
             app:entryValues="@array/metadata_link_type_values"
-            app:key="PREF_METADATA_LINK_TYPE"
+            app:key="@string/PREF_METADATA_LINK_TYPE"
             app:title="@string/metadata_link_type"
             app:useSimpleSummaryProvider="true" />
 
@@ -30,7 +30,7 @@
             app:defaultValue="ASK"
             app:entries="@array/buildlog_types"
             app:entryValues="@array/buildlog_type_values"
-            app:key="PREF_BUILDLOG_TYPE"
+            app:key="@string/PREF_BUILDLOG_TYPE"
             app:title="@string/buildlog_type"
             app:useSimpleSummaryProvider="true" />
 
@@ -39,15 +39,15 @@
     <PreferenceCategory app:title="@string/update_background_check_category_title">
 
         <ListPreference
-            app:defaultValue="FINISHED"
+            app:defaultValue="BUILD"
             app:entries="@array/notify_build_cycle"
             app:entryValues="@array/notify_build_cycle_values"
-            app:key="PREF_BUILD_CYCLE_CHECK"
+            app:key="@string/PREF_BUILD_CYCLE_CHECK"
             app:title="@string/build_check_type"
             app:useSimpleSummaryProvider="true" />
 
         <SwitchPreferenceCompat
-            app:key="PREF_UPDATE_CHECK"
+            app:key="@string/PREF_UPDATE_CHECK"
             app:defaultValue="true"
             app:title="@string/update_check_title" />
 
@@ -56,13 +56,13 @@
             app:entries="@array/update_interval_entries"
             app:entryValues="@array/update_interval_values"
             app:dependency="PREF_UPDATE_CHECK"
-            app:key="PREF_UPDATE_INTERVAL"
+            app:key="@string/PREF_UPDATE_INTERVAL"
             app:title="@string/update_interval_title"
             app:useSimpleSummaryProvider="true" />
 
         <SwitchPreferenceCompat
             app:dependency="PREF_UPDATE_CHECK"
-            app:key="PREF_NOTIFY_FAVOURITES_ONLY"
+            app:key="@string/PREF_NOTIFY_FAVOURITES_ONLY"
             app:defaultValue="false"
             app:summaryOff="@string/notify_favourites_summary_off"
             app:summaryOn="@string/notify_favourites_summary_on"

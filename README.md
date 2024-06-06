@@ -110,3 +110,18 @@ via [Element.io](https://app.element.io/#/room/#fdroid-build-status:matrix.org)
 - F-Droid Monitor: https://monitor.f-droid.org/builds
 - fdroid-build-checker: https://github.com/johnjohndoe/fdroid-build-checker
 
+## Test Notification
+
+Run App in Debug mode and execute a JobSchedule via adb:
+
+```shell
+adb shell cmd jobscheduler run -f  de.storchp.fdroidbuildstatus.debug 1000
+```
+
+To retest favourite notifications, connect to the database via App Inspector und delete
+the registered notifications and buildRuns:
+
+```sql
+delete from notifications;
+delete from build_runs;
+```

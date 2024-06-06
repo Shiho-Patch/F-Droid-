@@ -45,20 +45,19 @@ class DbAdapter(private val context: Context) {
         dbHelper.close()
     }
 
-    val favourites: Map<String, App>
-        get() {
-            val apps = mutableMapOf<String, App>()
-            db.rawQuery(
-                "SELECT * FROM $DATABASE_TABLE_APPS WHERE ${Apps.FAVOURITE} = 1",
-                null
-            ).use { cursor ->
-                while (cursor.moveToNext()) {
-                    val app = createAppFromCursor(cursor)
-                    apps[app.id] = app
-                }
+    fun loadFavourites(): Map<String, App> {
+        val apps = mutableMapOf<String, App>()
+        db.rawQuery(
+            "SELECT * FROM $DATABASE_TABLE_APPS WHERE ${Apps.FAVOURITE} = 1",
+            null
+        ).use { cursor ->
+            while (cursor.moveToNext()) {
+                val app = createAppFromCursor(cursor)
+                apps[app.id] = app
             }
-            return apps
         }
+        return apps
+    }
 
     private fun createAppFromCursor(cursor: Cursor) = App(
         id = cursor.getString(cursor.getColumnIndexOrThrow(Apps.ID)),
