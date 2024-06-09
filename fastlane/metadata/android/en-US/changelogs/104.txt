@@ -1,3 +1,4 @@
 - fix #256 dedupe apps in notification
+- fix notification settings (please verify)
 - Updated translations
 - Updated dependencies
