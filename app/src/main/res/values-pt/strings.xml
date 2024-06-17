@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_settings">Definições</string>
+    <string name="update_failed">Falha na atualização do estado da compilação: %1s</string>
+    <string name="status_icon">Ícone do estado</string>
+    <string name="action_open">Abrir detalhes da aplicação</string>
+    <string name="action_search">Pesquisar aplicação</string>
+    <string name="favourite_icon">Indicador preferido</string>
+    <string name="action_refresh">Atualizar</string>
+    <string name="search_hint">Procurar aplicações</string>
+    <string name="new_build_notification">Nova versão do F-Droid disponível</string>
+    <string name="new_build_notification_fav_names">Nova versão do F-Droid de: %s</string>
+    <string name="new_build_notification_favs">Nova versão F-Droid de %d aplicações favoritas</string>
+    <string name="channel_name">Geral</string>
+    <string name="channel_description">F-Droid build status canal de notificação</string>
+    <string name="action_about">Sobre</string>
+    <string name="about_version">Versão:</string>
+    <string name="app_info_title">Sobre</string>
+    <string name="title_activity_settings">Definições</string>
+    <string name="not_found_build_item_name">Aplicação não encontrada</string>
+    <string name="title_activity_details">Detalhes da construção</string>
+    <string name="build_check_type">Tipo de ciclo de construção a verificar em segundo plano</string>
+    <string name="general_settings_category_title">Definições gerais</string>
+    <string name="update_background_check_category_title">Controlo de antecedentes</string>
+    <string name="update_check_title">Verificar periodicamente o estado da compilação</string>
+    <string name="add_not_found_app_as_favourite">Aplicação com o id \"%s\" não encontrada. Tem a certeza de que pretende adicioná-la como favorita?</string>
+    <string name="about_last_update_build_label">Última atualização do build.json:</string>
+    <string name="about_last_update_running_label">Última atualização em execução.json:</string>
+</resources>
