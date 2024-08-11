@@ -67,7 +67,7 @@
     <string name="action_refresh">Обновяване</string>
     <string name="website_build_status_info">Текущо състояние на внедряването на уебсайта.</string>
     <string name="build_status_head_finished">завършен</string>
-    <string name="about_info">Това приложение чете <b><a href="https://f-droid.org">F-Droid</a></b> статус на изграждане от <b><a href="https://f-droid.org/repo/status/build.json">Завършен</a></b> и/или <b><a href="https://f-droid.org/repo/status/running.json">Работещ</a></b> цикли за изграждане.<br/> Той е лицензиран под <b><a href="http://choosealicense.com/licenses/mit/">MIT-Лиценз</a></b>.<br/> Разработване на приложения и проблеми в Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Това приложение чете <b><a href="https://f-droid.org">F-Droid</a></b> статус на изграждане от <b><a href="https://f-droid.org/repo/status/build.json">Завършен</a></b> и/или <b><a href="https://f-droid.org/repo/status/running.json">Работещ</a></b> цикли за изграждане.<br /> Той е лицензиран под <b><a href="http://choosealicense.com/licenses/mit/">MIT-Лиценз</a></b>.<br /> Разработване на приложения и проблеми в Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="ic_disabled_by_default_black_24dp_label">Деактивирано приложение</string>
     <string name="download">Изтегляне</string>
     <string name="build_status_head_running_command">работи %s</string>
@@ -94,7 +94,6 @@
     <string name="settings_night_mode_option_system">Система</string>
     <string name="bottom_bar_disabled">изключен</string>
     <string name="build_status_head_build_command">изграждане</string>
-    <string name="title_activity_settings">Настройки</string>
     <string name="metadata_link_yaml">Отваряне на суров yaml файл</string>
     <string name="clear_filter">чист филтър</string>
     <string name="ic_no_packages_24_label">Приложението няма апликации</string>

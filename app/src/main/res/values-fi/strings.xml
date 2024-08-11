@@ -18,7 +18,6 @@
     <string name="update_interval_12_hours">12 tuntia</string>
     <string name="update_interval_24_hours">24 tuntia</string>
     <string name="update_interval_48_hours">48 tuntia</string>
-    <string name="title_activity_settings">Asetukset</string>
     <string name="not_found_build_item_name">Sovellusta ei löydy</string>
     <string name="add_not_found_app_as_favourite">Sovellusta tunnuksella \"%s\" ei löydy. Haluatko varmasti lisätä sen suosikiksi\?</string>
     <string name="title_activity_details">Rakenna tiedot</string>
@@ -53,7 +52,7 @@
     <string name="build_run_type_merged">Yhdistä molemmat (build ja running.json)</string>
     <string name="load_update_failed">update.json in lataaminen epäonnistui: %s</string>
     <string name="about_version">Versio:</string>
-    <string name="about_info">Tämä sovellus lukee <b><a href="https://f-droid.org">F-Droid</a></b> build-statuksen <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> ja/tai <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> build cycles.<br/> Se on lisensoitu <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>:n alaisuudessa.<br/> Sovelluksen kehitys ja ongelmat Codebergissä: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Tämä sovellus lukee <b><a href="https://f-droid.org">F-Droid</a></b> build-statuksen <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> ja/tai <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> build cycles.<br /> Se on lisensoitu <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>:n alaisuudessa.<br /> Sovelluksen kehitys ja ongelmat Codebergissä: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="about_last_update_build_label">Viimeisin päivitys build.json:</string>
     <string name="about_last_update_running_label">Viimeisin päivitys running.json:</string>
     <string name="load_index_success">Ladattu %d sovellusta arkiston indeksistä.</string>

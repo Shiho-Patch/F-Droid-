@@ -29,7 +29,6 @@
     <string name="update_background_check_category_title">Bigarren planoko behaketa</string>
     <string name="general_settings_category_title">Ezarpen orokorrak</string>
     <string name="not_found_build_item_name">Aplikazioa ez da aurkitu</string>
-    <string name="title_activity_settings">Ezarpenak</string>
     <string name="app_info_title">Honi buruz</string>
     <string name="about_version">Bertsioa:</string>
     <string name="about_info">"Aplikazio honek &lt;b&gt;&lt;a href=\"https://f-droid.org\"&gt;F-Droid&lt;/a&gt;&lt;/b&gt; eraikuntza-egoera irakurtzen du &lt;b&gt;&lt;a href=\"https:// f-droid.org/repo/status/build.json \"&gt;Amaitu&lt;/a&gt;&lt;/b&gt; eta/edo &lt;b&gt;&lt;a href=\"https://f-droid.org/repo/status/running .json\"&gt;Exekutatzen&lt;/a&gt;&lt;/b&gt; eraikitze-zikloak.&lt;br/&gt; &lt;b&gt;&lt;a href=\"http://choosealicense.com/licenses/mit/\"&gt;MIT-License&lt;-ren lizentziapean dago. /a&gt;&lt;/b&gt;.&lt;br/&gt; Aplikazioen garapena eta Codeberg-en arazoak: &lt;b&gt;&lt;a href=\"https://codeberg.org/pstorch/F-Droid_Build_Status\"&gt;pstorch/F-Droid_Build_Status&lt;/a &gt;&lt;/b&gt;.  "</string>

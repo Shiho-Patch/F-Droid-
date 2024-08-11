@@ -2,7 +2,7 @@
 <resources>
     <string name="action_about">O</string>
     <string name="about_version">Verze:</string>
-    <string name="about_info">Tato aplikace čte stav sestavení <b><a href="https://f-droid.org">F-Droid</a></b> z cyklů <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> a/nebo <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b>. <br/> Je licencována pod <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/> Vývoj aplikací a problémy na Codebergu: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Tato aplikace čte stav sestavení <b><a href="https://f-droid.org">F-Droid</a></b> z cyklů <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> a/nebo <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b>. <br /> Je licencována pod <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br /> Vývoj aplikací a problémy na Codebergu: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="about_last_update_build_label">Poslední aktualizace build.json:</string>
     <string name="about_last_update_running_label">Poslední aktualizace running.json:</string>
     <string name="action_settings">Nastavení</string>
@@ -30,7 +30,6 @@
     <string name="title_activity_details">Detaily stavby</string>
     <string name="add_not_found_app_as_favourite">Aplikace podle id \"%s\" nebyla nalezena. Opravdu ji chcete přidat mezi oblíbené\?</string>
     <string name="not_found_build_item_name">Aplikace nenalezena</string>
-    <string name="title_activity_settings">Nastavení</string>
     <string name="app_info_title">O</string>
     <string name="channel_name">Obecné</string>
     <string name="new_build_notification_favs">Nové sestavení F-Droid %d oblíbených aplikací</string>

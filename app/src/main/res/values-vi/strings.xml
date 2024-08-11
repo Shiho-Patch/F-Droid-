@@ -10,7 +10,6 @@
     <string name="channel_description">Kênh thông báo trạng thái xây dựng của F-Droid</string>
     <string name="action_about">Giới thiệu</string>
     <string name="app_info_title">Giới thiệu</string>
-    <string name="title_activity_settings">Cài đặt</string>
     <string name="not_found_build_item_name">Không tìm thấy ứng dụng</string>
     <string name="title_activity_details">Chi tiết xây dựng</string>
     <string name="build_check_type">Loại chu kỳ xây dựng để kiểm tra trong nền</string>

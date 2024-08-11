@@ -15,7 +15,6 @@
     <string name="title_activity_details">Dettagli Compilazione</string>
     <string name="build_check_type">Tipo di cicli di compilazione da controllare in background</string>
     <string name="app_info_title">Informazioni</string>
-    <string name="title_activity_settings">Impostazioni</string>
     <string name="published_versions">Versioni pubblicate:</string>
     <string name="published_versions_unknown">Versioni pubblicate: \?</string>
     <string name="published_versions_none">Versioni pubblicate: non trovate</string>
@@ -53,7 +52,7 @@
     <string name="action_settings">Impostazioni</string>
     <string name="channel_description">Canale di notifica dello stato di compilazione di F-Droid</string>
     <string name="about_version">Versione:</string>
-    <string name="about_info">Questa applicazione legge lo stato di compilazione di <b><a href="https://f-droid.org">F-Droid</a></b> dai cicli di costruzione <b><a href="https://f-droid.org/repo/status/build.json">Terminati</a></b> e/o <b><a href="https://f-droid.org/repo/status/running.json">In Corso</a></b>.<br/> È concesso in <b><a href="http://choosealicense.com/licenses/mit/">Licenza MIT</a></b>.<br/> Sviluppo dell\'applicazione e problemi su Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Questa applicazione legge lo stato di compilazione di <b><a href="https://f-droid.org">F-Droid</a></b> dai cicli di costruzione <b><a href="https://f-droid.org/repo/status/build.json">Terminati</a></b> e/o <b><a href="https://f-droid.org/repo/status/running.json">In Corso</a></b>.<br /> È concesso in <b><a href="http://choosealicense.com/licenses/mit/">Licenza MIT</a></b>.<br /> Sviluppo dell\'applicazione e problemi su Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="about_last_update_build_label">Ultimo aggiornamento build.json:</string>
     <string name="about_last_update_running_label">Ultimo aggiornamento running.json:</string>
     <string name="load_index_question">Per migliorare i risultati della ricerca e i nomi delle app, puoi scaricare l\'indice del repo di F-Droid (&gt; 5MB). Questo può essere fatto in seguito tramite il menu.</string>

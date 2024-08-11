@@ -14,7 +14,6 @@
     <string name="channel_description">Canalul de notificări a stării compilației F-Droid</string>
     <string name="action_about">Despre</string>
     <string name="app_info_title">Despre</string>
-    <string name="title_activity_settings">Setări</string>
     <string name="not_found_build_item_name">Aplicația nu a fost găsită</string>
     <string name="add_not_found_app_as_favourite">Aplicația cu id \"%s\" nu a fost găsită. Sunteți sigur că doriți să o adăugați ca favorită\?</string>
     <string name="title_activity_details">Detalii despre compilație</string>
@@ -23,7 +22,7 @@
     <string name="update_check_title">Verificați periodic starea compilației</string>
     <string name="build_status_last_modified">Modificat:</string>
     <string name="about_version">Versiunea:</string>
-    <string name="about_info">Această aplicație citește starea de compilație <b><a href="https://f-droid.org">F-Droid</a></b> din <b><a href="https://f-droid.org/repo/status/build.json">Terminarea</a></b> și/sau <b><a href="https://f-droid.org/repo/status/running.json">Executarea</a></b> ciclurilor de compilație.<br/> Este licențiată sub <b><a href="http://choosealicense.com/licenses/mit/">Licența MIT</a></b>.<br/> Dezvoltarea aplicației și Probleme pe Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Această aplicație citește starea de compilație <b><a href="https://f-droid.org">F-Droid</a></b> din <b><a href="https://f-droid.org/repo/status/build.json">Terminarea</a></b> și/sau <b><a href="https://f-droid.org/repo/status/running.json">Executarea</a></b> ciclurilor de compilație.<br /> Este licențiată sub <b><a href="http://choosealicense.com/licenses/mit/">Licența MIT</a></b>.<br /> Dezvoltarea aplicației și Probleme pe Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="about_last_update_build_label">Ultima actualizare build.json:</string>
     <string name="about_last_update_running_label">Ultima actualizare running.json:</string>
     <string name="channel_name">Generalități</string>

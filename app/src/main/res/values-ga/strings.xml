@@ -12,7 +12,6 @@
     <string name="about_version">Leagan:</string>
     <string name="about_last_update_running_label">Nuashonrú is déanaí ag rith.json:</string>
     <string name="app_info_title">Eolas</string>
-    <string name="title_activity_settings">Socruithe</string>
     <string name="not_found_build_item_name">Feidhmchlár gan aimsiú</string>
     <string name="title_activity_details">Tóg Mionsonraí</string>
     <string name="build_check_type">Build timthriall cineál le seiceáil sa chúlra</string>
@@ -101,7 +100,7 @@
     <string name="channel_description">F-Droid a thógáil cainéal fógartha stádais</string>
     <string name="loading_metadata_versions_failed">Níorbh fhéidir leaganacha meiteashonraí a luchtú ó Gitlab: %s</string>
     <string name="build_status_head_running">ag rith</string>
-    <string name="about_info">Léann an App an <b><a href="https://f-droid.org">F-Droid</a></b> tóg stádas ón <b><a href="https://f-droid.org/repo/status/build.json">Críochnaithe</a></b> agus/nó <b><a href="https://f-droid.org/repo/status/running.json">Ag rith</a></b> tóg timthriallta.<br/> Tá sé ceadúnaithe fao <b><a href="http://choosealicense.com/licenses/mit/">MIT-Ceadúnas</a></b>.<br/> Forbairt agus Saincheisteanna an aip ar Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Léann an App an <b><a href="https://f-droid.org">F-Droid</a></b> tóg stádas ón <b><a href="https://f-droid.org/repo/status/build.json">Críochnaithe</a></b> agus/nó <b><a href="https://f-droid.org/repo/status/running.json">Ag rith</a></b> tóg timthriallta.<br /> Tá sé ceadúnaithe fao <b><a href="http://choosealicense.com/licenses/mit/">MIT-Ceadúnas</a></b>.<br /> Forbairt agus Saincheisteanna an aip ar Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="build_log_not_found">Tóg logchomhad gan aimsiú</string>
     <string name="build_status_head_running_command">rith %s</string>
     <string name="build_status_head_finished_command">críochnaithe %s</string>

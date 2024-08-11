@@ -17,7 +17,6 @@
     <string name="about_last_update_build_label">Последнее обновление build.json:</string>
     <string name="about_last_update_running_label">Последнее обновление running.json:</string>
     <string name="app_info_title">О программе</string>
-    <string name="title_activity_settings">Настройки</string>
     <string name="not_found_build_item_name">Приложение не найдено</string>
     <string name="add_not_found_app_as_favourite">Идентификатор приложения \"%s\" не найден. Вы действительно хотите добавить его в избранные?</string>
     <string name="title_activity_details">Детали сборки</string>

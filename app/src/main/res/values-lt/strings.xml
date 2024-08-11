@@ -9,7 +9,7 @@
     <string name="action_metadata">Metaduomenys</string>
     <string name="build_run_type_running">Vykdomos kompiliacijos (running.json)</string>
     <string name="build_status_successful">Sėkmingai:</string>
-    <string name="about_info">Ši programa skaito <b><a href="https://f-droid.org">F-Droid</a></b> kurti būseną iš <b><a href="https://f-droid.org/repo/status/build.json">Baigtas</a></b> ir/arba <b><a href="https://f-droid.org/repo/status/running.json">Bėgimas</a></b> kūrimo ciklai.<br/> Jis licencijuotas pagal <b><a href="http://choosealicense.com/licenses/mit/">MIT-Licencija</a></b>.<br/> Programėlių kūrimas ir klausimai Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Ši programa skaito <b><a href="https://f-droid.org">F-Droid</a></b> kurti būseną iš <b><a href="https://f-droid.org/repo/status/build.json">Baigtas</a></b> ir/arba <b><a href="https://f-droid.org/repo/status/running.json">Bėgimas</a></b> kūrimo ciklai.<br /> Jis licencijuotas pagal <b><a href="http://choosealicense.com/licenses/mit/">MIT-Licencija</a></b>.<br /> Programėlių kūrimas ir klausimai Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="action_open">Atidaryti programėlės detales</string>
     <string name="action_settings">Nustatymai</string>
     <string name="status_icon">Būsenos piktograma</string>
@@ -26,7 +26,6 @@
     <string name="action_about">Apie</string>
     <string name="about_version">Versija:</string>
     <string name="app_info_title">Apie</string>
-    <string name="title_activity_settings">Nustatymai</string>
     <string name="notify_favourites_summary_on">Praneškite tik apie mėgstamų programėlių būsenos atnaujinimus</string>
     <string name="build_check_type">Konstravimo ciklo tipas, kurį reikia patikrinti fone</string>
     <string name="notify_favourites_summary_off">Praneškite apie visus būsenos atnaujinimus</string>

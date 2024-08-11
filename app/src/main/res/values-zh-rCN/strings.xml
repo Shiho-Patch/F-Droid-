@@ -11,7 +11,6 @@
     <string name="action_about">关于</string>
     <string name="app_info_title">关于</string>
     <string name="not_found_build_item_name">没有找到应用</string>
-    <string name="title_activity_settings">设置</string>
     <string name="update_failed">更新构建状态失败：%1s</string>
     <string name="favourite_icon">收藏指示器</string>
     <string name="new_build_notification_favs">%d 个收藏应用的新 F-Droid 构建</string>

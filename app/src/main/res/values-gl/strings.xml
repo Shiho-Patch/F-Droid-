@@ -18,7 +18,6 @@
     <string name="about_last_update_build_label">Última actualización de build.json:</string>
     <string name="about_last_update_running_label">Última actualización de running.json:</string>
     <string name="app_info_title">Acerca de</string>
-    <string name="title_activity_settings">Axustes</string>
     <string name="not_found_build_item_name">Aplicación non atopada</string>
     <string name="add_not_found_app_as_favourite">Non atopada a aplicación mediante o id \"%s\". ¿Estás seguro de querer engadila a favoritos\?</string>
     <string name="title_activity_details">Detalles da compilación</string>
@@ -102,7 +101,7 @@
     <string name="website_build_status_running">Executando actualmente</string>
     <string name="load_website_build_status_failed">Estado de compilación fallido da carga do sitio web: %s</string>
     <string name="website_build_status_loading">cargando…</string>
-    <string name="about_info">Esta aplicación le o <b><a href="https://f-droid.org">estado de compilación </a></b>de F-Droid da <b><a href="https://f-droid.org/repo/status/build.json">Rematada</a></b>e/ou<b><a href="https://f-droid.org/repo/status/running.json">ciclos de compilación</a></b>en execución.<br/>Está licenciada baixo<b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/>Desenvolvemento da aplicación e erros en Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Esta aplicación le o <b><a href="https://f-droid.org">estado de compilación </a></b>de F-Droid da <b><a href="https://f-droid.org/repo/status/build.json">Rematada</a></b>e/ou<b><a href="https://f-droid.org/repo/status/running.json">ciclos de compilación</a></b>en execución.<br />Está licenciada baixo<b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br />Desenvolvemento da aplicación e erros en Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="build_check_type">Tipo de ciclo de compilación para comprobar en segundo plano</string>
     <string name="notify_favourites_summary_off">Notificar tódolos estados de actualización de compilacións</string>
     <string name="published_versions">Versións publicadas:</string>

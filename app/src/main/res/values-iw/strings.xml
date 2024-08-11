@@ -12,7 +12,6 @@
     <string name="about_last_update_build_label">עדכון אחרון של build.json:</string>
     <string name="about_last_update_running_label">עדכון אחרון של running.json:</string>
     <string name="app_info_title">על אודות</string>
-    <string name="title_activity_settings">הגדרות</string>
     <string name="not_found_build_item_name">לא נמצא יישומון</string>
     <string name="add_not_found_app_as_favourite">לא נמצא יישומון עם המזהה „%s”. להוסיף אותו כמועדף\?</string>
     <string name="title_activity_details">פרטי בנייה</string>
@@ -74,7 +73,7 @@
     <string name="new_build_notification">קיימת בנייה חדשה של F-Droid</string>
     <string name="new_build_notification_favs">בניית F-Droid חדשה של %d יישומונים מועדפים</string>
     <string name="about_version">גירסה:</string>
-    <string name="about_info">יישומון זה קורא את מצב הבנייה ל־<b><a href="https://f-droid.org">F-Droid</a></b> מסבבי הבנייה <b><a href="https://f-droid.org/repo/status/build.json">הסתיים</a></b> ו/או <b><a href="https://f-droid.org/repo/status/running.json">פעיל</a></b>.<br/> הוא כפוף ל<b><a href="http://choosealicense.com/licenses/mit/">רישיון MIT</a></b>.<br/> פיתוח היישומון והתקלות מתנהלים ב־Codeberg:‏ <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">יישומון זה קורא את מצב הבנייה ל־<b><a href="https://f-droid.org">F-Droid</a></b> מסבבי הבנייה <b><a href="https://f-droid.org/repo/status/build.json">הסתיים</a></b> ו/או <b><a href="https://f-droid.org/repo/status/running.json">פעיל</a></b>.<br /> הוא כפוף ל<b><a href="http://choosealicense.com/licenses/mit/">רישיון MIT</a></b>.<br /> פיתוח היישומון והתקלות מתנהלים ב־Codeberg:‏ <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="update_check_title">לבדוק את מצב הבנייה באופן תדיר</string>
     <string name="update_interval_title">הפרשים בין בניות</string>
     <string name="notify_favourites_summary_on">להודיע רק על עדכוני מצבי בנייה של יישומונים מועדפים</string>

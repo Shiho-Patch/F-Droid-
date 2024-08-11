@@ -13,7 +13,6 @@
     <string name="title_activity_details">Details Bouwen</string>
     <string name="build_check_type">Bouw cyclus type om te controleren in de achtergrond</string>
     <string name="general_settings_category_title">Algemene instellingen</string>
-    <string name="title_activity_settings">Instelling</string>
     <string name="update_check_title">Controleer de bouwstatus periodiek</string>
     <string name="update_background_check_category_title">Achtergrond controle</string>
     <string name="update_interval_title">Bijwerk interval</string>
@@ -44,7 +43,7 @@
     <string name="update_failed">Het bijwerken van de bouwstatus is mislukt: %1s</string>
     <string name="channel_description">F-Droid build status kennisgeving kanaal</string>
     <string name="about_version">Versie:</string>
-    <string name="about_info">Deze app leest de <b><a href="https://f-droid.org">F-Droid</a></b> bouwstatus van de <b><a href="https://f-droid.org/repo/status/build.json">voltooide</a></b> en/of <b><a href="https://f-droid.org/repo/status/running.json">braaiende</a></b> bouw-cycli. <br/> Het is gelicentiëerd onder <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>. <br/> App-ontwikkeling en problemen op Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. \u0020</string>
+    <string name="about_info">Deze app leest de <b><a href="https://f-droid.org">F-Droid</a></b> bouwstatus van de <b><a href="https://f-droid.org/repo/status/build.json">voltooide</a></b> en/of <b><a href="https://f-droid.org/repo/status/running.json">braaiende</a></b> bouw-cycli. <br /> Het is gelicentiëerd onder <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>. <br /> App-ontwikkeling en problemen op Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. \u0020</string>
     <string name="about_last_update_build_label">Laatste update build.json:</string>
     <string name="about_last_update_running_label">Laatste update running.json:</string>
     <string name="update_interval_1_hour">1 uur</string>
