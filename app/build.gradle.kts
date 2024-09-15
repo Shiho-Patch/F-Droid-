@@ -98,17 +98,18 @@ android {
     applicationVariants.all {
         resValue("string", "applicationId", applicationId)
 
-        if (name == "nightly") {
+        if (name == "nightly" || name == "debug") {
             outputs.forEach { output ->
                 output as com.android.build.gradle.internal.api.ApkVariantOutputImpl
                 output.versionCodeOverride = gitVersion
                 output.versionNameOverride = "${applicationId}_${output.versionCode}"
                 output.outputFileName = "${applicationId}_${versionCode}.apk"
             }
-        }
-        outputs.forEach { output ->
-            output as com.android.build.gradle.internal.api.ApkVariantOutputImpl
-            output.outputFileName = "${applicationId}_${output.versionCode}.apk"
+        } else {
+            outputs.forEach { output ->
+                output as com.android.build.gradle.internal.api.ApkVariantOutputImpl
+                output.outputFileName = "${applicationId}_${versionName}.apk"
+            }
         }
     }
 
