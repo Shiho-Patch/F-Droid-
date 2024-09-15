@@ -40,6 +40,12 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    dependenciesInfo {
+        // Disables dependency metadata when building APKs.
+        includeInApk = false
+        // Disables dependency metadata when building Android App Bundles.
+        includeInBundle = false
+    }
 
     signingConfigs {
         register("nightly") {
@@ -115,7 +121,7 @@ kapt {
 
 dependencies {
     coreLibraryDesugaring(libs.desugar.jdk.libs)
-    
+
     implementation(libs.retrofit)
     implementation(libs.converter.gson)
     implementation(libs.converter.jackson)
