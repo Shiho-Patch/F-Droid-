@@ -1,0 +1,3 @@
+- new: reproducable builds
+- Updated translations
+- Updated dependencies
