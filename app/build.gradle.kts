@@ -56,6 +56,14 @@ android {
                 keyPassword = System.getProperty("nightly_key_password")
             }
         }
+        register("release") {
+            if (System.getProperty("release_store_file") != null) {
+                storeFile = file(System.getProperty("release_store_file"))
+                storePassword = System.getProperty("release_store_password")
+                keyAlias = System.getProperty("release_key_alias")
+                keyPassword = System.getProperty("release_key_password")
+            }
+        }
     }
 
     buildTypes {
@@ -73,6 +81,9 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+        }
+        getByName("release") {
+            signingConfig = signingConfigs.getByName("release")
         }
     }
     compileOptions {
