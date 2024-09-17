@@ -1,0 +1,1 @@
+- Reproducible build: updates from F-Droid might need a re-installation because of signature change

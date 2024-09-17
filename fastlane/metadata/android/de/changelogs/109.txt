@@ -1,0 +1,1 @@
+- Reproducible Build: Updates von F-Droid müssen wegen Signaturänderung gegebenenfalls neu installiert werden.
