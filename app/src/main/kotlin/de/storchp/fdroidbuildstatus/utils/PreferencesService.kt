@@ -14,29 +14,12 @@ class PreferencesService(private val context: Context) {
     private val preferences: SharedPreferences =
         PreferenceManager.getDefaultSharedPreferences(context)
 
-    fun isUpdateCheckEnabled(): Boolean {
-        return preferences.getBoolean(
-            context.getString(R.string.PREF_UPDATE_CHECK),
-            true
-        )
-    }
-
-    fun setUpdateCheckEnabled(enabled: Boolean) {
-        putBoolean(R.string.PREF_UPDATE_CHECK, enabled)
-    }
-
-    fun isNotifyFavouritesOnly(): Boolean {
-        return preferences.getBoolean(
-            context.getString(R.string.PREF_NOTIFY_FAVOURITES_ONLY),
-            false
-        )
-    }
-
     fun isFavouritesFilter(): Boolean {
-        return preferences.getBoolean(
-            context.getString(R.string.PREF_FAVOURITES_FILTER),
-            false
-        )
+        return preferences.getBoolean(context.getString(R.string.PREF_FAVOURITES_FILTER), false)
+    }
+
+    fun isNotifyPublish(): Boolean {
+        return preferences.getBoolean(context.getString(R.string.PREF_NOTIFY_PUBLISH), false)
     }
 
     fun setFavouritesFilter(show: Boolean) {
@@ -51,7 +34,7 @@ class PreferencesService(private val context: Context) {
                     BuildCycle.BUILD.toString()
                 )!!
             )
-        } catch (ignored: Exception) {
+        } catch (_: Exception) {
             BuildCycle.BUILD
         }
     }
@@ -68,7 +51,7 @@ class PreferencesService(private val context: Context) {
                     MetadataLinkType.ASK.toString()
                 )!!
             )
-        } catch (ignored: Exception) {
+        } catch (_: Exception) {
             MetadataLinkType.ASK
         }
     }
@@ -85,7 +68,7 @@ class PreferencesService(private val context: Context) {
                     BuildlogType.ASK.toString()
                 )!!
             )
-        } catch (ignored: Exception) {
+        } catch (_: Exception) {
             BuildlogType.ASK
         }
     }
@@ -98,12 +81,16 @@ class PreferencesService(private val context: Context) {
         return try {
             preferences.getString(
                 context.getString(R.string.PREF_UPDATE_INTERVAL),
-                Time.TWO_HOURS.toString()
+                Time.FIVE_HOURS.toString()
             )!!
                 .toLong()
-        } catch (ignored: NumberFormatException) {
-            Time.TWO_HOURS
+        } catch (_: NumberFormatException) {
+            Time.FIVE_HOURS
         }
+    }
+
+    fun setUpdateInterval(value: Long) {
+        putString(R.string.PREF_UPDATE_INTERVAL, value.toString())
     }
 
     fun getBuildCycleCheck(): BuildCycle {
@@ -114,7 +101,7 @@ class PreferencesService(private val context: Context) {
                     BuildCycle.BUILD.toString()
                 )!!
             )
-        } catch (ignored: Exception) {
+        } catch (_: Exception) {
             BuildCycle.BUILD
         }
     }
@@ -124,10 +111,7 @@ class PreferencesService(private val context: Context) {
      */
     private fun getDefaultNightMode(): Int {
         val defaultValue = context.getString(R.string.night_mode_default)
-        val value = preferences.getString(
-            context.getString(R.string.night_mode_key),
-            defaultValue
-        )
+        val value = preferences.getString(context.getString(R.string.night_mode_key), defaultValue)
         return value!!.toInt()
     }
 
@@ -165,10 +149,7 @@ class PreferencesService(private val context: Context) {
     }
 
     fun getLastUpdateLoaded(): Long {
-        return preferences.getLong(
-            context.getString(R.string.PREF_LAST_UPDATE_LOADED),
-            0L
-        )
+        return preferences.getLong(context.getString(R.string.PREF_LAST_UPDATE_LOADED), 0L)
     }
 
     fun setLastUpdateLoadedNow() {
@@ -180,15 +161,12 @@ class PreferencesService(private val context: Context) {
     }
 
     fun isRepoIndexLoaded(): Boolean {
-        return preferences.getBoolean(
-            context.getString(R.string.PREF_REPO_INDEX_LOADED),
-            false
-        )
+        return preferences.getBoolean(context.getString(R.string.PREF_REPO_INDEX_LOADED), false)
     }
 
     fun getMaxLogLines(): Int {
-        return preferences
-            .getString(context.getString(R.string.PREF_MAX_LOG_LINES), "1000")!!.toInt()
+        return preferences.getString(context.getString(R.string.PREF_MAX_LOG_LINES), "1000")!!
+            .toInt()
     }
 
     fun getStatusFilter(): StatusFilter {
@@ -199,7 +177,7 @@ class PreferencesService(private val context: Context) {
                     StatusFilter.NONE.toString()
                 )!!
             )
-        } catch (ignored: Exception) {
+        } catch (_: Exception) {
             StatusFilter.NONE
         }
     }

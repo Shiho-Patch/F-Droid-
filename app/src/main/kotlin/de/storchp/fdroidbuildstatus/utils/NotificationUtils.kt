@@ -55,10 +55,6 @@ object NotificationUtils {
         notificationManager.notify(NEW_BUILD_NOTIFICATION_ID, builder.build())
     }
 
-    fun createNewBuildNotification(context: Context, text: String) {
-        createNewBuildNotification(context, text, null)
-    }
-
     fun cancelNewBuildNotification(context: Context) {
         getNotificationManager(context).cancel(NEW_BUILD_NOTIFICATION_ID)
     }

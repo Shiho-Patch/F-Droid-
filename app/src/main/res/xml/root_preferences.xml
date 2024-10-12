@@ -1,4 +1,5 @@
-<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android">
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android">
 
     <PreferenceCategory app:title="@string/general_settings_category_title">
 
@@ -36,7 +37,17 @@
 
     </PreferenceCategory>
 
-    <PreferenceCategory app:title="@string/update_background_check_category_title">
+    <PreferenceCategory
+        app:title="@string/update_background_check_category_title"
+        app:summary="@string/update_background_check_category_summary">
+
+        <ListPreference
+            app:defaultValue="0"
+            app:entries="@array/update_interval_entries"
+            app:entryValues="@array/update_interval_values"
+            app:key="@string/PREF_UPDATE_INTERVAL"
+            app:title="@string/update_interval_title"
+            app:useSimpleSummaryProvider="true" />
 
         <ListPreference
             app:defaultValue="BUILD"
@@ -47,26 +58,9 @@
             app:useSimpleSummaryProvider="true" />
 
         <SwitchPreferenceCompat
-            app:key="@string/PREF_UPDATE_CHECK"
-            app:defaultValue="true"
-            app:title="@string/update_check_title" />
-
-        <ListPreference
-            app:defaultValue="7200000"
-            app:entries="@array/update_interval_entries"
-            app:entryValues="@array/update_interval_values"
-            app:dependency="PREF_UPDATE_CHECK"
-            app:key="@string/PREF_UPDATE_INTERVAL"
-            app:title="@string/update_interval_title"
-            app:useSimpleSummaryProvider="true" />
-
-        <SwitchPreferenceCompat
-            app:dependency="PREF_UPDATE_CHECK"
-            app:key="@string/PREF_NOTIFY_FAVOURITES_ONLY"
+            app:key="@string/PREF_NOTIFY_PUBLISH"
             app:defaultValue="false"
-            app:summaryOff="@string/notify_favourites_summary_off"
-            app:summaryOn="@string/notify_favourites_summary_on"
-            app:title="@string/notify_favourites_title" />
+            app:title="@string/notify_publish" />
 
     </PreferenceCategory>
 

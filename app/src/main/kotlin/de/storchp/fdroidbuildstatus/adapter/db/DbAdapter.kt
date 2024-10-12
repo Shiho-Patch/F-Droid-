@@ -377,7 +377,7 @@ class DbAdapter(private val context: Context) {
                 }
                 val appBuild = createAppBuildFromCursor(cursor)
                 if (appBuild != null) {
-                    app!!.appBuilds.add(appBuild)
+                    app.appBuilds.add(appBuild)
                 }
             }
         }
@@ -530,43 +530,39 @@ class DbAdapter(private val context: Context) {
         cursor.getString(cursor.getColumnIndexOrThrow(BuildRuns.BUILD_RUN_TYPE))?.let {
             try {
                 BuildCycle.valueOf(it)
-            } catch (ignored: Exception) {
+            } catch (_: Exception) {
                 null
             }
         }
 
-    fun getNotificationsFor(
-        buildCycle: BuildCycle,
-        startTimestamp: Long
-    ) = buildSet {
-        db.query(
-            DbConstants.DATABASE_TABLE_NOTIFICATIONS,
-            arrayOf(Notifications.ID, Notifications.VERSION_CODE),
-            "${Notifications.BUILD_RUN_TYPE} = ? AND ${Notifications.START} = ?",
-            arrayOf(buildCycle.name, startTimestamp.toString()),
-            null,
-            null,
-            null
-        ).use { cursor ->
-            while (cursor.moveToNext()) {
-                add(
-                    AppNotification(
-                        id = cursor.getString(cursor.getColumnIndexOrThrow(Notifications.ID)),
-                        versionCode = cursor.getString(
-                            cursor.getColumnIndexOrThrow(
-                                Notifications.VERSION_CODE
+    fun getNotificationsFor(buildCycle: BuildCycle, startTimestamp: Long) =
+        buildSet {
+            db.query(
+                DbConstants.DATABASE_TABLE_NOTIFICATIONS,
+                arrayOf(Notifications.ID, Notifications.VERSION_CODE),
+                "${Notifications.BUILD_RUN_TYPE} = ? AND ${Notifications.START} = ?",
+                arrayOf(buildCycle.name, startTimestamp.toString()),
+                null,
+                null,
+                null
+            ).use { cursor ->
+                while (cursor.moveToNext()) {
+                    add(
+                        AppNotification(
+                            id = cursor.getString(cursor.getColumnIndexOrThrow(Notifications.ID)),
+                            versionCode = cursor.getString(
+                                cursor.getColumnIndexOrThrow(
+                                    Notifications.VERSION_CODE
+                                )
                             )
                         )
                     )
-                )
+                }
             }
         }
-    }
 
     fun saveNotifications(
-        buildCycle: BuildCycle,
-        startTimestamp: Long,
-        notifiedApps: Set<AppNotification?>?
+        buildCycle: BuildCycle, startTimestamp: Long, notifiedApps: Set<AppNotification>?
     ) {
         db.beginTransaction()
         db.delete(
@@ -578,7 +574,7 @@ class DbAdapter(private val context: Context) {
             val values = ContentValues().apply {
                 put(Notifications.BUILD_RUN_TYPE, buildCycle.name)
                 put(Notifications.START, startTimestamp)
-                put(Notifications.ID, appNotification!!.id)
+                put(Notifications.ID, appNotification.id)
                 put(Notifications.VERSION_CODE, appNotification.versionCode)
             }
             db.insert(DbConstants.DATABASE_TABLE_NOTIFICATIONS, null, values)

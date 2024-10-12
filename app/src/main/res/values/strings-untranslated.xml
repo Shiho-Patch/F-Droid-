@@ -8,6 +8,7 @@
     <string name="PREF_FAVOURITES_FILTER" translatable="false">PREF_FAVOURITES_FILTER</string>
     <string name="PREF_BUILD_CYCLE_FILTER" translatable="false">PREF_BUILD_RUN_TYPE_FILTER</string>
     <string name="PREF_BUILD_CYCLE_CHECK" translatable="false">PREF_BUILD_RUN_TYPE_CHECK</string>
+    <string name="PREF_NOTIFY_PUBLISH" translatable="false">PREF_NOTIFY_PUBLISH</string>
     <string name="PREF_STATUS_FILTER" translatable="false">PREF_STATUS_FILTER</string>
     <string name="PREF_LAST_UPDATE_LOADED" translatable="false">PREF_LAST_UPDATE_LOADED</string>
     <string name="PREF_REPO_INDEX_LOADED" translatable="false">PREF_REPO_INDEX_LOADED</string>
