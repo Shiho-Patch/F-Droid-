@@ -308,12 +308,12 @@ class DbAdapter(private val context: Context) {
         }
     }
 
-    private fun upsertVersion(id: String, versionCode: String, versionName: String?) {
+    private fun upsertVersion(id: String, versionCode: Long, versionName: String?) {
         db.query(
             DATABASE_TABLE_VERSIONS,
             null,
             "${Builds.ID} = ? AND ${Builds.VERSION_CODE} = ?",
-            arrayOf(id, versionCode),
+            arrayOf(id, versionCode.toString()),
             null,
             null,
             null
@@ -325,7 +325,7 @@ class DbAdapter(private val context: Context) {
                     DATABASE_TABLE_VERSIONS,
                     values,
                     "${Builds.ID} = ? AND ${Builds.VERSION_CODE} = ?",
-                    arrayOf(id, versionCode)
+                    arrayOf(id, versionCode.toString())
                 )
             } else {
                 values.put(Versions.ID, id)
@@ -377,7 +377,7 @@ class DbAdapter(private val context: Context) {
                 }
                 val appBuild = createAppBuildFromCursor(cursor)
                 if (appBuild != null) {
-                    app!!.appBuilds.add(appBuild)
+                    app.appBuilds.add(appBuild)
                 }
             }
         }
@@ -505,7 +505,7 @@ class DbAdapter(private val context: Context) {
     private fun createAppBuildFromCursor(cursor: Cursor) =
         getBuildRunTypeFromCursor(cursor)?.let {
             AppBuild(
-                versionCode = cursor.getString(cursor.getColumnIndexOrThrow(Builds.VERSION_CODE)),
+                versionCode = cursor.getLong(cursor.getColumnIndexOrThrow(Builds.VERSION_CODE)),
                 versionName = cursor.getString(cursor.getColumnIndexOrThrow(Versions.VERSION_NAME)),
                 buildCycle = it,
                 status = BuildStatus.valueOf(cursor.getString(cursor.getColumnIndexOrThrow(Builds.STATUS))),
@@ -530,43 +530,39 @@ class DbAdapter(private val context: Context) {
         cursor.getString(cursor.getColumnIndexOrThrow(BuildRuns.BUILD_RUN_TYPE))?.let {
             try {
                 BuildCycle.valueOf(it)
-            } catch (ignored: Exception) {
+            } catch (_: Exception) {
                 null
             }
         }
 
-    fun getNotificationsFor(
-        buildCycle: BuildCycle,
-        startTimestamp: Long
-    ) = buildSet {
-        db.query(
-            DbConstants.DATABASE_TABLE_NOTIFICATIONS,
-            arrayOf(Notifications.ID, Notifications.VERSION_CODE),
-            "${Notifications.BUILD_RUN_TYPE} = ? AND ${Notifications.START} = ?",
-            arrayOf(buildCycle.name, startTimestamp.toString()),
-            null,
-            null,
-            null
-        ).use { cursor ->
-            while (cursor.moveToNext()) {
-                add(
-                    AppNotification(
-                        id = cursor.getString(cursor.getColumnIndexOrThrow(Notifications.ID)),
-                        versionCode = cursor.getString(
-                            cursor.getColumnIndexOrThrow(
-                                Notifications.VERSION_CODE
+    fun getNotificationsFor(buildCycle: BuildCycle, startTimestamp: Long) =
+        buildSet {
+            db.query(
+                DbConstants.DATABASE_TABLE_NOTIFICATIONS,
+                arrayOf(Notifications.ID, Notifications.VERSION_CODE),
+                "${Notifications.BUILD_RUN_TYPE} = ? AND ${Notifications.START} = ?",
+                arrayOf(buildCycle.name, startTimestamp.toString()),
+                null,
+                null,
+                null
+            ).use { cursor ->
+                while (cursor.moveToNext()) {
+                    add(
+                        AppNotification(
+                            id = cursor.getString(cursor.getColumnIndexOrThrow(Notifications.ID)),
+                            versionCode = cursor.getLong(
+                                cursor.getColumnIndexOrThrow(
+                                    Notifications.VERSION_CODE
+                                )
                             )
                         )
                     )
-                )
+                }
             }
         }
-    }
 
     fun saveNotifications(
-        buildCycle: BuildCycle,
-        startTimestamp: Long,
-        notifiedApps: Set<AppNotification?>?
+        buildCycle: BuildCycle, startTimestamp: Long, notifiedApps: Set<AppNotification>?
     ) {
         db.beginTransaction()
         db.delete(
@@ -578,11 +574,31 @@ class DbAdapter(private val context: Context) {
             val values = ContentValues().apply {
                 put(Notifications.BUILD_RUN_TYPE, buildCycle.name)
                 put(Notifications.START, startTimestamp)
-                put(Notifications.ID, appNotification!!.id)
+                put(Notifications.ID, appNotification.id)
                 put(Notifications.VERSION_CODE, appNotification.versionCode)
             }
             db.insert(DbConstants.DATABASE_TABLE_NOTIFICATIONS, null, values)
         }
+        db.setTransactionSuccessful()
+        db.endTransaction()
+    }
+
+    fun saveNotification(buildCycle: BuildCycle, notification: AppNotification) {
+        db.beginTransaction()
+        db.delete(
+            DbConstants.DATABASE_TABLE_NOTIFICATIONS,
+            "${Notifications.BUILD_RUN_TYPE} = ? AND ${Notifications.ID} = ?",
+            arrayOf(buildCycle.name, notification.id)
+        )
+
+        val values = ContentValues().apply {
+            put(Notifications.BUILD_RUN_TYPE, buildCycle.name)
+            put(Notifications.START, 0)
+            put(Notifications.ID, notification.id)
+            put(Notifications.VERSION_CODE, notification.versionCode)
+        }
+        db.insert(DbConstants.DATABASE_TABLE_NOTIFICATIONS, null, values)
+
         db.setTransactionSuccessful()
         db.endTransaction()
     }

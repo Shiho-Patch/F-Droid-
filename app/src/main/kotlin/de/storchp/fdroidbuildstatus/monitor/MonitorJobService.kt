@@ -14,12 +14,14 @@ import de.storchp.fdroidbuildstatus.R
 import de.storchp.fdroidbuildstatus.adapter.db.DbAdapter
 import de.storchp.fdroidbuildstatus.adapter.fdroid.BuildResult
 import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidClient
+import de.storchp.fdroidbuildstatus.adapter.fdroid.PublishedVersions
 import de.storchp.fdroidbuildstatus.model.App
 import de.storchp.fdroidbuildstatus.model.AppNotification
 import de.storchp.fdroidbuildstatus.model.BuildCycle
 import de.storchp.fdroidbuildstatus.utils.NotificationUtils
 import de.storchp.fdroidbuildstatus.utils.PreferencesService
 import javax.inject.Inject
+import kotlin.collections.map
 
 @AndroidEntryPoint
 class MonitorJobService : JobService() {
@@ -38,79 +40,105 @@ class MonitorJobService : JobService() {
     }
 
     override fun onStartJob(params: JobParameters): Boolean {
-        Log.i(TAG, "MonitorService job started")
-        val buildRunType = preferencesService.getBuildCycleCheck()
-        when {
-            buildRunType === BuildCycle.BUILD -> {
-                fdroidClient.getBuild { response ->
-                    Log.d(TAG, "build response: " + response.isSuccess)
-                    val buildRun = response.value()
-                    if (response.isSuccess && buildRun != null) {
-                        processBuildRun(buildRun, dbAdapter, buildRunType)
-                    } else {
-                        Log.e(TAG, "MonitorService failed: " + response.errorMessage())
-                    }
-                    jobFinished(params, false)
-                }
-            }
-
-            buildRunType === BuildCycle.RUNNING -> {
-                fdroidClient.getRunning { response ->
-                    Log.d(TAG, "running response: " + response.isSuccess)
-                    if (response.isSuccess) {
-                        val result = response.value()
-                        if (result is BuildResult) {
-                            processBuildRun(result, dbAdapter, buildRunType)
-                        }
-                    } else {
-                        Log.e(TAG, "MonitorService failed: " + response.errorMessage())
-                    }
-                    jobFinished(params, false)
-                }
-            }
+        val favorites = dbAdapter.loadFavourites()
+        if (favorites.isEmpty()) {
+            return false
+        }
+        when (preferencesService.getBuildCycleCheck()) {
+            BuildCycle.BUILD -> monitorBuild(params, favorites)
+            BuildCycle.RUNNING -> monitorRunning(params, favorites)
+            else -> {}
+        }
+        if (preferencesService.isNotifyPublish()) {
+            monitorPublish(favorites)
         }
         return true
     }
 
-    private fun processBuildRun(
-        buildRun: BuildResult,
-        dbAdapter: DbAdapter,
-        buildCycle: BuildCycle
-    ) {
-        val oldBuildRun = dbAdapter.loadBuildRuns()[buildCycle]
-        Log.d(
-            TAG,
-            "oldBuild Last-Modified: " + (oldBuildRun?.lastModified
-                ?: "") + ", newBuildRun Last-Modified: " + buildRun.lastModified
-        )
-        if (oldBuildRun == null || oldBuildRun.lastModified != buildRun.lastModified) {
-            dbAdapter.saveBuildRun(buildRun, buildCycle)
-            if (preferencesService.isNotifyFavouritesOnly()) {
-                val favourites = dbAdapter.loadFavourites()
-                notifyFavourites(buildRun, dbAdapter, buildCycle, favourites)
-            } else {
-                NotificationUtils.createNewBuildNotification(
-                    this@MonitorJobService,
-                    getString(R.string.new_build_notification)
-                )
+    private fun monitorPublish(favorites: Map<String, App>) {
+        val notifiedApps = dbAdapter.getNotificationsFor(BuildCycle.PUBLISH, 0)
+        favorites.forEach { favorite ->
+            fdroidClient.getPublishedVersions(favorite.value.id) { response ->
+                val publishedVersions = response.value()
+                if (response.isSuccess && publishedVersions != null) {
+                    notifyPublishIfNewer(notifiedApps, favorite.value, publishedVersions.packages)
+                }
             }
         }
     }
 
-    private fun notifyFavourites(
+    private fun notifyPublishIfNewer(
+        notifiedApps: Set<AppNotification>,
+        favorite: App,
+        publishedPackages: List<PublishedVersions.PublishedPackage>
+    ) {
+        val maxNotifiedVersionCode =
+            notifiedApps.filter { it.id == favorite.id }.map { it.versionCode }.maxOrNull()
+        val maxNewVersionCode =
+            publishedPackages.map { AppNotification(favorite.id, it.versionCode) }
+                .filter { maxNotifiedVersionCode == null || it.versionCode > maxNotifiedVersionCode }
+                .maxByOrNull { it.versionCode }
+        maxNewVersionCode?.let {
+            NotificationUtils.createNewPublishFavoriteNotification(
+                this@MonitorJobService,
+                getString(R.string.new_fdroid_publish_of, it.versionCode, it.id),
+                it.id,
+            )
+            dbAdapter.saveNotification(BuildCycle.PUBLISH, it)
+        }
+    }
+
+    private fun monitorRunning(params: JobParameters, favorites: Map<String, App>) {
+        fdroidClient.getRunning { response ->
+            if (response.isSuccess) {
+                val result = response.value()
+                if (result is BuildResult) {
+                    processBuildRun(result, BuildCycle.RUNNING, favorites)
+                }
+            } else {
+                Log.e(TAG, "MonitorService failed: " + response.errorMessage())
+            }
+            jobFinished(params, false)
+        }
+    }
+
+    private fun monitorBuild(params: JobParameters, favorites: Map<String, App>) {
+        fdroidClient.getBuild { response ->
+            val buildRun = response.value()
+            if (response.isSuccess && buildRun != null) {
+                processBuildRun(buildRun, BuildCycle.BUILD, favorites)
+            } else {
+                Log.e(TAG, "MonitorService failed: " + response.errorMessage())
+            }
+            jobFinished(params, false)
+        }
+    }
+
+    private fun processBuildRun(
         buildRun: BuildResult,
-        dbAdapter: DbAdapter,
         buildCycle: BuildCycle,
-        favourites: Map<String, App>
+        favorites: Map<String, App>
+    ) {
+        val oldBuildRun = dbAdapter.loadBuildRuns()[buildCycle]
+        if (oldBuildRun == null || oldBuildRun.lastModified != buildRun.lastModified) {
+            dbAdapter.saveBuildRun(buildRun, buildCycle)
+            notifyBuildsOfFavorites(buildRun, buildCycle, favorites)
+        }
+    }
+
+    private fun notifyBuildsOfFavorites(
+        buildRun: BuildResult,
+        buildCycle: BuildCycle,
+        favorites: Map<String, App>
     ) {
         val notifiedApps = dbAdapter.getNotificationsFor(buildCycle, buildRun.startTimestamp)
         val newFavoriteApps = buildRun.allBuilds()
             .map { AppNotification(it.id, it.versionCode) }
-            .filter { favourites.containsKey(it.id) && !notifiedApps.contains(it) }
+            .filter { favorites.containsKey(it.id) && !notifiedApps.contains(it) }
             .toSet()
         if (newFavoriteApps.isNotEmpty()) {
             val names = newFavoriteApps
-                .mapNotNull { favourites[it.id] }
+                .mapNotNull { favorites[it.id] }
                 .map(App::displayName)
                 .distinct()
             NotificationUtils.createNewBuildFavoritesNotification(
@@ -138,13 +166,11 @@ private const val JOB_ID = 1000
 fun scheduleMonitorJob(context: Context, preferencesService: PreferencesService) {
     val jobScheduler = ContextCompat.getSystemService(context, JobScheduler::class.java)!!
     jobScheduler.cancel(JOB_ID) // cancel previous scheduled job
-    if (!preferencesService.isUpdateCheckEnabled()) {
-        Log.i(TAG, "MonitorService disabled")
+    if (preferencesService.getUpdateInterval() == 0L) {
         return
     }
     if (!NotificationUtils.areNotificationsEnabled(context)) {
-        Log.i(TAG, "Notifications disabled, disable MonitorService")
-        preferencesService.setUpdateCheckEnabled(false)
+        preferencesService.setUpdateInterval(0)
         return
     }
     val updateInterval = preferencesService.getUpdateInterval()
@@ -155,5 +181,4 @@ fun scheduleMonitorJob(context: Context, preferencesService: PreferencesService)
             .setRequiresBatteryNotLow(true)
             .build()
     jobScheduler.schedule(jobInfo)
-    Log.i(TAG, "MonitorService scheduled for $updateInterval millis interval")
 }

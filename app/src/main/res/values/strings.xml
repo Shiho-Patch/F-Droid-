@@ -5,12 +5,12 @@
     <string name="status_icon">Status icon</string>
     <string name="action_open">Open App Details</string>
     <string name="action_search">Search App</string>
-    <string name="favourite_icon">Favourite indicator</string>
+    <string name="favourite_icon">Favorite indicator</string>
     <string name="action_refresh">Refresh</string>
     <string name="search_hint">Search apps</string>
     <string name="new_build_notification">New F-Droid build available</string>
     <string name="new_build_notification_fav_names">New F-Droid build of: %s</string>
-    <string name="new_build_notification_favs">New F-Droid build of %d favourite apps</string>
+    <string name="new_build_notification_favs">New F-Droid build of %d favorite apps</string>
     <string name="channel_name">General</string>
     <string name="channel_description">F-Droid build status notification channel</string>
     <string name="action_about">About</string>
@@ -24,9 +24,9 @@
     <string name="app_info_title">About</string>
 
     <string name="not_found_build_item_name">App not found</string>
-    <string name="add_not_found_app_as_favourite">App by id \"%s\" not found. Are you sure you want to add it as favourite?</string>
+    <string name="add_not_found_app_as_favourite">App by id \"%s\" not found. Are you sure you want to add it as favorite?</string>
     <string name="title_activity_details">Build Details</string>
-    <string name="build_check_type">Build cycle type to check in background</string>
+    <string name="build_check_type">Build cycle type</string>
 
     <!-- Preferences -->
     <string name="general_settings_category_title">General settings</string>
@@ -34,10 +34,11 @@
     <string name="update_background_check_category_title">Background check</string>
     <string name="update_check_title">Check build status periodically</string>
     <string name="update_interval_title">Update interval</string>
-    <string name="notify_favourites_title">Notify favourites only</string>
+    <string name="notify_favourites_title">Notify favorites only</string>
     <string name="notify_favourites_summary_off">Notify all build status updates</string>
-    <string name="notify_favourites_summary_on">Notify only build status updates of favourite apps</string>
+    <string name="notify_favourites_summary_on">Notify only build status updates of favorite apps</string>
 
+    <string name="update_interval_0">off</string>
     <string name="update_interval_1_hour">1 hour</string>
     <string name="update_interval_2_hours">2 hours</string>
     <string name="update_interval_5_hours">5 hours</string>
@@ -63,6 +64,7 @@
     <string name="action_metadata">Metadata</string>
     <string name="action_source">Sourcecode</string>
 
+    <string name="build_run_type_none">None</string>
     <string name="build_run_type_finished">Finished builds (build.json)</string>
     <string name="build_run_type_running">Running builds (running.json)</string>
     <string name="build_run_type_update">Update (update.json)</string>
@@ -152,7 +154,10 @@
     <string name="settings_night_mode_option_day">Day</string>
     <string name="settings_night_mode_option_night">Night</string>
     <string name="import_no_data">No data found to import</string>
-    <string name="import_as_favourites">Import as favourites</string>
-    <string name="import_result">Imported %d apps as favourite</string>
+    <string name="import_as_favourites">Import as favorites</string>
+    <string name="import_result">Imported %d apps as favorite</string>
+    <string name="update_background_check_category_summary">Monitor the build status of your favorite apps</string>
+    <string name="notify_publish">Publish on F-Droid.org</string>
+    <string name="new_fdroid_publish_of">Version %d of %s was published on F-Droid</string>
 
 </resources>

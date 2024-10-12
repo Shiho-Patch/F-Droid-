@@ -7,7 +7,7 @@ import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidClient
 import de.storchp.fdroidbuildstatus.adapter.fdroid.Index
 import de.storchp.fdroidbuildstatus.adapter.fdroid.Index.LocalizedName
 import de.storchp.fdroidbuildstatus.adapter.fdroid.MissingBuildItem
-import de.storchp.fdroidbuildstatus.adapter.fdroid.PublishedPackage
+import de.storchp.fdroidbuildstatus.adapter.fdroid.PublishedVersions
 import de.storchp.fdroidbuildstatus.adapter.fdroid.RunningResult
 import de.storchp.fdroidbuildstatus.adapter.fdroid.SuccessBuildIdItem
 import de.storchp.fdroidbuildstatus.adapter.fdroid.UpdateResult
@@ -57,10 +57,10 @@ internal class FdroidClientTest {
         assertThat(buildRun?.fdroiddata?.commitId)
             .isEqualTo("c9a65de6896e0f9320187a2aa1ead680bcc0f4c6")
         assertThat(buildRun?.getBuildItems()).containsExactlyInAnyOrder(
-            FailedBuildItem("org.epstudios.epmobile", "76"),
-            FailedBuildItem("org.btcmap", "22"),
-            SuccessBuildIdItem("org.epstudios.epmobile", "77"),
-            SuccessBuildIdItem("org.btcmap", "17")
+            FailedBuildItem("org.epstudios.epmobile", 76),
+            FailedBuildItem("org.btcmap", 22),
+            SuccessBuildIdItem("org.epstudios.epmobile", 77),
+            SuccessBuildIdItem("org.btcmap", 17)
         )
     }
 
@@ -121,8 +121,8 @@ internal class FdroidClientTest {
         assertThat(result).isInstanceOf(UpdateResult::class.java)
         val updateResult = result as UpdateResult
         assertThat(updateResult.missingBuildItems).containsExactlyInAnyOrder(
-            MissingBuildItem("com.espruino.gadgetbridge.banglejs", "216"),
-            MissingBuildItem("com.standardnotes", "3000518")
+            MissingBuildItem("com.espruino.gadgetbridge.banglejs", 216),
+            MissingBuildItem("com.standardnotes", 3000518)
         )
         assertThat(updateResult.archivePolicy0).containsExactlyInAnyOrder(
             "vu.de.urpool.quickdroid",
@@ -266,10 +266,10 @@ internal class FdroidClientTest {
     @Test
     fun callGetPublishedVersions() {
         server.enqueue(MockResponse().setBody(TestUtils.fromFile("published_versions.json")))
-        val response = AtomicReference<ApiResponse<PublishedPackage?>>()
+        val response = AtomicReference<ApiResponse<PublishedVersions?>>()
         client.getPublishedVersions(
             "de.bahnhoefe.deutschlands.bahnhofsfotos",
-        ) { apiResponse: ApiResponse<PublishedPackage?> -> response.set(apiResponse) }
+        ) { apiResponse: ApiResponse<PublishedVersions?> -> response.set(apiResponse) }
         await().atMost(1, TimeUnit.SECONDS).until { response.get() != null }
         assertThat(server.takeRequest().path)
             .isEqualTo("/api/v1/packages/de.bahnhoefe.deutschlands.bahnhofsfotos")
@@ -280,28 +280,19 @@ internal class FdroidClientTest {
             .isEqualTo("de.bahnhoefe.deutschlands.bahnhofsfotos")
         assertThat(publishedVersions?.suggestedVersionCode).isEqualTo("67")
         assertThat(publishedVersions?.packages).containsExactlyInAnyOrder(
-            PublishedPackage.PublishedPackage(
-                "13.4.0",
-                "67"
-            ),
-            PublishedPackage.PublishedPackage(
-                "13.3.0",
-                "66"
-            ),
-            PublishedPackage.PublishedPackage(
-                "13.2.0",
-                "65"
-            )
+            PublishedVersions.PublishedPackage("13.4.0", 67),
+            PublishedVersions.PublishedPackage("13.3.0", 66),
+            PublishedVersions.PublishedPackage("13.2.0", 65)
         )
     }
 
     @Test
     fun callGetPublishedVersionsNotFound() {
         server.enqueue(MockResponse().setResponseCode(404))
-        val response = AtomicReference<ApiResponse<PublishedPackage?>>()
+        val response = AtomicReference<ApiResponse<PublishedVersions?>>()
         client.getPublishedVersions(
             "de.bahnhoefe.deutschlands.bahnhofsfotos",
-        ) { apiResponse: ApiResponse<PublishedPackage?> -> response.set(apiResponse) }
+        ) { apiResponse: ApiResponse<PublishedVersions?> -> response.set(apiResponse) }
         await().atMost(1, TimeUnit.SECONDS).until { response.get() != null }
         assertThat(server.takeRequest().path)
             .isEqualTo("/api/v1/packages/de.bahnhoefe.deutschlands.bahnhofsfotos")

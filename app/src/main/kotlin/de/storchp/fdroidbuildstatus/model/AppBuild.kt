@@ -3,7 +3,7 @@ package de.storchp.fdroidbuildstatus.model
 import de.storchp.fdroidbuildstatus.utils.FormatUtils
 
 data class AppBuild @JvmOverloads constructor(
-    val versionCode: String,
+    val versionCode: Long,
     var versionName: String? = null,
     var buildCycle: BuildCycle = BuildCycle.NONE,
     var status: BuildStatus = BuildStatus.MISSING,
@@ -41,6 +41,6 @@ data class AppBuild @JvmOverloads constructor(
     }
 
     val versionCodeAndStatusKey: String
-        get() = versionCode + status.name
+        get() = versionCode.toString() + status.name
 
 }

@@ -44,18 +44,11 @@ internal class GitlabClientTest {
             response.get()!!.value()
         ).isEqualTo(
             Metadata(
-                "https://example.com/maxmuster/MyApp",
-                "My App",
-                null,
-                setOf(
-                    Metadata.Build(
-                        "1",
-                        "1.0"
-                    ),
-                    Metadata.Build(
-                        "2",
-                        "1.1"
-                    )
+                sourceCode = "https://example.com/maxmuster/MyApp",
+                autoName = "My App",
+                builds = setOf(
+                    Metadata.Build(1, "1.0"),
+                    Metadata.Build(2, "1.1")
                 )
             )
         )

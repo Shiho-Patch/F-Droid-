@@ -1,0 +1,3 @@
+- Neu: Benachrichtigungen für Veröffentlichungen deiner Favoriten auf f-droid.org
+- Übersetzungen aktualisiert
+- Abhängigkeiten aktualisiert

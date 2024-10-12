@@ -58,15 +58,17 @@ internal class AppTest {
     @Test
     fun getAppBuildsByVersionCodeAndStatus() {
         val build1SuccessRunning =
-            AppBuild("1", "name", BuildCycle.RUNNING, BuildStatus.SUCCESS)
-        val build1SuccessFinished = AppBuild("1", "name", BuildCycle.BUILD, BuildStatus.SUCCESS)
+            AppBuild(1, "name", BuildCycle.RUNNING, BuildStatus.SUCCESS)
+        val build1SuccessFinished = AppBuild(1, "name", BuildCycle.BUILD, BuildStatus.SUCCESS)
         val build2SuccessRunning =
-            AppBuild("2", "name", BuildCycle.RUNNING, BuildStatus.SUCCESS)
-        val build2FailedFinished = AppBuild("2", "name", BuildCycle.BUILD, BuildStatus.FAILED)
+            AppBuild(2, "name", BuildCycle.RUNNING, BuildStatus.SUCCESS)
+        val build2FailedFinished = AppBuild(2, "name", BuildCycle.BUILD, BuildStatus.FAILED)
         val build3SuccessRunning =
-            AppBuild("3", "name", BuildCycle.RUNNING, BuildStatus.SUCCESS)
+            AppBuild(3, "name", BuildCycle.RUNNING, BuildStatus.SUCCESS)
         val app = App(
-            "some.id", "name", false, null,
+            id = "some.id",
+            name = "name",
+            favourite = false,
             disabled = false,
             needsUpdate = false,
             archived = false,

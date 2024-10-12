@@ -3,7 +3,7 @@ package de.storchp.fdroidbuildstatus.adapter.fdroid
 import de.storchp.fdroidbuildstatus.model.BuildStatus
 import java.util.Objects
 
-open class BuildItem(val id: String, val versionCode: String, val status: BuildStatus) {
+open class BuildItem(val id: String, val versionCode: Long, val status: BuildStatus) {
 
     override fun equals(other: Any?): Boolean {
         if (this === other) return true

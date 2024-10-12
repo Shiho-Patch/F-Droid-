@@ -29,7 +29,7 @@ class FailedBuilds {
                             failedBuilds.failedBuildItems.add(
                                 FailedBuildItem(
                                     elements[0].asString,
-                                    elements[1].asString
+                                    elements[1].asLong
                                 )
                             )
                         }
@@ -41,14 +41,14 @@ class FailedBuilds {
                             if (element.isJsonArray && element.asJsonArray.size() > 0) {
                                 return@mapNotNull FailedBuildItem(
                                     key!!,
-                                    element.asJsonArray[0].asString
+                                    element.asJsonArray[0].asLong
                                 )
                             }
                             null
                         })
                 }
                 failedBuilds
-            } catch (e: Exception) {
+            } catch (_: Exception) {
                 null
             }
         }

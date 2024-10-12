@@ -29,7 +29,7 @@ internal interface FdroidApi {
     ): Call<ResponseBody>
 
     @GET("/api/v1/packages/{id}")
-    fun getPublishedPackage(@Path("id") id: String?): Call<PublishedPackage>
+    fun getPublishedPackage(@Path("id") id: String?): Call<PublishedVersions>
 
     @get:GET("/repo/index-v1.jar")
     val index: Call<ResponseBody>

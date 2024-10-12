@@ -8,20 +8,11 @@ class MetadataTest {
     @Test
     fun testHighestMetadataVersionCode() {
         val metadata = Metadata(
-            null,
-            null,
-            null,
-            setOf(
-                Metadata.Build(
-                    "9",
-                    "1.2.3"
-                ),
-                Metadata.Build(
-                    "11",
-                    "1.3.1"
-                )
+            builds = setOf(
+                Metadata.Build(9, "1.2.3"),
+                Metadata.Build(11, "1.3.1")
             )
         )
-        assertThat(metadata.highestVersion?.versionCode).isEqualTo("11")
+        assertThat(metadata.highestVersion?.versionCode).isEqualTo(11)
     }
 }

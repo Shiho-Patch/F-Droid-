@@ -11,10 +11,10 @@ class AppBuildTest {
     @Test
     fun getFullVersion() {
         val appBuild = AppBuild(
-            "123",
-            "1.2.3",
-            BuildCycle.NONE,
-            BuildStatus.SUCCESS
+            versionCode = 123,
+            versionName = "1.2.3",
+            buildCycle = BuildCycle.NONE,
+            status = BuildStatus.SUCCESS
         )
         assertThat(appBuild.fullVersion).isEqualTo("123 - 1.2.3")
     }
@@ -22,17 +22,16 @@ class AppBuildTest {
     @Test
     fun getFullVersionWithoutVersionName() {
         val appBuild = AppBuild(
-            "123",
-            null,
-            BuildCycle.NONE,
-            BuildStatus.SUCCESS
+            versionCode = 123,
+            buildCycle = BuildCycle.NONE,
+            status = BuildStatus.SUCCESS
         )
         assertThat(appBuild.fullVersion).isEqualTo("123")
     }
 
     @Test
     fun getMetadataUriMasterNoMetadataPath() {
-        val appBuild = AppBuild("1")
+        val appBuild = AppBuild(1)
         assertThat(
             appBuild.getMetadataUri(
                 MetadataLinkType.GITLAB,
@@ -44,7 +43,7 @@ class AppBuildTest {
 
     @Test
     fun getMetadataUriMasterNoMetadataPathRawYaml() {
-        val appBuild = AppBuild("1")
+        val appBuild = AppBuild(1)
         assertThat(
             appBuild.getMetadataUri(
                 MetadataLinkType.YAML,
@@ -57,11 +56,10 @@ class AppBuildTest {
     @Test
     fun getMetadataUriCommitIdNoMetadataPath() {
         val appBuild = AppBuild(
-            "1",
-            null,
-            BuildCycle.NONE,
-            BuildStatus.MISSING,
-            "commitId"
+            versionCode = 1,
+            buildCycle = BuildCycle.NONE,
+            status = BuildStatus.MISSING,
+            dataCommitId = "commitId"
         )
         assertThat(
             appBuild.getMetadataUri(

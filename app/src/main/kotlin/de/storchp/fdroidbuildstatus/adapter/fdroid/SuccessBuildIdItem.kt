@@ -8,7 +8,7 @@ import de.storchp.fdroidbuildstatus.model.BuildStatus
 import java.lang.reflect.Type
 
 @JsonAdapter(SuccessBuildIdItem.Deserializer::class)
-class SuccessBuildIdItem(id: String, versionCode: String) : BuildItem(
+class SuccessBuildIdItem(id: String, versionCode: Long) : BuildItem(
     id, versionCode, BuildStatus.SUCCESS
 ) {
     class Deserializer : JsonDeserializer<SuccessBuildIdItem?> {
@@ -20,10 +20,10 @@ class SuccessBuildIdItem(id: String, versionCode: String) : BuildItem(
             return try {
                 if (json.isJsonArray && json.asJsonArray.size() > 1) {
                     val elements = json.asJsonArray
-                    return SuccessBuildIdItem(elements[0].asString, elements[1].asString)
+                    return SuccessBuildIdItem(elements[0].asString, elements[1].asLong)
                 }
                 null
-            } catch (e: Exception) {
+            } catch (_: Exception) {
                 null
             }
         }

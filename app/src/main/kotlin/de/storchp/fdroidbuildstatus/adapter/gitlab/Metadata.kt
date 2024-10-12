@@ -27,7 +27,7 @@ data class Metadata @JsonCreator constructor(
 ) {
 
     val highestVersion: Build?
-        get() = builds.maxWithOrNull(Comparator.comparing { obj: Build -> obj.versionCodeAsLong })
+        get() = builds.maxByOrNull { it.versionCode }
 
     val appName: String?
         get() {
@@ -43,23 +43,12 @@ data class Metadata @JsonCreator constructor(
     data class Build @JsonCreator constructor(
         @param:JsonProperty("versionCode")
         @get:JsonProperty("versionCode")
-        val versionCode: String,
+        val versionCode: Long,
 
         @param:JsonProperty("versionName")
         @get:JsonProperty("versionName")
         var versionName: String? = null
     ) {
-
-        // ignore
-        val versionCodeAsLong: Long
-            get() {
-                try {
-                    return versionCode.toLong()
-                } catch (ignored: Exception) {
-                    // ignore
-                }
-                return -1
-            }
 
         override fun equals(other: Any?): Boolean {
             if (this === other) return true

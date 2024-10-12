@@ -27,7 +27,7 @@ class MissingBuilds {
                             if (element.isJsonArray && element.asJsonArray.size() > 0) {
                                 return@mapNotNull MissingBuildItem(
                                     key!!,
-                                    element.asJsonArray[0].asString
+                                    element.asJsonArray[0].asLong
                                 )
                             }
                             null
@@ -35,7 +35,7 @@ class MissingBuilds {
                         .toList())
                 }
                 missingBuilds
-            } catch (e: Exception) {
+            } catch (_: Exception) {
                 null
             }
         }

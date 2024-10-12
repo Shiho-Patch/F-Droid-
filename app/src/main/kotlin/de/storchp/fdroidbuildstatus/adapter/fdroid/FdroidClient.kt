@@ -167,12 +167,12 @@ class FdroidClient(private val baseUrl: String) {
         })
     }
 
-    fun getPublishedVersions(id: String, callback: ApiCallback<PublishedPackage>) {
+    fun getPublishedVersions(id: String, callback: ApiCallback<PublishedVersions>) {
         val call = api.getPublishedPackage(id)
-        call.enqueue(object : Callback<PublishedPackage> {
+        call.enqueue(object : Callback<PublishedVersions> {
             override fun onResponse(
-                call: Call<PublishedPackage>,
-                response: Response<PublishedPackage>
+                call: Call<PublishedVersions>,
+                response: Response<PublishedVersions>
             ) {
                 val publishedVersions = response.body()
                 if (response.isSuccessful && publishedVersions != null) {
@@ -203,7 +203,7 @@ class FdroidClient(private val baseUrl: String) {
                 }
             }
 
-            override fun onFailure(call: Call<PublishedPackage>, t: Throwable) {
+            override fun onFailure(call: Call<PublishedVersions>, t: Throwable) {
                 Log.e(TAG, "loading published versions for id $id failed$t")
                 callback.onResponse(ApiResponse.error(t.message))
             }

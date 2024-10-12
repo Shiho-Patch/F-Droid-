@@ -15,12 +15,14 @@ import dagger.hilt.android.AndroidEntryPoint
 import de.storchp.fdroidbuildstatus.adapter.ApiResponse
 import de.storchp.fdroidbuildstatus.adapter.db.DbAdapter
 import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidClient
-import de.storchp.fdroidbuildstatus.adapter.fdroid.PublishedPackage
+import de.storchp.fdroidbuildstatus.adapter.fdroid.PublishedVersions
 import de.storchp.fdroidbuildstatus.adapter.gitlab.GitlabClient
 import de.storchp.fdroidbuildstatus.adapter.gitlab.Metadata
 import de.storchp.fdroidbuildstatus.databinding.ActivityDetailBinding
 import de.storchp.fdroidbuildstatus.model.App
 import de.storchp.fdroidbuildstatus.model.AppBuild
+import de.storchp.fdroidbuildstatus.model.AppNotification
+import de.storchp.fdroidbuildstatus.model.BuildCycle
 import de.storchp.fdroidbuildstatus.model.MetadataLinkType
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils
 import de.storchp.fdroidbuildstatus.utils.FormatUtils
@@ -53,6 +55,7 @@ class DetailActivity : AppCompatActivity() {
     private var publishedVersionText: String? = null
     private var metadataVersionText: String? = null
     private var detailAppBuildListAdapter: DetailAppBuildListAdapter? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityDetailBinding.inflate(
@@ -230,7 +233,7 @@ class DetailActivity : AppCompatActivity() {
             return
         }
         startProgress()
-        fdroidClient.getPublishedVersions(id) { response: ApiResponse<PublishedPackage?> ->
+        fdroidClient.getPublishedVersions(id) { response: ApiResponse<PublishedVersions?> ->
             stopProgress()
             if (response.isSuccess) {
                 val publishedVersions = response.value()
@@ -238,10 +241,14 @@ class DetailActivity : AppCompatActivity() {
                         publishedVersions!!.packages.joinToString(
                             "\n· ",
                             "\n· "
-                        ) { (versionName, versionCode): PublishedPackage.PublishedPackage ->
+                        ) { (versionName, versionCode): PublishedVersions.PublishedPackage ->
                             FormatUtils.formatVersion(versionCode, versionName)
                         }
                 binding.publishedVersions.text = publishedVersionText
+                dbAdapter.saveNotification(
+                    BuildCycle.PUBLISH,
+                    AppNotification(id, publishedVersions.packages.map { it.versionCode }.max())
+                )
             } else if (response.status() == ApiResponse.Status.NOT_FOUND) {
                 publishedVersionText = getString(R.string.published_versions_none)
                 binding.publishedVersions.text = publishedVersionText

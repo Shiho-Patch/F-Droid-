@@ -10,9 +10,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
-import androidx.preference.TwoStatePreference
 import dagger.hilt.android.AndroidEntryPoint
 import de.storchp.fdroidbuildstatus.utils.PreferencesService
 import javax.inject.Inject
@@ -39,11 +39,11 @@ class SettingsActivity : AppCompatActivity() {
         @Inject
         lateinit var preferencesService: PreferencesService
 
-        private var updateCheckPref: TwoStatePreference? = null
+        private var updateIntervalPref: ListPreference? = null
         private val requestNotificationPermissionLauncher =
             registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted: Boolean? ->
                 if (!isGranted!!) {
-                    updateCheckPref!!.isChecked = false
+                    updateIntervalPref!!.value = "0"
                     Toast.makeText(
                         requireContext(),
                         R.string.notification_permission_needed,
@@ -55,17 +55,16 @@ class SettingsActivity : AppCompatActivity() {
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
             setPreferencesFromResource(R.xml.root_preferences, rootKey)
             if (VERSION.SDK_INT >= VERSION_CODES.TIRAMISU) {
-                updateCheckPref = findPreference(getString(R.string.PREF_UPDATE_CHECK))
-                assert(updateCheckPref != null)
-                updateCheckPref!!.onPreferenceChangeListener =
+                updateIntervalPref = findPreference(getString(R.string.PREF_UPDATE_INTERVAL))
+                updateIntervalPref!!.onPreferenceChangeListener =
                     Preference.OnPreferenceChangeListener { _: Preference?, newValue: Any ->
-                        if (java.lang.Boolean.TRUE == newValue && isNotificationPermissionDenied) {
+                        if ((newValue as String).toLong() > 0 && isNotificationPermissionDenied) {
                             requestNotificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
                         }
                         true
                     }
                 if (isNotificationPermissionDenied) {
-                    updateCheckPref!!.isChecked = false
+                    updateIntervalPref!!.value = "0"
                 }
             }
             val nightModePref = findPreference<Preference>(getString(R.string.night_mode_key))!!

@@ -16,8 +16,8 @@ object FormatUtils {
         return SimpleDateFormat("dd/MM HH:mm", Locale.getDefault()).format(Date(normalizedMillis))
     }
 
-    fun formatVersion(versionCode: String?, versionName: String?): String {
-        return ((if (isEmpty(versionCode)) "" else versionCode)
+    fun formatVersion(versionCode: Long?, versionName: String?): String {
+        return ((if (versionCode == null) "" else versionCode.toString())
                 + if (isEmpty(versionName)) "" else " - $versionName")
     }
 
@@ -28,7 +28,7 @@ object FormatUtils {
     fun getNameFromSource(sourceCode: String?): String {
         try {
             return Uri.parse(sourceCode).lastPathSegment!!
-        } catch (ignored: Exception) {
+        } catch (_: Exception) {
         }
         return ""
     }

@@ -1,0 +1,3 @@
+- new: notifications about publishes on f-droid.org of your favorite apps
+- Updated translations
+- Updated dependencies
