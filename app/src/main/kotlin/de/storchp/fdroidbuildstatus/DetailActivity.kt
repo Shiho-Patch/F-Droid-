@@ -314,7 +314,7 @@ class DetailActivity : AppCompatActivity() {
                 try {
                     openUrl(sourceCodeUrl!!)
                     return true
-                } catch (e: Exception) {
+                } catch (_: Exception) {
                     Log.e(TAG, "Failed to start activity for SourceCode: $sourceCodeUrl")
                 }
             }
