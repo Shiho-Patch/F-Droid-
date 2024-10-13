@@ -7,7 +7,7 @@ Funktionen
 - Zeigt veröffentlichte Versionen einer App an
 - Zeigt an, ob eine App ein Update benötigt oder deaktiviert ist
 - Markieren Sie Apps als Favoriten für die Sortierung
-- Benachrichtigung über einen neuen Build-Status, optional nur für Ihre bevorzugten Apps
+- Benachrichtigung über neue Builds oder Veröffentlichungen deiner favorisierten Apps
 
 Verwendete F-Droid API:
 

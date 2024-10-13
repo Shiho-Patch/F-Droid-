@@ -7,7 +7,7 @@ Features
 - Shows published versions of an app
 - Shows if an app needs an update or is disabled
 - Mark apps as favourite for sorting
-- Notify about new build status, optionally only of your favourite apps
+- Notify about new builds or publishes of your favourite apps
 
 F-Droid API used:
 

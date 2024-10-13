@@ -23,7 +23,7 @@ from <a href="https://fdroid.storchp.de/fdroid/repo?fingerprint=99985A7E73DCB0B1
 - Shows published versions and highest metadata version of an app
 - Shows build log
 - Mark apps as favourite
-- Notify about new build status, optionally only of your favourite apps
+- Notify about new builds or publishes of your favourite apps
 
 ## F-Droid API
 
