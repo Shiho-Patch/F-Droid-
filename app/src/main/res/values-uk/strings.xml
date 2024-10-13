@@ -24,7 +24,7 @@
     <string name="metadata_version_unknown">Найвища версія метаданих: \?</string>
     <string name="add_not_found_app_as_favourite">Додаток за ідентифікатором «%s» не знайдено. Ви впевнені, що хочете додати його в обране?</string>
     <string name="title_activity_details">Деталі збірки</string>
-    <string name="build_check_type">Тип циклу збірки для перевірки у фоні</string>
+    <string name="build_check_type">Тип циклу збірки</string>
     <string name="general_settings_category_title">Загальні налаштування</string>
     <string name="update_background_check_category_title">Перевірка у фоні</string>
     <string name="build_status_start">Початок:</string>
@@ -142,6 +142,11 @@
     <string name="website_build_status_info">Поточний статус розгортання веб-сайту.</string>
     <string name="bottom_bar_no_update_check">не перевіряти оновлення</string>
     <string name="import_as_favourites">Імпорт до обраного</string>
-    <string name="import_result">Імпортовано %d додатків до обраного</string>
+    <string name="import_result">Імпортовано до обраного %d додатків</string>
     <string name="import_no_data">Не знайдено даних для імпорту</string>
+    <string name="update_background_check_category_summary">Відстежувати статус збірки обраних додатків</string>
+    <string name="build_run_type_none">Немає</string>
+    <string name="update_interval_0">вимк.</string>
+    <string name="new_fdroid_publish_of">Версію %d %s опубліковано на F-Droid</string>
+    <string name="notify_publish">Публікація на F-Droid.org</string>
 </resources>
