@@ -92,7 +92,7 @@
     <string name="favourite_icon">Táscaire is fearr leat</string>
     <string name="about_last_update_build_label">Nuashonrú is déanaí tóg.json:</string>
     <string name="load_index_question">Chun torthaí cuardaigh agus ainmneacha taispeáint app a fheabhsú, is féidir leat an t-innéacs f-Droid repo (&gt; 5MB) a íoslódáil. Is féidir é seo a dhéanamh níos déanaí tríd an roghchlár.</string>
-    <string name="add_not_found_app_as_favourite">Feidhmchlár le haitheantas \"%s \" gan aimsiú. An bhfuil tú cinnte gur mhaith leat é a chur mar is fearr leat\?</string>
+    <string name="add_not_found_app_as_favourite">Feidhmchlár le haitheantas \"%s \" gan aimsiú. An bhfuil tú cinnte gur mhaith leat é a chur mar is fearr leat?</string>
     <string name="build_run_type_finished">Tógálacha críochnaithe (build.json)</string>
     <string name="notify_favourites_title">Cuir ceanáin in iúl amháin</string>
     <string name="metadata_version_none">Leagan meiteashonraí is airde: gan aimsiú</string>
@@ -100,7 +100,7 @@
     <string name="channel_description">F-Droid a thógáil cainéal fógartha stádais</string>
     <string name="loading_metadata_versions_failed">Níorbh fhéidir leaganacha meiteashonraí a luchtú ó Gitlab: %s</string>
     <string name="build_status_head_running">ag rith</string>
-    <string name="about_info">Léann an App an <b><a href="https://f-droid.org">F-Droid</a></b> tóg stádas ón <b><a href="https://f-droid.org/repo/status/build.json">Críochnaithe</a></b> agus/nó <b><a href="https://f-droid.org/repo/status/running.json">Ag rith</a></b> tóg timthriallta.<br /> Tá sé ceadúnaithe fao <b><a href="http://choosealicense.com/licenses/mit/">MIT-Ceadúnas</a></b>.<br /> Forbairt agus Saincheisteanna an aip ar Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Léann an App an <b><a href="https://f-droid.org">F-Droid</a></b> tóg stádas ón <b><a href="https://f-droid.org/repo/status/build.json">Críochnaithe</a></b> agus/nó <b><a href="https://f-droid.org/repo/status/running.json">Ag rith</a></b> tóg timthriallta.<br/> Tá sé ceadúnaithe fao <b><a href="http://choosealicense.com/licenses/mit/">MIT-Ceadúnas</a></b>.<br/> Forbairt agus Saincheisteanna an aip ar Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="build_log_not_found">Tóg logchomhad gan aimsiú</string>
     <string name="build_status_head_running_command">rith %s</string>
     <string name="build_status_head_finished_command">críochnaithe %s</string>

@@ -68,7 +68,7 @@
     <string name="action_refresh">Oppdater</string>
     <string name="website_build_status_info">Noverande status for webside utplassering.</string>
     <string name="build_status_head_finished">ferdig</string>
-    <string name="about_info">Denne appen henter <b><a href="https://f-droid.org">F-Droid</a></b> bygg status frå <b><a href="https://f-droid.org/repo/status/build.json">Ferdig</a></b> og/eller <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> byggesyklusar.<br /> han er lisensiers under <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br /> App utvikling og feilmeldingar til Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">Denne appen henter <b><a href="https://f-droid.org">F-Droid</a></b> bygg status frå <b><a href="https://f-droid.org/repo/status/build.json">Ferdig</a></b> og/eller <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> byggesyklusar.<br/> han er lisensiers under <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/> App utvikling og feilmeldingar til Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
     <string name="ic_disabled_by_default_black_24dp_label">Deaktivert app</string>
     <string name="download">Last ned</string>
     <string name="build_status_head_running_command">Køyrer %s</string>

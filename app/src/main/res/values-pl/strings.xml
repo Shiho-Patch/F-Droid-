@@ -14,7 +14,7 @@
     <string name="search_hint">Wyszukaj aplikacje</string>
     <string name="app_info_title">O</string>
     <string name="not_found_build_item_name">Nie znaleziono aplikacji</string>
-    <string name="add_not_found_app_as_favourite">Nie znaleziono aplikacji o identyfikatorze \"%s\". Czy na pewno chcesz dodać ją jako ulubioną\?</string>
+    <string name="add_not_found_app_as_favourite">Nie znaleziono aplikacji o identyfikatorze \"%s\". Czy na pewno chcesz dodać ją jako ulubioną?</string>
     <string name="title_activity_details">Szczegóły budowy</string>
     <string name="build_check_type">Typ cyklu budowy do sprawdzenia w tle</string>
     <string name="general_settings_category_title">Ustawienia ogólne</string>

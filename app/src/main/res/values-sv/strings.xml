@@ -22,7 +22,7 @@
     <string name="build_status_start">Börja:</string>
     <string name="build_status_end">Slut:</string>
     <string name="not_found_build_item_name">Appen hittas inte</string>
-    <string name="add_not_found_app_as_favourite">App med id \"%s\" hittades inte. Är du säker på att du vill lägga till den som favorit\?</string>
+    <string name="add_not_found_app_as_favourite">App med id \"%s\" hittades inte. Är du säker på att du vill lägga till den som favorit?</string>
     <string name="title_activity_details">Bygg detaljer</string>
     <string name="build_check_type">Typ av byggcykel för att kontrollera i bakgrunden</string>
     <string name="update_background_check_category_title">Bakgrundskontroll</string>
@@ -45,7 +45,7 @@
     <string name="build_log">Bygglogg:</string>
     <string name="needs_update_icon">Appen behöver uppdateras</string>
     <string name="about_version">Version:</string>
-    <string name="about_info">Den här appen läser <b><a href="https://f-droid.org">F-Droid</a></b> byggstatusen från <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> och/eller <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> byggcykler.<br /> Den är licensierad under <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br /> App-utveckling och frågor på Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. \u0020</string>
+    <string name="about_info">Den här appen läser <b><a href="https://f-droid.org">F-Droid</a></b> byggstatusen från <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> och/eller <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> byggcykler.<br/> Den är licensierad under <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/> App-utveckling och frågor på Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. \u0020</string>
     <string name="about_last_update_build_label">Senast uppdaterade build.json:</string>
     <string name="about_last_update_running_label">Senast uppdaterade running.json:</string>
     <string name="update_interval_1_hour">1 timme</string>
