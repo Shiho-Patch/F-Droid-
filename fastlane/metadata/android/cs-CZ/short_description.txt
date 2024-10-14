@@ -1,0 +1,1 @@
+Zobrazuje a sleduje stav sestavení ve službě F-Droid
