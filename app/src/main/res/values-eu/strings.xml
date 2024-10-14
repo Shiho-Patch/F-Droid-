@@ -67,7 +67,7 @@
     <string name="new_build_notification">F-Droiden konpilazio berria eskuragarri</string>
     <string name="build_check_type">Konpilazio-zikloaren mota egiaztatzeko bigarren planoan</string>
     <string name="title_activity_details">Konpilazioaren xehetasunak</string>
-    <string name="add_not_found_app_as_favourite">\"%s\" id-a duen aplikaziorik ez da aurkitu. Ziur zaude gogokoetara gehitu nahi duzula\?</string>
+    <string name="add_not_found_app_as_favourite">\"%s\" id-a duen aplikaziorik ez da aurkitu. Ziur zaude gogokoetara gehitu nahi duzula?</string>
     <string name="max_log_lines_to_load">Erregistro-lerroen gehienezko kopurua</string>
     <string name="ic_check_24px_label">Konpilazio arrakastatsua</string>
     <string name="ic_error_outline_24px_label">Konpilazioak huts egin du, amaitu gabeko konpilazio-zikloa</string>

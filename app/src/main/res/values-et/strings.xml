@@ -16,7 +16,7 @@
     <string name="action_about">Umbes</string>
     <string name="app_info_title">Umbes</string>
     <string name="not_found_build_item_name">Rakendus ei leitud</string>
-    <string name="add_not_found_app_as_favourite">Rakendust id \"%s\" ei leitud. Kas olete kindel, et soovite selle lemmikuks lisada\?</string>
+    <string name="add_not_found_app_as_favourite">Rakendust id \"%s\" ei leitud. Kas olete kindel, et soovite selle lemmikuks lisada?</string>
     <string name="title_activity_details">Ehitusdetailid</string>
     <string name="build_check_type">Ehita tsükli tüüp, mida kontrollida taustal</string>
     <string name="general_settings_category_title">Üldised seaded</string>
