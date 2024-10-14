@@ -5,4 +5,24 @@
     <string name="status_icon">Ikona stavu</string>
     <string name="action_open">Otevřít podrobnosti aplikace</string>
     <string name="action_search">Hledat aplikaci</string>
+    <string name="favourite_icon">Indikátor oblíbení</string>
+    <string name="action_refresh">Obnovit</string>
+    <string name="search_hint">Hledat aplikace</string>
+    <string name="new_build_notification">Je dostupné nové sestavení F-Droid</string>
+    <string name="new_build_notification_fav_names">Nové sestavení F-Droid aplikace: %s</string>
+    <string name="new_build_notification_favs">Nové sestavení F-Droid %d aplikací</string>
+    <string name="channel_name">Obecné</string>
+    <string name="channel_description">Kanál oznámení o stavu sestavení F-Droid</string>
+    <string name="action_about">O aplikaci</string>
+    <string name="about_version">Verze:</string>
+    <string name="about_last_update_build_label">Poslední aktualizace build.json:</string>
+    <string name="about_last_update_running_label">Poslední aktualizace running.json:</string>
+    <string name="app_info_title">O aplikaci</string>
+    <string name="not_found_build_item_name">Aplikace nenalezena</string>
+    <string name="add_not_found_app_as_favourite">Aplikace s ID „%s“ nenalezena. Opravdu ji chcete přidat do svých oblíbených?</string>
+    <string name="title_activity_details">Podrobnosti o sestavení</string>
+    <string name="build_check_type">Typ cyklu sestavení</string>
+    <string name="general_settings_category_title">Obecná nastavení</string>
+    <string name="update_background_check_category_title">Kontrola na pozadí</string>
+    <string name="about_info">Tato aplikace získává stav sestavení <b><a href="https://f-droid.org">F-Droid</a></b> z <b><a href="https://f-droid.org/repo/status/build.json">dokončených</a></b> a/nebo <b><a href="https://f-droid.org/repo/status/running.json">běžících</a></b> cyklů sestavení.<br/> \u0020Je licencovaná pod <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/> \u0020Vývoj aplikace a problémy na Codebergu: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. \u0020</string>
 </resources>
