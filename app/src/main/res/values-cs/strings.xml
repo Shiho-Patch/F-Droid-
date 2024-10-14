@@ -2,4 +2,7 @@
 <resources>
     <string name="action_settings">Nastavení</string>
     <string name="update_failed">Aktualizace stavu sestavení selhala: %1s</string>
+    <string name="status_icon">Ikona stavu</string>
+    <string name="action_open">Otevřít podrobnosti aplikace</string>
+    <string name="action_search">Hledat aplikaci</string>
 </resources>
