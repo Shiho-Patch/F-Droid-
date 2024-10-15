@@ -13,12 +13,12 @@
     <string name="not_found_build_item_name">没有找到应用</string>
     <string name="update_failed">更新构建状态失败：%1s</string>
     <string name="favourite_icon">收藏指示器</string>
-    <string name="new_build_notification_favs">%d 个收藏应用的新 F-Droid 构建</string>
+    <string name="new_build_notification_favs">%d 个已收藏应用的新 F-Droid 构建</string>
     <string name="new_build_notification_fav_names">新的 F-Droid 构建：%s</string>
     <string name="channel_description">F-Droid 构建状态通知通道</string>
     <string name="add_not_found_app_as_favourite">没有找到 ID 为\"%s \"的应用。你确定要将它加入收藏吗？</string>
     <string name="title_activity_details">构建详细信息</string>
-    <string name="build_check_type">后台检查构建周期类型</string>
+    <string name="build_check_type">构建周期类型</string>
     <string name="general_settings_category_title">通用设置</string>
     <string name="update_background_check_category_title">后台检查</string>
     <string name="update_check_title">定期检查构建状态</string>
@@ -56,8 +56,8 @@
     <string name="build_run_type_finished">已结束的构建 (build.json)</string>
     <string name="action_source">源代码</string>
     <string name="action_metadata">元数据</string>
-    <string name="notify_favourites_title">只通知收藏应用</string>
-    <string name="notify_favourites_summary_on">只通知收藏应用的构建状态更新</string>
+    <string name="notify_favourites_title">只通知已收藏应用</string>
+    <string name="notify_favourites_summary_on">只通知已收藏应用的构建状态更新</string>
     <string name="load_index_question">为了改善搜索结果和应用显示名称，你可以下载 F-Droid repo 索引 (&gt;5MB)。这可以稍后通过菜单设置。</string>
     <string name="metadata_version">最高元数据版本：
 \n- %s</string>
@@ -141,7 +141,12 @@
     <string name="settings_night_mode_option_system">跟随系统</string>
     <string name="settings_night_mode_option_day">日间</string>
     <string name="settings_night_mode_option_night">夜间</string>
-    <string name="import_as_favourites">导入收藏夹</string>
-    <string name="import_result">导入 %d 应用程序为收藏夹</string>
+    <string name="import_as_favourites">导入为收藏</string>
+    <string name="import_result">导入了 %d 个应用为收藏</string>
     <string name="import_no_data">未找到可导入的数据</string>
+    <string name="update_interval_0">关</string>
+    <string name="build_run_type_none">无</string>
+    <string name="notify_publish">在 F-Droid.org 上发布</string>
+    <string name="update_background_check_category_summary">监控已收藏应用的构建状态</string>
+    <string name="new_fdroid_publish_of">%s 的 %d 版被发布在 F-Droid 上</string>
 </resources>
