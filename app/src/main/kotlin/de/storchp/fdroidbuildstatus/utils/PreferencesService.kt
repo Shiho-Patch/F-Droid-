@@ -22,6 +22,27 @@ class PreferencesService(private val context: Context) {
         return preferences.getBoolean(context.getString(R.string.PREF_NOTIFY_PUBLISH), false)
     }
 
+    fun isNotifyRunningBuilds(): Boolean {
+        return preferences.getBoolean(context.getString(R.string.PREF_NOTIFY_RUNNING_BUILDS), false)
+    }
+
+    fun isNotifyFinishedBuilds(): Boolean {
+        return preferences.getBoolean(
+            context.getString(R.string.PREF_NOTIFY_FINISHED_BUILDS),
+            false
+        )
+    }
+
+    fun isBackgroundNotificationsEnabled(): Boolean {
+        return isNotifyRunningBuilds() || isNotifyFinishedBuilds() || isNotifyPublish()
+    }
+
+    fun disableBackgroundNotifications() {
+        putBoolean(R.string.PREF_NOTIFY_PUBLISH, false)
+        putBoolean(R.string.PREF_NOTIFY_RUNNING_BUILDS, false)
+        putBoolean(R.string.PREF_NOTIFY_FINISHED_BUILDS, false)
+    }
+
     fun setFavouritesFilter(show: Boolean) {
         putBoolean(R.string.PREF_FAVOURITES_FILTER, show)
     }
@@ -86,23 +107,6 @@ class PreferencesService(private val context: Context) {
                 .toLong()
         } catch (_: NumberFormatException) {
             Time.FIVE_HOURS
-        }
-    }
-
-    fun setUpdateInterval(value: Long) {
-        putString(R.string.PREF_UPDATE_INTERVAL, value.toString())
-    }
-
-    fun getBuildCycleCheck(): BuildCycle {
-        return try {
-            BuildCycle.valueOf(
-                preferences.getString(
-                    context.getString(R.string.PREF_BUILD_CYCLE_CHECK),
-                    BuildCycle.BUILD.toString()
-                )!!
-            )
-        } catch (_: Exception) {
-            BuildCycle.BUILD
         }
     }
 

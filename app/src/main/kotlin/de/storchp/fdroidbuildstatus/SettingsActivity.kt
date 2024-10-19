@@ -10,9 +10,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
+import androidx.preference.SwitchPreferenceCompat
 import dagger.hilt.android.AndroidEntryPoint
 import de.storchp.fdroidbuildstatus.utils.PreferencesService
 import javax.inject.Inject
@@ -39,11 +39,14 @@ class SettingsActivity : AppCompatActivity() {
         @Inject
         lateinit var preferencesService: PreferencesService
 
-        private var updateIntervalPref: ListPreference? = null
+        private var notifyPublishPref: SwitchPreferenceCompat? = null
+        private var notifyRunningBuildsPref: SwitchPreferenceCompat? = null
+        private var notifyFunishedBuildsPref: SwitchPreferenceCompat? = null
+
         private val requestNotificationPermissionLauncher =
             registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted: Boolean? ->
                 if (!isGranted!!) {
-                    updateIntervalPref!!.value = "0"
+                    disableNotifications()
                     Toast.makeText(
                         requireContext(),
                         R.string.notification_permission_needed,
@@ -55,16 +58,14 @@ class SettingsActivity : AppCompatActivity() {
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
             setPreferencesFromResource(R.xml.root_preferences, rootKey)
             if (VERSION.SDK_INT >= VERSION_CODES.TIRAMISU) {
-                updateIntervalPref = findPreference(getString(R.string.PREF_UPDATE_INTERVAL))
-                updateIntervalPref!!.onPreferenceChangeListener =
-                    Preference.OnPreferenceChangeListener { _: Preference?, newValue: Any ->
-                        if ((newValue as String).toLong() > 0 && isNotificationPermissionDenied) {
-                            requestNotificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-                        }
-                        true
-                    }
+                notifyPublishPref =
+                    findAndListenToNotificationPreference(R.string.PREF_NOTIFY_PUBLISH)
+                notifyRunningBuildsPref =
+                    findAndListenToNotificationPreference(R.string.PREF_NOTIFY_RUNNING_BUILDS)
+                notifyFunishedBuildsPref =
+                    findAndListenToNotificationPreference(R.string.PREF_NOTIFY_FINISHED_BUILDS)
                 if (isNotificationPermissionDenied) {
-                    updateIntervalPref!!.value = "0"
+                    disableNotifications()
                 }
             }
             val nightModePref = findPreference<Preference>(getString(R.string.night_mode_key))!!
@@ -73,6 +74,27 @@ class SettingsActivity : AppCompatActivity() {
                     requireActivity().runOnUiThread { preferencesService.applyNightMode((newValue as String).toInt()) }
                     true
                 }
+        }
+
+        @RequiresApi(api = VERSION_CODES.TIRAMISU)
+        private fun findAndListenToNotificationPreference(preferenceKey: Int): SwitchPreferenceCompat? =
+            findPreference<SwitchPreferenceCompat>(getString(preferenceKey))?.apply {
+                onPreferenceChangeListener = preferenceChangeListener
+            }
+
+        @RequiresApi(api = VERSION_CODES.TIRAMISU)
+        private val preferenceChangeListener: Preference.OnPreferenceChangeListener =
+            Preference.OnPreferenceChangeListener { _: Preference?, newValue: Any ->
+                if ((newValue as Boolean) == true && isNotificationPermissionDenied) {
+                    requestNotificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                }
+                true
+            }
+
+        private fun disableNotifications() {
+            notifyPublishPref?.isChecked = false
+            notifyRunningBuildsPref?.isChecked = false
+            notifyFunishedBuildsPref?.isChecked = false
         }
 
         @get:RequiresApi(api = VERSION_CODES.TIRAMISU)

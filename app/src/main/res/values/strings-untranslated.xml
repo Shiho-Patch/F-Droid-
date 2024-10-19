@@ -7,7 +7,8 @@
     <string name="PREF_NOTIFY_FAVOURITES_ONLY" translatable="false">PREF_NOTIFY_FAVOURITES_ONLY</string>
     <string name="PREF_FAVOURITES_FILTER" translatable="false">PREF_FAVOURITES_FILTER</string>
     <string name="PREF_BUILD_CYCLE_FILTER" translatable="false">PREF_BUILD_RUN_TYPE_FILTER</string>
-    <string name="PREF_BUILD_CYCLE_CHECK" translatable="false">PREF_BUILD_RUN_TYPE_CHECK</string>
+    <string name="PREF_NOTIFY_RUNNING_BUILDS" translatable="false">PREF_NOTIFY_RUNNING_BUILDS</string>
+    <string name="PREF_NOTIFY_FINISHED_BUILDS" translatable="false">PREF_NOTIFY_FINISHED_BUILDS</string>
     <string name="PREF_NOTIFY_PUBLISH" translatable="false">PREF_NOTIFY_PUBLISH</string>
     <string name="PREF_STATUS_FILTER" translatable="false">PREF_STATUS_FILTER</string>
     <string name="PREF_LAST_UPDATE_LOADED" translatable="false">PREF_LAST_UPDATE_LOADED</string>

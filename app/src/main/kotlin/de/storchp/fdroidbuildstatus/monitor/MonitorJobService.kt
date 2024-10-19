@@ -44,11 +44,15 @@ class MonitorJobService : JobService() {
         if (favorites.isEmpty()) {
             return false
         }
-        when (preferencesService.getBuildCycleCheck()) {
-            BuildCycle.BUILD -> monitorBuild(params, favorites)
-            BuildCycle.RUNNING -> monitorRunning(params, favorites)
-            else -> {}
+
+        if (preferencesService.isNotifyRunningBuilds()) {
+            monitorRunning(favorites)
         }
+
+        if (preferencesService.isNotifyFinishedBuilds()) {
+            monitorBuild(favorites)
+        }
+
         if (preferencesService.isNotifyPublish()) {
             monitorPublish(favorites)
         }
@@ -88,7 +92,7 @@ class MonitorJobService : JobService() {
         }
     }
 
-    private fun monitorRunning(params: JobParameters, favorites: Map<String, App>) {
+    private fun monitorRunning(favorites: Map<String, App>) {
         fdroidClient.getRunning { response ->
             if (response.isSuccess) {
                 val result = response.value()
@@ -98,11 +102,10 @@ class MonitorJobService : JobService() {
             } else {
                 Log.e(TAG, "MonitorService failed: " + response.errorMessage())
             }
-            jobFinished(params, false)
         }
     }
 
-    private fun monitorBuild(params: JobParameters, favorites: Map<String, App>) {
+    private fun monitorBuild(favorites: Map<String, App>) {
         fdroidClient.getBuild { response ->
             val buildRun = response.value()
             if (response.isSuccess && buildRun != null) {
@@ -110,7 +113,6 @@ class MonitorJobService : JobService() {
             } else {
                 Log.e(TAG, "MonitorService failed: " + response.errorMessage())
             }
-            jobFinished(params, false)
         }
     }
 
@@ -166,11 +168,11 @@ private const val JOB_ID = 1000
 fun scheduleMonitorJob(context: Context, preferencesService: PreferencesService) {
     val jobScheduler = ContextCompat.getSystemService(context, JobScheduler::class.java)!!
     jobScheduler.cancel(JOB_ID) // cancel previous scheduled job
-    if (preferencesService.getUpdateInterval() == 0L) {
+    if (!preferencesService.isBackgroundNotificationsEnabled()) {
         return
     }
     if (!NotificationUtils.areNotificationsEnabled(context)) {
-        preferencesService.setUpdateInterval(0)
+        preferencesService.disableBackgroundNotifications()
         return
     }
     val updateInterval = preferencesService.getUpdateInterval()

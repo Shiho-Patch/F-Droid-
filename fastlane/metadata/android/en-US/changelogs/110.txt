@@ -1,3 +1,4 @@
-- new: notifications about publishes on f-droid.org of your favorite apps
+- New: notifications about publishes on f-droid.org of your favorite apps
+  Please check your settings
 - Updated translations
 - Updated dependencies

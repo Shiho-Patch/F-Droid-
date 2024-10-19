@@ -1,3 +1,4 @@
 - Neu: Benachrichtigungen für Veröffentlichungen deiner Favoriten auf f-droid.org
+  Bitte überprüfe deine Einstellungen
 - Übersetzungen aktualisiert
 - Abhängigkeiten aktualisiert

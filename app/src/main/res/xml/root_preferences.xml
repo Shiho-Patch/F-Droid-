@@ -42,20 +42,22 @@
         app:summary="@string/update_background_check_category_summary">
 
         <ListPreference
-            app:defaultValue="0"
+            app:defaultValue="18000000"
             app:entries="@array/update_interval_entries"
             app:entryValues="@array/update_interval_values"
             app:key="@string/PREF_UPDATE_INTERVAL"
             app:title="@string/update_interval_title"
             app:useSimpleSummaryProvider="true" />
 
-        <ListPreference
-            app:defaultValue="BUILD"
-            app:entries="@array/notify_build_cycle"
-            app:entryValues="@array/notify_build_cycle_values"
-            app:key="@string/PREF_BUILD_CYCLE_CHECK"
-            app:title="@string/build_check_type"
-            app:useSimpleSummaryProvider="true" />
+        <SwitchPreferenceCompat
+            app:key="@string/PREF_NOTIFY_RUNNING_BUILDS"
+            app:defaultValue="false"
+            app:title="@string/build_run_type_running" />
+
+        <SwitchPreferenceCompat
+            app:key="@string/PREF_NOTIFY_FINISHED_BUILDS"
+            app:defaultValue="false"
+            app:title="@string/build_run_type_finished" />
 
         <SwitchPreferenceCompat
             app:key="@string/PREF_NOTIFY_PUBLISH"
