@@ -29,7 +29,6 @@ val gitVersion = gitVersionProvider.get()
 android {
 
     defaultConfig {
-        testInstrumentationRunnerArguments += mapOf("runnerBuilder" to "de.mannodermaus.junit5.AndroidJUnit5Builder")
         applicationId = "de.storchp.fdroidbuildstatus"
         compileSdk = 34
         minSdk = 26
@@ -37,6 +36,7 @@ android {
         versionCode = 110
         versionName = "5.7.0"
 
+        testInstrumentationRunnerArguments += mapOf("runnerBuilder" to "de.mannodermaus.junit5.AndroidJUnit5Builder")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -81,8 +81,6 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-        }
-        getByName("release") {
             signingConfig = signingConfigs.getByName("release")
         }
     }
