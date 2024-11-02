@@ -7,7 +7,7 @@ Recursos
 - Mostra as versões publicadas de um aplicativo
 - Mostra se um aplicativo precisa de uma atualização ou está desativado
 - Marca aplicativos como favoritos para classificação
-- Notifica sobre o novo status de compilação, opcionalmente apenas de seus aplicativos favoritos
+- Notifica sobre novas compilações ou lançamentos de seus aplicativos favoritos
 
 API do F-Droid usada:
 
