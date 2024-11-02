@@ -24,8 +24,8 @@ internal interface FdroidApi {
 
     @GET("/repo/{id}_{versionCode}.log.gz")
     fun getBuildLog(
-        @Path("id") id: String?,
-        @Path("versionCode") versionCode: String?
+        @Path("id") id: String,
+        @Path("versionCode") versionCode: Long
     ): Call<ResponseBody>
 
     @GET("/api/v1/packages/{id}")

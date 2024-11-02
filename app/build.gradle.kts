@@ -33,8 +33,8 @@ android {
         compileSdk = 34
         minSdk = 26
         targetSdk = 34
-        versionCode = 110
-        versionName = "5.7.0"
+        versionCode = 111
+        versionName = "5.7.1"
 
         testInstrumentationRunnerArguments += mapOf("runnerBuilder" to "de.mannodermaus.junit5.AndroidJUnit5Builder")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

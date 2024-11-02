@@ -28,6 +28,8 @@ import javax.inject.Inject
 
 private val TAG = BuildlogActivity::class.java.simpleName
 
+private const val NO_VERSION_CODE = -1L
+
 @AndroidEntryPoint
 class BuildlogActivity : AppCompatActivity() {
 
@@ -39,7 +41,7 @@ class BuildlogActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityBuildlogBinding
     private lateinit var id: String
-    private lateinit var versionCode: String
+    private var versionCode: Long = NO_VERSION_CODE
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityBuildlogBinding.inflate(
@@ -67,15 +69,15 @@ class BuildlogActivity : AppCompatActivity() {
         if (intent != null) {
             val newId = intent.getStringExtra(EXTRA_BUILD_ITEM_ID)
             val newVersionCode =
-                intent.getStringExtra(EXTRA_BUILD_ITEM_VERSION_CODE)
-            if (newId == null || newVersionCode == null) {
-                Log.e(TAG, "id and versionCode must not be null")
+                intent.getLongExtra(EXTRA_BUILD_ITEM_VERSION_CODE, NO_VERSION_CODE)
+            if (newId == null || newVersionCode == NO_VERSION_CODE) {
+                Log.e(TAG, "id and versionCode must be provided")
                 finish()
                 return
             }
             id = newId
             versionCode = newVersionCode
-            title = getString(R.string.buildlog_title, versionCode)
+            title = getString(R.string.buildlog_title, versionCode.toString())
             fetchBuildLog(id, versionCode, UILogConsumer())
         }
     }
@@ -110,7 +112,7 @@ class BuildlogActivity : AppCompatActivity() {
             id,
             versionCode,
             object : LogConsumer {
-                override fun consume(id: String, versionCode: String, reader: BufferedReader) {
+                override fun consume(id: String, versionCode: Long, reader: BufferedReader) {
                     try {
                         contentResolver.openFileDescriptor(result!!, "w")
                             .use { parcelableFileDescriptor ->
@@ -170,11 +172,11 @@ class BuildlogActivity : AppCompatActivity() {
 
     private interface LogConsumer {
         @Throws(IOException::class)
-        fun consume(id: String, versionCode: String, reader: BufferedReader)
+        fun consume(id: String, versionCode: Long, reader: BufferedReader)
     }
 
     private inner class UILogConsumer : LogConsumer {
-        override fun consume(id: String, versionCode: String, reader: BufferedReader) {
+        override fun consume(id: String, versionCode: Long, reader: BufferedReader) {
             val buffer = LoglinesBuffer(preferencesService.getMaxLogLines())
             reader.lines().forEach { line: String? -> buffer.add(line) }
             val log = buffer.toString()
@@ -182,7 +184,7 @@ class BuildlogActivity : AppCompatActivity() {
         }
     }
 
-    private fun fetchBuildLog(id: String, versionCode: String, consumer: LogConsumer) {
+    private fun fetchBuildLog(id: String, versionCode: Long, consumer: LogConsumer) {
         startProgress()
         fdroidClient.getBuildLog(id, versionCode) { response: ApiResponse<Reader?> ->
             stopProgress()
@@ -218,14 +220,14 @@ class BuildlogActivity : AppCompatActivity() {
 
     private fun setBuildLog(
         log: String,
-        id: String?,
-        versionCode: String?,
+        id: String,
+        versionCode: Long,
         logConsumer: LogConsumer
     ) {
         Log.d(TAG, "Log.size: " + log.length)
         val lines = log.split("\n".toRegex()).dropLastWhile { it.isEmpty() }.toTypedArray()
         binding.buildLog.adapter = ArrayAdapter(this, R.layout.item_logline, lines)
-        if (lines.size == 1 && id != null && versionCode != null) {
+        if (lines.size == 1) {
             // we might have an incomplete build log with only 1 line, fetch again
             fetchBuildLog(id, versionCode, logConsumer)
         }

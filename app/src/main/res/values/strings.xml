@@ -159,5 +159,6 @@
     <string name="update_background_check_category_summary">Monitor the build status of your favorite apps</string>
     <string name="notify_publish">Publish on F-Droid.org</string>
     <string name="new_fdroid_publish_of">Version %1$d of %2$s was published on F-Droid</string>
+    <string name="builds_and_logs">Builds and logs:</string>
 
 </resources>

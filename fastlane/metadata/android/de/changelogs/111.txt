@@ -1,0 +1,3 @@
+- Fix: Anzeige der Buildlogs
+- Übersetzungen aktualisiert
+- Abhängigkeiten aktualisiert

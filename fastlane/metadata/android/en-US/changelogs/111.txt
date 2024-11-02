@@ -1,0 +1,3 @@
+- Fix: display of the build logs
+- Updated translations
+- Updated dependencies

@@ -35,7 +35,7 @@ class FdroidClient(private val baseUrl: String) {
         return date
     }
 
-    fun logUri(id: String?, versionCode: String?): Uri? {
+    fun logUri(id: String, versionCode: Long): Uri? {
         return Uri.parse(java.lang.String.format("%s/repo/%s_%s.log.gz", baseUrl, id, versionCode))
     }
 
@@ -210,7 +210,7 @@ class FdroidClient(private val baseUrl: String) {
         })
     }
 
-    fun getBuildLog(id: String, versionCode: String, callback: ApiCallback<Reader>) {
+    fun getBuildLog(id: String, versionCode: Long, callback: ApiCallback<Reader>) {
         val call = api.getBuildLog(id, versionCode)
         call.enqueue(object : Callback<ResponseBody> {
             override fun onResponse(call: Call<ResponseBody>, response: Response<ResponseBody>) {
