@@ -30,7 +30,7 @@ android {
 
     defaultConfig {
         applicationId = "de.storchp.fdroidbuildstatus"
-        compileSdk = 34
+        compileSdk = 35
         minSdk = 26
         targetSdk = 34
         versionCode = 111

@@ -303,7 +303,7 @@ class MainActivity : AppCompatActivity() {
         WorkManager.getInstance(this)
             .getWorkInfoByIdLiveData(workRequest.id)
             .observe(this) { workInfo ->
-                if (workInfo.state == WorkInfo.State.SUCCEEDED) {
+                if (workInfo?.state == WorkInfo.State.SUCCEEDED) {
                     stopProgress()
                     Toast.makeText(
                         baseContext,
@@ -313,7 +313,7 @@ class MainActivity : AppCompatActivity() {
                         ),
                         Toast.LENGTH_LONG
                     ).show()
-                } else if (workInfo.state == WorkInfo.State.FAILED) {
+                } else if (workInfo?.state == WorkInfo.State.FAILED) {
                     stopProgress()
                     Toast.makeText(
                         baseContext,
@@ -402,7 +402,7 @@ class MainActivity : AppCompatActivity() {
             if (text != null) {
                 try {
                     lastSearch = getPackageNameFromUri(Uri.parse(text))
-                } catch (e: Exception) {
+                } catch (_: Exception) {
                     Log.e(TAG, "Error reading uri: $text")
                 }
             }

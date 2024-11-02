@@ -96,9 +96,7 @@ internal class DbOpenHelper(context: Context?) :
             "SELECT DISTINCT tbl_name FROM sqlite_master WHERE tbl_name = ?",
             arrayOf(tableName)
         ).use { cursor ->
-            return if (cursor != null) {
-                cursor.count > 0
-            } else false
+            return cursor.count > 0
         }
     }
 }
