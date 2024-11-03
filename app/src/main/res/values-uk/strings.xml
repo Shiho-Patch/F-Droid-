@@ -100,7 +100,7 @@
     <string name="disabled_icon">Додаток вимкнено</string>
     <string name="needs_update_icon">Додаток потребує оновлення</string>
     <string name="build_log">Журнал збірки:</string>
-    <string name="about_info">Ця програма зчитує статус складання <b><a href="https://f-droid.org">F-Droid</a></b> із <b><a href="https://f-droid.org/repo/status/build.json">Завершено</a></b> та/або<b><a href="https://f-droid.org/repo/status/running.json">Виконується</a></b> цикли збирання.<br/> Ліцензовано згідно з <b><a href="http://choosealicense.com/licenses/mit/">MIT-Ліцензія</a></b>.<br/> Розробка програми і повідомлення про проблеми на Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. \u0020</string>
+    <string name="about_info">Ця програма зчитує статус складання <b><a href="https://f-droid.org">F-Droid</a></b> із <b><a href="https://f-droid.org/repo/status/build.json">Завершено</a></b> та/або<b><a href="https://f-droid.org/repo/status/running.json">Виконується</a></b> цикли збирання.<br/> Ліцензовано згідно з <b><a href="http://choosealicense.com/licenses/mit/">MIT-Ліцензія</a></b>.<br/> Розробка програми і повідомлення про проблеми на Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
     <string name="build_log_not_found">Журнал збірки не знайдено</string>
     <string name="build_status_head_running_command">запущено %s</string>
     <string name="build_status_head_finished_command">готових %s</string>
@@ -149,4 +149,5 @@
     <string name="update_interval_0">вимк.</string>
     <string name="new_fdroid_publish_of">%2$s версії %1$d опубліковано на F-Droid</string>
     <string name="notify_publish">Публікація на F-Droid.org</string>
+    <string name="builds_and_logs">Збірки і журнали:</string>
 </resources>
