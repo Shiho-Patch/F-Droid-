@@ -10,6 +10,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import de.storchp.fdroidbuildstatus.adapter.db.DbAdapter
 import de.storchp.fdroidbuildstatus.databinding.ActivityImportFavouritesBinding
 import de.storchp.fdroidbuildstatus.utils.PreferencesService
+import java.io.BufferedReader
 import javax.inject.Inject
 
 
@@ -65,14 +66,26 @@ class ImportAppsAsFavouritesActivity : AppCompatActivity() {
         super.onNewIntent(intent)
         intent?.clipData?.let {
             val appList = buildList {
-                val lines = it.getItemAt(0).text.split("\n")
-                val columns = lines[0].split(",")
-                val colIndex = columns.indexOf("packageName")
-                if (colIndex >= 0) {
-                    lines.drop(1).forEach { line ->
-                        val packageName = line.split(",")[colIndex]
-                        if (packageName.isNotEmpty()) {
-                            add(packageName)
+                val firstItem = it.getItemAt(0)
+                val content: String? =
+                    if (firstItem?.text != null) {
+                        firstItem.text.toString()
+                    } else if (firstItem.uri != null) {
+                        contentResolver.openInputStream(firstItem.uri)?.bufferedReader()
+                            ?.use(BufferedReader::readText)
+                    } else {
+                        null
+                    }
+                if (content != null) {
+                    val lines = content.split("\n")
+                    val columns = lines[0].split(",")
+                    val colIndex = columns.indexOf("packageName")
+                    if (colIndex >= 0) {
+                        lines.drop(1).forEach { line ->
+                            val packageName = line.split(",")[colIndex]
+                            if (packageName.isNotEmpty()) {
+                                add(packageName)
+                            }
                         }
                     }
                 }
