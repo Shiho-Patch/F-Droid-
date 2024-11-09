@@ -33,7 +33,7 @@ class ExportFavoritesActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        openCsv.launch("fdroid-buildstatus-favorites.csv");
+        openCsv.launch("fdroid-buildstatus-favorites.csv")
     }
 
 
