@@ -14,6 +14,8 @@ import java.io.BufferedReader
 import javax.inject.Inject
 
 
+const val PACKAGE_NAME_HEADER = "packageName"
+
 @AndroidEntryPoint
 class ImportAppsAsFavouritesActivity : AppCompatActivity() {
 
@@ -79,7 +81,7 @@ class ImportAppsAsFavouritesActivity : AppCompatActivity() {
                 if (content != null) {
                     val lines = content.split("\n")
                     val columns = lines[0].split(",")
-                    val colIndex = columns.indexOf("packageName")
+                    val colIndex = columns.indexOf(PACKAGE_NAME_HEADER)
                     if (colIndex >= 0) {
                         lines.drop(1).forEach { line ->
                             val packageName = line.split(",")[colIndex]
@@ -99,7 +101,7 @@ class ImportAppsAsFavouritesActivity : AppCompatActivity() {
             }
         }
 
-        if (binding.appIdList.adapter.isEmpty) {
+        if (binding.appIdList.adapter == null || binding.appIdList.adapter.isEmpty) {
             Toast.makeText(baseContext, getString(R.string.import_no_data), Toast.LENGTH_LONG)
                 .show()
             finish()

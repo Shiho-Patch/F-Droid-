@@ -1,0 +1,3 @@
+- Neu: Export/Import von Favoriten
+- Übersetzungen aktualisiert
+- Abhängigkeiten aktualisiert

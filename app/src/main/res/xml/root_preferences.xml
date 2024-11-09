@@ -66,4 +66,21 @@
 
     </PreferenceCategory>
 
+    <PreferenceCategory android:title="@string/import_export">
+        <Preference
+            android:key="@string/PREF_IMPORT_FAVORITES"
+            android:title="@string/menu_import_favorites">
+            <intent
+                android:targetClass="de.storchp.fdroidbuildstatus.ImportFavoritesActivity"
+                android:targetPackage="@string/applicationId" />
+        </Preference>
+        <Preference
+            android:key="@string/PREF_EXPORT_FAVORITES"
+            android:title="@string/menu_export_favorits">
+            <intent
+                android:targetClass="de.storchp.fdroidbuildstatus.ExportFavoritesActivity"
+                android:targetPackage="@string/applicationId" />
+        </Preference>
+    </PreferenceCategory>
+
 </PreferenceScreen>

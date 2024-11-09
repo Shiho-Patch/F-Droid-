@@ -16,6 +16,8 @@
     <string name="PREF_MAX_LOG_LINES" translatable="false">PREF_MAX_LOG_LINES</string>
     <string name="PREF_METADATA_LINK_TYPE" translatable="false">PREF_METADATA_LINK_TYPE</string>
     <string name="PREF_BUILDLOG_TYPE" translatable="false">PREF_BUILDLOG_TYPE</string>
+    <string name="PREF_IMPORT_FAVORITES" translatable="false">PREF_IMPORT_FAVORITES</string>
+    <string name="PREF_EXPORT_FAVORITES" translatable="false">PREF_EXPORT_FAVORITES</string>
 
     <string name="report_issue_link" translatable="false">https://codeberg.org/pstorch/F-Droid_Build_Status/issues/new?labels=bug&amp;body=%1$s</string>
 

@@ -160,5 +160,8 @@
     <string name="notify_publish">Publish on F-Droid.org</string>
     <string name="new_fdroid_publish_of">Version %1$d of %2$s was published on F-Droid</string>
     <string name="builds_and_logs">Builds and logs:</string>
+    <string name="import_export">Import/Export</string>
+    <string name="menu_import_favorites">Import favorites</string>
+    <string name="menu_export_favorits">Export favorites</string>
 
 </resources>

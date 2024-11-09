@@ -1,0 +1,3 @@
+- New: export/import of favorites
+- Updated translations
+- Updated dependencies

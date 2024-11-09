@@ -154,6 +154,12 @@
                 android:resource="@xml/searchable" />
         </activity>
         <activity
+            android:name=".ImportFavoritesActivity"
+            android:parentActivityName=".SettingsActivity" />
+        <activity
+            android:name=".ExportFavoritesActivity"
+            android:parentActivityName=".SettingsActivity" />
+        <activity
             android:name=".DetailActivity"
             android:label="@string/title_activity_details"
             android:parentActivityName=".MainActivity" />
