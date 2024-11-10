@@ -150,4 +150,7 @@
     <string name="new_fdroid_publish_of">%2$s версії %1$d опубліковано на F-Droid</string>
     <string name="notify_publish">Публікація на F-Droid.org</string>
     <string name="builds_and_logs">Збірки і журнали:</string>
+    <string name="backup">Резервна копія</string>
+    <string name="menu_import_favorites">Імпортувати обране</string>
+    <string name="menu_export_favorits">Експортувати обране</string>
 </resources>
