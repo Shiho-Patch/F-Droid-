@@ -108,7 +108,7 @@
     <string name="build_log_not_found">Log de compilação não encontrado</string>
     <string name="build_status_head_running_command">executando %s</string>
     <string name="build_status_head_finished_command">finalizado %s</string>
-    <string name="error_crash_title">%1$s falhou</string>
+    <string name="error_crash_title">%1$s quebrou</string>
     <string name="build_cycle">ciclo de construção</string>
     <string name="status_filter">status</string>
     <string name="clear_filter">limpar filtro</string>
@@ -144,4 +144,13 @@
     <string name="import_no_data">Nenhum dado encontrado para importação</string>
     <string name="import_as_favourites">Importar como favoritos</string>
     <string name="no_update_check_icon">App está com a checagem de atualizações atribuída a none</string>
+    <string name="builds_and_logs">Compilações e logs:</string>
+    <string name="backup">Backup</string>
+    <string name="menu_import_favorites">Importar favoritos</string>
+    <string name="menu_export_favorits">Exportar favoritos</string>
+    <string name="update_interval_0">desligado</string>
+    <string name="build_run_type_none">Nenhum</string>
+    <string name="notify_publish">Publicar no F-Droid.org</string>
+    <string name="update_background_check_category_summary">Monitore o status de compilação dos seus apps favoritos</string>
+    <string name="new_fdroid_publish_of">Versão %1$d do %2$s foi publicada no F-Droid</string>
 </resources>
