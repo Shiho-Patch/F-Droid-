@@ -150,4 +150,7 @@
     <string name="no_update_check_icon">Aplikace má vypnutou kontrolu aktualizací</string>
     <string name="new_fdroid_publish_of">Verze %1$d aplikace %2$s byla zveřejněna na F-Droidu</string>
     <string name="builds_and_logs">Sestavení a protokoly:</string>
+    <string name="backup">Záloha</string>
+    <string name="menu_import_favorites">Importovat oblíbené</string>
+    <string name="menu_export_favorits">Exportovat oblíbené</string>
 </resources>
