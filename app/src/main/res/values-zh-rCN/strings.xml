@@ -150,4 +150,7 @@
     <string name="update_background_check_category_summary">监控已收藏应用的构建状态</string>
     <string name="new_fdroid_publish_of">%2$s 的 %1$d 版被发布在 F-Droid 上</string>
     <string name="builds_and_logs">构建和日志：</string>
+    <string name="menu_export_favorits">导出收藏</string>
+    <string name="menu_import_favorites">导入收藏</string>
+    <string name="backup">备份</string>
 </resources>
