@@ -48,23 +48,23 @@
     <string name="build_run_type_finished">Valmis kompileerimisjärgud (build.json)</string>
     <string name="build_run_type_running">Käimasolevad kompileerimised (running.json)</string>
     <string name="build_run_type_merged">Liida mõlemad (build ja running.json)</string>
-    <string name="load_update_failed">Laadimine ebaõnnestus update.json: %s</string>
-    <string name="load_index_success">Laaditud %d rakendusi repositooriumi indeksist.</string>
+    <string name="load_update_failed">update.json\'i laadimine ei õnnestunud : %s</string>
+    <string name="load_index_success">Laadisime %d rakendust tarkvarahoidla indeksist.</string>
     <string name="load_index_failed">Repo indeksi laadimine ebaõnnestus: %s</string>
     <string name="metadata_version_none">Kõrgeim metaandmete versioon: ei leitud</string>
     <string name="loading_published_versions_failed">F-Droidist ei õnnestunud laadida avaldatud versioone: %s</string>
     <string name="loading_metadata_versions_failed">Gitlabist ei õnnestunud laadida metaandmete versioone: %s</string>
     <string name="disabled_icon">Rakendus on välja lülitatud</string>
     <string name="build_log">Kompileerimislogi:</string>
-    <string name="needs_update_icon">App vajab värskendust</string>
+    <string name="needs_update_icon">Rakendus vajab värskendust</string>
     <string name="action_load_index">Laadi hoidla indeks alla</string>
     <string name="download">Laadi alla</string>
     <string name="not_now">Praegu mitte</string>
-    <string name="load_index_question">Otsingutulemuste ja rakenduste nimede kuvamise parandamiseks saate alla laadida F-Droid repo indeksi (&gt; 5MB). Seda saab teha hiljem menüü kaudu.</string>
+    <string name="load_index_question">Otsingutulemuste ja rakenduste nimede kuvamise parandamiseks saad alla laadida F-Droidi tarkvarahoidla indeksi (&gt; 5MB). Seda tegevust võid teha hiljem ka menüüst.</string>
     <string name="about_version">Versioon:</string>
-    <string name="about_info">See rakendus tuvastab <b><a href="https://f-droid.org">F-Droidi</a></b> kompileerimisolekuid <b><a href="https://f-droid.org/repo/status/build.json">Valmis</a></b> ja/või <b><a href="https://f-droid. org/repo/status/running.json">Töös</a></b>.<br/> Rakendus on litsentseeritud <b><a href="http://choosealicense.com/licenses/mit/">MIT-Litsentsi</a></b> alusel.<br/> Rakenduse arendus ja veahaldus toimib Codebergis: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
-    <string name="about_last_update_build_label">Viimane uuendus build.json:</string>
-    <string name="about_last_update_running_label">Viimane uuendus running.json:</string>
+    <string name="about_info">See rakendus tuvastab <b><a href="https://f-droid.org">F-Droidi</a></b> kompileerimisolekuid <b><a href="https://f-droid.org/repo/status/build.json">„valmis“</a></b> ja/või <b><a href="https://f-droid. org/repo/status/running.json">„töös“</a></b>.<br/> Rakendus on litsentseeritud <b><a href="http://choosealicense.com/licenses/mit/">MIT-Litsentsi</a></b> alusel<br/> ning tema arendus ja veahaldus toimib Codebergis: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
+    <string name="about_last_update_build_label">Viimane build.json\'i uuendus:</string>
+    <string name="about_last_update_running_label">Viimane running.json\'i uuendus:</string>
     <string name="build_status_failed">Ei õnnestunud:</string>
     <string name="metadata_version">Kõrgeim metaandmete versioon:
 \n- %s</string>
@@ -132,7 +132,7 @@
     <string name="website_build_status_loading">laadime…</string>
     <string name="buildlog_title">Kompileerimislogi: %s</string>
     <string name="build_status_head_update">uuendus</string>
-    <string name="build_status_head_build_command">kompileeri</string>
+    <string name="build_status_head_build_command">järk</string>
     <string name="update_background_check_category_summary">Jälgi lemmikrakenduste kompileerimisolekuid</string>
     <string name="bottom_bar_missing">puudub</string>
     <string name="bottom_bar_archived">arhiveeritud</string>
@@ -143,11 +143,14 @@
     <string name="archived_icon">Rakendus on arhiveeritud</string>
     <string name="no_packages_icon">Rakendusel puuduvad apk-failid</string>
     <string name="no_update_check_icon">Rakenduse uuenduste kontroll on märgitud mittevajalikuks</string>
-    <string name="bottom_bar_update">uuenda</string>
+    <string name="bottom_bar_update">uuendus</string>
     <string name="notify_publish">Avalda F-Droid.org saidis</string>
     <string name="new_fdroid_publish_of">Versioon %1$d/%2$s on avaldatud saidis F-Droid.org</string>
     <string name="action_download_buildlog">Laadi kompileerimislogi alla</string>
     <string name="import_result">Importisime %d rakendust lemmikutena</string>
     <string name="import_no_data">Imporditavaid andmeid ei leidu</string>
     <string name="builds_and_logs">Kompileerimisjärgud ja logid:</string>
+    <string name="backup">Varukoopia</string>
+    <string name="menu_import_favorites">Impordi lemmikud</string>
+    <string name="menu_export_favorits">Ekspordi lemmikud</string>
 </resources>
