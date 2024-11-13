@@ -18,7 +18,7 @@
     <string name="app_info_title">Sobre</string>
     <string name="not_found_build_item_name">Aplicação não encontrada</string>
     <string name="title_activity_details">Detalhes da construção</string>
-    <string name="build_check_type">Tipo de ciclo de construção a verificar em segundo plano</string>
+    <string name="build_check_type">Tipo de ciclo de construção</string>
     <string name="general_settings_category_title">Definições gerais</string>
     <string name="update_background_check_category_title">Controlo de antecedentes</string>
     <string name="update_check_title">Verificar periodicamente o estado da compilação</string>
@@ -28,11 +28,11 @@
     <string name="build_run_type_merged">Juntar ambos (build e running.json)</string>
     <string name="load_index_success">Carregados %d apps do índice do repositório.</string>
     <string name="metadata_link_gitlab">Abrir página do Gitlab</string>
-    <string name="import_result">Importados %d apps como favoritos</string>
+    <string name="import_result">Importados %d aplicativos como favoritos</string>
     <string name="build_run_type_update">Atualização (update.json)</string>
     <string name="ic_upgrade_black_24dp_label">App precisa de atualização / ciclo de atualização</string>
     <string name="bottom_bar_running">executando</string>
-    <string name="about_info">Este app lê o status de compilação dos ciclos de compilação <b><a href="https://f-droid.org/repo/status/build.json">Finalizado</a></b> e/ou <b><a href="https://f-droid.org/repo/status/running.json">Executando</a></b> do <b><a href="https://f-droid.org">F-Droid</a></b> . \n \nÉ licenciado como <b><a href="http://choosealicense.com/licenses/mit/">MIT</a></b>.<br/>. \n \nDesenvolvimento do app e issues no Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. \u0020</string>
+    <string name="about_info">Este App lê o status de compilação dos ciclos de compilação <b><a href="https://f-droid.org/repo/status/build.json">Finalizado</a></b> e/ou <b><a href="https://f-droid.org/repo/status/running.json">Executando</a></b> do <b><a href="https://f-droid.org">F-Droid</a></b> . É licenciado como <b><a href="http://choosealicense.com/licenses/mit/">MIT</a></b>.<br/>. Desenvolvimento do App e Issues no Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
     <string name="load_index_question">Para melhorar os resultados de busca e nomes apresentados no app, você pode baixar o índice do repositório do F-Droid (&gt;5MB). Isso pode ser feito depois pelo menu.</string>
     <string name="ic_error_outline_24px_label">Compilação com falha, ciclo de compilação incompleto</string>
     <string name="update_interval_title">Intervalo de atualização</string>
@@ -108,7 +108,7 @@
     <string name="build_log_not_found">Log de compilação não encontrado</string>
     <string name="build_status_head_running_command">executando %s</string>
     <string name="build_status_head_finished_command">finalizado %s</string>
-    <string name="error_crash_title">%1$s falhou</string>
+    <string name="error_crash_title">%1$s quebrou</string>
     <string name="build_cycle">ciclo de construção</string>
     <string name="status_filter">status</string>
     <string name="clear_filter">limpar filtro</string>
@@ -144,4 +144,13 @@
     <string name="import_no_data">Nenhum dado encontrado para importação</string>
     <string name="import_as_favourites">Importar como favoritos</string>
     <string name="no_update_check_icon">App está com a checagem de atualizações atribuída a none</string>
+    <string name="builds_and_logs">Compilações e logs:</string>
+    <string name="backup">Backup</string>
+    <string name="menu_import_favorites">Importar favoritos</string>
+    <string name="menu_export_favorits">Exportar favoritos</string>
+    <string name="update_interval_0">desligado</string>
+    <string name="build_run_type_none">Nenhum</string>
+    <string name="notify_publish">Publicar no F-Droid.org</string>
+    <string name="update_background_check_category_summary">Monitore o status de compilação dos seus apps favoritos</string>
+    <string name="new_fdroid_publish_of">Versão %1$d do %2$s foi publicada no F-Droid</string>
 </resources>

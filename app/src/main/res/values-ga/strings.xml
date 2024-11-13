@@ -100,7 +100,7 @@
     <string name="channel_description">F-Droid a thógáil cainéal fógartha stádais</string>
     <string name="loading_metadata_versions_failed">Níorbh fhéidir leaganacha meiteashonraí a luchtú ó Gitlab: %s</string>
     <string name="build_status_head_running">ag rith</string>
-    <string name="about_info">Léann an aip seo stádas tógála <b><a href="https://f-droid.org">F-Droid</a></b> ón <b><a href="https:// f-droid.org/repo/status/build.json">Críochnaithe</a></b> agus/nó <b><a href="https://f-droid.org/repo/status/running .json">Rith</a></b> timthriallta tógála.<br/> Tá sé ceadúnaithe faoi <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/> Forbairt aipeanna agus Saincheisteanna ar Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b> \u0020</string>
+    <string name="about_info">Léann an aip seo stádas tógála <b><a href="https://f-droid.org">F-Droid</a></b> ón <b><a href="https://f-droid.org/repo/status/build.json">Críochnaithe</a></b> agus/nó <b><a href="https://f-droid.org/repo/status/running.json">Rith</a></b> timthriallta tógála.<br/> Tá sé ceadúnaithe faoi <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/> Forbairt aipeanna agus Saincheisteanna ar Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
     <string name="build_log_not_found">Tóg logchomhad gan aimsiú</string>
     <string name="build_status_head_running_command">rith %s</string>
     <string name="build_status_head_finished_command">críochnaithe %s</string>
@@ -149,4 +149,8 @@
     <string name="website_build_status_start_label">Stampa ama tosaithe:</string>
     <string name="website_build_status_end_label">Stampa ama deiridh:</string>
     <string name="bottom_bar_no_packages">gan pacáistí</string>
+    <string name="builds_and_logs">Tógann agus logálann:</string>
+    <string name="backup">Cúltaca</string>
+    <string name="menu_import_favorites">Roghanna a allmhairiú</string>
+    <string name="menu_export_favorits">Ceanáin onnmhairithe</string>
 </resources>
