@@ -29,6 +29,7 @@ val gitVersion = gitVersionProvider.get()
 android {
 
     defaultConfig {
+        testInstrumentationRunnerArguments += mapOf("runnerBuilder" to "de.mannodermaus.junit5.AndroidJUnit5Builder")
         applicationId = "de.storchp.fdroidbuildstatus"
         compileSdk = 35
         minSdk = 26
@@ -36,7 +37,6 @@ android {
         versionCode = 112
         versionName = "5.8.0"
 
-        testInstrumentationRunnerArguments += mapOf("runnerBuilder" to "de.mannodermaus.junit5.AndroidJUnit5Builder")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
