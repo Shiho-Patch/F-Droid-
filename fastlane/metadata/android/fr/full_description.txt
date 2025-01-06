@@ -7,7 +7,7 @@ Caractéristiques
 - Affiche les versions publiées d'une application
 - Indique si une application a besoin d'une mise à jour ou si elle est désactivée.
 - Marquez les applications comme favorites pour les trier
-- Notification de l'état de la nouvelle version, optionellement uniquement pour vos applications favorites.
+- Notification de l'état de la nouvelle version, pour vos applications favorites.
 
 API F-Droid utilisée :
 
