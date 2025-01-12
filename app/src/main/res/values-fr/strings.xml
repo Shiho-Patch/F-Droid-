@@ -28,7 +28,7 @@
     <string name="build_status_last_modified">Modifié :</string>
     <string name="build_status_successful">Réussi :</string>
     <string name="build_status_failed">Échec :</string>
-    <string name="build_check_type">Type de cycle de construction à vérifier en arrière-plan</string>
+    <string name="build_check_type">Type de cycle de construction</string>
     <string name="action_metadata">Métadonnées</string>
     <string name="published_versions">Versions publiées :</string>
     <string name="published_versions_unknown">Versions publiées : \?</string>
@@ -45,7 +45,7 @@
     <string name="add_not_found_app_as_favourite">L\'app avec l\'ID \"%s\" n\'a pas été trouvée. Voulez-vous quand même l\'ajouter en favorite ?</string>
     <string name="notify_favourites_summary_off">Notifier toutes les mises à jour de l\'état de construction</string>
     <string name="general_settings_category_title">Paramètres généraux</string>
-    <string name="notify_favourites_summary_on">Notifier uniquement les mises à jour de l\'état de constructions des apps favorites</string>
+    <string name="notify_favourites_summary_on">Notifier uniquement les mises à jour de l\'état de constructions des applications favorites</string>
     <string name="update_background_check_category_title">Vérification en arrière-plan</string>
     <string name="about_version">Version :</string>
     <string name="about_info">Cette App lit l\'état de <b><a href="https://f-droid.org">F-Droid</a></b> des cycles de construction <b><a href="https://f-droid.org/repo/status/build.json">Terminés</a></b> et/ou <b><a href="https://f-droid.org/repo/status/running.json">En cours</a></b>.<br/> Elle est sous licence <b><a href="http://choosealicense.com/licenses/mit/">MIT</a></b>.<br/>Développement de l\'applications et suivis de problèmes sur Codeberg : <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
@@ -144,4 +144,13 @@
     <string name="import_as_favourites">Importer dans les favoris</string>
     <string name="import_result">Applications importées en tant que favorites (%d apps)</string>
     <string name="import_no_data">Aucune donnée n\'a été trouvée pour l\'importation</string>
+    <string name="builds_and_logs">Constructions et journaux :</string>
+    <string name="menu_export_favorits">Exporter les favoris</string>
+    <string name="backup">Sauvegarde</string>
+    <string name="menu_import_favorites">Importer les favoris</string>
+    <string name="update_interval_0">désactivé</string>
+    <string name="build_run_type_none">Aucun</string>
+    <string name="notify_publish">Publier sur F-Droid.org</string>
+    <string name="update_background_check_category_summary">Suivez le statut de construction de vos applications favorites</string>
+    <string name="new_fdroid_publish_of">La version %1$d de %2$s a été publiée sur F-Droid</string>
 </resources>
