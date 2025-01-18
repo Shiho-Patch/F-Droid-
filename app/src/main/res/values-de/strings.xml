@@ -13,14 +13,14 @@
     <string name="channel_description">F-Droid Buildstatus Benachrichtigungskanal</string>
     <string name="action_about">Über</string>
     <string name="about_version">Version:</string>
-    <string name="about_info">Diese App liest den <b><a href="https://f-droid.org">F-Droid</a></b> Buildstatus von dem <b><a href="https://f-droid.org/repo/status/build.json">abgeschlossenen</a></b> und/oder <b><a href="https://f-droid.org/repo/status/running.json">laufenden</a></b> Buildzyklus.<br/> Sie ist lizenziert unter <b><a href="http://choosealicense.com/licenses/mit/">MIT-Lizenz</a></b>.<br/> App Entwicklung und Issues auf Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. \u0020</string>
+    <string name="about_info">Diese App liest den <b><a href="https://f-droid.org">F-Droid</a></b> Buildstatus von dem <b><a href="https://f-droid.org/repo/status/build.json">abgeschlossenen</a></b> und/oder <b><a href="https://f-droid.org/repo/status/running.json">laufenden</a></b> Buildzyklus.<br/>Sie ist lizenziert unter <b><a href="http://choosealicense.com/licenses/mit/">MIT-Lizenz</a></b>.<br/>App Entwicklung und Issues auf Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
     <string name="about_last_update_build_label">Letzte Aktualisierung build.json:</string>
     <string name="about_last_update_running_label">Letzte Aktualisierung running.json:</string>
     <string name="app_info_title">Über</string>
     <string name="not_found_build_item_name">App nicht gefunden</string>
     <string name="add_not_found_app_as_favourite">App über ID \"%s\" nicht gefunden. Bist du sicher, dass du sie als Favorit hinzufügen möchtest?</string>
     <string name="title_activity_details">Details zum Build</string>
-    <string name="build_check_type">Buildzyklustyp für Hintergrundprüfung</string>
+    <string name="build_check_type">Buildzyklustyp</string>
     <string name="general_settings_category_title">Allgemeine Einstellungen</string>
     <string name="update_background_check_category_title">Hintergrundprüfung</string>
     <string name="update_check_title">Regelmäßige Prüfung des Buildstatus</string>
@@ -144,4 +144,13 @@
     <string name="import_as_favourites">Als Favoriten importieren</string>
     <string name="import_result">%d Apps als Favoriten importiert</string>
     <string name="import_no_data">Keine Daten zum importieren gefunden</string>
+    <string name="builds_and_logs">Builds und Logs:</string>
+    <string name="backup">Backup</string>
+    <string name="menu_import_favorites">Favoriten importieren</string>
+    <string name="menu_export_favorits">Favoriten exportieren</string>
+    <string name="build_run_type_none">Nichts</string>
+    <string name="notify_publish">Auf F-Droid.org veröffentlichen</string>
+    <string name="new_fdroid_publish_of">Version %1$d von %2$s wurde auf F-Droid veröffentlicht</string>
+    <string name="update_background_check_category_summary">Buildstatus deiner favorisierten Apps beobachten</string>
+    <string name="update_interval_0">aus</string>
 </resources>
