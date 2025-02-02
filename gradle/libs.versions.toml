@@ -1,4 +1,5 @@
 [versions]
+activity = "1.10.0"
 androidGradlePlugin = "8.8.0"
 androidJunit5 = "1.11.3.0"
 androidTest = "1.6.0"
@@ -28,6 +29,8 @@ swiperefreshlayout = "1.1.0"
 workRuntimeKtx = "2.10.0"
 
 [libraries]
+activity = { module = "androidx.activity:activity", version.ref = "activity" }
+activity-ktx = { module = "androidx.activity:activity-ktx", version.ref = "activity" }
 android-test-runner = { module = "de.mannodermaus.junit5:android-test-runner", version.ref = "androidTest" }
 android-test-core = { module = "de.mannodermaus.junit5:android-test-core", version.ref = "androidTest" }
 appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }

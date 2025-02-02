@@ -33,7 +33,7 @@ android {
         applicationId = "de.storchp.fdroidbuildstatus"
         compileSdk = 35
         minSdk = 26
-        targetSdk = 34
+        targetSdk = 35
         versionCode = 112
         versionName = "5.8.0"
 
@@ -132,6 +132,8 @@ kapt {
 dependencies {
     coreLibraryDesugaring(libs.desugar.jdk.libs)
 
+    implementation(libs.activity)
+    implementation(libs.activity.ktx)
     implementation(libs.retrofit)
     implementation(libs.converter.gson)
     implementation(libs.converter.jackson)

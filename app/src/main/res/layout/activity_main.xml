@@ -22,14 +22,14 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_margin="10dp"
-        android:layout_below="@+id/progressBar"
-        android:layout_above="@+id/chipScrollView">
+        android:layout_below="@+id/progressBar">
 
         <androidx.recyclerview.widget.RecyclerView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:id="@+id/build_list"
             app:layoutManager="LinearLayoutManager"
+            android:clipToPadding="false"
             android:scrollX="0px"
             android:scrollY="0px"
             android:scrollbarAlwaysDrawVerticalTrack="true"
@@ -43,6 +43,7 @@
         android:id="@+id/chipScrollView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:background="@color/fullTransparent"
         android:layout_alignParentBottom="true"
         android:layout_centerHorizontal="true">
 
@@ -60,7 +61,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:theme="@style/Theme.MaterialComponents"
-                app:chipSurfaceColor="@color/fullTransparent"
+                app:chipSurfaceColor="@color/colorBackground"
                 app:chipStrokeColor="@color/colorForeground"
                 app:chipStrokeWidth="1dp"
                 app:closeIcon="@drawable/ic_baseline_arrow_drop_up_24"
@@ -72,7 +73,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:theme="@style/Theme.MaterialComponents"
-                app:chipSurfaceColor="@color/fullTransparent"
+                app:chipSurfaceColor="@color/colorBackground"
                 app:chipStrokeColor="@color/colorForeground"
                 app:chipStrokeWidth="1dp"
                 app:closeIcon="@drawable/ic_baseline_arrow_drop_up_24"
@@ -84,7 +85,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:theme="@style/Theme.MaterialComponents"
-                app:chipSurfaceColor="@color/fullTransparent"
+                app:chipSurfaceColor="@color/colorBackground"
                 app:chipStrokeColor="@color/colorForeground"
                 app:chipStrokeWidth="1dp"
                 app:chipBackgroundColor="@drawable/bg_chip_state_list"

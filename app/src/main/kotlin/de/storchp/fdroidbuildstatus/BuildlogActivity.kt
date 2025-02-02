@@ -105,7 +105,7 @@ class BuildlogActivity : AppCompatActivity() {
         return super.onOptionsItemSelected(item)
     }
 
-    private var downloadLogResultLauncher = registerForActivityResult<String, Uri>(
+    private var downloadLogResultLauncher = registerForActivityResult<String, Uri?>(
         ActivityResultContracts.CreateDocument("text/plain")
     ) { result: Uri? ->
         fetchBuildLog(
@@ -117,11 +117,9 @@ class BuildlogActivity : AppCompatActivity() {
                         contentResolver.openFileDescriptor(result!!, "w")
                             .use { parcelableFileDescriptor ->
                                 BufferedWriter(
-                                    FileWriter(
-                                        parcelableFileDescriptor!!.fileDescriptor
-                                    )
+                                    FileWriter(parcelableFileDescriptor!!.fileDescriptor)
                                 ).use { writer ->
-                                    reader.lines().forEach { line: String? ->
+                                    reader.lines().forEach { line ->
                                         try {
                                             writer.write(line)
                                             writer.newLine()
@@ -146,10 +144,7 @@ class BuildlogActivity : AppCompatActivity() {
     private fun onBuildlogDownload(buildlogType: BuildlogType?) {
         when (buildlogType) {
             BuildlogType.GZ -> startActivity(
-                Intent(
-                    Intent.ACTION_VIEW,
-                    fdroidClient.logUri(id, versionCode)
-                )
+                Intent(Intent.ACTION_VIEW, fdroidClient.logUri(id, versionCode))
             )
 
             BuildlogType.LOG -> downloadLogResultLauncher.launch(
@@ -161,8 +156,7 @@ class BuildlogActivity : AppCompatActivity() {
             )
 
             else -> {
-                val buildlogTypeFragment = BuildlogTypeFragment()
-                buildlogTypeFragment.show(
+                BuildlogTypeFragment().show(
                     supportFragmentManager,
                     BUILDLOG_TYPE_REQUEST
                 )
@@ -178,9 +172,8 @@ class BuildlogActivity : AppCompatActivity() {
     private inner class UILogConsumer : LogConsumer {
         override fun consume(id: String, versionCode: Long, reader: BufferedReader) {
             val buffer = LoglinesBuffer(preferencesService.getMaxLogLines())
-            reader.lines().forEach { line: String? -> buffer.add(line) }
-            val log = buffer.toString()
-            setBuildLog(log, id, versionCode, UILogConsumer())
+            reader.lines().forEach(buffer::add)
+            setBuildLog(buffer.toString(), id, versionCode, UILogConsumer())
         }
     }
 

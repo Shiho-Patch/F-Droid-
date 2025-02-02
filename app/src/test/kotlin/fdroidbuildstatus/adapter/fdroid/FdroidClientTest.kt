@@ -46,7 +46,7 @@ internal class FdroidClientTest {
     fun callGetFinishedBuildRun() {
         server.enqueue(MockResponse().setBody(TestUtils.fromFile("build.json")))
         val response = AtomicReference<ApiResponse<BuildResult?>>()
-        client.getBuild { apiResponse: ApiResponse<BuildResult?> -> response.set(apiResponse) }
+        client.getBuild { apiResponse -> response.set(apiResponse) }
         await().atMost(1, TimeUnit.SECONDS).until { response.get() != null }
         assertThat(server.takeRequest().path).isEqualTo("/repo/status/build.json")
         val buildRun = response.get()!!.value()
@@ -68,16 +68,14 @@ internal class FdroidClientTest {
     fun callGetRunningBuildRunWithEmptyBuild() {
         server.enqueue(MockResponse().setBody(TestUtils.fromFile("running_build_empty.json")))
         val response = AtomicReference<ApiResponse<RunningResult?>>()
-        client.getRunning { apiResponse: ApiResponse<RunningResult?> -> response.set(apiResponse) }
+        client.getRunning { apiResponse -> response.set(apiResponse) }
         await().atMost(1, TimeUnit.SECONDS).until { response.get() != null }
-        assertThat(server.takeRequest().path)
-            .isEqualTo("/repo/status/running.json")
+        assertThat(server.takeRequest().path).isEqualTo("/repo/status/running.json")
         val result = response.get()!!.value()
         assertThat(result?.startTimestamp).isEqualTo(1665901087000L)
         assertThat(result?.endTimestamp).isEqualTo(0L)
         assertThat(result?.subcommand).isEqualTo("build")
-        assertThat(result?.fdroiddata?.commitId)
-            .isEqualTo("74a44c1596872bb898ae0f1fb865776006616dd3")
+        assertThat(result?.fdroiddata?.commitId).isEqualTo("74a44c1596872bb898ae0f1fb865776006616dd3")
         assertThat(result).isInstanceOf(BuildResult::class.java)
         val buildResult = result as BuildResult
         assertThat(buildResult.failedBuildItems()).isEmpty()
@@ -89,7 +87,7 @@ internal class FdroidClientTest {
     fun callGetRunningBuildRunWithDeployCommand() {
         server.enqueue(MockResponse().setBody(TestUtils.fromFile("running_deploy.json")))
         val response = AtomicReference<ApiResponse<RunningResult?>>()
-        client.getRunning { apiResponse: ApiResponse<RunningResult?> -> response.set(apiResponse) }
+        client.getRunning { apiResponse -> response.set(apiResponse) }
         await().atMost(1, TimeUnit.SECONDS).until { response.get() != null }
         assertThat(server.takeRequest().path)
             .isEqualTo("/repo/status/running.json")
@@ -107,10 +105,9 @@ internal class FdroidClientTest {
     fun callGetRunningBuildRunWithUpdateCommand() {
         server.enqueue(MockResponse().setBody(TestUtils.fromFile("running_update.json")))
         val response = AtomicReference<ApiResponse<RunningResult?>>()
-        client.getRunning { apiResponse: ApiResponse<RunningResult?> -> response.set(apiResponse) }
+        client.getRunning { apiResponse -> response.set(apiResponse) }
         await().atMost(1, TimeUnit.SECONDS).until { response.get() != null }
-        assertThat(server.takeRequest().path)
-            .isEqualTo("/repo/status/running.json")
+        assertThat(server.takeRequest().path).isEqualTo("/repo/status/running.json")
         val result = response.get()!!.value()
         assertThat(result).isNotNull
         assertThat(result?.startTimestamp).isEqualTo(1664958843000L)
@@ -150,7 +147,7 @@ internal class FdroidClientTest {
     fun callGetUpdate() {
         server.enqueue(MockResponse().setBody(TestUtils.fromFile("update.json")))
         val response = AtomicReference<ApiResponse<UpdateResult?>>()
-        client.getUpdate { apiResponse: ApiResponse<UpdateResult?> -> response.set(apiResponse) }
+        client.getUpdate { apiResponse -> response.set(apiResponse) }
         await().atMost(1, TimeUnit.SECONDS).until { response.get() != null }
         assertThat(server.takeRequest().path).isEqualTo("/repo/status/update.json")
         val update = response.get()!!.value()
@@ -177,11 +174,7 @@ internal class FdroidClientTest {
     fun callGetWebsiteBuildStatus() {
         server.enqueue(MockResponse().setBody(TestUtils.fromFile("deploy-to-f-droid.org.json")))
         val response = AtomicReference<ApiResponse<WebsiteBuildStatus?>>()
-        client.getWebsiteBuildStatus { apiResponse: ApiResponse<WebsiteBuildStatus?> ->
-            response.set(
-                apiResponse
-            )
-        }
+        client.getWebsiteBuildStatus { apiResponse -> response.set(apiResponse) }
         await().atMost(1, TimeUnit.SECONDS).until { response.get() != null }
         assertThat(server.takeRequest().path)
             .isEqualTo("/repo/status/deploy-to-f-droid.org.json")
@@ -234,13 +227,11 @@ internal class FdroidClientTest {
                 .setHeader("content-encoding", "gzip")
         )
         val response = AtomicReference<ApiResponse<Reader?>>()
-        client.getBuildLog(
-            "de.storchp.fdroidbuildstatus",
-            "36"
-        ) { apiResponse: ApiResponse<Reader?> -> response.set(apiResponse) }
+        client.getBuildLog("de.storchp.fdroidbuildstatus", 36) { apiResponse ->
+            response.set(apiResponse)
+        }
         await().atMost(1, TimeUnit.SECONDS).until { response.get() != null }
-        assertThat(server.takeRequest().path)
-            .isEqualTo("/repo/de.storchp.fdroidbuildstatus_36.log.gz")
+        assertThat(server.takeRequest().path).isEqualTo("/repo/de.storchp.fdroidbuildstatus_36.log.gz")
         val body = response.get()!!.value()
         val reader = BufferedReader(body)
         assertThat(reader.readLines()).hasSize(179)
@@ -250,16 +241,13 @@ internal class FdroidClientTest {
     fun callGetBuildLogNotFound() {
         server.enqueue(MockResponse().setResponseCode(404))
         val response = AtomicReference<ApiResponse<Reader?>>()
-        client.getBuildLog(
-            "de.storchp.fdroidbuildstatus",
-            "36",
-        ) { apiResponse: ApiResponse<Reader?> -> response.set(apiResponse) }
+        client.getBuildLog("de.storchp.fdroidbuildstatus", 36) { apiResponse ->
+            response.set(apiResponse)
+        }
         await().atMost(1, TimeUnit.SECONDS).until { response.get() != null }
         assertThat(server.takeRequest().path)
             .isEqualTo("/repo/de.storchp.fdroidbuildstatus_36.log.gz")
-        assertThat(
-            response.get()!!.status()
-        ).isEqualTo(ApiResponse.Status.NOT_FOUND)
+        assertThat(response.get()!!.status()).isEqualTo(ApiResponse.Status.NOT_FOUND)
         assertThat(response.get()!!.value()).isNull()
     }
 
@@ -267,14 +255,13 @@ internal class FdroidClientTest {
     fun callGetPublishedVersions() {
         server.enqueue(MockResponse().setBody(TestUtils.fromFile("published_versions.json")))
         val response = AtomicReference<ApiResponse<PublishedVersions?>>()
-        client.getPublishedVersions(
-            "de.bahnhoefe.deutschlands.bahnhofsfotos",
-        ) { apiResponse: ApiResponse<PublishedVersions?> -> response.set(apiResponse) }
+        client.getPublishedVersions("de.bahnhoefe.deutschlands.bahnhofsfotos") { apiResponse ->
+            response.set(apiResponse)
+        }
         await().atMost(1, TimeUnit.SECONDS).until { response.get() != null }
         assertThat(server.takeRequest().path)
             .isEqualTo("/api/v1/packages/de.bahnhoefe.deutschlands.bahnhofsfotos")
-        val publishedVersions = response.get()!!
-            .value()
+        val publishedVersions = response.get()!!.value()
         assertThat(publishedVersions).isNotNull
         assertThat(publishedVersions?.packageName)
             .isEqualTo("de.bahnhoefe.deutschlands.bahnhofsfotos")
@@ -290,17 +277,13 @@ internal class FdroidClientTest {
     fun callGetPublishedVersionsNotFound() {
         server.enqueue(MockResponse().setResponseCode(404))
         val response = AtomicReference<ApiResponse<PublishedVersions?>>()
-        client.getPublishedVersions(
-            "de.bahnhoefe.deutschlands.bahnhofsfotos",
-        ) { apiResponse: ApiResponse<PublishedVersions?> -> response.set(apiResponse) }
+        client.getPublishedVersions("de.bahnhoefe.deutschlands.bahnhofsfotos") { apiResponse ->
+            response.set(apiResponse)
+        }
         await().atMost(1, TimeUnit.SECONDS).until { response.get() != null }
         assertThat(server.takeRequest().path)
             .isEqualTo("/api/v1/packages/de.bahnhoefe.deutschlands.bahnhofsfotos")
-        assertThat(
-            response.get()!!.status()
-        ).isEqualTo(ApiResponse.Status.NOT_FOUND)
-        assertThat(
-            response.get()!!.value()
-        ).isNull()
+        assertThat(response.get()!!.status()).isEqualTo(ApiResponse.Status.NOT_FOUND)
+        assertThat(response.get()!!.value()).isNull()
     }
 }

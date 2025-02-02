@@ -64,9 +64,9 @@ class ImportAppsAsFavouritesActivity : AppCompatActivity() {
         }
     }
 
-    override fun onNewIntent(intent: Intent?) {
+    override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        intent?.clipData?.let {
+        intent.clipData?.let {
             val appList = buildList {
                 val firstItem = it.getItemAt(0)
                 val content: String? =
