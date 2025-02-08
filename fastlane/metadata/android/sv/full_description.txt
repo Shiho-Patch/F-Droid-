@@ -7,7 +7,7 @@ Funktioner
 - Visa publicerad version av en app
 - Visa om en app behöver en uppdatering eller är inaktiverad
 - Markera appar som favoriter för sortering
-- Notifiera om nya byggstatusar, möjligen bara dina favoritappar
+- Notifiera om nya byggen eller publikationer av dina favoritappar
 
 F-Droid API användning:
 
