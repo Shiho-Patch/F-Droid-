@@ -53,7 +53,7 @@
     <string name="load_index_failed">Repo indeksi laadimine ebaõnnestus: %s</string>
     <string name="metadata_version_none">Kõrgeim metaandmete versioon: ei leitud</string>
     <string name="loading_published_versions_failed">F-Droidist ei õnnestunud laadida avaldatud versioone: %s</string>
-    <string name="loading_metadata_versions_failed">Gitlabist ei õnnestunud laadida metaandmete versioone: %s</string>
+    <string name="loading_metadata_versions_failed">GitLabist ei õnnestunud laadida metaandmete versioone: %s</string>
     <string name="disabled_icon">Rakendus on välja lülitatud</string>
     <string name="build_log">Kompileerimislogi:</string>
     <string name="needs_update_icon">Rakendus vajab värskendust</string>
