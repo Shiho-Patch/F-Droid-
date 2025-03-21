@@ -1,30 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="action_settings">Definições</string>
-    <string name="update_failed">Falha na atualização do estado da compilação: %1s</string>
-    <string name="status_icon">Ícone do estado</string>
+    <string name="update_failed">Falha na atualização do estado de compilação: %1s</string>
+    <string name="status_icon">Ícone de estado</string>
     <string name="action_open">Abrir detalhes da aplicação</string>
     <string name="action_search">Pesquisar aplicação</string>
-    <string name="favourite_icon">Indicador preferido</string>
+    <string name="favourite_icon">Indicador de favorito</string>
     <string name="action_refresh">Atualizar</string>
     <string name="search_hint">Procurar aplicações</string>
-    <string name="new_build_notification">Nova versão do F-Droid disponível</string>
-    <string name="new_build_notification_fav_names">Nova versão do F-Droid de: %s</string>
-    <string name="new_build_notification_favs">Nova versão F-Droid de %d aplicações favoritas</string>
+    <string name="new_build_notification">Nova compilação do F-Droid disponível</string>
+    <string name="new_build_notification_fav_names">Nova compilação do F-Droid de: %s</string>
+    <string name="new_build_notification_favs">Nova compilação do F-Droid de %d aplicações favoritas</string>
     <string name="channel_name">Geral</string>
-    <string name="channel_description">F-Droid build status canal de notificação</string>
+    <string name="channel_description">Canal de notificação do estado de compilação do F-Droid</string>
     <string name="action_about">Sobre</string>
     <string name="about_version">Versão:</string>
     <string name="app_info_title">Sobre</string>
     <string name="not_found_build_item_name">Aplicação não encontrada</string>
-    <string name="title_activity_details">Detalhes da construção</string>
-    <string name="build_check_type">Tipo de ciclo de construção</string>
+    <string name="title_activity_details">Detalhes de compilação</string>
+    <string name="build_check_type">Tipo de ciclo de compilação</string>
     <string name="general_settings_category_title">Definições gerais</string>
-    <string name="update_background_check_category_title">Controlo de antecedentes</string>
-    <string name="update_check_title">Verificar periodicamente o estado da compilação</string>
+    <string name="update_background_check_category_title">Verificação em segundo plano</string>
+    <string name="update_check_title">Verificar o estado de compilação periodicamente</string>
     <string name="add_not_found_app_as_favourite">Aplicação com o id \"%s\" não encontrada. Tem a certeza de que pretende adicioná-la como favorita?</string>
     <string name="about_last_update_build_label">Última atualização do build.json:</string>
-    <string name="about_last_update_running_label">Última atualização em execução.json:</string>
+    <string name="about_last_update_running_label">Última atualização do running.json:</string>
     <string name="build_run_type_merged">Juntar ambos (build e running.json)</string>
     <string name="load_index_success">Carregados %d apps do índice do repositório.</string>
     <string name="metadata_link_gitlab">Abrir página do Gitlab</string>
@@ -32,7 +32,7 @@
     <string name="build_run_type_update">Atualização (update.json)</string>
     <string name="ic_upgrade_black_24dp_label">App precisa de atualização / ciclo de atualização</string>
     <string name="bottom_bar_running">executando</string>
-    <string name="about_info">Este App lê o status de compilação dos ciclos de compilação <b><a href="https://f-droid.org/repo/status/build.json">Finalizado</a></b> e/ou <b><a href="https://f-droid.org/repo/status/running.json">Executando</a></b> do <b><a href="https://f-droid.org">F-Droid</a></b> . É licenciado como <b><a href="http://choosealicense.com/licenses/mit/">MIT</a></b>.<br/>. Desenvolvimento do App e Issues no Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
+    <string name="about_info">Este app lê o status de compilação dos ciclos de compilação <b><a href="https://f-droid.org/repo/status/build.json">Finalizados</a></b> e/ou <b><a href="https://f-droid.org/repo/status/running.json">Em execução</a></b> do <b><a href="https://f-droid.org">F-Droid</a></b> . É licenciado como <b><a href="http://choosealicense.com/licenses/mit/">MIT</a></b>.<br/>. O desenvolvimento do app e relatórios de problemas estão no Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
     <string name="load_index_question">Para melhorar os resultados de busca e nomes apresentados no app, você pode baixar o índice do repositório do F-Droid (&gt;5MB). Isso pode ser feito depois pelo menu.</string>
     <string name="ic_error_outline_24px_label">Compilação com falha, ciclo de compilação incompleto</string>
     <string name="update_interval_title">Intervalo de atualização</string>
@@ -48,21 +48,20 @@
     <string name="build_status_head_finished">finalizado</string>
     <string name="build_status_head_running">em andamento</string>
     <string name="build_status_start">Início:</string>
-    <string name="build_status_end">Final:</string>
+    <string name="build_status_end">Término:</string>
     <string name="build_status_last_modified">Modificado:</string>
     <string name="build_status_successful">Sucesso:</string>
     <string name="build_status_failed">Falha:</string>
     <string name="published_versions">Versões publicadas:</string>
     <string name="published_versions_unknown">Versões publicadas: ?</string>
     <string name="published_versions_none">Versões publicadas: não encontrado</string>
-    <string name="metadata_version">Maior versão de metadado:
-\n· %s</string>
-    <string name="metadata_version_unknown">Maior versão de metadado: ?</string>
-    <string name="metadata_version_none">Maior versão de metadado: não encontrado</string>
+    <string name="metadata_version">Maior versão de metadados:\n· %s</string>
+    <string name="metadata_version_unknown">Maior versão de metadados: ?</string>
+    <string name="metadata_version_none">Maior versão de metadados: não encontrada</string>
     <string name="loading_published_versions_failed">Não foi possível carregar a lista de versões publicadas do F-Droid: %s</string>
-    <string name="loading_metadata_versions_failed">Não foi possível carregar as versões de metadado do Gitlab: %s</string>
+    <string name="loading_metadata_versions_failed">Não foi possível carregar as versões dos metadados do Gitlab: %s</string>
     <string name="loading_build_log_failed">Falha ao carregar o log de compilação: %s</string>
-    <string name="action_metadata">Metadado</string>
+    <string name="action_metadata">Metadados</string>
     <string name="action_source">Código-fonte</string>
     <string name="build_run_type_finished">Compilações finalizadas (build.json)</string>
     <string name="build_run_type_running">Compilações em andamento (running.json)</string>
@@ -82,7 +81,7 @@
     <string name="ic_star_24px_label">App favorito</string>
     <string name="ic_star_border_24px_label">App não favorito</string>
     <string name="ic_share_black_24dp_label">Abrir app no F-Droid</string>
-    <string name="ic_source_24px_label">Abrir metadado de construção</string>
+    <string name="ic_source_24px_label">Abrir metadados de compilação</string>
     <string name="ic_code_24px_label">Repositório de código aberto</string>
     <string name="ic_disabled_by_default_black_24dp_label">App desativado</string>
     <string name="ic_archive_24_label">App arquivado</string>
@@ -90,7 +89,7 @@
     <string name="ic_no_update_check_24_label">Checagem de atualização está desativada para este app</string>
     <string name="legend_title">Legenda</string>
     <string name="action_legend">Legenda</string>
-    <string name="metadata_link_type">Link de metadado</string>
+    <string name="metadata_link_type">Link de metadados</string>
     <string name="metadata_link_always">Sempre</string>
     <string name="metadata_link_ask">Sempre perguntar</string>
     <string name="metadata_link_yaml">Abrir arquivo yaml bruto</string>
@@ -109,7 +108,7 @@
     <string name="build_status_head_running_command">executando %s</string>
     <string name="build_status_head_finished_command">finalizado %s</string>
     <string name="error_crash_title">%1$s quebrou</string>
-    <string name="build_cycle">ciclo de construção</string>
+    <string name="build_cycle">ciclo de compilação</string>
     <string name="status_filter">status</string>
     <string name="clear_filter">limpar filtro</string>
     <string name="build_cycle_all">todos os ciclos</string>
