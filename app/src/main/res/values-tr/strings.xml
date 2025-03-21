@@ -43,7 +43,7 @@
     <string name="channel_description">F-Droid yapı durumu bildirim kanalı</string>
     <string name="about_version">Sürüm:</string>
     <string name="load_update_failed">Failed to load update.json: %s</string>
-    <string name="about_info">This App reads the <b><a href="https://f-droid.org">F-Droid</a></b> build status from the <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> and/or <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> build cycles.<br/> It is licensed under <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/> App development and Issues on Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. </string>
+    <string name="about_info">This App reads the <b><a href="https://f-droid.org">F-Droid</a></b> build status from the <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> and/or <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> build cycles.<br/> It is licensed under <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/> App development and Issues on Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
     <string name="published_versions">Published versions:</string>
     <string name="published_versions_unknown">Published versions: \?</string>
     <string name="published_versions_none">Published versions: not found</string>
