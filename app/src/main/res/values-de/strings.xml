@@ -57,11 +57,10 @@
     <string name="build_log">Build log:</string>
     <string name="load_index_failed">Laden des Repository Index fehlgeschlagen: %s</string>
     <string name="load_index_success">%d Apps vom Repository Index geladen.</string>
-    <string name="metadata_version">Höchste Version der Metadaten:
-\n- %s</string>
+    <string name="metadata_version">Höchste Version der Metadaten:\n- %s</string>
     <string name="metadata_version_unknown">Höchste Metadaten Version: \?</string>
     <string name="metadata_version_none">Höchste Metadaten Version: Nicht gefunden</string>
-    <string name="loading_metadata_versions_failed">Metadaten Versionen konnten nicht von Gitlab geladen werden: %s</string>
+    <string name="loading_metadata_versions_failed">Metadaten Versionen konnten nicht von GitLab geladen werden: %s</string>
     <string name="load_index_question">Um die Suchergebnisse und App-Anzeigenamen zu verbessern, kannst du den F-Droid Repo-Index herunterladen (&gt; 5MB). Dies kann später über das Menü erfolgen.</string>
     <string name="not_now">Nicht jetzt</string>
     <string name="download">Download</string>
@@ -89,7 +88,7 @@
     <string name="buildlog_type_ask">Immer fragen</string>
     <string name="buildlog_type_gz">Herunterladen als .log.gz-Datei</string>
     <string name="buildlog_type_log">Herunterladen als .log-Datei</string>
-    <string name="metadata_link_gitlab">Öffne Gitlab-Seite</string>
+    <string name="metadata_link_gitlab">Öffne GitLab-Seite</string>
     <string name="metadata_link_ask">Immer fragen</string>
     <string name="metadata_link_yaml">Öffne raw yaml Datei</string>
     <string name="buildlog_type">Buildprotokoll-Typ</string>
