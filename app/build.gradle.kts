@@ -34,8 +34,8 @@ android {
         compileSdk = 35
         minSdk = 26
         targetSdk = 35
-        versionCode = 112
-        versionName = "5.8.0"
+        versionCode = 113
+        versionName = "5.9.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -100,6 +100,11 @@ android {
 
     lint {
         disable.add("MissingTranslation")
+    }
+
+    androidResources {
+        @Suppress("UnstableApiUsage")
+        generateLocaleConfig = true
     }
 
     namespace = "de.storchp.fdroidbuildstatus"

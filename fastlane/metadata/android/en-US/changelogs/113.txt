@@ -1,0 +1,3 @@
+- New: change language in OS AppInfo
+- Updated translations
+- Updated dependencies
