@@ -81,7 +81,7 @@
     <string name="buildlog_type_ask">Завжди питати</string>
     <string name="buildlog_type_gz">Завантажити у форматі .log.gz</string>
     <string name="buildlog_type_log">Завантажити як .log файл</string>
-    <string name="metadata_link_gitlab">Відкрити сторінку Gitlab</string>
+    <string name="metadata_link_gitlab">Відкрити сторінку GitLab</string>
     <string name="metadata_link_yaml">Відкрити сирий yaml-файл</string>
     <string name="metadata_link_ask">Завжди питати</string>
     <string name="metadata_link_always">Завжди</string>
@@ -95,7 +95,7 @@
 \n· %s</string>
     <string name="metadata_version_none">Найвища версія метаданих: не знайдено</string>
     <string name="loading_published_versions_failed">Не вдалося завантажити опубліковані версії з F-Droid: %s</string>
-    <string name="loading_metadata_versions_failed">Не вдалося завантажити версії метаданих з Gitlab: %s</string>
+    <string name="loading_metadata_versions_failed">Не вдалося завантажити версії метаданих з GitLab: %s</string>
     <string name="loading_build_log_failed">Не вдалося завантажити журнал збірки: %s</string>
     <string name="disabled_icon">Додаток вимкнено</string>
     <string name="needs_update_icon">Додаток потребує оновлення</string>
