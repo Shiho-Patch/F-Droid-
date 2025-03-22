@@ -28,6 +28,7 @@ import androidx.appcompat.content.res.AppCompatResources
 import androidx.appcompat.view.menu.MenuBuilder
 import androidx.appcompat.widget.PopupMenu
 import androidx.appcompat.widget.SearchView
+import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateLayoutParams
@@ -101,6 +102,19 @@ class MainActivity : AppCompatActivity() {
 //            }
 //            WindowInsetsCompat.CONSUMED
 //        }
+        ViewCompat.setOnApplyWindowInsetsListener(binding.progressIndicator) { v, windowInsets ->
+            val innerPadding = windowInsets.getInsets(
+                WindowInsetsCompat.Type.systemBars()
+                        or WindowInsetsCompat.Type.displayCutout()
+            )
+            v.setPadding(
+                innerPadding.left,
+                innerPadding.top,
+                innerPadding.right,
+                v.paddingBottom
+            )
+            windowInsets
+        }
         ViewCompat.setOnApplyWindowInsetsListener(binding.buildList) { v, windowInsets ->
             val innerPadding = windowInsets.getInsets(
                 WindowInsetsCompat.Type.systemBars()
@@ -432,7 +446,7 @@ class MainActivity : AppCompatActivity() {
             val text = intent.getStringExtra(Intent.EXTRA_TEXT)
             if (text != null) {
                 try {
-                    lastSearch = getPackageNameFromUri(Uri.parse(text))
+                    lastSearch = getPackageNameFromUri(text.toUri())
                 } catch (_: Exception) {
                     Log.e(TAG, "Error reading uri: $text")
                 }
@@ -557,7 +571,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun startProgress() {
         runningFetches.incrementAndGet()
-        binding.progressBar.visibility = View.VISIBLE
+        binding.progressIndicator.visibility = View.VISIBLE
         binding.pullToRefresh.isEnabled = false
         binding.chipCycle.isEnabled = false
         binding.chipStatus.isEnabled = false
@@ -570,7 +584,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun stopProgress() {
         if (runningFetches.decrementAndGet() == 0) {
-            binding.progressBar.visibility = View.GONE
+            binding.progressIndicator.visibility = View.GONE
             binding.pullToRefresh.isEnabled = true
             binding.chipCycle.isEnabled = true
             binding.chipStatus.isEnabled = true

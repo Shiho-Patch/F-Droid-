@@ -1,7 +1,6 @@
 package de.storchp.fdroidbuildstatus
 
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import android.view.Menu
@@ -11,6 +10,7 @@ import android.widget.AdapterView
 import android.widget.AdapterView.OnItemClickListener
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.net.toUri
 import dagger.hilt.android.AndroidEntryPoint
 import de.storchp.fdroidbuildstatus.adapter.ApiResponse
 import de.storchp.fdroidbuildstatus.adapter.db.DbAdapter
@@ -247,7 +247,7 @@ class DetailActivity : AppCompatActivity() {
                 binding.publishedVersions.text = publishedVersionText
                 dbAdapter.saveNotification(
                     BuildCycle.PUBLISH,
-                    AppNotification(id, publishedVersions.packages.map { it.versionCode }.max())
+                    AppNotification(id, publishedVersions.packages.maxOf { it.versionCode })
                 )
             } else if (response.status() == ApiResponse.Status.NOT_FOUND) {
                 publishedVersionText = getString(R.string.published_versions_none)
@@ -328,7 +328,7 @@ class DetailActivity : AppCompatActivity() {
 
     private fun openUrl(uriString: String, type: String? = null) {
         val intent = Intent(Intent.ACTION_VIEW)
-        val uri = Uri.parse(uriString)
+        val uri = uriString.toUri()
         if (type != null) {
             intent.setDataAndType(uri, type)
         } else {
@@ -350,12 +350,12 @@ class DetailActivity : AppCompatActivity() {
 
     private fun startProgress() {
         runningFetches.incrementAndGet()
-        binding.progressBar.visibility = View.VISIBLE
+        binding.progressIndicator.visibility = View.VISIBLE
     }
 
     private fun stopProgress() {
         if (runningFetches.decrementAndGet() == 0) {
-            binding.progressBar.visibility = View.GONE
+            binding.progressIndicator.visibility = View.GONE
         }
     }
 

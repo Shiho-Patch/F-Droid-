@@ -42,14 +42,12 @@ class BuildlogActivity : AppCompatActivity() {
     private lateinit var binding: ActivityBuildlogBinding
     private lateinit var id: String
     private var versionCode: Long = NO_VERSION_CODE
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityBuildlogBinding.inflate(
-            layoutInflater
-        )
+        binding = ActivityBuildlogBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        val actionBar = supportActionBar
-        actionBar?.setDisplayHomeAsUpEnabled(true)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
         supportFragmentManager.setFragmentResultListener(
             BUILDLOG_TYPE_REQUEST,
             this
@@ -227,11 +225,11 @@ class BuildlogActivity : AppCompatActivity() {
     }
 
     private fun startProgress() {
-        binding.progressBar.visibility = View.VISIBLE
+        binding.progressIndicator.visibility = View.VISIBLE
     }
 
     private fun stopProgress() {
-        binding.progressBar.visibility = View.GONE
+        binding.progressIndicator.visibility = View.GONE
     }
 
 }
