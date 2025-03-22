@@ -1,3 +1,4 @@
 - New: change language in OS AppInfo
+- New: style update to support edge-to-edge mode
 - Updated translations
 - Updated dependencies

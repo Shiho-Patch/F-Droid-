@@ -1,3 +1,4 @@
 - Neu: Sprache kann über das AppInfo Menü des Betriebssystems geändert werden
+- Neu: Stilaktualisierung zur Unterstützung des Edge-to-Edge-Modus
 - Übersetzungen aktualisiert
 - Abhängigkeiten aktualisiert
