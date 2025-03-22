@@ -20,15 +20,14 @@ class AppInfoFragment : DialogFragment() {
     lateinit var dbAdapter: DbAdapter
 
     private lateinit var binding: ActivityAboutBinding
+
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val fragmentActivity = requireActivity()
         val builder = AlertDialog.Builder(fragmentActivity)
-        builder.setIcon(R.mipmap.ic_launcher)
+            .setIcon(R.mipmap.ic_launcher)
             .setTitle(R.string.app_info_title)
             .setPositiveButton(android.R.string.ok, null)
-        binding = ActivityAboutBinding.inflate(
-            layoutInflater, null, false
-        )
+        binding = ActivityAboutBinding.inflate(layoutInflater, null, false)
         binding.aboutVersionText.text = String.format(
             "%s (%s)",
             BuildConfig.VERSION_NAME,
