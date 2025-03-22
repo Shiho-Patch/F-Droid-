@@ -4,7 +4,7 @@
     <string name="status_icon">状态图标</string>
     <string name="action_search">搜索应用</string>
     <string name="action_refresh">刷新</string>
-    <string name="action_open">打开应用详细信息</string>
+    <string name="action_open">打开应用详情</string>
     <string name="search_hint">搜索应用</string>
     <string name="new_build_notification">有新的 F-Droid 构建</string>
     <string name="channel_name">通用</string>
@@ -17,7 +17,7 @@
     <string name="new_build_notification_fav_names">新的 F-Droid 构建：%s</string>
     <string name="channel_description">F-Droid 构建状态通知通道</string>
     <string name="add_not_found_app_as_favourite">没有找到 ID 为\"%s \"的应用。你确定要将它加入收藏吗？</string>
-    <string name="title_activity_details">构建详细信息</string>
+    <string name="title_activity_details">构建详情</string>
     <string name="build_check_type">构建周期类型</string>
     <string name="general_settings_category_title">通用设置</string>
     <string name="update_background_check_category_title">后台检查</string>
@@ -62,10 +62,10 @@
     <string name="metadata_version">最高元数据版本：
 \n- %s</string>
     <string name="published_versions_none">已发布版本：未找到</string>
-    <string name="loading_metadata_versions_failed">无法从 Gitlab 加载元数据版本：%s</string>
+    <string name="loading_metadata_versions_failed">无法从 GitLab 加载元数据版本：%s</string>
     <string name="loading_published_versions_failed">无法从 F-Droid 加载已发布的版本：%s</string>
     <string name="about_version">版本：</string>
-    <string name="about_info">本应用从 <b><a href="https://f-droid.org">F-Droid</a></b> <b><a href="https://f-droid.org/repo/status/build.json">已完成</a></b>和/或<b><a href="https://f-droid.org/repo/status/running.json">正在运行</a></b> 构建周期中读取构建状态。<br/>其遵循 <b><a href="http://choosealicense.com/licenses/mit/">MIT 许可证</a></b>。<br/> 应用开发和问题报告托管于 Codeberg：<b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>。</string>
+    <string name="about_info">本应用从 <b><a href="https://f-droid.org">F-Droid</a></b> <b><a href="https://f-droid.org/repo/status/build.json"> 已完成</a></b>和/或<b><a href="https://f-droid.org/repo/status/running.json">正在运行</a></b>构建周期中读取构建状态。<br/>其遵循 <b><a href="http://choosealicense.com/licenses/mit/">MIT 许可证</a></b>。<br/>应用开发和问题报告托管于 Codeberg：<b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>。</string>
     <string name="about_last_update_build_label">最后更新 build.json：</string>
     <string name="about_last_update_running_label">最后更新 running.json：</string>
     <string name="ic_disabled_by_default_black_24dp_label">已禁用应用</string>
@@ -88,7 +88,7 @@
     <string name="buildlog_type">构建日志类型</string>
     <string name="buildlog_type_gz">下载为 .log.gz 文件</string>
     <string name="buildlog_type_log">下载为 .log 文件</string>
-    <string name="metadata_link_gitlab">打开 Gitlab 页面</string>
+    <string name="metadata_link_gitlab">打开 GitLab 页面</string>
     <string name="metadata_link_ask">总是询问</string>
     <string name="buildlog_type_ask">总是询问</string>
     <string name="buildlog_type_always">总是</string>
@@ -146,7 +146,7 @@
     <string name="import_no_data">未找到可导入的数据</string>
     <string name="update_interval_0">关</string>
     <string name="build_run_type_none">无</string>
-    <string name="notify_publish">在 F-Droid.org 上发布</string>
+    <string name="notify_publish">已在 F-Droid.org 上发布</string>
     <string name="update_background_check_category_summary">监控已收藏应用的构建状态</string>
     <string name="new_fdroid_publish_of">%2$s 的 %1$d 版被发布在 F-Droid 上</string>
     <string name="builds_and_logs">构建和日志：</string>

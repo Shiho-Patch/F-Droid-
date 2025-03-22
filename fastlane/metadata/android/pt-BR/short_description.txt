@@ -1,1 +1,1 @@
-Mostra e monitora o status de compilação do F-Droid
+Mostra e monitora o estado de compilação do F-Droid

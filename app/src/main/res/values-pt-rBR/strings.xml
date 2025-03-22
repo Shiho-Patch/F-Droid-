@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_info">Esse app lê o estado de compilação do status de compilação do <b><a href="https://f-droid.org">F-Droid</a></b> dos ciclos de compilação <b><a href="https://f-droid.org/repo/status/build.json">concluídos</a></b> e/ou <b><a href="https://f-droid.org/repo/status/running.json">em execução.</a></b><br/> O app é licenciado sob a licença <b><a href="http://choosealicense.com/licenses/mit/">\"MIT-License\"</a></b>.<br/> O desenvolvimento e relatórios de problemas são feitos no Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
+    <string name="about_info">Esse app lê o estado de compilação do <b><a href="https://f-droid.org">F-Droid</a></b> dos ciclos de compilação <b><a href="https://f-droid.org/repo/status/build.json">concluídos</a></b> e/ou <b><a href="https://f-droid.org/repo/status/running.json">em execução.</a></b><br/> O app é licenciado sob a licença <b><a href="http://choosealicense.com/licenses/mit/">\"MIT-License\"</a></b>.<br/> O desenvolvimento e relatórios de problemas são feitos no Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
     <string name="notify_favourites_title">Notificar somente para os favoritos</string>
     <string name="update_background_check_category_summary">Monitore o estado de compilação dos seus apps favoritos</string>
     <string name="notify_favourites_summary_on">Notificar somente atualizações de estado e compilado de apps favoritos</string>
@@ -9,14 +9,14 @@
     <string name="build_run_type_update">Atualização (update.json)</string>
     <string name="metadata_version_none">Versão dos metadados mais nova: não encontrada</string>
     <string name="ic_star_border_24px_label">Nenhum app favorito</string>
-    <string name="loading_published_versions_failed">Não foi possível carregar as versões publicadas do F-Droid: %s</string>
+    <string name="loading_published_versions_failed">Não foi possível carregar as versões publicadas no F-Droid: %s</string>
     <string name="builds_and_logs">Compilações e registros:</string>
     <string name="buildlog_type">Tipo dos registros de compilação</string>
     <string name="build_status_head_running_command">%s em execução</string>
-    <string name="loading_metadata_versions_failed">Não foi possível versões dos metadados do GitLab: %s</string>
+    <string name="loading_metadata_versions_failed">Não foi possível versões dos metadados no GitLab: %s</string>
     <string name="backup">Backup</string>
-    <string name="menu_import_favorites">Importar favoritos</string>
-    <string name="menu_export_favorits">Exportar favoritos</string>
+    <string name="menu_import_favorites">Importar os favoritos</string>
+    <string name="menu_export_favorits">Exportar os favoritos</string>
     <string name="update_interval_1_hour">1 hora</string>
     <string name="update_interval_2_hours">2 horas</string>
     <string name="update_interval_5_hours">5 horas</string>
@@ -43,7 +43,7 @@
     <string name="build_run_type_running">Compilações em execução (running.json)</string>
     <string name="build_run_type_merged">Combinar ambos (build e running.json)</string>
     <string name="ic_error_outline_24px_label">Compilação falhou, ciclo de compilação incompleto</string>
-    <string name="ic_questionmark_outline_24px_label">Compilação faltando</string>
+    <string name="ic_questionmark_outline_24px_label">Compilação ausente</string>
     <string name="ic_directions_run_24px_label">Ciclo em execução</string>
     <string name="ic_build_24_label">Ciclo de compilação</string>
     <string name="ic_star_24px_label">App favorito</string>
@@ -55,7 +55,7 @@
     <string name="ic_no_packages_24_label">O app não tem APKs</string>
     <string name="ic_no_update_check_24_label">A busca de atualizações está desativada para esse app</string>
     <string name="legend_title">Legenda</string>
-    <string name="action_legend">Legendar</string>
+    <string name="action_legend">Legenda</string>
     <string name="metadata_link_type">Link dos metadados</string>
     <string name="metadata_link_always">Sempre</string>
     <string name="metadata_link_ask">Perguntar sempre</string>
@@ -134,11 +134,11 @@
     <string name="bottom_bar_archived">arquivado</string>
     <string name="bottom_bar_needs_update">requer atualização</string>
     <string name="bottom_bar_no_packages">nenhum pacote</string>
-    <string name="bottom_bar_no_update_check">sem verificação de atualização</string>
-    <string name="bottom_bar_missing">faltando</string>
+    <string name="bottom_bar_no_update_check">sem busca por atualizações</string>
+    <string name="bottom_bar_missing">ausente</string>
     <string name="archived_icon">O app está arquivado</string>
     <string name="no_packages_icon">O app não tem APKs</string>
-    <string name="no_update_check_icon">A verificação de atualizações deste app está desativada</string>
+    <string name="no_update_check_icon">A busca por atualizações deste app está desativada</string>
     <string name="bottom_bar_update">atualização</string>
     <string name="build_status_head_update">atualização</string>
     <string name="build_status_head_build_command">compilação</string>

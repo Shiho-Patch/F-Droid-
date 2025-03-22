@@ -1,4 +1,4 @@
-App para Android para a API de status de compilação do F-Droid.
+App para Android para a API de estado de compilação do F-Droid.
 
 Recursos
 
