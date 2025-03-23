@@ -88,7 +88,7 @@
     <string name="buildlog_type">Kompileerimislogi tüüp</string>
     <string name="buildlog_type_gz">Laadi alla .log.gz failina</string>
     <string name="buildlog_type_log">Laadi alla .log failina</string>
-    <string name="metadata_link_gitlab">Ava Gitlabi leht</string>
+    <string name="metadata_link_gitlab">Ava GitLabi leht</string>
     <string name="metadata_link_yaml">Ava töötlemata yaml fail</string>
     <string name="metadata_link_ask">Küsi alati</string>
     <string name="buildlog_type_ask">Küsi alati</string>
@@ -144,7 +144,7 @@
     <string name="no_packages_icon">Rakendusel puuduvad apk-failid</string>
     <string name="no_update_check_icon">Rakenduse uuenduste kontroll on märgitud mittevajalikuks</string>
     <string name="bottom_bar_update">uuendus</string>
-    <string name="notify_publish">Avalda F-Droid.org saidis</string>
+    <string name="notify_publish">Avaldatud F-Droid.org tarkvarahoidlas</string>
     <string name="new_fdroid_publish_of">Versioon %1$d/%2$s on avaldatud saidis F-Droid.org</string>
     <string name="action_download_buildlog">Laadi kompileerimislogi alla</string>
     <string name="import_result">Importisime %d rakendust lemmikutena</string>
