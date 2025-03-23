@@ -28,122 +28,13 @@
         android:indeterminate="true"
         android:visibility="gone" />
 
-    <ImageView
-        android:layout_width="24dp"
-        android:layout_height="24dp"
-        android:id="@+id/favouriteIcon"
-        android:src="@drawable/ic_no_favourite_24px"
-        android:layout_marginTop="4dp"
-        android:layout_alignParentEnd="true"
-        android:contentDescription="@string/favourite_icon" />
-
-    <ImageView
-        android:layout_width="24dp"
-        android:layout_height="24dp"
-        android:layout_marginTop="4dp"
-        android:id="@+id/disabledIcon"
-        android:src="@drawable/ic_disabled_24dp"
-        android:visibility="gone"
-        android:layout_toStartOf="@id/favouriteIcon"
-        android:contentDescription="@string/disabled_icon" />
-
-    <ImageView
-        android:layout_width="24dp"
-        android:layout_height="24dp"
-        android:layout_marginTop="4dp"
-        android:id="@+id/needsUpdateIcon"
-        android:src="@drawable/ic_upgrade_black_24dp"
-        android:visibility="gone"
-        android:layout_toStartOf="@id/disabledIcon"
-        android:contentDescription="@string/needs_update_icon" />
-
-    <ImageView
-        android:layout_width="24dp"
-        android:layout_height="24dp"
-        android:layout_marginTop="4dp"
-        android:id="@+id/archivedIcon"
-        android:src="@drawable/ic_archive_24"
-        android:visibility="gone"
-        android:layout_toStartOf="@id/needsUpdateIcon"
-        android:contentDescription="@string/archived_icon" />
-
-    <ImageView
-        android:layout_width="24dp"
-        android:layout_height="24dp"
-        android:layout_marginTop="4dp"
-        android:id="@+id/noPackagesIcon"
-        android:src="@drawable/ic_no_packages_24"
-        android:visibility="gone"
-        android:layout_toStartOf="@id/archivedIcon"
-        android:contentDescription="@string/no_packages_icon" />
-
-    <ImageView
-        android:layout_width="24dp"
-        android:layout_height="24dp"
-        android:layout_marginTop="4dp"
-        android:id="@+id/noUpdateCheckIcon"
-        android:src="@drawable/ic_no_update_check_24"
-        android:visibility="gone"
-        android:layout_toStartOf="@id/noPackagesIcon"
-        android:contentDescription="@string/no_update_check_icon" />
-
-    <TextView
-        android:id="@+id/app_name"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textStyle="bold"
-        android:textIsSelectable="true"
-        android:layout_alignParentStart="true"
-        android:layout_toStartOf="@+id/noUpdateCheckIcon"
-        android:textAppearance="?android:attr/textAppearanceMedium" />
-
-    <TextView
-        android:id="@+id/app_id"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textIsSelectable="true"
-        android:textAppearance="?android:attr/textAppearanceMedium"
-        android:layout_below="@id/app_name"
-        android:layout_alignParentStart="true"
-        android:layout_toStartOf="@+id/favouriteIcon" />
-
-    <TextView
-        android:id="@+id/published_versions"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textIsSelectable="true"
-        android:textAppearance="?android:attr/textAppearanceMedium"
-        android:layout_below="@id/app_id"
-        android:layout_alignParentStart="true"
-        android:text="@string/published_versions_unknown" />
-
-    <TextView
-        android:id="@+id/metadata_version"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textIsSelectable="true"
-        android:textAppearance="?android:attr/textAppearanceMedium"
-        android:layout_below="@id/published_versions"
-        android:layout_alignParentStart="true"
-        android:text="@string/metadata_version_unknown" />
-
-    <TextView
-        android:id="@+id/builds_label"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textIsSelectable="true"
-        android:textAppearance="?android:attr/textAppearanceMedium"
-        android:layout_below="@id/metadata_version"
-        android:layout_alignParentStart="true"
-        android:text="@string/builds_and_logs" />
-
     <ListView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:id="@+id/builds"
+        android:clipToPadding="false"
         android:layout_marginTop="8dp"
-        android:layout_alignParentStart="true"
-        android:layout_below="@+id/builds_label" />
+        android:layout_alignParentStart="true" />
 
 </RelativeLayout>
 
