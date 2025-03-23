@@ -39,6 +39,7 @@
         android:scrollX="0px"
         android:scrollY="0px"
         android:scrollbarAlwaysDrawVerticalTrack="true"
+        android:clipToPadding="false"
         android:scrollbarSize="15dp"
         android:scrollbarStyle="outsideOverlay"
         android:scrollbars="vertical" />

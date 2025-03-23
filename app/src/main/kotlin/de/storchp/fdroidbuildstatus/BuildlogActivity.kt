@@ -56,8 +56,23 @@ class BuildlogActivity : AppCompatActivity() {
             val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.updateLayoutParams<MarginLayoutParams> {
                 topMargin = insets.top
+                leftMargin = insets.left
+                rightMargin = insets.right
             }
-            WindowInsetsCompat.CONSUMED
+            windowInsets
+        }
+        ViewCompat.setOnApplyWindowInsetsListener(binding.buildLog) { v, windowInsets ->
+            val innerPadding = windowInsets.getInsets(
+                WindowInsetsCompat.Type.systemBars()
+                        or WindowInsetsCompat.Type.displayCutout()
+            )
+            v.setPadding(
+                0,
+                8,
+                0,
+                innerPadding.bottom.plus(100)
+            )
+            windowInsets
         }
         setContentView(binding.root)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
