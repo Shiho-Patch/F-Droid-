@@ -1,6 +1,7 @@
 package de.storchp.fdroidbuildstatus
 
 import android.content.Intent
+import android.content.res.Configuration
 import android.os.Bundle
 import android.util.Log
 import android.view.Menu
@@ -55,6 +56,8 @@ class DetailActivity : AppCompatActivity() {
     lateinit var gitlabClient: GitlabClient
 
     private lateinit var binding: ActivityDetailBinding
+    private lateinit var header: DetailsMetadataView
+
     private var app: App? = null
     private val runningFetches = AtomicInteger(0)
     private var publishedVersionText: String? = null
@@ -69,13 +72,36 @@ class DetailActivity : AppCompatActivity() {
             val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.updateLayoutParams<MarginLayoutParams> {
                 topMargin = insets.top
+                leftMargin = insets.left
+                rightMargin = insets.right
             }
-            WindowInsetsCompat.CONSUMED
+            windowInsets
+        }
+        ViewCompat.setOnApplyWindowInsetsListener(binding.builds) { v, windowInsets ->
+            val innerPadding = windowInsets.getInsets(
+                WindowInsetsCompat.Type.systemBars()
+                        or WindowInsetsCompat.Type.displayCutout()
+            )
+            v.setPadding(
+                innerPadding.left,
+                8,
+                innerPadding.right,
+                innerPadding.bottom.plus(100)
+            )
+            windowInsets
         }
         setContentView(binding.root)
-        val actionBar = supportActionBar
-        actionBar?.setDisplayHomeAsUpEnabled(true)
-        binding.favouriteIcon.setOnClickListener { toggleFavourite() }
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+
+        val orientation = getResources().configuration.orientation
+        if (orientation == Configuration.ORIENTATION_PORTRAIT) {
+            header = DetailsMetadataView(this)
+            binding.builds.addHeaderView(header)
+        } else {
+            header = findViewById(R.id.metadata)
+        }
+        header.setFavouriteOnClickListener { toggleFavourite() }
+
         supportFragmentManager.setFragmentResultListener(
             METADATA_LINK_TYPE_REQUEST,
             this
@@ -116,52 +142,7 @@ class DetailActivity : AppCompatActivity() {
                 }
             }
             app?.let {
-                binding.appName.text = it.name
-                binding.appId.text = it.id
-                DrawableUtils.setIconWithTint(
-                    this,
-                    binding.disabledIcon,
-                    R.drawable.ic_disabled_24dp,
-                    binding.appName.currentTextColor
-                )
-                DrawableUtils.setIconWithTint(
-                    this,
-                    binding.archivedIcon,
-                    R.drawable.ic_archive_24,
-                    binding.appName.currentTextColor
-                )
-                DrawableUtils.setIconWithTint(
-                    this,
-                    binding.noPackagesIcon,
-                    R.drawable.ic_no_packages_24,
-                    binding.appName.currentTextColor
-                )
-                DrawableUtils.setIconWithTint(
-                    this,
-                    binding.noUpdateCheckIcon,
-                    R.drawable.ic_no_update_check_24,
-                    binding.appName.currentTextColor
-                )
-                DrawableUtils.setIconWithTint(
-                    this,
-                    binding.needsUpdateIcon,
-                    R.drawable.ic_upgrade_black_24dp,
-                    binding.appName.currentTextColor
-                )
-                DrawableUtils.setIconWithTint(
-                    this,
-                    binding.favouriteIcon,
-                    it.favouriteIcon,
-                    binding.appName.currentTextColor
-                )
-                binding.disabledIcon.visibility = if (it.disabled) View.VISIBLE else View.GONE
-                binding.archivedIcon.visibility = if (it.archived) View.VISIBLE else View.GONE
-                binding.noPackagesIcon.visibility =
-                    if (it.noPackages) View.VISIBLE else View.GONE
-                binding.noUpdateCheckIcon.visibility =
-                    if (it.noUpdateCheck) View.VISIBLE else View.GONE
-                binding.needsUpdateIcon.visibility =
-                    if (it.needsUpdate) View.VISIBLE else View.GONE
+                header.setApp(it)
                 detailAppBuildListAdapter =
                     DetailAppBuildListAdapter(this, it.appBuildsByVersionCodeAndStatus)
                 binding.builds.adapter = detailAppBuildListAdapter
@@ -179,7 +160,7 @@ class DetailActivity : AppCompatActivity() {
 
     private fun fetchMetadata(id: String) {
         if (metadataVersionText != null) {
-            binding.metadataVersion.text = metadataVersionText
+            header.setMetadataVersion(metadataVersionText)
             return
         }
         startProgress()
@@ -193,10 +174,10 @@ class DetailActivity : AppCompatActivity() {
                             versionCode, versionName
                         )
                     )
-                    binding.metadataVersion.text = metadataVersionText
+                    header.setMetadataVersion(metadataVersionText)
                 }
                 app!!.name = metadata.appName
-                binding.appName.text = app!!.name
+                header.setAppName(app!!.name)
                 app!!.sourceCode = metadata.sourceCode
                 dbAdapter.updateApp(id, metadata)
                 for (i in 0 until detailAppBuildListAdapter!!.count) {
@@ -211,7 +192,7 @@ class DetailActivity : AppCompatActivity() {
                 detailAppBuildListAdapter!!.notifyDataSetChanged()
             } else if (response.status() == ApiResponse.Status.NOT_FOUND) {
                 metadataVersionText = getString(R.string.metadata_version_none)
-                binding.metadataVersion.text = metadataVersionText
+                header.setMetadataVersion(metadataVersionText)
             } else {
                 Toast.makeText(
                     this@DetailActivity,
@@ -240,7 +221,7 @@ class DetailActivity : AppCompatActivity() {
 
     private fun fetchPublishedVersions(id: String) {
         if (publishedVersionText != null) {
-            binding.publishedVersions.text = publishedVersionText
+            header.setPublishedVersions(publishedVersionText)
             return
         }
         startProgress()
@@ -255,14 +236,14 @@ class DetailActivity : AppCompatActivity() {
                         ) { (versionName, versionCode): PublishedVersions.PublishedPackage ->
                             FormatUtils.formatVersion(versionCode, versionName)
                         }
-                binding.publishedVersions.text = publishedVersionText
+                header.setPublishedVersions(publishedVersionText)
                 dbAdapter.saveNotification(
                     BuildCycle.PUBLISH,
                     AppNotification(id, publishedVersions.packages.maxOf { it.versionCode })
                 )
             } else if (response.status() == ApiResponse.Status.NOT_FOUND) {
                 publishedVersionText = getString(R.string.published_versions_none)
-                binding.publishedVersions.text = publishedVersionText
+                header.setPublishedVersions(publishedVersionText)
             } else {
                 Toast.makeText(
                     this@DetailActivity,
@@ -351,22 +332,17 @@ class DetailActivity : AppCompatActivity() {
     private fun toggleFavourite() {
         app!!.favourite = !app!!.favourite
         dbAdapter.toggleFavourite(app!!.id)
-        DrawableUtils.setIconWithTint(
-            this,
-            binding.favouriteIcon,
-            app!!.favouriteIcon,
-            binding.appName.currentTextColor
-        )
+        header.setFavoriteIcon(app!!)
     }
 
     private fun startProgress() {
         runningFetches.incrementAndGet()
-        binding.progressIndicator.visibility = View.VISIBLE
+        binding.progressIndicator?.visibility = View.VISIBLE
     }
 
     private fun stopProgress() {
         if (runningFetches.decrementAndGet() == 0) {
-            binding.progressIndicator.visibility = View.GONE
+            binding.progressIndicator?.visibility = View.GONE
         }
     }
 
