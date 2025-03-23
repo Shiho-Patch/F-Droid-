@@ -52,7 +52,7 @@
     <string name="metadata_version_unknown">Nejvyšší verze v metadatech: ?</string>
     <string name="metadata_version_none">Nejvyšší verze v metadatech: nenalezena</string>
     <string name="loading_published_versions_failed">Nepodařilo se načíst zveřejněné verze ze služby F-Droid: %s</string>
-    <string name="loading_metadata_versions_failed">Nepodařilo se načíst verze v metadatech z GitLabu: %s</string>
+    <string name="loading_metadata_versions_failed">Nepodařilo se načíst verze v metadatech ze služby GitLab: %s</string>
     <string name="loading_build_log_failed">Načítání protokolu sestavení selhalo: %s</string>
     <string name="action_metadata">Metadata</string>
     <string name="action_source">Zdrojový kód</string>
@@ -135,7 +135,7 @@
     <string name="import_as_favourites">Importovat jako oblíbené</string>
     <string name="import_result">Importováno %d aplikací jako oblíbené</string>
     <string name="update_background_check_category_summary">Monitorovat stav sestavení vašich oblíbených aplikací</string>
-    <string name="notify_publish">Zveřejnit na F-Droid.org</string>
+    <string name="notify_publish">Zveřejněno na F-Droid.org</string>
     <string name="ic_no_update_check_24_label">Kontrola aktualizací je u této aplikace zakázána</string>
     <string name="buildlog_type_always">Vždy</string>
     <string name="bottom_bar_failed">selhalo</string>
