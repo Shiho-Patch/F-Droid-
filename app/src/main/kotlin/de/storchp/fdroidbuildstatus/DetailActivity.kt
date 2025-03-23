@@ -181,12 +181,13 @@ class DetailActivity : AppCompatActivity() {
                 app!!.sourceCode = metadata.sourceCode
                 dbAdapter.updateApp(id, metadata)
                 for (i in 0 until detailAppBuildListAdapter!!.count) {
-                    val appBuild = detailAppBuildListAdapter!!.getItemForPosition(i)
-                    if (appBuild!!.versionName == null) {
-                        appBuild.versionName = metadata.builds
-                            .filter { it.versionCode == appBuild.versionCode }
-                            .map(Metadata.Build::versionName)
-                            .firstOrNull()
+                    detailAppBuildListAdapter!!.getItemForPosition(i)?.let { appBuild ->
+                        if (appBuild.versionName == null) {
+                            appBuild.versionName = metadata.builds
+                                .filter { it.versionCode == appBuild.versionCode }
+                                .map(Metadata.Build::versionName)
+                                .firstOrNull()
+                        }
                     }
                 }
                 detailAppBuildListAdapter!!.notifyDataSetChanged()

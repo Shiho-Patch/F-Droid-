@@ -14,20 +14,14 @@ class DetailAppBuildListAdapter(
     private val context: Activity,
     appBuildsByVersionCodeAndStatus: Map<String, List<AppBuild>>
 ) : BaseAdapter() {
-    private val appBuildsByVersionCodeAndStatus: List<List<AppBuild>>?
-
-    init {
-        this.appBuildsByVersionCodeAndStatus = ArrayList(appBuildsByVersionCodeAndStatus.values)
-    }
+    private val appBuildsByVersionCodeAndStatus = appBuildsByVersionCodeAndStatus.values.toList()
 
     fun getItemForPosition(position: Int): AppBuild? {
-        return appBuildsByVersionCodeAndStatus?.get(
-            position
-        )?.get(0)
+        return appBuildsByVersionCodeAndStatus.getOrNull(position)?.first()
     }
 
     override fun getCount(): Int {
-        return appBuildsByVersionCodeAndStatus?.size ?: 0
+        return appBuildsByVersionCodeAndStatus.size
     }
 
     override fun getItem(position: Int): Any {
@@ -45,12 +39,12 @@ class DetailAppBuildListAdapter(
         if (rowView == null) {
             binding = ItemDetailAppbuildBinding.inflate(inflater, parent, false)
             rowView = binding.root
-            rowView.setTag(binding)
+            rowView.tag = binding
         } else {
             binding = rowView.tag as ItemDetailAppbuildBinding
         }
 
-        val appBuilds = appBuildsByVersionCodeAndStatus!![position]
+        val appBuilds = appBuildsByVersionCodeAndStatus[position]
         val item = appBuilds[0]
         binding.version.text = item.fullVersion
         DrawableUtils.setIconWithTint(
