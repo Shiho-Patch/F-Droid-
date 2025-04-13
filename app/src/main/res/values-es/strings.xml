@@ -18,7 +18,7 @@
     <string name="update_check_title">Comprobar el estado de la compilación periódicamente</string>
     <string name="update_interval_title">Intervalo de actualización</string>
     <string name="notify_favourites_title">Notificar solo las favoritas</string>
-    <string name="notify_favourites_summary_on">Notificar solamente las actualizaciones de estado de compilación de las aplicaciones favoritas</string>
+    <string name="notify_favourites_summary_on">Notificar solo las actualizaciones de la compilación de las aplicaciones favoritas</string>
     <string name="update_interval_1_hour">1 hora</string>
     <string name="update_interval_2_hours">2 horas</string>
     <string name="update_interval_5_hours">5 horas</string>
@@ -36,7 +36,7 @@
     <string name="metadata_version">Versión más alta de los metadatos:
 \n· %s</string>
     <string name="metadata_version_unknown">Versión más alta de los metadatos: ¿\?</string>
-    <string name="loading_metadata_versions_failed">No se pudo cargar la versión de los metadatos desde Gitlab: %s</string>
+    <string name="loading_metadata_versions_failed">No se pudo cargar los metadatos desde Gitlab: %s</string>
     <string name="disabled_icon">La aplicación está deshabilitada</string>
     <string name="needs_update_icon">La aplicación necesita actualizarse</string>
     <string name="build_log">Registro de construcción:</string>
@@ -144,4 +144,13 @@
     <string name="import_as_favourites">Importar como favoritos</string>
     <string name="import_result">%d aplicaciones importadas como favoritas</string>
     <string name="import_no_data">No se han encontrado datos para importar</string>
+    <string name="builds_and_logs">Compilaciones y registros:</string>
+    <string name="backup">Copia de seguridad</string>
+    <string name="menu_import_favorites">Importar favoritas</string>
+    <string name="menu_export_favorits">Exportar favoritas</string>
+    <string name="update_interval_0">desactivar</string>
+    <string name="build_run_type_none">Ninguno</string>
+    <string name="notify_publish">Publicado en F-Droid.org</string>
+    <string name="new_fdroid_publish_of">La versión %1$d de %2$s se publicó en F-Droid</string>
+    <string name="update_background_check_category_summary">Supervisa el estado de tus aplicaciones favoritas</string>
 </resources>
