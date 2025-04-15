@@ -2,8 +2,8 @@
 <resources>
     <string name="update_failed">Theip ar stádas tógála a nuashonrú: %1s</string>
     <string name="status_icon">Deilbhín stádais</string>
-    <string name="action_open">Oscail Mionsonraí An Fheidhmchláir</string>
-    <string name="action_search">Cuardaigh An Feidhmchlár</string>
+    <string name="action_open">Oscail sonraí na haipe</string>
+    <string name="action_search">Cuardach aip</string>
     <string name="action_refresh">Athnuaigh</string>
     <string name="search_hint">Cliceáil do apps</string>
     <string name="new_build_notification">Tógáil Nua F-Droid ar fáil</string>
@@ -67,7 +67,7 @@
     <string name="buildlog_type_ask">Fiafraigh díom i gcónaí</string>
     <string name="buildlog_type_gz">Íosluchtaigh mar .logáil.comhad gz</string>
     <string name="buildlog_type_log">Íosluchtaigh mar .logchomhad</string>
-    <string name="metadata_link_gitlab">Oscail leathanach Gitlab</string>
+    <string name="metadata_link_gitlab">Oscail leathanach GitLab</string>
     <string name="metadata_link_yaml">Oscail comhad yaml raw</string>
     <string name="metadata_link_ask">Fiafraigh díom i gcónaí</string>
     <string name="metadata_link_always">I gcónaí</string>
@@ -96,11 +96,11 @@
     <string name="build_run_type_finished">Tógálacha críochnaithe (build.json)</string>
     <string name="notify_favourites_title">Cuir in iúl do cheanáin amháin</string>
     <string name="metadata_version_none">Leagan meiteashonraí is airde: gan aimsiú</string>
-    <string name="build_status_head_finished">críochnaithe</string>
+    <string name="build_status_head_finished">chríochnaigh</string>
     <string name="channel_description">F-Droid a thógáil cainéal fógartha stádais</string>
-    <string name="loading_metadata_versions_failed">Níorbh fhéidir leaganacha meiteashonraí a luchtú ó Gitlab: %s</string>
+    <string name="loading_metadata_versions_failed">Níorbh fhéidir leaganacha meiteashonraí a luchtú ó GitLab: %s</string>
     <string name="build_status_head_running">ag rith</string>
-    <string name="about_info">Léann an aip seo stádas tógála <b><a href="https://f-droid.org">F-Droid</a></b> ón <b><a href="https://f-droid.org/repo/status/build.json">Críochnaithe</a></b> agus/nó <b><a href="https://f-droid.org/repo/status/running.json">Rith</a></b> timthriallta tógála.<br/> Tá sé ceadúnaithe faoi <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/> Forbairt aipeanna agus Saincheisteanna ar Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
+    <string name="about_info">Léann an aip seo stádas tógála <b><a href="https://f-droid.org">F-Droid</a></b> ón <b><a href="https://f-droid.org/repo/status/build.json">Críochnaithe</a></b> agus/nó <b><a href="https://f-droid.org/repo/status/running.json">Rith</a></b> timthriallta tógála.<br/> Tá sé ceadúnaithe faoi <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/> Forbairt aipeanna agus Saincheisteanna ar Chóid: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
     <string name="build_log_not_found">Tóg logchomhad gan aimsiú</string>
     <string name="build_status_head_running_command">rith %s</string>
     <string name="build_status_head_finished_command">críochnaithe %s</string>
@@ -140,7 +140,7 @@
     <string name="no_update_check_icon">Níl seiceáil nuashonraithe socraithe ag an aip</string>
     <string name="build_status_head_update">nuashonrú</string>
     <string name="update_background_check_category_summary">Monatóireacht a dhéanamh ar stádas tógála na n-aipeanna is fearr leat</string>
-    <string name="notify_publish">Foilsigh ar F-Droid.org</string>
+    <string name="notify_publish">Foilsithe ar F-Droid.org</string>
     <string name="new_fdroid_publish_of">Foilsíodh leagan %1$d de %2$s ar F-Droid</string>
     <string name="website_build_status_running">ag rith faoi láthair</string>
     <string name="load_website_build_status_failed">Theip ar lódáil stádas tógála an tsuímh Ghréasáin: %s</string>
