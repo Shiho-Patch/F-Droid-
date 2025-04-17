@@ -2,7 +2,7 @@
 <resources>
     <string name="update_failed">Yapı durumu güncellenemedi: %1s</string>
     <string name="status_icon">Durum simgesi</string>
-    <string name="action_open">Uygulama Detaylarını Aç</string>
+    <string name="action_open">Uygulama detaylarını aç</string>
     <string name="action_search">Uygulama Ara</string>
     <string name="favourite_icon">Favori gösterge</string>
     <string name="action_refresh">Yenile</string>
