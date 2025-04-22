@@ -7,7 +7,7 @@ F-Droid yapı durumu API'si için Android Uygulaması.
 - Bir uygulamanın yayınlanmış sürümlerini gösterir
 - Bir uygulamanın güncellemeye ihtiyacı olup olmadığını veya devre dışı bırakılıp bırakılmadığını gösterir
 - Sıralama için uygulamaları favori olarak işaretleyin
-- İsteğe bağlı olarak yalnızca favori uygulamalarınız için yeni derleme durumu hakkında bildirim
+- Favori uygulamalarınızın yeni derleme ve yayınlamaları hakkında bildirim
 
 F-Droid API kullanılır:
 
