@@ -150,7 +150,7 @@
     <string name="menu_import_favorites">Importer les favoris</string>
     <string name="update_interval_0">désactivé</string>
     <string name="build_run_type_none">Aucun</string>
-    <string name="notify_publish">Publier sur F-Droid.org</string>
+    <string name="notify_publish">Publié sur F-Droid.org</string>
     <string name="update_background_check_category_summary">Suivez le statut de construction de vos applications favorites</string>
     <string name="new_fdroid_publish_of">La version %1$d de %2$s a été publiée sur F-Droid</string>
 </resources>
