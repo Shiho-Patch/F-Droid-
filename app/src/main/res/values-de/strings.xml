@@ -148,7 +148,7 @@
     <string name="menu_import_favorites">Favoriten importieren</string>
     <string name="menu_export_favorits">Favoriten exportieren</string>
     <string name="build_run_type_none">Nichts</string>
-    <string name="notify_publish">Auf F-Droid.org veröffentlichen</string>
+    <string name="notify_publish">Auf F-Droid.org veröffentlicht</string>
     <string name="new_fdroid_publish_of">Version %1$d von %2$s wurde auf F-Droid veröffentlicht</string>
     <string name="update_background_check_category_summary">Buildstatus deiner favorisierten Apps beobachten</string>
     <string name="update_interval_0">aus</string>
