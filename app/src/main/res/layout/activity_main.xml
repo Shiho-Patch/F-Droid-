@@ -34,13 +34,13 @@
             android:layout_height="match_parent"
             android:id="@+id/build_list"
             app:layoutManager="LinearLayoutManager"
-            android:clipToPadding="false"
             android:scrollX="0px"
             android:scrollY="0px"
             android:scrollbarAlwaysDrawVerticalTrack="true"
             android:scrollbarSize="15dp"
             android:scrollbarStyle="outsideOverlay"
             android:scrollbars="vertical" />
+        <!--android:clipToPadding="false"-->
 
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 

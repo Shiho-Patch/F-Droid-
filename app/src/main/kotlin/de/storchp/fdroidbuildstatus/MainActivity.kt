@@ -117,7 +117,7 @@ class MainActivity : AppCompatActivity() {
                 innerPadding.left,
                 innerPadding.top,
                 innerPadding.right,
-                innerPadding.bottom.plus(100)
+                innerPadding.bottom, //.plus(100)
             )
             windowInsets
         }
