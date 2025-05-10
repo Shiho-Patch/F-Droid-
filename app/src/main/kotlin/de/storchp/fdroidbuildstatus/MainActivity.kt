@@ -95,13 +95,6 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
-//        ViewCompat.setOnApplyWindowInsetsListener(binding.contentMain.toolbar) { v, windowInsets ->
-//            val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
-//            v.updateLayoutParams<MarginLayoutParams> {
-//                topMargin = insets.top
-//            }
-//            WindowInsetsCompat.CONSUMED
-//        }
         ViewCompat.setOnApplyWindowInsetsListener(binding.progressIndicator) { v, windowInsets ->
             val innerPadding = windowInsets.getInsets(
                 WindowInsetsCompat.Type.systemBars()
@@ -614,7 +607,6 @@ class MainActivity : AppCompatActivity() {
             }
 
             override fun onMenuItemActionCollapse(arg0: MenuItem): Boolean {
-                // fix #17
                 invalidateOptionsMenu()
                 return true
             }
