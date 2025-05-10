@@ -149,7 +149,7 @@ class DetailActivity : AppCompatActivity() {
                 binding.builds.onItemClickListener =
                     OnItemClickListener { _: AdapterView<*>?, _: View?, position: Int, _: Long ->
                         onBuildSelected(
-                            detailAppBuildListAdapter!!.getItemForPosition(position)
+                            detailAppBuildListAdapter!!.getItemForPosition(position - 1)
                         )
                     }
                 fetchPublishedVersions(it.id)
@@ -208,7 +208,7 @@ class DetailActivity : AppCompatActivity() {
     }
 
     private fun onBuildSelected(selectedAppBuild: AppBuild?) {
-        if (selectedAppBuild!!.buildCycle.isUpdatable) {
+        if (selectedAppBuild?.buildCycle?.isUpdatable == true) {
             startActivity(
                 Intent(this, BuildlogActivity::class.java)
                     .putExtra(EXTRA_BUILD_ITEM_ID, app!!.id)
