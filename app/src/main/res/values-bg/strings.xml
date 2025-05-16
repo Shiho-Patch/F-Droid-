@@ -26,7 +26,7 @@
     <string name="build_status_start">Започнете:</string>
     <string name="loading_published_versions_failed">Не е възможно да се заредят публикувани версии от F-Droid: %s</string>
     <string name="add_not_found_app_as_favourite">Приложение с идентификатор \"%s\" не е намерено. Сигурни ли сте, че искате да го добавите като любимо?</string>
-    <string name="new_build_notification_favs">Нова версия на F-Droid с %d любими приложения</string>
+    <string name="new_build_notification_favs">Нова версия на F-Droid с %d любими програми</string>
     <string name="update_interval_48_hours">48 часа</string>
     <string name="load_update_failed">Неуспешно зареждане на update.json: %s</string>
     <string name="about_last_update_build_label">Последна актуализация на build.json:</string>
@@ -85,7 +85,7 @@
     <string name="ic_build_24_label">Цикъл на изграждане</string>
     <string name="build_status_end">Край:</string>
     <string name="bottom_bar_update">актуализация</string>
-    <string name="action_open">Отваряне на Подробности за приложението</string>
+    <string name="action_open">Отваряне на подробности за приложението</string>
     <string name="metadata_link_ask">Винаги питайте</string>
     <string name="disabled_icon">Приложението е деактивирано</string>
     <string name="ic_error_outline_24px_label">Неуспешно изграждане, незавършен цикъл на изграждане</string>
@@ -101,7 +101,7 @@
     <string name="metadata_version_unknown">Най-висока версия на метаданните: ?</string>
     <string name="about_last_update_running_label">Последна актуализация на running.json:</string>
     <string name="bug_report">Докладване на грешка</string>
-    <string name="action_search">Приложение за търсене</string>
+    <string name="action_search">Търсене на приложение</string>
     <string name="error_crash_title">%1$s катастрофира</string>
     <string name="published_versions">Публикувани версии:</string>
     <string name="bottom_bar_success">успех</string>
@@ -122,7 +122,7 @@
     <string name="bottom_bar_needs_update">има нужда от актуализация</string>
     <string name="build_log_not_found">Дневникът за изграждане не е намерен</string>
     <string name="general_settings_category_title">Общи настройки</string>
-    <string name="favourite_icon">Любим индикатор</string>
+    <string name="favourite_icon">Любим показател</string>
     <string name="build_cycle_all">всички цикли</string>
     <string name="not_now">Не сега</string>
     <string name="no_packages_icon">Приложението няма апликации</string>

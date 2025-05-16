@@ -131,7 +131,7 @@
     <string name="bottom_bar_archived">archivé</string>
     <string name="bottom_bar_needs_update">a besoin d\'une mise à jour</string>
     <string name="bottom_bar_no_packages">pas de colis</string>
-    <string name="bottom_bar_disabled">désactivé</string>
+    <string name="bottom_bar_disabled">handicapé</string>
     <string name="action_download_buildlog">Télécharger le journal de bord</string>
     <string name="buildlog_title">Journal de bord : %s</string>
     <string name="settings_night_mode_title">IU thème</string>
