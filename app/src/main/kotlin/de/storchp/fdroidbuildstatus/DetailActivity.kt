@@ -338,12 +338,12 @@ class DetailActivity : AppCompatActivity() {
 
     private fun startProgress() {
         runningFetches.incrementAndGet()
-        binding.progressIndicator?.visibility = View.VISIBLE
+        binding.progressBar.visibility = View.VISIBLE
     }
 
     private fun stopProgress() {
         if (runningFetches.decrementAndGet() == 0) {
-            binding.progressIndicator?.visibility = View.GONE
+            binding.progressBar.visibility = View.GONE
         }
     }
 

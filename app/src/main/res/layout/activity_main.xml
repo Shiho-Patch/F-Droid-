@@ -8,18 +8,12 @@
     tools:context="de.storchp.fdroidbuildstatus.MainActivity"
     tools:showIn="@layout/activity_main">
 
-    <com.google.android.material.progressindicator.CircularProgressIndicator
-        android:progress="75"
-        android:id="@+id/progressIndicator"
-        android:layout_width="wrap_content"
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentTop="true"
-        android:layout_centerHorizontal="true"
-        app:trackColor="@color/colorPrimary"
-        app:indicatorColor="@color/colorPrimaryDark"
-        app:trackCornerRadius="10dp"
-        app:indicatorSize="100dp"
-        app:trackThickness="10dp"
+        style="?android:attr/progressBarStyleHorizontal"
         android:indeterminate="true"
         android:visibility="gone" />
 
@@ -27,7 +21,8 @@
         android:id="@+id/pullToRefresh"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_margin="10dp">
+        android:layout_margin="10dp"
+        android:layout_below="@+id/progressBar">
 
         <androidx.recyclerview.widget.RecyclerView
             android:layout_width="match_parent"
@@ -40,7 +35,6 @@
             android:scrollbarSize="15dp"
             android:scrollbarStyle="outsideOverlay"
             android:scrollbars="vertical" />
-        <!--android:clipToPadding="false"-->
 
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 

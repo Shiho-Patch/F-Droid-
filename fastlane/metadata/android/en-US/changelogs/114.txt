@@ -1,0 +1,3 @@
+- Fix: edge-to-edge mode and progress bar
+- Updated translations
+- Updated dependencies

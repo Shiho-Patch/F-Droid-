@@ -14,7 +14,6 @@ import android.util.TypedValue
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
-import android.view.ViewGroup.MarginLayoutParams
 import android.widget.AdapterView
 import android.widget.AdapterView.OnItemClickListener
 import android.widget.AdapterView.OnItemLongClickListener
@@ -31,7 +30,6 @@ import androidx.appcompat.widget.SearchView
 import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.updateLayoutParams
 import androidx.recyclerview.widget.ConcatAdapter
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -95,7 +93,7 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
-        ViewCompat.setOnApplyWindowInsetsListener(binding.progressIndicator) { v, windowInsets ->
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, windowInsets ->
             val innerPadding = windowInsets.getInsets(
                 WindowInsetsCompat.Type.systemBars()
                         or WindowInsetsCompat.Type.displayCutout()
@@ -104,29 +102,9 @@ class MainActivity : AppCompatActivity() {
                 innerPadding.left,
                 innerPadding.top,
                 innerPadding.right,
-                v.paddingBottom
+                innerPadding.bottom,
             )
             windowInsets
-        }
-        ViewCompat.setOnApplyWindowInsetsListener(binding.buildList) { v, windowInsets ->
-            val innerPadding = windowInsets.getInsets(
-                WindowInsetsCompat.Type.systemBars()
-                        or WindowInsetsCompat.Type.displayCutout()
-            )
-            v.setPadding(
-                innerPadding.left,
-                innerPadding.top,
-                innerPadding.right,
-                innerPadding.bottom, //.plus(100)
-            )
-            windowInsets
-        }
-        ViewCompat.setOnApplyWindowInsetsListener(binding.chipScrollView) { v, windowInsets ->
-            val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.updateLayoutParams<MarginLayoutParams> {
-                bottomMargin = insets.bottom
-            }
-            WindowInsetsCompat.CONSUMED
         }
         setContentView(binding.root)
 
@@ -564,7 +542,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun startProgress() {
         runningFetches.incrementAndGet()
-        binding.progressIndicator.visibility = View.VISIBLE
+        binding.progressBar.visibility = View.VISIBLE
         binding.pullToRefresh.isEnabled = false
         binding.chipCycle.isEnabled = false
         binding.chipStatus.isEnabled = false
@@ -577,7 +555,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun stopProgress() {
         if (runningFetches.decrementAndGet() == 0) {
-            binding.progressIndicator.visibility = View.GONE
+            binding.progressBar.visibility = View.GONE
             binding.pullToRefresh.isEnabled = true
             binding.chipCycle.isEnabled = true
             binding.chipStatus.isEnabled = true

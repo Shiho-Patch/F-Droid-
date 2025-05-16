@@ -1,0 +1,3 @@
+- Fix: Rand-zu-Rand-Modus und Fortschrittsanzeige
+- Übersetzungen aktualisiert
+- Abhängigkeiten aktualisiert

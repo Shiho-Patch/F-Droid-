@@ -253,11 +253,11 @@ class BuildlogActivity : AppCompatActivity() {
     }
 
     private fun startProgress() {
-        binding.progressIndicator.visibility = View.VISIBLE
+        binding.progressBar.visibility = View.VISIBLE
     }
 
     private fun stopProgress() {
-        binding.progressIndicator.visibility = View.GONE
+        binding.progressBar.visibility = View.GONE
     }
 
 }
