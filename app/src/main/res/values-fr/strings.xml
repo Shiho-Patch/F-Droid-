@@ -48,7 +48,7 @@
     <string name="notify_favourites_summary_on">Notifier uniquement les mises à jour de l\'état de constructions des applications favorites</string>
     <string name="update_background_check_category_title">Vérification en arrière-plan</string>
     <string name="about_version">Version :</string>
-    <string name="about_info">Cette App lit l\'état de <b><a href="https://f-droid.org">F-Droid</a></b> des cycles de construction <b><a href="https://f-droid.org/repo/status/build.json">Terminés</a></b> et/ou <b><a href="https://f-droid.org/repo/status/running.json">En cours</a></b>.<br/> Elle est sous licence <b><a href="http://choosealicense.com/licenses/mit/">MIT</a></b>.<br/>Développement de l\'applications et suivis de problèmes sur Codeberg : <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
+    <string name="about_info">Cette App lit l\'état de <b><a href="https://f-droid.org">F-Droid</a></b> des cycles de construction <b><a href="https://f-droid.org/repo/status/build.json">Terminés</a></b> et/ou <b><a href="https://f-droid.org/repo/status/running.json">En cours</a></b>.<br /> Elle est sous licence <b><a href="http://choosealicense.com/licenses/mit/">MIT</a></b>.<br />Développement de l\'applications et suivis de problèmes sur Codeberg : <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
     <string name="about_last_update_build_label">Dernière mise à jour de build.json :</string>
     <string name="about_last_update_running_label">Dernière mise à jour de running.json :</string>
     <string name="load_update_failed">Impossible de charger update.json : %s</string>
@@ -102,8 +102,7 @@
     <string name="bottom_bar_running">en cours de route</string>
     <string name="bottom_bar_favorite">favori</string>
     <string name="build_log_not_found">Journal de construction non trouvé</string>
-    <string name="build_status_head_running_command">%s en cours</string>
-    <string name="build_status_head_finished_command">%s terminé</string>
+    <string name="build_status_head_running_command">\"%s\" en cours</string>
     <string name="build_status_all">Tous les états</string>
     <string name="clear_filter">Effacer le filtre</string>
     <string name="build_cycle_all">Tous les cycles</string>

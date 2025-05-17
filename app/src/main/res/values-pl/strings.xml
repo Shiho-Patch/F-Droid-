@@ -45,7 +45,7 @@
     <string name="loading_build_log_failed">Ładowanie dziennika budowy nie powiodło się: %s</string>
     <string name="loading_published_versions_failed">Nie można załadować opublikowanych wersji z F-Droid: %s</string>
     <string name="about_version">Wersja:</string>
-    <string name="about_info">Ta aplikacja odczytuje status kompilacji <b><a href="https://f-droid.org">F-Droid</a></b> z <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> i/lub <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> cykli budowania.<br/> \u0020Jest on licencjonowany na mocy <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/> \u0020Rozwój aplikacji i problemy na Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. \u0020</string>
+    <string name="about_info">Ta aplikacja odczytuje status kompilacji <b><a href="https://f-droid.org">F-Droid</a></b> z <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> i/lub <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> cykli budowania.<br /> \u0020Jest on licencjonowany na mocy <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br /> \u0020Rozwój aplikacji i problemy na Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. \u0020</string>
     <string name="about_last_update_build_label">Ostatnia aktualizacja build.json:</string>
     <string name="about_last_update_running_label">Ostatnia aktualizacja running.json:</string>
     <string name="build_status_head_finished">zakończono</string>
@@ -102,8 +102,7 @@
     <string name="bottom_bar_failed">awaria</string>
     <string name="bottom_bar_favorite">ulubiona</string>
     <string name="build_log_not_found">Nie znaleziono dziennika budowy</string>
-    <string name="build_status_head_running_command">bieżący %s</string>
-    <string name="build_status_head_finished_command">zakończony %s</string>
+    <string name="build_status_head_running_command">bieżący \"%s\"</string>
     <string name="clear_filter">czysty filtr</string>
     <string name="build_status_all">wszystkie stany</string>
     <string name="build_cycle_all">wszystkie cykle</string>

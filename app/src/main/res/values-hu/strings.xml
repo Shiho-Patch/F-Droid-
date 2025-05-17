@@ -59,7 +59,7 @@
     <string name="load_index_success">%d alkalmazás betöltve a tároló indexéből.</string>
     <string name="channel_name">Általános</string>
     <string name="about_version">Verzió:</string>
-    <string name="about_info">Ez az alkalmazás beolvassa az <b><a href="https://f-droid.org">F-Droid</a></b> összeállítási állapotát a <b><a href="https://f-droid.org/repo/status/ build.json">Kész</a></b> vagy <b><a href="https://f-droid.org/repo/ status/running.json">Futó</a></b> összeállítási ciklusokból.<br/> <b> <a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b> alatt licencelt.<br/>Alkalmazásfejlesztés és hibajegyek a Codebergen: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
+    <string name="about_info">Ez az alkalmazás beolvassa az <b><a href="https://f-droid.org">F-Droid</a></b> összeállítási állapotát a <b><a href="https://f-droid.org/repo/status/ build.json">Kész</a></b> vagy <b><a href="https://f-droid.org/repo/ status/running.json">Futó</a></b> összeállítási ciklusokból.<br /> <b> <a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b> alatt licencelt.<br />Alkalmazásfejlesztés és hibajegyek a Codebergen: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
     <string name="about_last_update_build_label">A legutóbbi frissítés build.json fájlja:</string>
     <string name="about_last_update_running_label">A legutóbbi frissítés running.json fájlja:</string>
     <string name="build_status_start">Kezdés:</string>
@@ -102,8 +102,7 @@
     <string name="bottom_bar_failed">sikertelen</string>
     <string name="bottom_bar_favorite">kedvenc</string>
     <string name="build_log_not_found">Az összeállítási napló nem található</string>
-    <string name="build_status_head_running_command">a(z) %s futtatása</string>
-    <string name="build_status_head_finished_command">a(z) %s elkészült</string>
+    <string name="build_status_head_running_command">a(z) „%s” futtatása</string>
     <string name="clear_filter">szűrő törlése</string>
     <string name="build_cycle_all">összes ciklus</string>
     <string name="build_status_all">összes állapot</string>

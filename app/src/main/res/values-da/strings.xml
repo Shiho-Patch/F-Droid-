@@ -102,8 +102,7 @@
     <string name="bottom_bar_failed">fejl</string>
     <string name="bottom_bar_favorite">favorit</string>
     <string name="build_log_not_found">Build log ikke fundet</string>
-    <string name="build_status_head_running_command">kører %s</string>
-    <string name="build_status_head_finished_command">afsluttet %s</string>
+    <string name="build_status_head_running_command">kører \"%s\"</string>
     <string name="clear_filter">klart filter</string>
     <string name="build_status_all">alle stater</string>
     <string name="status_filter">bygge status</string>

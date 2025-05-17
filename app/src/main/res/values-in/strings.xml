@@ -100,10 +100,9 @@
     <string name="not_now">Tidak sekarang</string>
     <string name="load_index_question">Untuk meningkatkan hasil pencarian dan nama tampilan aplikasi, Anda dapat mengunduh indeks repo F-Droid (&gt; 5MB). Ini bisa dilakukan nanti melalui menu.</string>
     <string name="load_index_success">Memuat %d aplikasi dari indeks repositori.</string>
-    <string name="about_info">Aplikasi ini membaca <b><a href="https://f-droid.org">F-Droid</a></b> membangun status dari <b><a href="https://f-droid.org/repo/status/build.json">Selesai</a></b> dan/atau <b><a href="https://f-droid.org/repo/status/running.json">Berlari</a></b> membangun siklus.<br/> Ini dilisensikan di bawah <b><a href="http://choosealicense.com/licenses/mit/">MIT-Lisensi</a></b>.<br/> Pengembangan aplikasi dan Masalah Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
+    <string name="about_info">Aplikasi ini membaca <b><a href="https://f-droid.org">F-Droid</a></b> membangun status dari <b><a href="https://f-droid.org/repo/status/build.json">Selesai</a></b> dan/atau <b><a href="https://f-droid.org/repo/status/running.json">Berlari</a></b> membangun siklus.<br /> Ini dilisensikan di bawah <b><a href="http://choosealicense.com/licenses/mit/">MIT-Lisensi</a></b>.<br /> Pengembangan aplikasi dan Masalah Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
     <string name="build_log_not_found">Build log tidak ditemukan</string>
-    <string name="build_status_head_running_command">berjalan %s</string>
-    <string name="build_status_head_finished_command">selesai %s</string>
+    <string name="build_status_head_running_command">berjalan \"%s\"</string>
     <string name="clear_filter">filter bening</string>
     <string name="build_cycle_all">semua siklus</string>
     <string name="build_status_all">semua negara bagian</string>

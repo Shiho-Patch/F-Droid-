@@ -34,7 +34,6 @@
     <string name="build_status_last_modified">Модифицирано:</string>
     <string name="build_cycle">цикъл на изграждане</string>
     <string name="action_website_build_status">Статус на изграждане на уебсайта</string>
-    <string name="build_status_head_finished_command">завършен %s</string>
     <string name="ic_star_border_24px_label">Няма любимо приложение</string>
     <string name="action_legend">Легенда</string>
     <string name="metadata_version">Най-високата версия на метаданните:
@@ -67,10 +66,10 @@
     <string name="action_refresh">Обновяване</string>
     <string name="website_build_status_info">Текущо състояние на внедряването на уебсайта.</string>
     <string name="build_status_head_finished">завършен</string>
-    <string name="about_info">Това приложение чете <b><a href="https://f-droid.org">F-Droid</a></b> статус на изграждане от <b><a href="https://f-droid.org/repo/status/build.json">Завършен</a></b> и/или <b><a href="https://f-droid.org/repo/status/running.json">Работещ</a></b> цикли за изграждане.<br/> Той е лицензиран под <b><a href="http://choosealicense.com/licenses/mit/">MIT-Лиценз</a></b>.<br/> Разработване на приложения и проблеми в Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
+    <string name="about_info">Това приложение чете <b><a href="https://f-droid.org">F-Droid</a></b> статус на изграждане от <b><a href="https://f-droid.org/repo/status/build.json">Завършен</a></b> и/или <b><a href="https://f-droid.org/repo/status/running.json">Работещ</a></b> цикли за изграждане.<br /> Той е лицензиран под <b><a href="http://choosealicense.com/licenses/mit/">MIT-Лиценз</a></b>.<br /> Разработване на приложения и проблеми в Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
     <string name="ic_disabled_by_default_black_24dp_label">Деактивирано приложение</string>
     <string name="download">Изтегляне</string>
-    <string name="build_status_head_running_command">работи %s</string>
+    <string name="build_status_head_running_command">работи \"%s\"</string>
     <string name="buildlog_type_log">Изтегляне като .log файл</string>
     <string name="bottom_bar_no_update_check">без проверка за актуализация</string>
     <string name="ic_check_24px_label">Успешно изграждане</string>

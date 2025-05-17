@@ -22,7 +22,7 @@
     <string name="update_check_title">Verificați periodic starea compilației</string>
     <string name="build_status_last_modified">Modificat:</string>
     <string name="about_version">Versiunea:</string>
-    <string name="about_info">Această aplicație citește starea de compilație <b><a href="https://f-droid.org">F-Droid</a></b> din <b><a href="https://f-droid.org/repo/status/build.json">Terminarea</a></b> și/sau <b><a href="https://f-droid.org/repo/status/running.json">Executarea</a></b> ciclurilor de compilație.<br/> Este licențiată sub <b><a href="http://choosealicense.com/licenses/mit/">Licența MIT</a></b>.<br/> Dezvoltarea aplicației și Probleme pe Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
+    <string name="about_info">Această aplicație citește starea de compilație <b><a href="https://f-droid.org">F-Droid</a></b> din <b><a href="https://f-droid.org/repo/status/build.json">Terminarea</a></b> și/sau <b><a href="https://f-droid.org/repo/status/running.json">Executarea</a></b> ciclurilor de compilație.<br /> Este licențiată sub <b><a href="http://choosealicense.com/licenses/mit/">Licența MIT</a></b>.<br /> Dezvoltarea aplicației și Probleme pe Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
     <string name="about_last_update_build_label">Ultima actualizare build.json:</string>
     <string name="about_last_update_running_label">Ultima actualizare running.json:</string>
     <string name="channel_name">Generalități</string>
@@ -102,8 +102,7 @@
     <string name="bottom_bar_build">construcție</string>
     <string name="bottom_bar_running">rulează</string>
     <string name="build_log_not_found">Nu s-a găsit jurnalul de compilație</string>
-    <string name="build_status_head_running_command">rulează %s</string>
-    <string name="build_status_head_finished_command">finalizat %s</string>
+    <string name="build_status_head_running_command">rulează \"%s\"</string>
     <string name="clear_filter">filtru clar</string>
     <string name="build_cycle_all">toate ciclurile</string>
     <string name="build_status_all">toate stările</string>

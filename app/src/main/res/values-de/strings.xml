@@ -13,7 +13,7 @@
     <string name="channel_description">F-Droid Buildstatus Benachrichtigungskanal</string>
     <string name="action_about">Über</string>
     <string name="about_version">Version:</string>
-    <string name="about_info">Diese App liest den <b><a href="https://f-droid.org">F-Droid</a></b> Buildstatus von dem <b><a href="https://f-droid.org/repo/status/build.json">abgeschlossenen</a></b> und/oder <b><a href="https://f-droid.org/repo/status/running.json">laufenden</a></b> Buildzyklus.<br/>Sie ist lizenziert unter <b><a href="http://choosealicense.com/licenses/mit/">MIT-Lizenz</a></b>.<br/>App Entwicklung und Issues auf Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
+    <string name="about_info">Diese App liest den <b><a href="https://f-droid.org">F-Droid</a></b> Buildstatus von dem <b><a href="https://f-droid.org/repo/status/build.json">abgeschlossenen</a></b> und/oder <b><a href="https://f-droid.org/repo/status/running.json">laufenden</a></b> Buildzyklus.<br />Sie ist lizenziert unter <b><a href="http://choosealicense.com/licenses/mit/">MIT-Lizenz</a></b>.<br />App Entwicklung und Issues auf Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
     <string name="about_last_update_build_label">Letzte Aktualisierung build.json:</string>
     <string name="about_last_update_running_label">Letzte Aktualisierung running.json:</string>
     <string name="app_info_title">Über</string>
@@ -101,8 +101,7 @@
     <string name="bottom_bar_running">laufend</string>
     <string name="bottom_bar_failed">fehlerhaft</string>
     <string name="build_log_not_found">Build-Protokoll nicht gefunden</string>
-    <string name="build_status_head_finished_command">beendet %s</string>
-    <string name="build_status_head_running_command">laufend %s</string>
+    <string name="build_status_head_running_command">laufend \"%s\"</string>
     <string name="clear_filter">Filter entfernen</string>
     <string name="build_cycle_all">Alle Zyklen</string>
     <string name="build_cycle">Buildzyklus</string>
