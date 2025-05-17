@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_info">Esse app lê o estado de compilação do <b><a href="https://f-droid.org">F-Droid</a></b> dos ciclos de compilação <b><a href="https://f-droid.org/repo/status/build.json">concluídos</a></b> e/ou <b><a href="https://f-droid.org/repo/status/running.json">em execução.</a></b><br /> O app é licenciado sob a licença <b><a href="http://choosealicense.com/licenses/mit/">\"MIT-License\"</a></b>.<br /> O desenvolvimento e relatórios de problemas são feitos no Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
+    <string name="about_info">Esse app lê o estado de compilação do <b><a href="https://f-droid.org">F-Droid</a></b> dos ciclos de compilação <b><a href="https://f-droid.org/repo/status/build.json">concluídos</a></b> e/ou <b><a href="https://f-droid.org/repo/status/running.json">em execução.</a></b><br/> O app é licenciado sob a licença <b><a href="http://choosealicense.com/licenses/mit/">\"MIT-License\"</a></b>.<br/> O desenvolvimento e relatórios de problemas são feitos no Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
     <string name="notify_favourites_title">Notificar somente para os favoritos</string>
     <string name="update_background_check_category_summary">Monitore o estado de compilação dos seus apps favoritos</string>
     <string name="notify_favourites_summary_on">Notificar somente atualizações de estado e compilado de apps favoritos</string>
@@ -12,7 +12,7 @@
     <string name="loading_published_versions_failed">Não foi possível carregar as versões publicadas no F-Droid: %s</string>
     <string name="builds_and_logs">Compilações e registros:</string>
     <string name="buildlog_type">Tipo dos registros de compilação</string>
-    <string name="build_status_head_running_command">\"%s\" em execução</string>
+    <string name="build_status_head_running_command">executando \"%s\"</string>
     <string name="loading_metadata_versions_failed">Não foi possível versões dos metadados no GitLab: %s</string>
     <string name="backup">Backup</string>
     <string name="menu_import_favorites">Importar os favoritos</string>
@@ -71,6 +71,7 @@
     <string name="bottom_bar_failed">falhas</string>
     <string name="bottom_bar_favorite">favoritos</string>
     <string name="build_log_not_found">Registros de compilação não encontrados</string>
+    <string name="build_status_head_finished_command">%s concluído</string>
     <string name="build_cycle">ciclo de compilação</string>
     <string name="status_filter">estado</string>
     <string name="clear_filter">limpar filtro</string>
