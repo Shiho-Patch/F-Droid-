@@ -12,7 +12,7 @@
     <string name="loading_published_versions_failed">Não foi possível carregar as versões publicadas no F-Droid: %s</string>
     <string name="builds_and_logs">Compilações e registros:</string>
     <string name="buildlog_type">Tipo dos registros de compilação</string>
-    <string name="build_status_head_running_command">%s em execução</string>
+    <string name="build_status_head_running_command">executando \"%s\"</string>
     <string name="loading_metadata_versions_failed">Não foi possível versões dos metadados no GitLab: %s</string>
     <string name="backup">Backup</string>
     <string name="menu_import_favorites">Importar os favoritos</string>
