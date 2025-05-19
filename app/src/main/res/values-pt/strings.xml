@@ -27,12 +27,12 @@
     <string name="about_last_update_running_label">Última atualização do running.json:</string>
     <string name="build_run_type_merged">Juntar ambos (build e running.json)</string>
     <string name="load_index_success">Carregados %d apps do índice do repositório.</string>
-    <string name="metadata_link_gitlab">Abrir página do Gitlab</string>
+    <string name="metadata_link_gitlab">Abrir página do GitLab</string>
     <string name="import_result">Importados %d aplicativos como favoritos</string>
     <string name="build_run_type_update">Atualização (update.json)</string>
     <string name="ic_upgrade_black_24dp_label">App precisa de atualização / ciclo de atualização</string>
     <string name="bottom_bar_running">executando</string>
-    <string name="about_info">Este app lê o status de compilação dos ciclos de compilação <b><a href="https://f-droid.org/repo/status/build.json">Finalizados</a></b> e/ou <b><a href="https://f-droid.org/repo/status/running.json">Em execução</a></b> do <b><a href="https://f-droid.org">F-Droid</a></b> . É licenciado como <b><a href="http://choosealicense.com/licenses/mit/">MIT</a></b>.<br />. O desenvolvimento do app e relatórios de problemas estão no Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
+    <string name="about_info">Este app lê o status de compilação dos ciclos de compilação <b><a href="https://f-droid.org/repo/status/build.json">Finalizados</a></b> e/ou <b><a href="https://f-droid.org/repo/status/running.json">Em execução</a></b> do <b><a href="https://f-droid.org">F-Droid</a></b> . É licenciado como <b><a href="http://choosealicense.com/licenses/mit/">MIT</a></b>.<br/>. O desenvolvimento do app e relatórios de problemas estão no Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
     <string name="load_index_question">Para melhorar os resultados de busca e nomes apresentados no app, você pode baixar o índice do repositório do F-Droid (&gt;5MB). Isso pode ser feito depois pelo menu.</string>
     <string name="ic_error_outline_24px_label">Compilação com falha, ciclo de compilação incompleto</string>
     <string name="update_interval_title">Intervalo de atualização</string>
@@ -59,7 +59,7 @@
     <string name="metadata_version_unknown">Maior versão de metadados: ?</string>
     <string name="metadata_version_none">Maior versão de metadados: não encontrada</string>
     <string name="loading_published_versions_failed">Não foi possível carregar a lista de versões publicadas do F-Droid: %s</string>
-    <string name="loading_metadata_versions_failed">Não foi possível carregar as versões dos metadados do Gitlab: %s</string>
+    <string name="loading_metadata_versions_failed">Não foi possível carregar as versões dos metadados do GitLab: %s</string>
     <string name="loading_build_log_failed">Falha ao carregar o log de compilação: %s</string>
     <string name="action_metadata">Metadados</string>
     <string name="action_source">Código-fonte</string>
@@ -148,7 +148,7 @@
     <string name="menu_export_favorits">Exportar favoritos</string>
     <string name="update_interval_0">desligado</string>
     <string name="build_run_type_none">Nenhum</string>
-    <string name="notify_publish">Publicar no F-Droid.org</string>
+    <string name="notify_publish">Publicado em F-Droid.org</string>
     <string name="update_background_check_category_summary">Monitore o status de compilação dos seus apps favoritos</string>
     <string name="new_fdroid_publish_of">Versão %1$d do %2$s foi publicada no F-Droid</string>
 </resources>
