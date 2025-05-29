@@ -1,0 +1,3 @@
+- Fix: Listelement teilweise durch Filter verdeckt
+- Übersetzungen aktualisiert
+- Abhängigkeiten aktualisiert

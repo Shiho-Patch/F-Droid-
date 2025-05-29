@@ -1,0 +1,3 @@
+- Fix: list item partially hidden by filter
+- Updated translations
+- Updated dependencies

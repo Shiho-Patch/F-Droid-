@@ -25,9 +25,11 @@
         android:layout_below="@+id/progressBar">
 
         <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/build_list"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:id="@+id/build_list"
+            android:clipToPadding="false"
+            android:paddingBottom="40dp"
             app:layoutManager="LinearLayoutManager"
             android:scrollX="0px"
             android:scrollY="0px"
