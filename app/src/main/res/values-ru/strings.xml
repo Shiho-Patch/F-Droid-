@@ -135,7 +135,7 @@
     <string name="title_activity_buildlog">Журнал сборки</string>
     <string name="action_download_buildlog">Скачать журнал сборки</string>
     <string name="buildlog_title">Журнал сборки: %s</string>
-    <string name="action_website_build_status">Статус сборки вебсайта</string>
+    <string name="action_website_build_status">Статус сборки сайта</string>
     <string name="website_build_status_info">Текущий статус развёртки вебсайта.</string>
     <string name="website_build_status_running">текущий</string>
     <string name="load_website_build_status_failed">Ошибка загрузки статуса сборки вебсайта: %s</string>
