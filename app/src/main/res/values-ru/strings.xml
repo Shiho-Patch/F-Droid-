@@ -13,14 +13,14 @@
     <string name="channel_description">Статус сборки F-Droid в уведомлениях</string>
     <string name="action_about">О программе</string>
     <string name="about_version">Версия:</string>
-    <string name="about_info">Это приложение читает статус сборки из <b><a href="https://f-droid.org/repo/status/build.json">Законченных</a></b> и/или <b><a href="https://f-droid.org/repo/status/running.json">Запущенных</a></b> сборочных целей <b><a href="https://f-droid.org">F-Droid</a></b>.<br /> Распространяется под лицензией <b><a href="http://choosealicense.com/licenses/mit/">MIT</a></b>.<br /> Разработка и обсуждение приложения на Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. \u0020</string>
+    <string name="about_info">Это приложение читает статус сборки <b><a href="https://f-droid.org">F-Droid</a></b> из <b><a href="https://f-droid.org/repo/status/build.json">Завершено</a></b> и/или <b><a href="https://f-droid.org/repo/status/running.json">Работают</a></b> циклы сборки.<br/> Лицензировано под <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/> Разработка приложения и список проблем доступны на Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
     <string name="about_last_update_build_label">Последнее обновление build.json:</string>
     <string name="about_last_update_running_label">Последнее обновление running.json:</string>
     <string name="app_info_title">О программе</string>
     <string name="not_found_build_item_name">Приложение не найдено</string>
-    <string name="add_not_found_app_as_favourite">Идентификатор приложения \"%s\" не найден. Вы действительно хотите добавить его в избранные?</string>
+    <string name="add_not_found_app_as_favourite">Приложение по идентификатору \"%s\" не найдено. Вы действительно хотите добавить его в избранные?</string>
     <string name="title_activity_details">Детали сборки</string>
-    <string name="build_check_type">Тип циклов сборки, проверяемых в фоне</string>
+    <string name="build_check_type">Тип цикла сборки</string>
     <!-- Preferences -->
     <string name="general_settings_category_title">Основные настройки</string>
     <string name="update_background_check_category_title">Фоновая проверка</string>
@@ -63,12 +63,12 @@
     <string name="load_index_failed">Ошибка загрузки индекса репозитория: %s</string>
     <string name="action_load_index">Скачать индекс репо</string>
     <string name="load_index_question">Для улучшения результатов поиска и отображения названий приложений можно загрузить индекс репозитория F-Droid (&gt; 5 МБ). Это можно сделать позже через меню.</string>
-    <string name="new_build_notification_favs">Новая сборка F-Droid %d избранных приложений</string>
+    <string name="new_build_notification_favs">Новая сборка F-Droid из %d избранных приложений</string>
     <string name="metadata_version_none">Самая высокая версия метаданных: не найдено</string>
     <string name="metadata_version">Самая высокая версия метаданных:
 \n· %s</string>
     <string name="metadata_version_unknown">Самая высокая версия метаданных: ?</string>
-    <string name="loading_metadata_versions_failed">Не удалось загрузить версии метаданных из Gitlab: %s</string>
+    <string name="loading_metadata_versions_failed">Не удалось загрузить метаданные с GitLab: %s</string>
     <string name="ic_build_24_label">Последний завершенный цикл сборки</string>
     <string name="ic_directions_run_24px_label">Текущий цикл</string>
     <string name="ic_questionmark_outline_24px_label">Отсутствующая сборка</string>
@@ -89,7 +89,7 @@
     <string name="buildlog_type">Тип журнала сборки</string>
     <string name="buildlog_type_gz">Загрузить как файл .log.gz</string>
     <string name="buildlog_type_log">Загрузить как файл .log</string>
-    <string name="metadata_link_gitlab">Открыть страницу Gitlab</string>
+    <string name="metadata_link_gitlab">Открыть страницу на GitLab</string>
     <string name="metadata_link_yaml">Открыть необработанный yaml-файл</string>
     <string name="metadata_link_ask">Всегда спрашивать</string>
     <string name="buildlog_type_ask">Всегда спрашивать</string>
@@ -135,13 +135,22 @@
     <string name="title_activity_buildlog">Журнал сборки</string>
     <string name="action_download_buildlog">Скачать журнал сборки</string>
     <string name="buildlog_title">Журнал сборки: %s</string>
-    <string name="action_website_build_status">Статус сборки вебсайта</string>
+    <string name="action_website_build_status">Статус сборки сайта</string>
     <string name="website_build_status_info">Текущий статус развёртки вебсайта.</string>
     <string name="website_build_status_running">текущий</string>
     <string name="load_website_build_status_failed">Ошибка загрузки статуса сборки вебсайта: %s</string>
     <string name="build_status_head_update">обновить</string>
     <string name="bottom_bar_no_update_check">проверки обновлений нет</string>
-    <string name="import_as_favourites">Импортировать в избранное</string>
-    <string name="import_result">Импортировано %d приложений в качестве любимых</string>
+    <string name="import_as_favourites">Импортировать как избранное</string>
+    <string name="import_result">Импортировано %d приложений в качестве избранных</string>
     <string name="import_no_data">Не найдено данных для импорта</string>
+    <string name="builds_and_logs">Сборки и логи:</string>
+    <string name="notify_publish">Опубликовано на F-Droid.org</string>
+    <string name="backup">Резервное копирование</string>
+    <string name="menu_import_favorites">Импорт избранного</string>
+    <string name="menu_export_favorits">Экспорт избранного</string>
+    <string name="update_interval_0">выкл.</string>
+    <string name="build_run_type_none">Пусто</string>
+    <string name="new_fdroid_publish_of">Версия %1$d из %2$s была опубликована на F-Droid</string>
+    <string name="update_background_check_category_summary">Мониторинг статуса сборки ваших избранных приложений</string>
 </resources>
