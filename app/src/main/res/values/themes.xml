@@ -14,20 +14,4 @@
         <!-- Customize your theme here. -->
     </style>
 
-    <style name="ToggleButtonTheme" parent="@android:style/Widget.Material.Light.Button.Toggle">
-        <item name="android:textColorPrimary">@color/colorOnPrimary</item>
-        <item name="colorAccent">@color/colorSecondary</item>
-        <item name="android:colorControlNormal">@color/colorOnPrimary</item>
-        <item name="android:colorControlHighlight">@color/colorSecondary</item>
-        <item name="android:colorButtonNormal">@color/colorPrimary</item>
-    </style>
-
-    <style name="Theme.FDroidBuildStatus.NoActionBar">
-        <item name="windowActionBar">false</item>
-        <item name="windowNoTitle">true</item>
-    </style>
-
-    <style name="Theme.FDroidBuildStatus.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
-
-    <style name="Theme.FDroidBuildStatus.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
 </resources>

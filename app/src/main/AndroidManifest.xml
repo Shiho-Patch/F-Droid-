@@ -74,38 +74,13 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
 
-                <data
-                    android:host="f-droid.org"
-                    android:pathPrefix="/app/"
-                    android:scheme="https" />
-                <data
-                    android:host="www.f-droid.org"
-                    android:pathPrefix="/app/"
-                    android:scheme="https" />
-                <data
-                    android:host="f-droid.org"
-                    android:pathPrefix="/packages/"
-                    android:scheme="https" />
-                <data
-                    android:host="www.f-droid.org"
-                    android:pathPrefix="/packages/"
-                    android:scheme="https" />
-                <data
-                    android:host="f-droid.org"
-                    android:pathPattern="/.*/packages/.*"
-                    android:scheme="https" />
-                <data
-                    android:host="www.f-droid.org"
-                    android:pathPattern="/.*/packages/.*"
-                    android:scheme="https" />
-                <data
-                    android:host="f-droid.org"
-                    android:pathPattern="/.*/packages/.*/"
-                    android:scheme="https" />
-                <data
-                    android:host="www.f-droid.org"
-                    android:pathPattern="/.*/packages/.*/"
-                    android:scheme="https" />
+                <data android:scheme="https" />
+                <data android:host="f-droid.org" />
+                <data android:host="www.f-droid.org" />
+                <data android:pathPrefix="/app/" />
+                <data android:pathPrefix="/packages/" />
+                <data android:pathPattern="/.*/packages/.*" />
+                <data android:pathPattern="/.*/packages/.*/" />
             </intent-filter>
             <intent-filter
                 android:autoVerify="false"
@@ -115,38 +90,13 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
 
-                <data
-                    android:host="f-droid.org"
-                    android:pathPrefix="/app/"
-                    android:scheme="http" />
-                <data
-                    android:host="www.f-droid.org"
-                    android:pathPrefix="/app/"
-                    android:scheme="http" />
-                <data
-                    android:host="f-droid.org"
-                    android:pathPrefix="/packages/"
-                    android:scheme="http" />
-                <data
-                    android:host="www.f-droid.org"
-                    android:pathPrefix="/packages/"
-                    android:scheme="http" />
-                <data
-                    android:host="f-droid.org"
-                    android:pathPattern="/.*/packages/.*"
-                    android:scheme="http" />
-                <data
-                    android:host="www.f-droid.org"
-                    android:pathPattern="/.*/packages/.*"
-                    android:scheme="http" />
-                <data
-                    android:host="f-droid.org"
-                    android:pathPattern="/.*/packages/.*/"
-                    android:scheme="http" />
-                <data
-                    android:host="www.f-droid.org"
-                    android:pathPattern="/.*/packages/.*/"
-                    android:scheme="http" />
+                <data android:scheme="http" />
+                <data android:host="f-droid.org" />
+                <data android:host="www.f-droid.org" />
+                <data android:pathPrefix="/app/" />
+                <data android:pathPrefix="/packages/" />
+                <data android:pathPattern="/.*/packages/.*" />
+                <data android:pathPattern="/.*/packages/.*/" />
             </intent-filter>
 
             <meta-data

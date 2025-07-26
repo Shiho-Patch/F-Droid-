@@ -34,7 +34,7 @@ android {
         applicationId = "de.storchp.fdroidbuildstatus"
         compileSdk = 35
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 116
         versionName = "5.12.0"
 

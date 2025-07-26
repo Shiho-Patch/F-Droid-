@@ -1,15 +1,4 @@
 <resources>
-    <string-array name="notify_build_cycle">
-        <item>@string/build_run_type_finished</item>
-        <item>@string/build_run_type_running</item>
-        <item>@string/build_run_type_none</item>
-    </string-array>
-
-    <string-array name="notify_build_cycle_values">
-        <item>BUILD</item>
-        <item>RUNNING</item>
-        <item>NONE</item>
-    </string-array>
 
     <!-- Update interval preference -->
     <string-array name="update_interval_entries">

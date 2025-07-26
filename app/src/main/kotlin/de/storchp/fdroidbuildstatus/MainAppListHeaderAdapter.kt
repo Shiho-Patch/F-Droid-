@@ -1,5 +1,6 @@
 package de.storchp.fdroidbuildstatus
 
+import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -109,6 +110,7 @@ class MainAppListHeaderAdapter :
         return 1
     }
 
+    @SuppressLint("NotifyDataSetChanged")
     fun setBuildStatusText(buildRuns: Map<BuildCycle, BuildRun>) {
         this.buildRuns = buildRuns
         notifyDataSetChanged()

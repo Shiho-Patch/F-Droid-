@@ -2,7 +2,6 @@
     xmlns:tools="http://schemas.android.com/tools"
     tools:context="de.storchp.fdroidbuildstatus.MainActivity">
     <item
-        android:id="@+id/build_status_all"
         android:title="@string/build_status_all"
         android:icon="@drawable/ic_empty_24" />
     <item

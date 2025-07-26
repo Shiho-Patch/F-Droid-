@@ -1,5 +1,6 @@
 package de.storchp.fdroidbuildstatus
 
+import android.annotation.SuppressLint
 import android.app.Dialog
 import android.os.Bundle
 import android.text.method.LinkMovementMethod
@@ -21,22 +22,22 @@ class AppInfoFragment : DialogFragment() {
 
     private lateinit var binding: ActivityAboutBinding
 
+    @SuppressLint("SetTextI18n")
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val fragmentActivity = requireActivity()
         val builder = AlertDialog.Builder(fragmentActivity)
             .setIcon(R.mipmap.ic_launcher)
             .setTitle(R.string.app_info_title)
             .setPositiveButton(android.R.string.ok, null)
-        binding = ActivityAboutBinding.inflate(layoutInflater, null, false)
-        binding.aboutVersionText.text = String.format(
-            "%s (%s)",
-            BuildConfig.VERSION_NAME,
-            BuildConfig.VERSION_CODE
-        )
-        binding.aboutInfo.movementMethod = LinkMovementMethod.getInstance()
-        val buildRuns = dbAdapter.loadBuildRuns()
-        binding.aboutLastUpdateBuildText.text = getLastUpdate(buildRuns, BuildCycle.BUILD)
-        binding.aboutLastUpdateRunningText.text = getLastUpdate(buildRuns, BuildCycle.RUNNING)
+
+        binding = ActivityAboutBinding.inflate(layoutInflater, null, false).apply {
+            aboutVersionText.text = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})"
+            aboutInfo.movementMethod = LinkMovementMethod.getInstance()
+            val buildRuns = dbAdapter.loadBuildRuns()
+            aboutLastUpdateBuildText.text = getLastUpdate(buildRuns, BuildCycle.BUILD)
+            aboutLastUpdateRunningText.text = getLastUpdate(buildRuns, BuildCycle.RUNNING)
+        }
+
         builder.setView(binding.root)
         return builder.create()
     }
