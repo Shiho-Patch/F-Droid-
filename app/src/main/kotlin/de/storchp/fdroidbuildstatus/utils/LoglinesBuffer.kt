@@ -4,13 +4,9 @@ import java.util.stream.Collectors
 import java.util.stream.StreamSupport
 
 class LoglinesBuffer(size: Int) : Iterable<String?> {
-    private val loglines: Array<String?>
+    private val loglines: Array<String?> = arrayOfNulls(size)
     private var startPos = -1
     private var lastPos = -1
-
-    init {
-        loglines = arrayOfNulls(size)
-    }
 
     fun add(line: String?) {
         val nextPos = (lastPos + 1) % loglines.size

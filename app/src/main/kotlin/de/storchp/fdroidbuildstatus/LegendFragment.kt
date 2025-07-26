@@ -56,7 +56,7 @@ class LegendFragment : DialogFragment() {
             if (rowView == null) {
                 binding = ItemLegendBinding.inflate(LayoutInflater.from(context), parent, false)
                 rowView = binding.root
-                rowView.setTag(binding)
+                rowView.tag = binding
             } else {
                 binding = rowView.tag as ItemLegendBinding
             }

@@ -21,7 +21,6 @@ import de.storchp.fdroidbuildstatus.model.BuildCycle
 import de.storchp.fdroidbuildstatus.utils.NotificationUtils
 import de.storchp.fdroidbuildstatus.utils.PreferencesService
 import javax.inject.Inject
-import kotlin.collections.map
 
 @AndroidEntryPoint
 class MonitorJobService : JobService() {
@@ -77,7 +76,7 @@ class MonitorJobService : JobService() {
         publishedPackages: List<PublishedVersions.PublishedPackage>
     ) {
         val maxNotifiedVersionCode =
-            notifiedApps.filter { it.id == favorite.id }.map { it.versionCode }.maxOrNull()
+            notifiedApps.filter { it.id == favorite.id }.maxOfOrNull { it.versionCode }
         val maxNewVersionCode =
             publishedPackages.map { AppNotification(favorite.id, it.versionCode) }
                 .filter { maxNotifiedVersionCode == null || it.versionCode > maxNotifiedVersionCode }

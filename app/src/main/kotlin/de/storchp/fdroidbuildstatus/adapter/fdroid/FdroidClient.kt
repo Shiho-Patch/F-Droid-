@@ -1,7 +1,7 @@
 package de.storchp.fdroidbuildstatus.adapter.fdroid
 
-import android.net.Uri
 import android.util.Log
+import androidx.core.net.toUri
 import com.google.gson.GsonBuilder
 import de.storchp.fdroidbuildstatus.BuildConfig
 import de.storchp.fdroidbuildstatus.adapter.ApiCallback
@@ -35,9 +35,7 @@ class FdroidClient(private val baseUrl: String) {
         return date
     }
 
-    fun logUri(id: String, versionCode: Long): Uri? {
-        return Uri.parse(java.lang.String.format("%s/repo/%s_%s.log.gz", baseUrl, id, versionCode))
-    }
+    fun logUri(id: String, versionCode: Long) = "$baseUrl/repo/${id}_$versionCode.log.gz".toUri()
 
     init {
         val gson = GsonBuilder()

@@ -131,7 +131,7 @@ class BuildlogActivity : AppCompatActivity() {
         return super.onOptionsItemSelected(item)
     }
 
-    private var downloadLogResultLauncher = registerForActivityResult<String, Uri?>(
+    private var downloadLogResultLauncher = registerForActivityResult(
         ActivityResultContracts.CreateDocument("text/plain")
     ) { result: Uri? ->
         fetchBuildLog(

@@ -6,6 +6,7 @@ import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.text.TextUtils
 import android.util.Log
+import androidx.core.database.sqlite.transaction
 import de.storchp.fdroidbuildstatus.adapter.db.DbConstants.Apps
 import de.storchp.fdroidbuildstatus.adapter.db.DbConstants.BuildRuns
 import de.storchp.fdroidbuildstatus.adapter.db.DbConstants.Builds
@@ -73,48 +74,47 @@ class DbAdapter(private val context: Context) {
 
     fun saveBuildRun(buildRun: RunningResult?, buildCycle: BuildCycle) {
         Log.i(TAG, "Save new buildRun $buildCycle ${buildRun!!.lastModified}")
-        db.beginTransaction()
-        db.delete(
-            DATABASE_TABLE_BUILD_RUNS,
-            "${BuildRuns.BUILD_RUN_TYPE} = ?",
-            arrayOf(buildCycle.name)
-        )
-        val valuesBuildRun = ContentValues().apply {
-            put(BuildRuns.BUILD_RUN_TYPE, buildCycle.name)
-            put(BuildRuns.START, buildRun.startTimestamp)
-            put(BuildRuns.END, buildRun.endTimestamp)
-            put(
-                BuildRuns.LAST_MODIFIED,
-                if (buildRun.lastModified != null) buildRun.lastModified!!.time else null
+        db.transaction {
+            delete(
+                DATABASE_TABLE_BUILD_RUNS,
+                "${BuildRuns.BUILD_RUN_TYPE} = ?",
+                arrayOf(buildCycle.name)
             )
-            put(BuildRuns.LAST_UPDATED, System.currentTimeMillis())
-            put(
-                BuildRuns.MAX_BUILD_TIME_REACHED,
-                if (buildRun.getMaxBuildTimeReached()) 1 else 0
-            )
-            put(BuildRuns.SUBCOMMAND, buildRun.subcommand)
-            put(BuildRuns.DATA_COMMIT_ID, buildRun.fdroiddata.commitId)
-        }
-
-        db.insert(DATABASE_TABLE_BUILD_RUNS, null, valuesBuildRun)
-        db.delete(
-            DATABASE_TABLE_BUILDS,
-            "${Builds.BUILD_RUN_TYPE} = ?",
-            arrayOf(buildCycle.name)
-        )
-        for (item in buildRun.getBuildItems()) {
-            item!!.id
-            val valuesBuild = ContentValues().apply {
-                put(Builds.BUILD_RUN_TYPE, buildCycle.name)
-                put(Builds.ID, item.id)
-                put(Builds.VERSION_CODE, item.versionCode)
-                put(Builds.STATUS, item.status.name)
+            val valuesBuildRun = ContentValues().apply {
+                put(BuildRuns.BUILD_RUN_TYPE, buildCycle.name)
+                put(BuildRuns.START, buildRun.startTimestamp)
+                put(BuildRuns.END, buildRun.endTimestamp)
+                put(
+                    BuildRuns.LAST_MODIFIED,
+                    if (buildRun.lastModified != null) buildRun.lastModified!!.time else null
+                )
+                put(BuildRuns.LAST_UPDATED, System.currentTimeMillis())
+                put(
+                    BuildRuns.MAX_BUILD_TIME_REACHED,
+                    if (buildRun.getMaxBuildTimeReached()) 1 else 0
+                )
+                put(BuildRuns.SUBCOMMAND, buildRun.subcommand)
+                put(BuildRuns.DATA_COMMIT_ID, buildRun.fdroiddata.commitId)
             }
-            db.insert(DATABASE_TABLE_BUILDS, null, valuesBuild)
-            insertAppIfMissing(item.id)
+
+            insert(DATABASE_TABLE_BUILD_RUNS, null, valuesBuildRun)
+            delete(
+                DATABASE_TABLE_BUILDS,
+                "${Builds.BUILD_RUN_TYPE} = ?",
+                arrayOf(buildCycle.name)
+            )
+            for (item in buildRun.getBuildItems()) {
+                item!!.id
+                val valuesBuild = ContentValues().apply {
+                    put(Builds.BUILD_RUN_TYPE, buildCycle.name)
+                    put(Builds.ID, item.id)
+                    put(Builds.VERSION_CODE, item.versionCode)
+                    put(Builds.STATUS, item.status.name)
+                }
+                insert(DATABASE_TABLE_BUILDS, null, valuesBuild)
+                insertAppIfMissing(item.id)
+            }
         }
-        db.setTransactionSuccessful()
-        db.endTransaction()
     }
 
     private fun insertAppIfMissing(id: String) {
@@ -166,15 +166,14 @@ class DbAdapter(private val context: Context) {
 
     fun saveUpdate(updateResult: UpdateResult, running: Boolean) {
         Log.i(TAG, "Save new update ${updateResult.lastModified}")
-        db.beginTransaction()
-        updateAppFeature(Apps.DISABLED, running, updateResult.disabled)
-        updateAppFeature(Apps.NEEDS_UPDATE, running, updateResult.needsUpdate)
-        updateAppFeature(Apps.ARCHIVED, running, updateResult.archivePolicy0)
-        updateAppFeature(Apps.NO_PACKAGES, running, updateResult.noPackages)
-        updateAppFeature(Apps.NO_UPDATE_CHECK, running, updateResult.noUpdateCheck)
-        saveBuildRun(updateResult, if (running) BuildCycle.RUNNING else BuildCycle.UPDATE)
-        db.setTransactionSuccessful()
-        db.endTransaction()
+        db.transaction {
+            updateAppFeature(Apps.DISABLED, running, updateResult.disabled)
+            updateAppFeature(Apps.NEEDS_UPDATE, running, updateResult.needsUpdate)
+            updateAppFeature(Apps.ARCHIVED, running, updateResult.archivePolicy0)
+            updateAppFeature(Apps.NO_PACKAGES, running, updateResult.noPackages)
+            updateAppFeature(Apps.NO_UPDATE_CHECK, running, updateResult.noUpdateCheck)
+            saveBuildRun(updateResult, if (running) BuildCycle.RUNNING else BuildCycle.UPDATE)
+        }
     }
 
     private fun updateAppFeature(column: String, running: Boolean, appIds: Set<String>) {
@@ -564,43 +563,41 @@ class DbAdapter(private val context: Context) {
     fun saveNotifications(
         buildCycle: BuildCycle, startTimestamp: Long, notifiedApps: Set<AppNotification>?
     ) {
-        db.beginTransaction()
-        db.delete(
-            DbConstants.DATABASE_TABLE_NOTIFICATIONS,
-            "${Notifications.BUILD_RUN_TYPE} = ?",
-            arrayOf(buildCycle.name)
-        )
-        for (appNotification in notifiedApps!!) {
-            val values = ContentValues().apply {
-                put(Notifications.BUILD_RUN_TYPE, buildCycle.name)
-                put(Notifications.START, startTimestamp)
-                put(Notifications.ID, appNotification.id)
-                put(Notifications.VERSION_CODE, appNotification.versionCode)
+        db.transaction {
+            delete(
+                DbConstants.DATABASE_TABLE_NOTIFICATIONS,
+                "${Notifications.BUILD_RUN_TYPE} = ?",
+                arrayOf(buildCycle.name)
+            )
+            for (appNotification in notifiedApps!!) {
+                val values = ContentValues().apply {
+                    put(Notifications.BUILD_RUN_TYPE, buildCycle.name)
+                    put(Notifications.START, startTimestamp)
+                    put(Notifications.ID, appNotification.id)
+                    put(Notifications.VERSION_CODE, appNotification.versionCode)
+                }
+                insert(DbConstants.DATABASE_TABLE_NOTIFICATIONS, null, values)
             }
-            db.insert(DbConstants.DATABASE_TABLE_NOTIFICATIONS, null, values)
         }
-        db.setTransactionSuccessful()
-        db.endTransaction()
     }
 
     fun saveNotification(buildCycle: BuildCycle, notification: AppNotification) {
-        db.beginTransaction()
-        db.delete(
-            DbConstants.DATABASE_TABLE_NOTIFICATIONS,
-            "${Notifications.BUILD_RUN_TYPE} = ? AND ${Notifications.ID} = ?",
-            arrayOf(buildCycle.name, notification.id)
-        )
+        db.transaction {
+            delete(
+                DbConstants.DATABASE_TABLE_NOTIFICATIONS,
+                "${Notifications.BUILD_RUN_TYPE} = ? AND ${Notifications.ID} = ?",
+                arrayOf(buildCycle.name, notification.id)
+            )
 
-        val values = ContentValues().apply {
-            put(Notifications.BUILD_RUN_TYPE, buildCycle.name)
-            put(Notifications.START, 0)
-            put(Notifications.ID, notification.id)
-            put(Notifications.VERSION_CODE, notification.versionCode)
+            val values = ContentValues().apply {
+                put(Notifications.BUILD_RUN_TYPE, buildCycle.name)
+                put(Notifications.START, 0)
+                put(Notifications.ID, notification.id)
+                put(Notifications.VERSION_CODE, notification.versionCode)
+            }
+            insert(DbConstants.DATABASE_TABLE_NOTIFICATIONS, null, values)
+
         }
-        db.insert(DbConstants.DATABASE_TABLE_NOTIFICATIONS, null, values)
-
-        db.setTransactionSuccessful()
-        db.endTransaction()
     }
 
 }

@@ -1,6 +1,6 @@
 package de.storchp.fdroidbuildstatus.utils
 
-import android.net.Uri
+import androidx.core.net.toUri
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -17,7 +17,7 @@ object FormatUtils {
     }
 
     fun formatVersion(versionCode: Long?, versionName: String?): String {
-        return ((if (versionCode == null) "" else versionCode.toString())
+        return ((versionCode?.toString() ?: "")
                 + if (isEmpty(versionName)) "" else " - $versionName")
     }
 
@@ -27,7 +27,7 @@ object FormatUtils {
 
     fun getNameFromSource(sourceCode: String?): String {
         try {
-            return Uri.parse(sourceCode).lastPathSegment!!
+            return sourceCode?.toUri()?.lastPathSegment!!
         } catch (_: Exception) {
         }
         return ""

@@ -11,19 +11,14 @@ import java.io.IOException
 
 @Suppress("UNUSED")
 class BaseCommandResultTypeAdapter(gson: Gson) : TypeAdapter<RunningResult?>() {
-    private val jsonElementAdapter: TypeAdapter<JsonElement>
-    private val buildCommandResultAdapter: TypeAdapter<BuildResult>
-    private val updateCommandResultTypeAdapter: TypeAdapter<UpdateResult>
-    private val unknownCommandResultTypeAdapter: TypeAdapter<UnknownResult>
-
-    init {
-        jsonElementAdapter = gson.getAdapter(JsonElement::class.java)
-        buildCommandResultAdapter = gson.getAdapter(
-            BuildResult::class.java
-        )
-        updateCommandResultTypeAdapter = gson.getAdapter(UpdateResult::class.java)
-        unknownCommandResultTypeAdapter = gson.getAdapter(UnknownResult::class.java)
-    }
+    private val jsonElementAdapter: TypeAdapter<JsonElement> =
+        gson.getAdapter(JsonElement::class.java)
+    private val buildCommandResultAdapter: TypeAdapter<BuildResult> =
+        gson.getAdapter(BuildResult::class.java)
+    private val updateCommandResultTypeAdapter: TypeAdapter<UpdateResult> =
+        gson.getAdapter(UpdateResult::class.java)
+    private val unknownCommandResultTypeAdapter: TypeAdapter<UnknownResult> =
+        gson.getAdapter(UnknownResult::class.java)
 
     override fun write(out: JsonWriter, value: RunningResult?) {
         throw IllegalStateException("Not implemented")

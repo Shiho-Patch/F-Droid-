@@ -104,7 +104,7 @@ class SettingsActivity : AppCompatActivity() {
         @RequiresApi(api = VERSION_CODES.TIRAMISU)
         private val preferenceChangeListener: Preference.OnPreferenceChangeListener =
             Preference.OnPreferenceChangeListener { _: Preference?, newValue: Any ->
-                if ((newValue as Boolean) == true && isNotificationPermissionDenied) {
+                if (newValue as Boolean && isNotificationPermissionDenied) {
                     requestNotificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
                 }
                 true

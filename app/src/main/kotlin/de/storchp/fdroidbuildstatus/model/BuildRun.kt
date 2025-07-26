@@ -1,6 +1,6 @@
 package de.storchp.fdroidbuildstatus.model
 
-import java.util.*
+import java.util.Date
 
 data class BuildRun @JvmOverloads constructor(
     var endTimestamp: Long = 0,
@@ -13,8 +13,7 @@ data class BuildRun @JvmOverloads constructor(
     var successCount: Int = 0,
     var failedCount: Int = 0
 ) {
-    fun getNumberOfBuildsText(): String {
-        return String.format("%d / %d", successCount, failedCount)
-    }
+    
+    fun getNumberOfBuildsText() = "$successCount / $failedCount"
 
 }

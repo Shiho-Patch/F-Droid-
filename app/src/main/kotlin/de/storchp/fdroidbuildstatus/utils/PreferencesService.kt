@@ -3,6 +3,7 @@ package de.storchp.fdroidbuildstatus.utils
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.content.edit
 import androidx.preference.PreferenceManager
 import de.storchp.fdroidbuildstatus.R
 import de.storchp.fdroidbuildstatus.model.BuildCycle
@@ -128,27 +129,24 @@ class PreferencesService(private val context: Context) {
     }
 
     private fun putBoolean(key: Int, value: Boolean) {
-        with(preferences.edit()) {
+        preferences.edit {
             putBoolean(context.getString(key), value)
-            apply()
         }
     }
 
     private fun putString(key: Int, value: String?) {
-        with(preferences.edit()) {
+        preferences.edit {
             if (value == null) {
                 remove(context.getString(key))
             } else {
                 putString(context.getString(key), value.trim { it <= ' ' })
             }
-            apply()
         }
     }
 
-    private fun putLong(key: Int, value: Long) {
-        with(preferences.edit()) {
+    private fun putLong(@Suppress("SameParameterValue") key: Int, value: Long) {
+        preferences.edit {
             putLong(context.getString(key), value)
-            apply()
         }
     }
 
