@@ -1,12 +1,13 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.io.ByteArrayOutputStream
 import java.nio.charset.Charset
 
 plugins {
-    kotlin("kapt")
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.android.junit5)
     alias(libs.plugins.hilt.android)
+    alias(libs.plugins.google.devtools.ksp)
 }
 
 abstract class GitVersionValueSource : ValueSource<Int, ValueSourceParameters.None> {
@@ -34,8 +35,8 @@ android {
         compileSdk = 35
         minSdk = 26
         targetSdk = 35
-        versionCode = 115
-        versionName = "5.11.0"
+        versionCode = 116
+        versionName = "5.12.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -89,9 +90,12 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = "17"
+    kotlin {
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_17)
+        }
     }
+
 
     buildFeatures {
         viewBinding = true
@@ -129,11 +133,6 @@ android {
 
 }
 
-// Allow references to generated code
-kapt {
-    correctErrorTypes = true
-}
-
 dependencies {
     coreLibraryDesugaring(libs.desugar.jdk.libs)
 
@@ -160,9 +159,9 @@ dependencies {
     implementation(libs.hilt.work)
     implementation(libs.work.runtime.ktx)
 
-    kapt(libs.hilt.compiler)
-    kapt(libs.hilt.android.compiler)
-    kapt(libs.dagger.hilt.compiler)
+    ksp(libs.hilt.compiler)
+    ksp(libs.hilt.android.compiler)
+    ksp(libs.dagger.hilt.compiler)
 
     testImplementation(libs.junit.jupiter.api)
     testImplementation(libs.junit.jupiter.params)
