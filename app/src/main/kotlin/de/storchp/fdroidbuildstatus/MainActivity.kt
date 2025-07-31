@@ -7,6 +7,7 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.graphics.drawable.InsetDrawable
 import android.net.Uri
+import android.os.Build.VERSION.SDK_INT
 import android.os.Bundle
 import android.os.Parcelable
 import android.util.Log
@@ -353,10 +354,16 @@ class MainActivity : AppCompatActivity() {
         binding.chipFavourite.setTextColor(getChipForegroundColor(checked))
         binding.chipFavourite.setChipStrokeColorResource(if (checked) R.color.colorPrimary else R.color.colorForeground)
         loadData()
-        if (recyclerViewState != null) {
-            val listState: Parcelable? = recyclerViewState!!.getParcelable(LIST_INSTANCE_STATE)
-            binding.buildList.layoutManager?.onRestoreInstanceState(listState)
+        recyclerViewState?.let { viewState ->
+            binding.buildList.layoutManager?.onRestoreInstanceState(
+                viewState.parcelable(LIST_INSTANCE_STATE)
+            )
         }
+    }
+
+    inline fun <reified T : Parcelable> Bundle.parcelable(key: String): T? = when {
+        SDK_INT >= 33 -> getParcelable(key, T::class.java)
+        else -> @Suppress("DEPRECATION") getParcelable(key) as? T
     }
 
     private fun getChipForegroundColor(active: Boolean): Int {
