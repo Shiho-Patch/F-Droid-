@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_info">Esse app lê o estado de compilação do <b><a href="https://f-droid.org">F-Droid</a></b> dos ciclos de compilação <b><a href="https://f-droid.org/repo/status/build.json">concluídos</a></b> e/ou <b><a href="https://f-droid.org/repo/status/running.json">em execução.</a></b><br/> O app é licenciado sob a licença <b><a href="http://choosealicense.com/licenses/mit/">\"MIT-License\"</a></b>.<br/> O desenvolvimento e relatórios de problemas são feitos no Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
-    <string name="notify_favourites_title">Notificar somente para os favoritos</string>
+    <string name="about_info">Esse app lê o estado de compilação do <b><a href="https://f-droid.org">F-Droid</a></b> dos ciclos de compilação <b><a href="https://f-droid.org/repo/status/build.json">concluídos</a></b> e/ou <b><a href="https://f-droid.org/repo/status/running.json">em execução.</a></b><br /> O app é licenciado sob a licença <b><a href="http://choosealicense.com/licenses/mit/">\"MIT-License\"</a></b>.<br /> O desenvolvimento e relatórios de problemas são feitos no Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
     <string name="update_background_check_category_summary">Monitore o estado de compilação dos seus apps favoritos</string>
-    <string name="notify_favourites_summary_on">Notificar somente atualizações de estado e compilado de apps favoritos</string>
     <string name="ic_upgrade_black_24dp_label">O app precisa de uma atualização / um ciclo de atualização</string>
     <string name="published_versions_none">Versões publicadas: não encontrado</string>
     <string name="build_run_type_update">Atualização (update.json)</string>
@@ -23,25 +21,19 @@
     <string name="update_interval_12_hours">12 horas</string>
     <string name="update_interval_24_hours">24 horas</string>
     <string name="update_interval_48_hours">48 horas</string>
-    <string name="build_status_head_finished">concluída</string>
     <string name="build_status_head_running">em execução</string>
     <string name="build_status_start">Início:</string>
     <string name="build_status_end">Término:</string>
     <string name="build_status_last_modified">Modificado:</string>
-    <string name="build_status_failed">Falhou:</string>
     <string name="published_versions">Versões publicadas:</string>
     <string name="published_versions_unknown">Versões publicadas: ?</string>
-    <string name="update_interval_0">desat.</string>
-    <string name="build_status_successful">Bem-sucedido:</string>
     <string name="metadata_version">Versão dos metadados mais nova:\n· %s</string>
     <string name="metadata_version_unknown">Versão dos metadados mais nova: ?</string>
     <string name="loading_build_log_failed">Falha ao carregar os registros de compilação: %s</string>
     <string name="action_metadata">Metadados</string>
     <string name="action_source">Código-fonte</string>
-    <string name="build_run_type_none">Nenhum</string>
     <string name="build_run_type_finished">Compilações concluídas (build.json)</string>
     <string name="build_run_type_running">Compilações em execução (running.json)</string>
-    <string name="build_run_type_merged">Combinar ambos (build e running.json)</string>
     <string name="ic_error_outline_24px_label">Compilação falhou, ciclo de compilação incompleto</string>
     <string name="ic_questionmark_outline_24px_label">Compilação ausente</string>
     <string name="ic_directions_run_24px_label">Ciclo em execução</string>
@@ -73,7 +65,6 @@
     <string name="build_log_not_found">Registros de compilação não encontrados</string>
     <string name="build_cycle">ciclo de compilação</string>
     <string name="status_filter">estado</string>
-    <string name="clear_filter">limpar filtro</string>
     <string name="build_cycle_all">todos os ciclos</string>
     <string name="notify_publish">Publicado no F-Droid.org</string>
     <string name="action_settings">Configurações</string>
@@ -84,8 +75,6 @@
     <string name="favourite_icon">Indicador de favorito</string>
     <string name="action_refresh">Atualizar</string>
     <string name="search_hint">Pesquisar apps</string>
-    <string name="new_build_notification">Nova compilação do F-Droid disponível</string>
-    <string name="new_build_notification_fav_names">Nova compilação do F-Droid de: %s</string>
     <string name="new_build_notification_favs">Nova compilação do F-Droid de %d apps favoritos</string>
     <string name="channel_name">Geral</string>
     <string name="channel_description">Canal de notificação do estado de compilação do F-Droid</string>
@@ -97,17 +86,12 @@
     <string name="not_found_build_item_name">App não encontrado</string>
     <string name="add_not_found_app_as_favourite">O app com o id \"%s\" não foi encontrado. Você tem certeza que quer adicioná-lo como favorito?</string>
     <string name="title_activity_details">Detalhes de compilação</string>
-    <string name="build_check_type">Tipo do ciclo de compilação</string>
     <string name="general_settings_category_title">Configurações gerais</string>
     <string name="update_background_check_category_title">Verificação em segundo plano</string>
-    <string name="update_check_title">Verificar o estado de compilação periodicamente</string>
     <string name="update_interval_title">Intervalo de atualização</string>
-    <string name="notify_favourites_summary_off">Notificar sobre todas as atualizações no estado de compilação</string>
-    <string name="load_update_failed">Falha ao carregar o update.json: %s</string>
     <string name="disabled_icon">O app está desativado</string>
     <string name="needs_update_icon">O app precisa de uma atualização</string>
     <string name="load_index_failed">Falha ao carregar o índice do repositório: %s</string>
-    <string name="build_log">Registros de compilação:</string>
     <string name="load_index_success">%d apps carregados do índice do repositório.</string>
     <string name="load_index_question">Para melhorar os resultados de pesquisa e exibir os nomes dos apps, você pode baixar o índice do repositório do F-Droid (&gt; 5MB). Isso pode ser feito depois pelo menu.</string>
     <string name="not_now">Agora não</string>

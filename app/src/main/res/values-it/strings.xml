@@ -7,13 +7,11 @@
     <string name="favourite_icon">Indicatore preferito</string>
     <string name="action_refresh">Aggiorna</string>
     <string name="search_hint">Cerca apps</string>
-    <string name="new_build_notification">Nuova build di F-Droid disponibile</string>
     <string name="channel_name">Generale</string>
     <string name="action_about">Informazioni</string>
     <string name="add_not_found_app_as_favourite">App con id \"%s\" non trovata. Sei sicuro di volerla aggiungere come preferito?</string>
     <string name="not_found_build_item_name">App non trovata</string>
     <string name="title_activity_details">Dettagli Compilazione</string>
-    <string name="build_check_type">Tipo di cicli di compilazione</string>
     <string name="app_info_title">Informazioni</string>
     <string name="published_versions">Versioni pubblicate:</string>
     <string name="published_versions_unknown">Versioni pubblicate: \?</string>
@@ -24,35 +22,25 @@
     <string name="action_source">Codice sorgente</string>
     <string name="build_run_type_finished">Compilazioni terminate (build.json)</string>
     <string name="build_run_type_running">Compilazioni in esecuzione (running.json)</string>
-    <string name="load_update_failed">Impossibile caricare update.json: %s</string>
     <string name="disabled_icon">L\'app è disabilitata</string>
     <string name="needs_update_icon">L\'app deve essere aggiornata</string>
-    <string name="build_status_successful">Successo:</string>
-    <string name="build_status_failed">Fallito:</string>
     <string name="build_status_start">Inizio:</string>
     <string name="build_status_end">Fine:</string>
     <string name="build_status_last_modified">Modificato:</string>
     <string name="general_settings_category_title">Impostazioni generali</string>
     <string name="update_background_check_category_title">Controllo in background</string>
-    <string name="update_check_title">Controlla periodicamente lo stato di compilazione</string>
-    <string name="notify_favourites_summary_on">Notifica solo gli aggiornamenti di stato di compilazione delle app preferite</string>
     <string name="update_interval_1_hour">1 ora</string>
     <string name="update_interval_2_hours">2 ore</string>
     <string name="update_interval_5_hours">5 ore</string>
     <string name="update_interval_12_hours">12 ore</string>
     <string name="update_interval_24_hours">24 ore</string>
     <string name="update_interval_48_hours">48 ore</string>
-    <string name="build_status_head_finished">Terminato</string>
     <string name="build_status_head_running">In corso</string>
     <string name="update_interval_title">Intervallo di aggiornamento</string>
-    <string name="notify_favourites_title">Notifica solo i preferiti</string>
-    <string name="notify_favourites_summary_off">Notifica tutti gli aggiornamenti dello stato di compilazione</string>
-    <string name="build_run_type_merged">Unisci entrambi (build e running.json)</string>
-    <string name="build_log">Registro di compilazione:</string>
     <string name="action_settings">Impostazioni</string>
     <string name="channel_description">Canale di notifica dello stato di compilazione di F-Droid</string>
     <string name="about_version">Versione:</string>
-    <string name="about_info">Questa applicazione legge lo stato di compilazione di <b><a href="https://f-droid.org">F-Droid</a></b> dai cicli di compilazione <b><a href="https://f-droid.org/repo/status/build.json">Terminati</a></b> e/o <b><a href="https://f-droid.org/repo/status/running.json">In Corso</a></b>.<br/> È concesso in <b><a href="http://choosealicense.com/licenses/mit/">Licenza MIT</a></b>.<br/> Sviluppo dell\'applicazione e problemi su Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
+    <string name="about_info">Questa applicazione legge lo stato di compilazione di <b><a href="https://f-droid.org">F-Droid</a></b> dai cicli di compilazione <b><a href="https://f-droid.org/repo/status/build.json">Terminati</a></b> e/o <b><a href="https://f-droid.org/repo/status/running.json">In Corso</a></b>.<br /> È concesso in <b><a href="http://choosealicense.com/licenses/mit/">Licenza MIT</a></b>.<br /> Sviluppo dell\'applicazione e problemi su Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
     <string name="about_last_update_build_label">Ultimo aggiornamento build.json:</string>
     <string name="about_last_update_running_label">Ultimo aggiornamento running.json:</string>
     <string name="load_index_question">Per migliorare i risultati della ricerca e i nomi delle app, puoi scaricare l\'indice del repo di F-Droid (&gt; 5MB). Questo può essere fatto in seguito tramite il menu.</string>
@@ -60,7 +48,6 @@
     <string name="load_index_failed">Caricamento indice repo fallito: %s</string>
     <string name="not_now">Non ora</string>
     <string name="new_build_notification_favs">Nuova build F-Droid delle %d app preferite</string>
-    <string name="new_build_notification_fav_names">Nuova build F-Droid di: %s</string>
     <string name="action_load_index">Scarica l\'indice del repo</string>
     <string name="download">Scarica</string>
     <string name="loading_metadata_versions_failed">Impossibile caricare le versioni dei metadati da GitLab: %s</string>
@@ -103,7 +90,6 @@
     <string name="bottom_bar_favorite">preferito</string>
     <string name="build_log_not_found">Registro di build non trovato</string>
     <string name="build_status_head_running_command">esecuzione \"%s\"</string>
-    <string name="clear_filter">rimuovi filtro</string>
     <string name="build_cycle_all">tutti i cicli</string>
     <string name="build_cycle">ciclo compilazione</string>
     <string name="status_filter">stato compilazione</string>
@@ -121,7 +107,6 @@
     <string name="menu_import_favorites">Importa preferiti</string>
     <string name="import_as_favourites">Importa come preferiti</string>
     <string name="import_result">%d app importate come preferite</string>
-    <string name="build_run_type_none">Nessuno</string>
     <string name="ic_no_update_check_24_label">Il controllo degli aggiornamenti è disabilitato per questa app</string>
     <string name="ic_no_packages_24_label">L\'app non ha apk</string>
     <string name="buildlog_title">Registro compilazione: %s</string>
@@ -145,7 +130,6 @@
     <string name="load_website_build_status_failed">Caricamento stato di compilazione del sito web fallito: %s</string>
     <string name="builds_and_logs">Compilazioni e registri:</string>
     <string name="website_build_status_info">Stato attuale della distribuzione del sito web.</string>
-    <string name="update_interval_0">spento</string>
     <string name="ic_archive_24_label">App archiviata</string>
     <string name="website_build_status_start_label">Timestamp inizio:</string>
     <string name="settings_night_mode_option_system">Sistema</string>

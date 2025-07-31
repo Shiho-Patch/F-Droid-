@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="notify_favourites_title">Уведомяване само на любими</string>
     <string name="loading_build_log_failed">Зареждането на дневника за изграждане е неуспешно: %s</string>
     <string name="update_interval_5_hours">5 часа</string>
     <string name="update_interval_12_hours">12 часа</string>
@@ -28,9 +27,7 @@
     <string name="add_not_found_app_as_favourite">Приложение с идентификатор \"%s\" не е намерено. Сигурни ли сте, че искате да го добавите като любимо?</string>
     <string name="new_build_notification_favs">Нова версия на F-Droid с %d любими програми</string>
     <string name="update_interval_48_hours">48 часа</string>
-    <string name="load_update_failed">Неуспешно зареждане на update.json: %s</string>
     <string name="about_last_update_build_label">Последна актуализация на build.json:</string>
-    <string name="build_status_failed">Неуспешно:</string>
     <string name="build_status_last_modified">Модифицирано:</string>
     <string name="build_cycle">цикъл на изграждане</string>
     <string name="action_website_build_status">Статус на изграждане на уебсайта</string>
@@ -41,12 +38,10 @@
     <string name="buildlog_type_gz">Изтегляне като .log.gz файл</string>
     <string name="status_filter">статус</string>
     <string name="title_activity_details">Детайли за изграждане</string>
-    <string name="new_build_notification_fav_names">Нова версия на F-Droid на: %s</string>
     <string name="ic_source_24px_label">Отворени метаданни за изграждане</string>
     <string name="search_hint">Търсене на приложения</string>
     <string name="channel_description">Канал за уведомяване за състоянието на F-Droid</string>
     <string name="ic_questionmark_outline_24px_label">Липсващо изграждане</string>
-    <string name="build_check_type">Тип на цикъла на изграждане за проверка във фонов режим</string>
     <string name="buildlog_type_ask">Винаги питайте</string>
     <string name="load_index_success">Заредени са %d приложения от индекса на хранилището.</string>
     <string name="buildlog_type_always">Винаги</string>
@@ -56,8 +51,6 @@
     <string name="bottom_bar_no_packages">няма пакети</string>
     <string name="update_interval_title">Интервал на актуализиране</string>
     <string name="ic_star_24px_label">Любимо приложение</string>
-    <string name="notify_favourites_summary_on">Уведомяване само за актуализации на състоянието на любимите приложения</string>
-    <string name="notify_favourites_summary_off">Уведомяване на всички актуализации на състоянието на сградата</string>
     <string name="metadata_link_always">Винаги</string>
     <string name="published_versions_unknown">Публикувани версии: ?</string>
     <string name="website_build_status_start_label">Начален времеви печат:</string>
@@ -65,7 +58,6 @@
     <string name="ic_share_black_24dp_label">Отваряне на приложението в F-Droid</string>
     <string name="action_refresh">Обновяване</string>
     <string name="website_build_status_info">Текущо състояние на внедряването на уебсайта.</string>
-    <string name="build_status_head_finished">завършен</string>
     <string name="about_info">Това приложение чете <b><a href="https://f-droid.org">F-Droid</a></b> статус на изграждане от <b><a href="https://f-droid.org/repo/status/build.json">Завършен</a></b> и/или <b><a href="https://f-droid.org/repo/status/running.json">Работещ</a></b> цикли за изграждане.<br /> Той е лицензиран под <b><a href="http://choosealicense.com/licenses/mit/">MIT-Лиценз</a></b>.<br /> Разработване на приложения и проблеми в Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
     <string name="ic_disabled_by_default_black_24dp_label">Деактивирано приложение</string>
     <string name="download">Изтегляне</string>
@@ -73,7 +65,6 @@
     <string name="buildlog_type_log">Изтегляне като .log файл</string>
     <string name="bottom_bar_no_update_check">без проверка за актуализация</string>
     <string name="ic_check_24px_label">Успешно изграждане</string>
-    <string name="new_build_notification">Наличен е нов F-Droid build</string>
     <string name="settings_night_mode_option_night">Нощ</string>
     <string name="not_found_build_item_name">Приложението не е намерено</string>
     <string name="metadata_version_none">Най-висока версия на метаданните: не е намерена</string>
@@ -94,7 +85,6 @@
     <string name="bottom_bar_disabled">изключен</string>
     <string name="build_status_head_build_command">изграждане</string>
     <string name="metadata_link_yaml">Отваряне на суров yaml файл</string>
-    <string name="clear_filter">чист филтър</string>
     <string name="ic_no_packages_24_label">Приложението няма апликации</string>
     <string name="about_version">Версия:</string>
     <string name="metadata_version_unknown">Най-висока версия на метаданните: ?</string>
@@ -104,7 +94,6 @@
     <string name="error_crash_title">%1$s катастрофира</string>
     <string name="published_versions">Публикувани версии:</string>
     <string name="bottom_bar_success">успех</string>
-    <string name="build_log">Строителен дневник:</string>
     <string name="bottom_bar_archived">архивиран</string>
     <string name="bottom_bar_missing">липсващ</string>
     <string name="metadata_link_gitlab">Отворете страницата на Gitlab</string>
@@ -115,7 +104,6 @@
     <string name="action_settings">Настройки</string>
     <string name="ic_upgrade_black_24dp_label">Приложението се нуждае от актуализация / цикъл на актуализация</string>
     <string name="max_log_lines_to_load">Максимален брой заглавия</string>
-    <string name="update_check_title">Периодично проверявайте състоянието на конструкцията</string>
     <string name="update_interval_24_hours">24 часа</string>
     <string name="action_source">Изходен код</string>
     <string name="bottom_bar_needs_update">има нужда от актуализация</string>
@@ -136,9 +124,7 @@
     <string name="ic_code_24px_label">Репо с отворен код</string>
     <string name="needs_update_icon">Приложението се нуждае от актуализация</string>
     <string name="build_run_type_update">Актуализация (update.json)</string>
-    <string name="build_run_type_merged">Сливане на двете (build и running.json)</string>
     <string name="buildlog_title">Дневник за изграждане: %s</string>
-    <string name="build_status_successful">Успешно:</string>
     <string name="notification_permission_needed">Необходимо е разрешение за уведомяване, за да се активира проверката на миналото.</string>
     <string name="import_as_favourites">Импортиране като любими</string>
     <string name="import_result">Внесени %d приложения като любими</string>

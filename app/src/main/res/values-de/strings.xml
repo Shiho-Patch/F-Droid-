@@ -8,7 +8,6 @@
     <string name="favourite_icon">Favoritindikator</string>
     <string name="action_refresh">Aktualisieren</string>
     <string name="search_hint">Suche Apps</string>
-    <string name="new_build_notification">Neuer F-Droid Build verfügbar</string>
     <string name="channel_name">Allgemein</string>
     <string name="channel_description">F-Droid Buildstatus Benachrichtigungskanal</string>
     <string name="action_about">Über</string>
@@ -20,27 +19,19 @@
     <string name="not_found_build_item_name">App nicht gefunden</string>
     <string name="add_not_found_app_as_favourite">App über ID \"%s\" nicht gefunden. Bist du sicher, dass du sie als Favorit hinzufügen möchtest?</string>
     <string name="title_activity_details">Details zum Build</string>
-    <string name="build_check_type">Buildzyklustyp</string>
     <string name="general_settings_category_title">Allgemeine Einstellungen</string>
     <string name="update_background_check_category_title">Hintergrundprüfung</string>
-    <string name="update_check_title">Regelmäßige Prüfung des Buildstatus</string>
     <string name="update_interval_title">Aktualisierungsintervall</string>
-    <string name="notify_favourites_title">Nur Favoriten benachrichtigen</string>
-    <string name="notify_favourites_summary_off">Alle Build Status Änderungen benachrichtigen</string>
-    <string name="notify_favourites_summary_on">Nur Build Status Änderungen von favorisierten Apps benachrichtigen</string>
     <string name="update_interval_1_hour">1 Stunde</string>
     <string name="update_interval_2_hours">2 Stunden</string>
     <string name="update_interval_5_hours">5 Stunden</string>
     <string name="update_interval_12_hours">12 Stunden</string>
     <string name="update_interval_24_hours">24 Stunden</string>
     <string name="update_interval_48_hours">48 Stunden</string>
-    <string name="build_status_head_finished">beendet</string>
     <string name="build_status_head_running">laufend</string>
     <string name="build_status_start">Start:</string>
     <string name="build_status_end">Ende:</string>
     <string name="build_status_last_modified">Änderung:</string>
-    <string name="build_status_successful">Erfolgreich:</string>
-    <string name="build_status_failed">Fehlerhaft:</string>
     <string name="published_versions">Veröffentlichte Versionen:</string>
     <string name="published_versions_unknown">Veröffentlichte Versionen: \?</string>
     <string name="published_versions_none">Veröffentlichte Versionen: nicht gefunden</string>
@@ -50,11 +41,8 @@
     <string name="action_source">Quelltext</string>
     <string name="build_run_type_finished">Abgeschlossene Builds (build.json)</string>
     <string name="build_run_type_running">Laufende Builds (running.json)</string>
-    <string name="build_run_type_merged">Kombiniere beide (build und running.json)</string>
-    <string name="load_update_failed">Laden der update.json fehlgeschlagen: %s</string>
     <string name="disabled_icon">App ist deaktiviert</string>
     <string name="needs_update_icon">App benötigt Aktualisierung</string>
-    <string name="build_log">Build log:</string>
     <string name="load_index_failed">Laden des Repository Index fehlgeschlagen: %s</string>
     <string name="load_index_success">%d Apps vom Repository Index geladen.</string>
     <string name="metadata_version">Höchste Version der Metadaten:\n- %s</string>
@@ -64,7 +52,6 @@
     <string name="load_index_question">Um die Suchergebnisse und App-Anzeigenamen zu verbessern, kannst du den F-Droid Repo-Index herunterladen (&gt; 5MB). Dies kann später über das Menü erfolgen.</string>
     <string name="not_now">Nicht jetzt</string>
     <string name="download">Download</string>
-    <string name="new_build_notification_fav_names">Neuer F-Droid Build von: %s</string>
     <string name="new_build_notification_favs">Neuer F-Droid Build mit %d favorisierten Apps</string>
     <string name="action_load_index">Repository Index herunterladen</string>
     <string name="ic_check_24px_label">Erfolgreicher Build</string>
@@ -102,7 +89,6 @@
     <string name="bottom_bar_failed">fehlerhaft</string>
     <string name="build_log_not_found">Build-Protokoll nicht gefunden</string>
     <string name="build_status_head_running_command">laufend \"%s\"</string>
-    <string name="clear_filter">Filter entfernen</string>
     <string name="build_cycle_all">Alle Zyklen</string>
     <string name="build_cycle">Buildzyklus</string>
     <string name="status_filter">Buildstatus</string>
@@ -146,9 +132,7 @@
     <string name="backup">Backup</string>
     <string name="menu_import_favorites">Favoriten importieren</string>
     <string name="menu_export_favorits">Favoriten exportieren</string>
-    <string name="build_run_type_none">Nichts</string>
     <string name="notify_publish">Auf F-Droid.org veröffentlicht</string>
     <string name="new_fdroid_publish_of">Version %1$d von %2$s wurde auf F-Droid veröffentlicht</string>
     <string name="update_background_check_category_summary">Buildstatus deiner favorisierten Apps beobachten</string>
-    <string name="update_interval_0">aus</string>
 </resources>

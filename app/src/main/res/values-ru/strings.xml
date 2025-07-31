@@ -8,40 +8,31 @@
     <string name="favourite_icon">Индикатор избранных</string>
     <string name="action_refresh">Обновить</string>
     <string name="search_hint">Поиск приложений</string>
-    <string name="new_build_notification">Новая сборка F-Droid доступна</string>
     <string name="channel_name">Главное</string>
     <string name="channel_description">Статус сборки F-Droid в уведомлениях</string>
     <string name="action_about">О программе</string>
     <string name="about_version">Версия:</string>
-    <string name="about_info">Это приложение читает статус сборки <b><a href="https://f-droid.org">F-Droid</a></b> из <b><a href="https://f-droid.org/repo/status/build.json">Завершено</a></b> и/или <b><a href="https://f-droid.org/repo/status/running.json">Работают</a></b> циклы сборки.<br/> Лицензировано под <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/> Разработка приложения и список проблем доступны на Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
+    <string name="about_info">Это приложение читает статус сборки <b><a href="https://f-droid.org">F-Droid</a></b> из <b><a href="https://f-droid.org/repo/status/build.json">Завершено</a></b> и/или <b><a href="https://f-droid.org/repo/status/running.json">Работают</a></b> циклы сборки.<br /> Лицензировано под <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br /> Разработка приложения и список проблем доступны на Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
     <string name="about_last_update_build_label">Последнее обновление build.json:</string>
     <string name="about_last_update_running_label">Последнее обновление running.json:</string>
     <string name="app_info_title">О программе</string>
     <string name="not_found_build_item_name">Приложение не найдено</string>
     <string name="add_not_found_app_as_favourite">Приложение по идентификатору \"%s\" не найдено. Вы действительно хотите добавить его в избранные?</string>
     <string name="title_activity_details">Детали сборки</string>
-    <string name="build_check_type">Тип цикла сборки</string>
     <!-- Preferences -->
     <string name="general_settings_category_title">Основные настройки</string>
     <string name="update_background_check_category_title">Фоновая проверка</string>
-    <string name="update_check_title">Проверять статус сборки периодически</string>
     <string name="update_interval_title">Интервал обновления</string>
-    <string name="notify_favourites_title">Уведомлять только об избранных</string>
-    <string name="notify_favourites_summary_off">Уведомлять о всех обновлениях статусов сборки</string>
-    <string name="notify_favourites_summary_on">Уведомлять только об обновлении статуса сборки избранных приложений</string>
     <string name="update_interval_1_hour">1 час</string>
     <string name="update_interval_2_hours">2 часа</string>
     <string name="update_interval_5_hours">5 часов</string>
     <string name="update_interval_12_hours">12 часов</string>
     <string name="update_interval_24_hours">24 часа</string>
     <string name="update_interval_48_hours">48 часов</string>
-    <string name="build_status_head_finished">завершен</string>
     <string name="build_status_head_running">запущен</string>
     <string name="build_status_start">Старт:</string>
     <string name="build_status_end">Конец:</string>
     <string name="build_status_last_modified">Изменился:</string>
-    <string name="build_status_successful">Успешный:</string>
-    <string name="build_status_failed">Неудачно:</string>
     <string name="published_versions">Опубликованные версии:</string>
     <string name="published_versions_unknown">Опубликованные версии: ?</string>
     <string name="published_versions_none">Опубликованные версии: не найдены</string>
@@ -51,12 +42,8 @@
     <string name="action_source">Исходный код</string>
     <string name="build_run_type_finished">Завершенные сборки (build.json)</string>
     <string name="build_run_type_running">Запущенные сборки (running.json)</string>
-    <string name="build_run_type_merged">Соединить оба (build и running.json)</string>
-    <string name="load_update_failed">Ошибка загрузки update.json: %s</string>
     <string name="disabled_icon">Приложение отключено</string>
     <string name="needs_update_icon">Приложение требует обновления</string>
-    <string name="build_log">Журнал сборки:</string>
-    <string name="new_build_notification_fav_names">Новая сборка F-Droid от: %s</string>
     <string name="download">Скачать</string>
     <string name="not_now">Не сейчас</string>
     <string name="load_index_success">Загружено %d приложений из индекса репозитория.</string>
@@ -104,7 +91,6 @@
     <string name="bottom_bar_favorite">избранные</string>
     <string name="build_log_not_found">Журнал сборки не найден</string>
     <string name="build_status_head_running_command">текущий \"%s\"</string>
-    <string name="clear_filter">очистить фильтр</string>
     <string name="build_cycle">цикл сборки</string>
     <string name="status_filter">статус сборки</string>
     <string name="build_status_all">все состояния</string>
@@ -149,8 +135,6 @@
     <string name="backup">Резервное копирование</string>
     <string name="menu_import_favorites">Импорт избранного</string>
     <string name="menu_export_favorits">Экспорт избранного</string>
-    <string name="update_interval_0">выкл.</string>
-    <string name="build_run_type_none">Пусто</string>
     <string name="new_fdroid_publish_of">Версия %1$d из %2$s была опубликована на F-Droid</string>
     <string name="update_background_check_category_summary">Мониторинг статуса сборки ваших избранных приложений</string>
 </resources>

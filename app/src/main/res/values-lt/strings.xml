@@ -1,23 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="build_status_all">visos valstybės</string>
-    <string name="clear_filter">aiškus filtras</string>
     <string name="bottom_bar_failed">nepavyko</string>
     <string name="favourite_icon">Mėgstamas rodiklis</string>
-    <string name="build_status_head_finished">baigtas</string>
     <string name="ic_check_24px_label">Sėkminga statyba</string>
     <string name="action_metadata">Metaduomenys</string>
     <string name="build_run_type_running">Vykdomos kompiliacijos (running.json)</string>
-    <string name="build_status_successful">Sėkmingai:</string>
     <string name="about_info">Ši programa skaito <b><a href="https://f-droid.org">F-Droid</a></b> kurti būseną iš <b><a href="https://f-droid.org/repo/status/build.json">Baigtas</a></b> ir/arba <b><a href="https://f-droid.org/repo/status/running.json">Bėgimas</a></b> kūrimo ciklai.<br /> Jis licencijuotas pagal <b><a href="http://choosealicense.com/licenses/mit/">MIT-Licencija</a></b>.<br /> Programėlių kūrimas ir klausimai Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
     <string name="action_open">Atidaryti programėlės detales</string>
     <string name="action_settings">Nustatymai</string>
     <string name="status_icon">Būsenos piktograma</string>
     <string name="action_search">Paieškos programa</string>
-    <string name="new_build_notification_fav_names">Nauja F-Droid versija: %s</string>
     <string name="new_build_notification_favs">Nauja F-Droid kompiliacija su %d mėgstamiausių programų</string>
     <string name="channel_description">F-Droid kūrimo būsenos pranešimo kanalas</string>
-    <string name="new_build_notification">Nauja F-Droid statyba</string>
     <string name="about_last_update_running_label">Paskutinis atnaujinimas running.json:</string>
     <string name="not_found_build_item_name">Programėlė nerasta</string>
     <string name="action_refresh">Atnaujinti</string>
@@ -26,11 +21,6 @@
     <string name="action_about">Apie</string>
     <string name="about_version">Versija:</string>
     <string name="app_info_title">Apie</string>
-    <string name="notify_favourites_summary_on">Praneškite tik apie mėgstamų programėlių būsenos atnaujinimus</string>
-    <string name="build_check_type">Konstravimo ciklo tipas, kurį reikia patikrinti fone</string>
-    <string name="notify_favourites_summary_off">Praneškite apie visus būsenos atnaujinimus</string>
-    <string name="update_check_title">Periodiškai tikrinkite kūrimo būseną</string>
-    <string name="notify_favourites_title">Pranešti tik apie mėgstamiausius</string>
     <string name="update_interval_title">Atnaujinimo intervalas</string>
     <string name="update_interval_1_hour">1 val</string>
     <string name="update_interval_2_hours">2 valandos</string>
@@ -47,7 +37,6 @@
     <string name="build_status_head_running">veikia</string>
     <string name="published_versions_unknown">Paskelbtos versijos: \?</string>
     <string name="published_versions">Paskelbtos versijos:</string>
-    <string name="build_status_failed">Nepavyko:</string>
     <string name="metadata_version">Aukščiausia metaduomenų versija:
 \n- %s</string>
     <string name="metadata_version_none">Aukščiausia metaduomenų versija: nerasta</string>
@@ -57,8 +46,6 @@
     <string name="build_run_type_finished">Baigti kurti (build.json)</string>
     <string name="load_index_success">Įkelta %d programų iš saugyklos indekso.</string>
     <string name="load_index_question">Norėdami pagerinti paieškos rezultatus ir rodomus programų pavadinimus, galite atsisiųsti F-Droid atliekyno indeksą (&gt; 5 MB). Tai galima padaryti vėliau per meniu.</string>
-    <string name="build_run_type_merged">Sujungti abu (build ir running.json)</string>
-    <string name="load_update_failed">Nepavyko įkelti update.json: %s</string>
     <string name="load_index_failed">Nepavyko įkelti atramos indekso: %s</string>
     <string name="ic_error_outline_24px_label">Nesėkmingas surinkimas, neužbaigtas surinkimo ciklas</string>
     <string name="max_log_lines_to_load">Didžiausias žurnalo eilučių skaičius</string>
@@ -72,7 +59,6 @@
     <string name="ic_source_24px_label">Atviri kūrimo metaduomenys</string>
     <string name="metadata_link_ask">Visada klauskite</string>
     <string name="metadata_link_always">Visada</string>
-    <string name="build_log">Statybų žurnalas:</string>
     <string name="not_now">Ne dabar</string>
     <string name="download">Atsisiųsti</string>
     <string name="ic_questionmark_outline_24px_label">Nežinoma statyba</string>

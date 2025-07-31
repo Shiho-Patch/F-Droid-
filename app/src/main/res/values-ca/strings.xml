@@ -6,8 +6,6 @@
     <string name="favourite_icon">Indicador de favorit</string>
     <string name="action_refresh">Actualitza</string>
     <string name="search_hint">Cercar aplicacions</string>
-    <string name="new_build_notification">Nova versió de F-Droid disponible</string>
-    <string name="new_build_notification_fav_names">Nova compilació de F-Droid de: %s</string>
     <string name="channel_name">General</string>
     <string name="channel_description">Canal de notificació d\'estat de construcció de F-Droid</string>
     <string name="action_about">Quant a</string>

@@ -2,7 +2,6 @@
 <resources>
     <string name="needs_update_icon">Aplikazioak eguneraketa behar du</string>
     <string name="disabled_icon">Aplikazioa desgaituta dago</string>
-    <string name="load_update_failed">Huts egin da update.json kargatzean: %s</string>
     <string name="action_about">Honi buruz</string>
     <string name="action_search">Bilatu aplikazioa</string>
     <string name="action_settings">Ezarpenak</string>
@@ -13,19 +12,15 @@
     <string name="published_versions_none">Argitaratutako bertsioak: ez dira aurkitu</string>
     <string name="published_versions_unknown">Argitaratutako bertsioak: \?</string>
     <string name="published_versions">Argitaratutako bertsioak:</string>
-    <string name="build_status_failed">Huts egin du:</string>
-    <string name="build_status_successful">Arrakastatsu:</string>
     <string name="build_status_last_modified">Aldatuta:</string>
     <string name="build_status_end">Amaiera:</string>
     <string name="build_status_start">Hasiera:</string>
-    <string name="build_status_head_finished">bukatuta</string>
     <string name="update_interval_48_hours">48 ordu</string>
     <string name="update_interval_24_hours">24 ordu</string>
     <string name="update_interval_12_hours">12 ordu</string>
     <string name="update_interval_5_hours">5 ordu</string>
     <string name="update_interval_2_hours">2 ordu</string>
     <string name="update_interval_1_hour">Ordu 1</string>
-    <string name="notify_favourites_title">Jakinarazi gogokoenak soilik</string>
     <string name="update_background_check_category_title">Bigarren planoko behaketa</string>
     <string name="general_settings_category_title">Ezarpen orokorrak</string>
     <string name="not_found_build_item_name">Aplikazioa ez da aurkitu</string>
@@ -46,26 +41,18 @@
 \n· %s</string>
     <string name="loading_metadata_versions_failed">Ezin izan dira metadatuen bertsioak Gitlabetik kargatu: %s</string>
     <string name="loading_build_log_failed">Konpilazioaren erregistroa kargatzean huts egin du: %s</string>
-    <string name="build_log">Konpilazio-erregistroa:</string>
-    <string name="build_run_type_merged">Bateratu biak (build eta running.json)</string>
     <string name="build_run_type_running">Martxan dauden konpilazioak (running.json)</string>
     <string name="build_run_type_finished">Amaitutako konpilazioak (build.json)</string>
     <string name="action_source">Iturburu-kodea</string>
     <string name="action_metadata">Metadatuak</string>
     <string name="new_build_notification_favs">%d aplikazio gogokoen F-Droiden konpilazio berria</string>
-    <string name="new_build_notification_fav_names">Honen F-Droiden konpilazio berria: %s</string>
     <string name="update_interval_title">Eguneraketen tartea</string>
-    <string name="update_check_title">Egiaztatu konpilazioaren egoera periodikoki</string>
-    <string name="notify_favourites_summary_off">Jakinarazi konpilazio guztien egoeren eguneraketak</string>
-    <string name="notify_favourites_summary_on">Jakinarazi soilik aplikazio gogokoenen konpilazioen egoeren eguneraketak</string>
     <string name="build_status_head_running">martxan</string>
     <string name="loading_published_versions_failed">Ezin izan dira argitaratutako bertsioak F-Droidetik kargatu: %s</string>
     <string name="update_failed">Konpilazioaren egoera eguneratzean huts egin da: %1s</string>
     <string name="status_icon">Egoera-ikonoa</string>
     <string name="action_open">Ireki aplikazioaren xehetasunak</string>
     <string name="channel_description">F-Droiden konpilazioaren egoeraren jakinarazpen-kanala</string>
-    <string name="new_build_notification">F-Droiden konpilazio berria eskuragarri</string>
-    <string name="build_check_type">Konpilazio-zikloaren mota egiaztatzeko bigarren planoan</string>
     <string name="title_activity_details">Konpilazioaren xehetasunak</string>
     <string name="add_not_found_app_as_favourite">\"%s\" id-a duen aplikaziorik ez da aurkitu. Ziur zaude gogokoetara gehitu nahi duzula?</string>
     <string name="max_log_lines_to_load">Erregistro-lerroen gehienezko kopurua</string>
@@ -103,7 +90,6 @@
     <string name="bottom_bar_favorite">gogokoa</string>
     <string name="build_log_not_found">Konpilazio-erregistroa ez da aurkitu</string>
     <string name="build_status_head_running_command">\"%s\" exekutatzen</string>
-    <string name="clear_filter">garbitu iragazkia</string>
     <string name="build_cycle_all">ziklo guztiak</string>
     <string name="build_cycle">konpilazio-zikloa</string>
     <string name="status_filter">egoera</string>

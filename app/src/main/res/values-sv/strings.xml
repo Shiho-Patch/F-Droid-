@@ -3,7 +3,6 @@
     <string name="action_about">Om</string>
     <string name="channel_description">F-Droid kanal för meddelande om byggnadsstatus</string>
     <string name="channel_name">Allmänt</string>
-    <string name="new_build_notification">Ny F-Droid-version tillgänglig</string>
     <string name="search_hint">Sök appar</string>
     <string name="action_refresh">Uppdatera</string>
     <string name="favourite_icon">Favoritindikator</string>
@@ -17,23 +16,15 @@
     <string name="update_interval_5_hours">5 timmar</string>
     <string name="update_interval_12_hours">12 timmar</string>
     <string name="update_interval_24_hours">24 timmar</string>
-    <string name="build_status_head_finished">färdig</string>
     <string name="build_status_head_running">körning</string>
     <string name="build_status_start">Börja:</string>
     <string name="build_status_end">Slut:</string>
     <string name="not_found_build_item_name">Appen hittas inte</string>
     <string name="add_not_found_app_as_favourite">Appen med id\'t \"%s\" hittades inte. Är du säker på att du vill lägga till den som favorit?</string>
     <string name="title_activity_details">Bygg detaljer</string>
-    <string name="build_check_type">Typ av byggnationscykel</string>
     <string name="update_background_check_category_title">Bakgrundskontroll</string>
-    <string name="update_check_title">Kontrollera byggnadsstatus med jämna mellanrum</string>
     <string name="update_interval_title">Uppdateringsintervall</string>
-    <string name="notify_favourites_title">Meddela enbart favoriter</string>
-    <string name="notify_favourites_summary_on">Meddela enbart byggnationsstatus-uppdateringar för favorit-appar</string>
-    <string name="build_status_successful">Framgångsrikt:</string>
-    <string name="build_status_failed">Misslyckades:</string>
     <string name="disabled_icon">Appen är inaktiverad</string>
-    <string name="build_run_type_merged">Slå ihop båda (build och running.json)</string>
     <string name="build_run_type_running">Körning av byggnadsfiler (running.json)</string>
     <string name="build_run_type_finished">Färdiga byggnationer (build.json)</string>
     <string name="action_source">Källkod</string>
@@ -42,7 +33,6 @@
     <string name="published_versions_unknown">Publicerade versioner: \?</string>
     <string name="published_versions">Publicerade versioner:</string>
     <string name="action_metadata">METAdata</string>
-    <string name="build_log">Bygglogg:</string>
     <string name="needs_update_icon">Appen behöver uppdateras</string>
     <string name="about_version">Version:</string>
     <string name="about_info">Den här appen läser <b><a href="https://f-droid.org">F-Droid</a></b>\'s byggnationsstatus från <b><a href="https://f-droid.org/repo/status/build.json">Färdiga</a></b> och/eller <b><a href="https://f-droid.org/repo/status/running.json">Pågående</a></b> byggcykler.<br /> Den är licensierad enligt <b><a href="http://choosealicense.com/licenses/mit/">MIT-licensen</a></b>.<br /> App-utveckling och Ärenden på Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
@@ -51,14 +41,11 @@
     <string name="update_interval_1_hour">1 timme</string>
     <string name="update_interval_48_hours">48 timmar</string>
     <string name="build_status_last_modified">Ändrat:</string>
-    <string name="load_update_failed">Det gick inte att ladda update.json: %s</string>
     <string name="loading_build_log_failed">Inläsning av bygglogg misslyckades: %s</string>
     <string name="general_settings_category_title">Allmänna inställningar</string>
-    <string name="notify_favourites_summary_off">Meddela alla uppdateringar av byggnadsstatus</string>
     <string name="not_now">Ikke nu</string>
     <string name="action_load_index">Hent repo-indeks</string>
     <string name="new_build_notification_favs">Ny F-Droid-byggnation av %d favorit-appar</string>
-    <string name="new_build_notification_fav_names">Ny F-Droid-version av: %s</string>
     <string name="load_index_failed">Det gick inte att läsa in indexet för återförsäljning: %s</string>
     <string name="download">Hent</string>
     <string name="load_index_question">For at forbedre søgeresultaterne og app-visningsnavnene kan du downloade F-Droid-repo-indekset (&gt; 5 MB). Dette kan gøres senere via menuen.</string>
@@ -103,7 +90,6 @@
     <string name="bottom_bar_favorite">favorit</string>
     <string name="build_log_not_found">Bygglogg inte hittad</string>
     <string name="build_status_head_running_command">kör \"%s\"</string>
-    <string name="clear_filter">klart filter</string>
     <string name="build_cycle_all">alla cykler</string>
     <string name="build_status_all">alla stater</string>
     <string name="build_cycle">byggcykel</string>
@@ -147,8 +133,6 @@
     <string name="backup">Säkerhetskopia</string>
     <string name="menu_import_favorites">Importera favoriter</string>
     <string name="menu_export_favorits">Exportera favoriter</string>
-    <string name="update_interval_0">av</string>
-    <string name="build_run_type_none">Ingen</string>
     <string name="notify_publish">Publicerades på F-Droid.org</string>
     <string name="new_fdroid_publish_of">Version %1$d av %2$s publicerades på F-Droid</string>
     <string name="update_background_check_category_summary">Övervaka byggnationens status för dina favorit-appar</string>

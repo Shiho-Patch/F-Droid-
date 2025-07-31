@@ -10,20 +10,14 @@
     <string name="action_about">O</string>
     <string name="channel_description">F-Droid stan budowy kanał powiadomień</string>
     <string name="channel_name">Ogólne</string>
-    <string name="new_build_notification">Nowy build F-Droid dostępny</string>
     <string name="search_hint">Wyszukaj aplikacje</string>
     <string name="app_info_title">O</string>
     <string name="not_found_build_item_name">Nie znaleziono aplikacji</string>
     <string name="add_not_found_app_as_favourite">Nie znaleziono aplikacji o identyfikatorze \"%s\". Czy na pewno chcesz dodać ją jako ulubioną?</string>
     <string name="title_activity_details">Szczegóły budowy</string>
-    <string name="build_check_type">Typ cyklu budowy do sprawdzenia w tle</string>
     <string name="general_settings_category_title">Ustawienia ogólne</string>
     <string name="update_background_check_category_title">Sprawdzenie przeszłości</string>
-    <string name="update_check_title">Okresowo sprawdzaj stan budowy</string>
     <string name="update_interval_title">Okres aktualizacji</string>
-    <string name="notify_favourites_title">Powiadamiaj tylko ulubione</string>
-    <string name="notify_favourites_summary_off">Powiadamiaj wszystkich o aktualizacjach statusu budowy</string>
-    <string name="notify_favourites_summary_on">Powiadamiaj tylko o aktualizacjach statusu ulubionych aplikacji</string>
     <string name="update_interval_1_hour">1 godzina</string>
     <string name="update_interval_2_hours">2 godziny</string>
     <string name="update_interval_5_hours">5 godzin</string>
@@ -34,10 +28,7 @@
     <string name="build_status_start">Zaczynaj:</string>
     <string name="build_status_end">Koniec:</string>
     <string name="build_status_last_modified">Zmodyfikowane:</string>
-    <string name="build_status_successful">Sukces:</string>
-    <string name="build_status_failed">Nieudane:</string>
     <string name="published_versions_unknown">Opublikowane wersje: \?</string>
-    <string name="build_run_type_merged">Połącz oba (build i running.json)</string>
     <string name="build_run_type_running">Uruchamianie kompilacji (running.json)</string>
     <string name="build_run_type_finished">Gotowe kompilacje (build.json)</string>
     <string name="action_source">Kod źródłowy</string>
@@ -48,13 +39,10 @@
     <string name="about_info">Ta aplikacja odczytuje status kompilacji <b><a href="https://f-droid.org">F-Droid</a></b> z <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> i/lub <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> cykli budowania.<br /> \u0020Jest on licencjonowany na mocy <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br /> \u0020Rozwój aplikacji i problemy na Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>. \u0020</string>
     <string name="about_last_update_build_label">Ostatnia aktualizacja build.json:</string>
     <string name="about_last_update_running_label">Ostatnia aktualizacja running.json:</string>
-    <string name="build_status_head_finished">zakończono</string>
     <string name="published_versions_none">Opublikowane wersje: nie znaleziono</string>
     <string name="published_versions">Opublikowane wersje:</string>
-    <string name="load_update_failed">Nie udało się załadować pliku update.json: %s</string>
     <string name="disabled_icon">Aplikacja jest wyłączona</string>
     <string name="needs_update_icon">Aplikacja wymaga aktualizacji</string>
-    <string name="build_log">Buildlogu:</string>
     <string name="load_index_failed">Ładowanie indeksu repo nie powiodło się: %s</string>
     <string name="action_load_index">Pobierz indeks repo</string>
     <string name="download">Pobierz</string>
@@ -62,7 +50,6 @@
     <string name="load_index_question">Aby poprawić wyniki wyszukiwania i nazwy wyświetlane aplikacji, można pobrać indeks repo F-Droid (&gt; 5MB). Można to zrobić później przez menu.</string>
     <string name="load_index_success">Załadowano %d aplikacji z indeksu repozytorium.</string>
     <string name="new_build_notification_favs">Nowa wersja F-Droid z %d ulubionych aplikacji</string>
-    <string name="new_build_notification_fav_names">Nowy build F-Droid z: %s</string>
     <string name="loading_metadata_versions_failed">Nie można załadować wersji metadanych z Gitlab: %s</string>
     <string name="metadata_version_none">Najwyższa wersja metadanych: nie znaleziono</string>
     <string name="metadata_version_unknown">Najwyższa wersja metadanych: \?</string>
@@ -103,7 +90,6 @@
     <string name="bottom_bar_favorite">ulubiona</string>
     <string name="build_log_not_found">Nie znaleziono dziennika budowy</string>
     <string name="build_status_head_running_command">bieżący \"%s\"</string>
-    <string name="clear_filter">czysty filtr</string>
     <string name="build_status_all">wszystkie stany</string>
     <string name="build_cycle_all">wszystkie cykle</string>
     <string name="status_filter">status budowy</string>

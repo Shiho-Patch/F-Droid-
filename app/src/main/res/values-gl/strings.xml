@@ -8,8 +8,6 @@
     <string name="favourite_icon">Indicador favorito</string>
     <string name="action_refresh">Refrescar</string>
     <string name="search_hint">Buscar aplicacións</string>
-    <string name="new_build_notification">Nova compilación de F-Droid dispoñíbel</string>
-    <string name="new_build_notification_fav_names">Nova versión de F-Droid de: %s</string>
     <string name="new_build_notification_favs">Nova compilación de F-Droid de %d aplicacións favoritas</string>
     <string name="channel_name">Xeral</string>
     <string name="channel_description">Canle de notificación do estado de compilación de F-Droid</string>
@@ -22,23 +20,17 @@
     <string name="add_not_found_app_as_favourite">Non atopada a aplicación mediante o id \"%s\". ¿Estás seguro de querer engadila a favoritos?</string>
     <string name="title_activity_details">Detalles da compilación</string>
     <string name="general_settings_category_title">Axustes xerais</string>
-    <string name="update_check_title">Comprobar o estado de compilación periódicamente</string>
     <string name="update_interval_title">Actualizar por intervalos</string>
-    <string name="notify_favourites_title">Notificar só os favoritos</string>
-    <string name="notify_favourites_summary_on">Notificar só as actualizacións dos estados de compilación das aplicacións favoritas</string>
     <string name="update_interval_1_hour">1 hora</string>
     <string name="update_interval_2_hours">2 horas</string>
     <string name="update_interval_5_hours">5 horas</string>
     <string name="update_interval_12_hours">12 horas</string>
     <string name="update_interval_24_hours">24 horas</string>
     <string name="update_interval_48_hours">48 horas</string>
-    <string name="build_status_head_finished">Rematado</string>
     <string name="build_status_head_running">En execución</string>
     <string name="build_status_start">Comezo:</string>
     <string name="build_status_end">Fin:</string>
     <string name="build_status_last_modified">Modificado:</string>
-    <string name="build_status_successful">Exitoso:</string>
-    <string name="build_status_failed">Fallido:</string>
     <string name="published_versions_unknown">Versións publicadas: \?</string>
     <string name="published_versions_none">Versións publicadas: non atopadas</string>
     <string name="metadata_version">Versión de metadatos máis alta:
@@ -50,10 +42,7 @@
     <string name="action_source">Código fonte</string>
     <string name="build_run_type_finished">Compilacións rematadas (build.json)</string>
     <string name="build_run_type_running">Compilacións en execución (running.json)</string>
-    <string name="build_run_type_merged">Combinar ambas (build e running.json)</string>
-    <string name="load_update_failed">Erro na carga de update.json: %s</string>
     <string name="disabled_icon">A aplicación está deshabilitada</string>
-    <string name="build_log">Rexistro de compilacións:</string>
     <string name="load_index_failed">Erro ao cargar o índice de carga do repositorio: %s</string>
     <string name="not_now">Agora non</string>
     <string name="download">Descargar</string>
@@ -90,7 +79,6 @@
     <string name="build_log_not_found">Rexistro de compilación non atopado</string>
     <string name="build_status_head_running_command">Executando \"%s\"</string>
     <string name="build_cycle">Ciclo de compilación</string>
-    <string name="clear_filter">Limpar filtro</string>
     <string name="build_cycle_all">Tódolos ciclos</string>
     <string name="build_status_all">Tódolos estados</string>
     <string name="action_website_build_status">Estado de compilación do sitio web</string>
@@ -101,8 +89,6 @@
     <string name="load_website_build_status_failed">Estado de compilación fallido da carga do sitio web: %s</string>
     <string name="website_build_status_loading">cargando…</string>
     <string name="about_info">Esta aplicación le o <b><a href="https://f-droid.org">estado de compilación </a></b>de F-Droid da <b><a href="https://f-droid.org/repo/status/build.json">Rematada</a></b>e/ou<b><a href="https://f-droid.org/repo/status/running.json">ciclos de compilación</a></b>en execución.<br />Está licenciada baixo<b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br />Desenvolvemento da aplicación e erros en Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
-    <string name="build_check_type">Tipo de ciclo de compilación para comprobar en segundo plano</string>
-    <string name="notify_favourites_summary_off">Notificar tódolos estados de actualización de compilacións</string>
     <string name="published_versions">Versións publicadas:</string>
     <string name="metadata_version_unknown">Versión máis alta de metadatos: \?</string>
     <string name="loading_build_log_failed">Cargando o rexistro de compilacións fallidas: %s</string>
