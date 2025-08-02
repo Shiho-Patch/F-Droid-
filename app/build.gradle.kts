@@ -32,7 +32,7 @@ android {
     defaultConfig {
         testInstrumentationRunnerArguments += mapOf("runnerBuilder" to "de.mannodermaus.junit5.AndroidJUnit5Builder")
         applicationId = "de.storchp.fdroidbuildstatus"
-        compileSdk = 35
+        compileSdk = 36
         minSdk = 26
         targetSdk = 36
         versionCode = 116
