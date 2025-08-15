@@ -1,0 +1,3 @@
+- Rework of the edge-to-edge support with Theme.Material3.DayNight by t895
+- Updated translations
+- Updated dependencies

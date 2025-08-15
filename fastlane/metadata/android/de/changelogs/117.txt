@@ -1,0 +1,3 @@
+- Überarbeitung des Rand-zu-Rand-Modus mit Theme.Material3.DayNight von t895
+- Übersetzungen aktualisiert
+- Abhängigkeiten aktualisiert
