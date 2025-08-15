@@ -57,11 +57,11 @@
         <item>@drawable/ic_build_24</item>
         <item>@drawable/ic_favourite_24px</item>
         <item>@drawable/ic_no_favourite_24px</item>
-        <item>@drawable/ic_share_black_24dp</item>
+        <item>@drawable/ic_share_24dp</item>
         <item>@drawable/ic_source_24px</item>
         <item>@drawable/ic_code_24px</item>
         <item>@drawable/ic_disabled_24dp</item>
-        <item>@drawable/ic_upgrade_black_24dp</item>
+        <item>@drawable/ic_upgrade_24dp</item>
         <item>@drawable/ic_archive_24</item>
         <item>@drawable/ic_no_packages_24</item>
         <item>@drawable/ic_no_update_check_24</item>

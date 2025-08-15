@@ -1,6 +1,7 @@
 package de.storchp.fdroidbuildstatus
 
 import android.app.Activity
+import android.content.Intent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.BaseAdapter
@@ -12,7 +13,8 @@ import de.storchp.fdroidbuildstatus.utils.DrawableUtils
 
 class DetailAppBuildListAdapter(
     private val context: Activity,
-    appBuildsByVersionCodeAndStatus: Map<String, List<AppBuild>>
+    appBuildsByVersionCodeAndStatus: Map<String, List<AppBuild>>,
+    val onBuildSelected: (appBuild: AppBuild?) -> Unit,
 ) : BaseAdapter() {
     private val appBuildsByVersionCodeAndStatus = appBuildsByVersionCodeAndStatus.values.toList()
 
@@ -43,6 +45,8 @@ class DetailAppBuildListAdapter(
         } else {
             binding = rowView.tag as ItemDetailAppbuildBinding
         }
+
+        binding.content.setOnClickListener { onBuildSelected(getItemForPosition(position)) }
 
         val appBuilds = appBuildsByVersionCodeAndStatus[position]
         val item = appBuilds[0]

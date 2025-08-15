@@ -15,5 +15,5 @@
     <item
         android:id="@+id/build_cycle_update"
         android:title="@string/bottom_bar_update"
-        android:icon="@drawable/ic_upgrade_black_24dp" />
+        android:icon="@drawable/ic_upgrade_24dp" />
 </menu>

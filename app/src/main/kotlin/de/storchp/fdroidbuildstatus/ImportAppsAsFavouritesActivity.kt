@@ -3,18 +3,16 @@ package de.storchp.fdroidbuildstatus
 import android.content.Intent
 import android.os.Bundle
 import android.util.SparseBooleanArray
-import android.view.ViewGroup.MarginLayoutParams
 import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.updateLayoutParams
+import androidx.core.view.updatePadding
 import dagger.hilt.android.AndroidEntryPoint
 import de.storchp.fdroidbuildstatus.adapter.db.DbAdapter
 import de.storchp.fdroidbuildstatus.databinding.ActivityImportFavouritesBinding
 import de.storchp.fdroidbuildstatus.utils.PreferencesService
+import de.storchp.fdroidbuildstatus.utils.addInsetsListener
 import java.io.BufferedReader
 import javax.inject.Inject
 
@@ -38,16 +36,18 @@ class ImportAppsAsFavouritesActivity : AppCompatActivity() {
         binding = ActivityImportFavouritesBinding.inflate(
             layoutInflater
         )
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, windowInsets ->
-            val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.updateLayoutParams<MarginLayoutParams> {
-                topMargin = insets.top
-            }
-            WindowInsetsCompat.CONSUMED
+        binding.appIdList.addInsetsListener {
+            updatePadding(bottom = it.bottom)
+        }
+        binding.contentImportFavourites.addInsetsListener {
+            updatePadding(left = it.left, right = it.right)
+        }
+        binding.topAppBar.addInsetsListener {
+            updatePadding(left = it.left, right = it.right)
         }
         setContentView(binding.root)
-        val actionBar = supportActionBar
-        actionBar?.setDisplayHomeAsUpEnabled(true)
+        setSupportActionBar(binding.topAppBar)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
         onNewIntent(intent)
 
         binding.importButton.setOnClickListener {

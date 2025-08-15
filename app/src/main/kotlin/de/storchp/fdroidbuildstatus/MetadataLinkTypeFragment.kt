@@ -6,6 +6,7 @@ import android.widget.CheckBox
 import android.widget.ImageButton
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.DialogFragment
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import dagger.hilt.android.AndroidEntryPoint
 import de.storchp.fdroidbuildstatus.model.MetadataLinkType
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils
@@ -54,7 +55,7 @@ class MetadataLinkTypeFragment : DialogFragment() {
                 always.currentTextColor
             )
         )
-        return AlertDialog.Builder(fragmentActivity)
+        return MaterialAlertDialogBuilder(fragmentActivity)
             .setView(view)
             .setIcon(R.mipmap.ic_launcher)
             .setTitle(R.string.metadata_link_type)

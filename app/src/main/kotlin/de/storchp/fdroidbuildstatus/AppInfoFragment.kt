@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.text.method.LinkMovementMethod
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.DialogFragment
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import dagger.hilt.android.AndroidEntryPoint
 import de.storchp.fdroidbuildstatus.adapter.db.DbAdapter
 import de.storchp.fdroidbuildstatus.databinding.ActivityAboutBinding
@@ -25,7 +26,7 @@ class AppInfoFragment : DialogFragment() {
     @SuppressLint("SetTextI18n")
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val fragmentActivity = requireActivity()
-        val builder = AlertDialog.Builder(fragmentActivity)
+        val builder = MaterialAlertDialogBuilder(fragmentActivity)
             .setIcon(R.mipmap.ic_launcher)
             .setTitle(R.string.app_info_title)
             .setPositiveButton(android.R.string.ok, null)

@@ -38,7 +38,7 @@ enum class StatusFilter(
         true,
         false,
         true,
-        R.drawable.ic_upgrade_black_24dp,
+        R.drawable.ic_upgrade_24dp,
         R.string.bottom_bar_needs_update
     ),
 

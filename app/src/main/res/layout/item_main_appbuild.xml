@@ -25,7 +25,7 @@
         android:layout_width="24dp"
         android:layout_height="24dp"
         android:id="@+id/buildRunTypeUpdate"
-        android:src="@drawable/ic_upgrade_black_24dp"
+        android:src="@drawable/ic_upgrade_24dp"
         android:layout_toStartOf="@+id/buildRunTypeFinished"
         android:contentDescription="@string/build_run_type_finished" />
 
