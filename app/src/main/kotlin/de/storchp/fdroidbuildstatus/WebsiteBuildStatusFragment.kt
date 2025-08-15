@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.DialogFragment
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import dagger.hilt.android.AndroidEntryPoint
 import de.storchp.fdroidbuildstatus.adapter.ApiResponse
 import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidClient
@@ -22,7 +23,7 @@ class WebsiteBuildStatusFragment : DialogFragment() {
     private lateinit var binding: ActivityWebsiteBuildStatusBinding
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val fragmentActivity = requireActivity()
-        val builder = AlertDialog.Builder(fragmentActivity)
+        val builder = MaterialAlertDialogBuilder(fragmentActivity)
         builder.setIcon(R.mipmap.ic_launcher)
             .setTitle(R.string.action_website_build_status)
             .setPositiveButton(android.R.string.ok, null)

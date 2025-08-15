@@ -5,15 +5,12 @@ import android.net.Uri
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
-import android.view.ViewGroup.MarginLayoutParams
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.net.toUri
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.updateLayoutParams
+import androidx.core.view.updatePadding
 import de.storchp.fdroidbuildstatus.databinding.ActivityShowErrorBinding
-import de.storchp.fdroidbuildstatus.utils.DrawableUtils
+import de.storchp.fdroidbuildstatus.utils.addInsetsListener
 import java.io.UnsupportedEncodingException
 import java.net.URLEncoder
 import java.nio.charset.StandardCharsets.UTF_8
@@ -26,14 +23,14 @@ class ShowErrorActivity : AppCompatActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         binding = ActivityShowErrorBinding.inflate(layoutInflater)
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, windowInsets ->
-            val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.updateLayoutParams<MarginLayoutParams> {
-                topMargin = insets.top
-            }
-            WindowInsetsCompat.CONSUMED
+        binding.topAppBar.addInsetsListener {
+            updatePadding(left = it.left, right = it.right)
+        }
+        binding.errorPageContainer.addInsetsListener {
+            updatePadding(left = it.left, right = it.right, bottom = it.bottom)
         }
         setContentView(binding.root)
+        setSupportActionBar(binding.topAppBar)
         binding.textViewError.text =
             intent.getStringExtra(EXTRA_ERROR_TEXT)
         if (supportActionBar != null) {
@@ -60,18 +57,6 @@ class ShowErrorActivity : AppCompatActivity() {
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.show_error, menu)
-        DrawableUtils.setMenuIconTint(
-            this,
-            menu,
-            R.id.error_share,
-            com.google.android.material.R.color.design_default_color_on_primary
-        )
-        DrawableUtils.setMenuIconTint(
-            this,
-            menu,
-            R.id.error_report,
-            com.google.android.material.R.color.design_default_color_on_primary
-        )
         return super.onCreateOptionsMenu(menu)
     }
 

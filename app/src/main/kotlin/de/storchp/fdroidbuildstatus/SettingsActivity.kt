@@ -5,22 +5,22 @@ import android.content.pm.PackageManager
 import android.os.Build.VERSION
 import android.os.Build.VERSION_CODES
 import android.os.Bundle
-import android.view.ViewGroup.MarginLayoutParams
+import android.view.View
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.updateLayoutParams
+import androidx.core.view.updatePadding
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.SwitchPreferenceCompat
+import androidx.recyclerview.widget.RecyclerView
 import dagger.hilt.android.AndroidEntryPoint
 import de.storchp.fdroidbuildstatus.databinding.SettingsActivityBinding
 import de.storchp.fdroidbuildstatus.utils.PreferencesService
+import de.storchp.fdroidbuildstatus.utils.addInsetsListener
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -32,17 +32,12 @@ class SettingsActivity : AppCompatActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         binding = SettingsActivityBinding.inflate(layoutInflater)
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, windowInsets ->
-            val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.updateLayoutParams<MarginLayoutParams> {
-                topMargin = insets.top
-                bottomMargin = insets.bottom
-                leftMargin = insets.left
-                rightMargin = insets.right
-            }
-            WindowInsetsCompat.CONSUMED
-        }
         setContentView(binding.root)
+        setSupportActionBar(binding.topAppBar)
+        binding.topAppBar.addInsetsListener {
+            updatePadding(left = it.left, right = it.right)
+        }
+        binding.appBarLayout.liftOnScrollTargetViewId = androidx.preference.R.id.recycler_view
         if (savedInstanceState == null) {
             supportFragmentManager
                 .beginTransaction()
@@ -73,6 +68,13 @@ class SettingsActivity : AppCompatActivity() {
                     ).show()
                 }
             }
+
+        override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+            super.onViewCreated(view, savedInstanceState)
+            view.findViewById<RecyclerView>(androidx.preference.R.id.recycler_view).addInsetsListener {
+                updatePadding(left = it.left, right = it.right, bottom = it.bottom)
+            }
+        }
 
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
             setPreferencesFromResource(R.xml.root_preferences, rootKey)

@@ -57,7 +57,7 @@ class DetailsMetadataView(
         DrawableUtils.setIconWithTint(
             context,
             binding.needsUpdateIcon,
-            R.drawable.ic_upgrade_black_24dp,
+            R.drawable.ic_upgrade_24dp,
             binding.appName.currentTextColor
         )
         setFavoriteIcon(app)

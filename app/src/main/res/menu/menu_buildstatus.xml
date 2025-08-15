@@ -27,7 +27,7 @@
     <item
         android:id="@+id/status_needs_update"
         android:title="@string/bottom_bar_needs_update"
-        android:icon="@drawable/ic_upgrade_black_24dp" />
+        android:icon="@drawable/ic_upgrade_24dp" />
     <item
         android:id="@+id/status_no_packages"
         android:title="@string/bottom_bar_no_packages"

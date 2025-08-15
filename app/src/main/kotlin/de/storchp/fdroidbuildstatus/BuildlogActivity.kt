@@ -7,23 +7,20 @@ import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
-import android.view.ViewGroup.MarginLayoutParams
 import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.updateLayoutParams
+import androidx.core.view.updatePadding
 import dagger.hilt.android.AndroidEntryPoint
 import de.storchp.fdroidbuildstatus.adapter.ApiResponse
 import de.storchp.fdroidbuildstatus.adapter.fdroid.FdroidClient
 import de.storchp.fdroidbuildstatus.databinding.ActivityBuildlogBinding
 import de.storchp.fdroidbuildstatus.model.BuildlogType
-import de.storchp.fdroidbuildstatus.utils.DrawableUtils
 import de.storchp.fdroidbuildstatus.utils.LoglinesBuffer
 import de.storchp.fdroidbuildstatus.utils.PreferencesService
+import de.storchp.fdroidbuildstatus.utils.addInsetsListener
 import java.io.BufferedReader
 import java.io.BufferedWriter
 import java.io.FileWriter
@@ -52,28 +49,13 @@ class BuildlogActivity : AppCompatActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         binding = ActivityBuildlogBinding.inflate(layoutInflater)
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, windowInsets ->
-            val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.updateLayoutParams<MarginLayoutParams> {
-                topMargin = insets.top
-                leftMargin = insets.left
-                rightMargin = insets.right
-            }
-            windowInsets
+        binding.topAppBar.addInsetsListener {
+            updatePadding(left = it.left, right = it.right)
         }
-        ViewCompat.setOnApplyWindowInsetsListener(binding.buildLog) { v, windowInsets ->
-            val innerPadding = windowInsets.getInsets(
-                WindowInsetsCompat.Type.systemBars()
-                        or WindowInsetsCompat.Type.displayCutout()
-            )
-            v.setPadding(
-                0,
-                8,
-                0,
-                innerPadding.bottom.plus(100)
-            )
-            windowInsets
+        binding.buildLog.addInsetsListener {
+            updatePadding(left = it.left, right = it.right, bottom = it.bottom)
         }
+        setSupportActionBar(binding.topAppBar)
         setContentView(binding.root)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         supportFragmentManager.setFragmentResultListener(
@@ -110,12 +92,6 @@ class BuildlogActivity : AppCompatActivity() {
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.menu_buildlog, menu)
-        DrawableUtils.setMenuIconTint(
-            this,
-            menu,
-            R.id.action_download_buildlog,
-            com.google.android.material.R.color.design_default_color_on_primary
-        )
         return true
     }
 

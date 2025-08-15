@@ -80,7 +80,7 @@ class MainAppListAdapter(
             DrawableUtils.setIconWithTint(
                 view.context,
                 needsUpdateIcon,
-                R.drawable.ic_upgrade_black_24dp,
+                R.drawable.ic_upgrade_24dp,
                 appName.currentTextColor
             )
         }

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/content_main"
@@ -8,94 +8,107 @@
     tools:context="de.storchp.fdroidbuildstatus.MainActivity"
     tools:showIn="@layout/activity_main">
 
-    <ProgressBar
-        android:id="@+id/progressBar"
+    <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        style="?android:attr/progressBarStyleHorizontal"
-        android:indeterminate="true"
-        android:visibility="gone" />
+        android:fitsSystemWindows="true"
+        app:liftOnScroll="true"
+        app:liftOnScrollTargetViewId="@id/build_list">
 
-    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
-        android:id="@+id/pullToRefresh"
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/topAppBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="?attr/actionBarSize" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_margin="10dp"
-        android:layout_below="@+id/progressBar">
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/build_list"
+        <ProgressBar
+            android:id="@+id/progressBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:indeterminate="true"
+            android:visibility="gone" />
+
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/pullToRefresh"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:clipToPadding="false"
-            android:paddingBottom="40dp"
-            app:layoutManager="LinearLayoutManager"
-            android:scrollX="0px"
-            android:scrollY="0px"
-            android:scrollbarAlwaysDrawVerticalTrack="true"
-            android:scrollbarSize="15dp"
-            android:scrollbarStyle="outsideOverlay"
-            android:scrollbars="vertical" />
+            android:layout_below="@+id/progressBar">
 
-    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/build_list"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                app:layoutManager="LinearLayoutManager"
+                android:scrollX="0px"
+                android:scrollY="0px"
+                android:scrollbarAlwaysDrawVerticalTrack="true"
+                android:scrollbarSize="15dp"
+                android:scrollbarStyle="outsideOverlay"
+                android:scrollbars="vertical" />
 
-    <HorizontalScrollView
-        android:id="@+id/chipScrollView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:background="@color/fullTransparent"
-        android:layout_alignParentBottom="true"
-        android:layout_centerHorizontal="true">
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
-        <com.google.android.material.chip.ChipGroup
-            android:id="@+id/chipGroup"
+        <HorizontalScrollView
+            android:id="@+id/chipScrollView"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            app:singleLine="true"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp"
-            android:paddingBottom="10dp">
+            android:background="@color/fullTransparent"
+            android:layout_alignParentBottom="true"
+            android:layout_centerHorizontal="true">
 
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chip_cycle"
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipGroup"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:theme="@style/Theme.MaterialComponents"
-                app:chipSurfaceColor="@color/colorBackground"
-                app:chipStrokeColor="@color/colorForeground"
-                app:chipStrokeWidth="1dp"
-                app:closeIcon="@drawable/ic_baseline_arrow_drop_up_24"
-                app:closeIconEnabled="true"
-                android:text="@string/bottom_bar_running" />
+                app:singleLine="true"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="10dp">
 
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chip_status"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:theme="@style/Theme.MaterialComponents"
-                app:chipSurfaceColor="@color/colorBackground"
-                app:chipStrokeColor="@color/colorForeground"
-                app:chipStrokeWidth="1dp"
-                app:closeIcon="@drawable/ic_baseline_arrow_drop_up_24"
-                app:closeIconEnabled="true"
-                android:text="@string/bottom_bar_success" />
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_cycle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:chipSurfaceColor="?attr/colorSurface"
+                    app:chipStrokeColor="?attr/colorOutline"
+                    app:chipStrokeWidth="1dp"
+                    app:closeIcon="@drawable/ic_baseline_arrow_drop_up_24"
+                    app:closeIconEnabled="true"
+                    android:text="@string/bottom_bar_running" />
 
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chip_favourite"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:theme="@style/Theme.MaterialComponents"
-                app:chipSurfaceColor="@color/colorBackground"
-                app:chipStrokeColor="@color/colorForeground"
-                app:chipStrokeWidth="1dp"
-                app:chipBackgroundColor="@drawable/bg_chip_state_list"
-                app:checkedIcon="@drawable/ic_favourite_24px"
-                android:checkable="true"
-                android:text="@string/bottom_bar_favorite" />
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:chipStrokeWidth="1dp"
+                    app:closeIcon="@drawable/ic_baseline_arrow_drop_up_24"
+                    app:closeIconEnabled="true"
+                    android:text="@string/bottom_bar_success" />
 
-        </com.google.android.material.chip.ChipGroup>
-    </HorizontalScrollView>
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_favourite"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:chipStrokeWidth="1dp"
+                    app:chipIcon="@drawable/ic_favourite_24px"
+                    app:chipIconVisible="false"
+                    android:checkable="true"
+                    android:text="@string/bottom_bar_favorite" />
 
-</RelativeLayout>
+            </com.google.android.material.chip.ChipGroup>
+        </HorizontalScrollView>
+
+    </RelativeLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
 

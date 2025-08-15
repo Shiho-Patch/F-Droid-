@@ -10,6 +10,7 @@ import android.view.ViewGroup
 import android.widget.BaseAdapter
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.DialogFragment
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import de.storchp.fdroidbuildstatus.databinding.ActivityLegendBinding
 import de.storchp.fdroidbuildstatus.databinding.ItemLegendBinding
 import de.storchp.fdroidbuildstatus.utils.DrawableUtils
@@ -25,7 +26,7 @@ class LegendFragment : DialogFragment() {
             resources.getStringArray(R.array.icon_labels),
             requireContext(),
         )
-        return AlertDialog.Builder(requireActivity())
+        return MaterialAlertDialogBuilder(requireActivity())
             .setIcon(R.mipmap.ic_launcher)
             .setTitle(R.string.legend_title)
             .setPositiveButton(android.R.string.ok, null)

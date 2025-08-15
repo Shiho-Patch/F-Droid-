@@ -1,10 +1,10 @@
 package de.storchp.fdroidbuildstatus
 
 import android.annotation.SuppressLint
-import android.app.AlertDialog
 import android.app.SearchManager
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.graphics.drawable.InsetDrawable
 import android.net.Uri
 import android.os.Build.VERSION.SDK_INT
@@ -28,9 +28,9 @@ import androidx.appcompat.content.res.AppCompatResources
 import androidx.appcompat.view.menu.MenuBuilder
 import androidx.appcompat.widget.PopupMenu
 import androidx.appcompat.widget.SearchView
+import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.recyclerview.widget.ConcatAdapter
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -38,6 +38,8 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import com.google.android.material.chip.Chip
+import com.google.android.material.color.MaterialColors
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import dagger.hilt.android.AndroidEntryPoint
 import de.storchp.fdroidbuildstatus.adapter.ApiResponse
 import de.storchp.fdroidbuildstatus.adapter.db.DbAdapter
@@ -50,10 +52,10 @@ import de.storchp.fdroidbuildstatus.model.App
 import de.storchp.fdroidbuildstatus.model.BuildCycle
 import de.storchp.fdroidbuildstatus.model.StatusFilter
 import de.storchp.fdroidbuildstatus.monitor.scheduleMonitorJob
-import de.storchp.fdroidbuildstatus.utils.DrawableUtils
 import de.storchp.fdroidbuildstatus.utils.NotificationUtils
 import de.storchp.fdroidbuildstatus.utils.PreferencesService
 import de.storchp.fdroidbuildstatus.utils.Time
+import de.storchp.fdroidbuildstatus.utils.addInsetsListener
 import java.util.concurrent.atomic.AtomicInteger
 import javax.inject.Inject
 
@@ -94,18 +96,20 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, windowInsets ->
-            val innerPadding = windowInsets.getInsets(
-                WindowInsetsCompat.Type.systemBars()
-                        or WindowInsetsCompat.Type.displayCutout()
+        val listChipPaddingBottom =
+            resources.getDimensionPixelSize(R.dimen.list_chip_padding_bottom)
+        binding.buildList.addInsetsListener {
+            updatePadding(
+                left = it.left,
+                right = it.right,
+                bottom = it.bottom + listChipPaddingBottom
             )
-            v.setPadding(
-                innerPadding.left,
-                innerPadding.top,
-                innerPadding.right,
-                innerPadding.bottom,
-            )
-            windowInsets
+        }
+        binding.chipScrollView.addInsetsListener {
+            updatePadding(bottom = it.bottom)
+        }
+        binding.topAppBar.addInsetsListener {
+            updatePadding(left = it.left, right = it.right)
         }
         setContentView(binding.root)
 
@@ -136,15 +140,26 @@ class MainActivity : AppCompatActivity() {
         }
         binding.chipCycle.setOnClickListener { v: View -> showBuildCycleMenu(v) }
         binding.chipStatus.setOnClickListener { v: View -> showBuildStatusMenu(v) }
-        binding.chipFavourite.checkedIcon = DrawableUtils.getTintedDrawable(
-            this,
-            R.drawable.ic_favourite_24px,
-            binding.chipStatus.currentTextColor
-        )
         binding.pullToRefresh.setOnRefreshListener {
             loadData(true)
             binding.pullToRefresh.isRefreshing = false
         }
+        binding.pullToRefresh.apply {
+            setProgressBackgroundColorSchemeColor(
+                MaterialColors.getColor(
+                    this,
+                    com.google.android.material.R.attr.colorPrimaryContainer
+                )
+            )
+            setColorSchemeColors(
+                MaterialColors.getColor(
+                    this,
+                    com.google.android.material.R.attr.colorOnPrimaryContainer
+                )
+            )
+        }
+
+        setSupportActionBar(binding.topAppBar)
     }
 
     private val onItemClickListener =
@@ -161,7 +176,7 @@ class MainActivity : AppCompatActivity() {
             val app = appListAdapter.getItemForPosition(position)
             if (app != null) {
                 if (getString(R.string.not_found_build_item_name) == app.name) {
-                    AlertDialog.Builder(this@MainActivity)
+                    MaterialAlertDialogBuilder(this@MainActivity)
                         .setIcon(R.mipmap.ic_launcher)
                         .setTitle(R.string.app_name)
                         .setMessage(
@@ -289,7 +304,6 @@ class MainActivity : AppCompatActivity() {
                     )
                     val icon =
                         InsetDrawable(item.icon, iconMarginPx, 0f, iconMarginPx, 0f)
-                    icon.setTint(resources.getColor(R.color.colorSurface, null))
                     item.icon = icon
                 }
             }
@@ -299,7 +313,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun loadIndex() {
-        AlertDialog.Builder(this@MainActivity)
+        MaterialAlertDialogBuilder(this@MainActivity)
             .setIcon(R.mipmap.ic_launcher)
             .setTitle(R.string.app_name)
             .setMessage(R.string.load_index_question)
@@ -351,8 +365,6 @@ class MainActivity : AppCompatActivity() {
         val checked = preferencesService.isFavouritesFilter()
         binding.chipFavourite.isChecked = checked
         binding.chipFavourite.setOnCheckedChangeListener { _: CompoundButton?, _: Boolean -> toggleFavouriteFilter() }
-        binding.chipFavourite.setTextColor(getChipForegroundColor(checked))
-        binding.chipFavourite.setChipStrokeColorResource(if (checked) R.color.colorPrimary else R.color.colorForeground)
         loadData()
         recyclerViewState?.let { viewState ->
             binding.buildList.layoutManager?.onRestoreInstanceState(
@@ -366,47 +378,56 @@ class MainActivity : AppCompatActivity() {
         else -> @Suppress("DEPRECATION") getParcelable(key) as? T
     }
 
-    private fun getChipForegroundColor(active: Boolean): Int {
-        return getColor(getChipForegroundColorRes(active))
-    }
+    private fun getChipForegroundColor(view: View, active: Boolean): ColorStateList =
+        if (active) {
+            val color = MaterialColors.getColor(
+                view,
+                com.google.android.material.R.attr.colorPrimaryContainer
+            )
+            ColorStateList.valueOf(color)
+        } else {
+            val color =
+                MaterialColors.getColor(view, com.google.android.material.R.attr.colorSurface)
+            ColorStateList.valueOf(color)
+        }
 
-    private fun getChipForegroundColorRes(active: Boolean): Int {
-        return if (active) R.color.colorOnPrimary else R.color.colorForeground
-    }
+    private fun getChipStrokeWidth(active: Boolean): Float =
+        if (active) {
+            0f
+        } else {
+            resources.getDimension(R.dimen.chip_stroke_width)
+        }
 
     private fun setChipStatus() {
         val statusFilter = preferencesService.getStatusFilter()
-        setChipColorWithIcon(binding.chipStatus, statusFilter.iconRes, statusFilter.isActive)
         binding.chipStatus.setText(statusFilter.textRes)
-    }
-
-    private fun setChipColorWithIcon(binding: Chip, iconRes: Int, active: Boolean) {
-        if (iconRes != 0) {
-            binding.chipIcon = DrawableUtils.getTintedDrawable(
-                this,
-                iconRes,
-                getChipForegroundColor(active)
-            )
+        binding.chipStatus.chipBackgroundColor = getChipForegroundColor(binding.chipStatus, statusFilter.isActive)
+        binding.chipStatus.chipStrokeWidth = getChipStrokeWidth(statusFilter.isActive)
+        binding.chipStatus.isChipIconVisible = statusFilter.isActive
+        binding.chipStatus.chipIcon = if (statusFilter.iconRes != 0) {
+            ContextCompat.getDrawable(this, statusFilter.iconRes)
         } else {
-            binding.chipIcon = null
+            null
         }
-        binding.setChipBackgroundColorResource(if (active) R.color.colorPrimary else R.color.fullTransparent)
-        binding.setTextColor(getChipForegroundColor(active))
-        binding.setCloseIconTintResource(getChipForegroundColorRes(active))
-        binding.setChipStrokeColorResource(if (active) R.color.colorPrimary else R.color.colorForeground)
     }
 
     private fun setChipCycle() {
         val buildCycleFilter = preferencesService.getBuildCycleFilter()
-        setChipColorWithIcon(binding.chipCycle, buildCycleFilter.iconRes, buildCycleFilter.isFilter)
         binding.chipCycle.text = getString(buildCycleFilter.labelRes)
+        binding.chipCycle.chipBackgroundColor = getChipForegroundColor(binding.chipCycle, buildCycleFilter.isFilter)
+        binding.chipCycle.chipStrokeWidth = getChipStrokeWidth(buildCycleFilter.isFilter)
+        binding.chipCycle.isChipIconVisible = buildCycleFilter.isFilter
+        binding.chipCycle.chipIcon = if (buildCycleFilter.iconRes != 0) {
+            ContextCompat.getDrawable(this, buildCycleFilter.iconRes)
+        } else {
+            null
+        }
     }
 
     private fun toggleFavouriteFilter() {
         val active = !preferencesService.isFavouritesFilter()
         preferencesService.setFavouritesFilter(active)
-        binding.chipFavourite.setTextColor(getChipForegroundColor(active))
-        binding.chipFavourite.setChipStrokeColorResource(if (active) R.color.colorPrimary else R.color.colorForeground)
+        binding.chipFavourite.isChipIconVisible = active
         loadData()
     }
 
@@ -573,18 +594,6 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.menu_main, menu)
-        DrawableUtils.setMenuIconTint(
-            this,
-            menu,
-            R.id.action_search,
-            com.google.android.material.R.color.design_default_color_on_primary
-        )
-        DrawableUtils.setMenuIconTint(
-            this,
-            menu,
-            R.id.action_refresh,
-            com.google.android.material.R.color.design_default_color_on_primary
-        )
         val searchMenu = menu.findItem(R.id.action_search)
         searchMenu.setOnActionExpandListener(object : MenuItem.OnActionExpandListener {
             override fun onMenuItemActionExpand(arg0: MenuItem): Boolean {

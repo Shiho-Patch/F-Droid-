@@ -7,16 +7,11 @@ import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
-import android.view.ViewGroup.MarginLayoutParams
-import android.widget.AdapterView
-import android.widget.AdapterView.OnItemClickListener
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.net.toUri
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.updateLayoutParams
+import androidx.core.view.updatePadding
 import dagger.hilt.android.AndroidEntryPoint
 import de.storchp.fdroidbuildstatus.adapter.ApiResponse
 import de.storchp.fdroidbuildstatus.adapter.db.DbAdapter
@@ -30,9 +25,9 @@ import de.storchp.fdroidbuildstatus.model.AppBuild
 import de.storchp.fdroidbuildstatus.model.AppNotification
 import de.storchp.fdroidbuildstatus.model.BuildCycle
 import de.storchp.fdroidbuildstatus.model.MetadataLinkType
-import de.storchp.fdroidbuildstatus.utils.DrawableUtils
 import de.storchp.fdroidbuildstatus.utils.FormatUtils
 import de.storchp.fdroidbuildstatus.utils.PreferencesService
+import de.storchp.fdroidbuildstatus.utils.addInsetsListener
 import java.util.concurrent.atomic.AtomicInteger
 import javax.inject.Inject
 
@@ -68,28 +63,16 @@ class DetailActivity : AppCompatActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         binding = ActivityDetailBinding.inflate(layoutInflater)
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, windowInsets ->
-            val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.updateLayoutParams<MarginLayoutParams> {
-                topMargin = insets.top
-                leftMargin = insets.left
-                rightMargin = insets.right
-            }
-            windowInsets
+        binding.builds.addInsetsListener {
+            updatePadding(bottom = it.bottom)
         }
-        ViewCompat.setOnApplyWindowInsetsListener(binding.builds) { v, windowInsets ->
-            val innerPadding = windowInsets.getInsets(
-                WindowInsetsCompat.Type.systemBars()
-                        or WindowInsetsCompat.Type.displayCutout()
-            )
-            v.setPadding(
-                innerPadding.left,
-                8,
-                innerPadding.right,
-                innerPadding.bottom.plus(100)
-            )
-            windowInsets
+        binding.topAppBar.addInsetsListener {
+            updatePadding(left = it.left, right = it.right)
         }
+        binding.content.addInsetsListener {
+            updatePadding(left = it.left, right = it.right)
+        }
+        setSupportActionBar(binding.topAppBar)
         setContentView(binding.root)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
@@ -99,6 +82,9 @@ class DetailActivity : AppCompatActivity() {
             binding.builds.addHeaderView(header)
         } else {
             header = findViewById(R.id.metadata)
+        }
+        header.addInsetsListener {
+            updatePadding(bottom = it.bottom)
         }
         header.setFavouriteOnClickListener { toggleFavourite() }
 
@@ -144,14 +130,10 @@ class DetailActivity : AppCompatActivity() {
             app?.let {
                 header.setApp(it)
                 detailAppBuildListAdapter =
-                    DetailAppBuildListAdapter(this, it.appBuildsByVersionCodeAndStatus)
-                binding.builds.adapter = detailAppBuildListAdapter
-                binding.builds.onItemClickListener =
-                    OnItemClickListener { _: AdapterView<*>?, _: View?, position: Int, _: Long ->
-                        onBuildSelected(
-                            detailAppBuildListAdapter!!.getItemForPosition(position - 1)
-                        )
+                    DetailAppBuildListAdapter(this, it.appBuildsByVersionCodeAndStatus) { build ->
+                        onBuildSelected(build)
                     }
+                binding.builds.adapter = detailAppBuildListAdapter
                 fetchPublishedVersions(it.id)
                 fetchMetadata(it.id)
             }
@@ -260,24 +242,6 @@ class DetailActivity : AppCompatActivity() {
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.menu_detail, menu)
-        DrawableUtils.setMenuIconTint(
-            this,
-            menu,
-            R.id.action_open,
-            com.google.android.material.R.color.design_default_color_on_primary
-        )
-        DrawableUtils.setMenuIconTint(
-            this,
-            menu,
-            R.id.action_metadata,
-            com.google.android.material.R.color.design_default_color_on_primary
-        )
-        DrawableUtils.setMenuIconTint(
-            this,
-            menu,
-            R.id.action_source,
-            com.google.android.material.R.color.design_default_color_on_primary
-        )
         return true
     }
 
