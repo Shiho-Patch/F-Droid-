@@ -13,12 +13,10 @@ fun View.addInsetsListener(
     apply: View.(Insets) -> Unit
 ) {
     ViewCompat.setOnApplyWindowInsetsListener(this) { v, insets ->
-        var typeMask = 0
-        types.forEach {
-            typeMask = typeMask or it
+        val typeMask = types.fold(0) { acc, type ->
+            acc or type
         }
-        val padding = insets.getInsets(typeMask)
-        v.apply(padding)
+        v.apply(insets.getInsets(typeMask))
         insets
     }
 }
