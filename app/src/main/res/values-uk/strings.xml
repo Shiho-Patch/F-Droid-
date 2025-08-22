@@ -87,7 +87,7 @@
     <string name="loading_build_log_failed">Не вдалося завантажити журнал збірки: %s</string>
     <string name="disabled_icon">Додаток вимкнено</string>
     <string name="needs_update_icon">Додаток потребує оновлення</string>
-    <string name="about_info">Ця програма зчитує статус збірки <b><a href="https://f-droid.org">F-Droid</a></b> із циклів збирання <b><a href="https://f-droid.org/repo/status/build.json">Завершено</a></b> та/або <b><a href="https://f-droid.org/repo/status/running.json">Виконується</a></b>.<br />Ліцензовано згідно з <b><a href="http://choosealicense.com/licenses/mit/">Ліцензією MIT</a></b>.<br />Розробка програми і повідомлення про проблеми на Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
+    <string name="about_info">Ця програма зчитує статус збірки <b><a href="https://f-droid.org">F-Droid</a></b> із циклів збирання <b><a href="https://f-droid.org/repo/status/build.json">Завершено</a></b> та/або <b><a href="https://f-droid.org/repo/status/running.json">Виконується</a></b>.<br/>Ліцензовано згідно з <b><a href="http://choosealicense.com/licenses/mit/">Ліцензією MIT</a></b>.<br/>Розробка програми і повідомлення про проблеми на Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
     <string name="build_log_not_found">Журнал збірки не знайдено</string>
     <string name="build_status_head_running_command">запущено «%s»</string>
     <string name="build_cycle_all">усі цикли</string>
@@ -122,7 +122,7 @@
     <string name="bottom_bar_update">оновити</string>
     <string name="build_status_builds">Збірки:</string>
     <string name="load_website_build_status_failed">Не вдалося завантажити статус збірки сайту: %s</string>
-    <string name="action_website_build_status">Статус збірки веб-сайту</string>
+    <string name="action_website_build_status">Статус збірки вебсайту</string>
     <string name="no_update_check_icon">Перевірку оновлень для додатка вимкнено</string>
     <string name="website_build_status_info">Поточний статус розгортання веб-сайту.</string>
     <string name="bottom_bar_no_update_check">не перевіряти оновлення</string>
