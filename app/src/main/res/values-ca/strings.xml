@@ -54,4 +54,5 @@
     <string name="buildlog_type_always">Sempre</string>
     <string name="share">Compartir</string>
     <string name="bottom_bar_success">èxit</string>
+    <string name="menu_export_favorits">Exportar favorits</string>
 </resources>
