@@ -136,4 +136,5 @@
     <string name="backup">Резервна копія</string>
     <string name="menu_import_favorites">Імпортувати обране</string>
     <string name="menu_export_favorits">Експортувати обране</string>
+    <string name="error_no_app_found_to_open_buildlog">Не знайдено додатка, щоб відкрити журнал збірки.</string>
 </resources>
