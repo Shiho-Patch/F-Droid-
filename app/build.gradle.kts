@@ -41,6 +41,10 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    packaging {
+        resources.pickFirsts.add("META-INF/versions/9/OSGI-INF/MANIFEST.MF")
+    }
+
     dependenciesInfo {
         // Disables dependency metadata when building APKs.
         includeInApk = false
