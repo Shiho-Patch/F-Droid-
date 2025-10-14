@@ -136,4 +136,5 @@
     <string name="backup">Backup</string>
     <string name="menu_import_favorites">Import favorites</string>
     <string name="menu_export_favorits">Export favorites</string>
+    <string name="error_no_app_found_to_open_buildlog">No app found to open the build log.</string>
 </resources>

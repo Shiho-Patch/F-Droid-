@@ -1,5 +1,6 @@
 package de.storchp.fdroidbuildstatus
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -144,25 +145,33 @@ class BuildlogActivity : AppCompatActivity() {
     }
 
     private fun onBuildlogDownload(buildlogType: BuildlogType?) {
-        when (buildlogType) {
-            BuildlogType.GZ -> startActivity(
-                Intent(Intent.ACTION_VIEW, fdroidClient.logUri(id, versionCode))
-            )
-
-            BuildlogType.LOG -> downloadLogResultLauncher.launch(
-                String.format(
-                    "%s_%s.log",
-                    id,
-                    versionCode
+        try {
+            when (buildlogType) {
+                BuildlogType.GZ -> startActivity(
+                    Intent(Intent.ACTION_VIEW, fdroidClient.logUri(id, versionCode))
                 )
-            )
 
-            else -> {
-                BuildlogTypeFragment().show(
-                    supportFragmentManager,
-                    BUILDLOG_TYPE_REQUEST
+                BuildlogType.LOG -> downloadLogResultLauncher.launch(
+                    String.format(
+                        "%s_%s.log",
+                        id,
+                        versionCode
+                    )
                 )
+
+                else -> {
+                    BuildlogTypeFragment().show(
+                        supportFragmentManager,
+                        BUILDLOG_TYPE_REQUEST
+                    )
+                }
             }
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(
+                this,
+                resources.getString(R.string.error_no_app_found_to_open_buildlog),
+                Toast.LENGTH_LONG
+            ).show()
         }
     }
 
