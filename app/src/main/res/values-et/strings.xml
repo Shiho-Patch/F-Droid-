@@ -50,7 +50,7 @@
     <string name="not_now">Praegu mitte</string>
     <string name="load_index_question">Otsingutulemuste ja rakenduste nimede kuvamise parandamiseks saad alla laadida F-Droidi tarkvarahoidla indeksi (&gt; 5MB). Seda tegevust võid teha hiljem ka menüüst.</string>
     <string name="about_version">Versioon:</string>
-    <string name="about_info">See rakendus tuvastab <b><a href="https://f-droid.org">F-Droidi</a></b> kompileerimisolekuid <b><a href="https://f-droid.org/repo/status/build.json">„valmis“</a></b> ja/või <b><a href="https://f-droid. org/repo/status/running.json">„töös“</a></b>.<br /> Rakendus on litsentseeritud <b><a href="http://choosealicense.com/licenses/mit/">MIT-Litsentsi</a></b> alusel<br /> ning tema arendus ja veahaldus toimib Codebergis: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
+    <string name="about_info">See rakendus tuvastab <b><a href="https://f-droid.org">F-Droidi</a></b> kompileerimisolekuid <b><a href="https://f-droid.org/repo/status/build.json">„valmis“</a></b> ja/või <b><a href="https://f-droid. org/repo/status/running.json">„töös“</a></b>.<br/> Rakendus on litsentseeritud <b><a href="http://choosealicense.com/licenses/mit/">MIT-Litsentsi</a></b> alusel<br/> ning tema arendus ja veahaldus toimib Codebergis: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
     <string name="about_last_update_build_label">Viimane build.json\'i uuendus:</string>
     <string name="about_last_update_running_label">Viimane running.json\'i uuendus:</string>
     <string name="metadata_version">Kõrgeim metaandmete versioon:
@@ -136,4 +136,5 @@
     <string name="backup">Varukoopia</string>
     <string name="menu_import_favorites">Impordi lemmikud</string>
     <string name="menu_export_favorits">Ekspordi lemmikud</string>
+    <string name="error_no_app_found_to_open_buildlog">Kompileerimislogi vaatamiseks ei leidu ühtegi rakendust.</string>
 </resources>
