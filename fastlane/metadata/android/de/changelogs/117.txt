@@ -1,3 +1,4 @@
 - Überarbeitung des Rand-zu-Rand-Modus mit Theme.Material3.DayNight von t895
+- Fix #340 behandle ActivityNotFoundException beim Download des Buildlogs
 - Übersetzungen aktualisiert
 - Abhängigkeiten aktualisiert

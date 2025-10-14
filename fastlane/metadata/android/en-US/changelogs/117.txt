@@ -1,3 +1,4 @@
 - Rework of the edge-to-edge support with Theme.Material3.DayNight by t895
+- fix #340 handline ActivityNotFoundException when downloading buildlog
 - Updated translations
 - Updated dependencies
