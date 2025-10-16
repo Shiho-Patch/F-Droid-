@@ -40,7 +40,7 @@
     <string name="needs_update_icon">App tarvitsee päivitystä</string>
     <string name="disabled_icon">Sovellus on pois käytöstä</string>
     <string name="about_version">Versio:</string>
-    <string name="about_info">Tämä sovellus lukee <b><a href="https://f-droid.org">F-Droid</a></b> koontitilan <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> ja/tai <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> build cycles.<br /> Se on lisensoitu <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>:n alaisuudessa.<br /> Sovelluksen kehitys ja viat Codebergissa: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
+    <string name="about_info">Tämä sovellus lukee <b><a href="https://f-droid.org">F-Droid</a></b> koontitilan <b><a href="https://f-droid.org/repo/status/build.json">Finished</a></b> ja/tai <b><a href="https://f-droid.org/repo/status/running.json">Running</a></b> build cycles.<br/> Se on lisensoitu <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>:n alaisuudessa.<br/> Sovelluksen kehitys ja viat Codebergissa: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
     <string name="about_last_update_build_label">Viimeisin päivitys build.json:</string>
     <string name="about_last_update_running_label">Viimeisin päivitys running.json:</string>
     <string name="load_index_success">Ladattu %d sovellusta arkiston indeksistä.</string>
@@ -136,4 +136,5 @@
     <string name="settings_night_mode_option_night">Yö</string>
     <string name="notify_publish">Julkaistu F-Droid.orgilla</string>
     <string name="new_fdroid_publish_of">Versio %1$d / %2$s julkaistiin F-Droidissa</string>
+    <string name="error_no_app_found_to_open_buildlog">Ei löytynyt sovellusta, jolla voisi avata koontilokin.</string>
 </resources>
