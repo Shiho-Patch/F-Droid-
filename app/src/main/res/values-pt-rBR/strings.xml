@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_info">Esse app lê o estado de compilação do <b><a href="https://f-droid.org">F-Droid</a></b> dos ciclos de compilação <b><a href="https://f-droid.org/repo/status/build.json">concluídos</a></b> e/ou <b><a href="https://f-droid.org/repo/status/running.json">em execução.</a></b><br /> O app é licenciado sob a licença <b><a href="http://choosealicense.com/licenses/mit/">\"MIT-License\"</a></b>.<br /> O desenvolvimento e relatórios de problemas são feitos no Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
+    <string name="about_info">Esse app lê o estado de compilação do <b><a href="https://f-droid.org">F-Droid</a></b> dos ciclos de compilação <b><a href="https://f-droid.org/repo/status/build.json">concluídos</a></b> e/ou <b><a href="https://f-droid.org/repo/status/running.json">em execução.</a></b><br/> O app é licenciado sob a licença <b><a href="http://choosealicense.com/licenses/mit/">\"MIT-License\"</a></b>.<br/> O desenvolvimento e relatórios de problemas são feitos no Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
     <string name="update_background_check_category_summary">Monitore o estado de compilação dos seus apps favoritos</string>
     <string name="ic_upgrade_black_24dp_label">O app precisa de uma atualização / um ciclo de atualização</string>
     <string name="published_versions_none">Versões publicadas: não encontrado</string>
@@ -135,4 +135,5 @@
     <string name="import_as_favourites">Importar como favoritos</string>
     <string name="import_result">%d apps importados como favoritos</string>
     <string name="new_fdroid_publish_of">A versão %1$d de %2$s foi publicada no F-Droid</string>
+    <string name="error_no_app_found_to_open_buildlog">Nenhum aplicativo encontrando para abrir os registros de compilação.</string>
 </resources>
