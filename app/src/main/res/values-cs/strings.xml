@@ -21,7 +21,7 @@
     <string name="title_activity_details">Podrobnosti o sestavení</string>
     <string name="general_settings_category_title">Obecná nastavení</string>
     <string name="update_background_check_category_title">Kontrola na pozadí</string>
-    <string name="about_info">Tato aplikace získává stav sestavení <b><a href="https://f-droid.org">F-Droid</a></b> z <b><a href="https://f-droid.org/repo/status/build.json">dokončených</a></b> a/nebo <b><a href="https://f-droid.org/repo/status/running.json">běžících</a></b> cyklů sestavení.<br /> Je licencovaná pod <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br /> Vývoj aplikace a problémy na Codebergu: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
+    <string name="about_info">Tato aplikace získává stav sestavení <b><a href="https://f-droid.org">F-Droid</a></b> z <b><a href="https://f-droid.org/repo/status/build.json">dokončených</a></b> a/nebo <b><a href="https://f-droid.org/repo/status/running.json">běžících</a></b> cyklů sestavení.<br/> Je licencovaná pod <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>.<br/> Vývoj aplikace a problémy na Codebergu: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
     <string name="update_interval_title">Interval aktualizací</string>
     <string name="update_interval_1_hour">1 hodina</string>
     <string name="update_interval_2_hours">2 hodiny</string>
@@ -136,4 +136,5 @@
     <string name="backup">Záloha</string>
     <string name="menu_import_favorites">Importovat oblíbené</string>
     <string name="menu_export_favorits">Exportovat oblíbené</string>
+    <string name="error_no_app_found_to_open_buildlog">Nenalezena žádná aplikace k otevření protokolu sestavení.</string>
 </resources>
