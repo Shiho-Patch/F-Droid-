@@ -38,7 +38,7 @@
     <string name="general_settings_category_title">Paramètres généraux</string>
     <string name="update_background_check_category_title">Vérification en arrière-plan</string>
     <string name="about_version">Version :</string>
-    <string name="about_info">Cette app transcrit l\'état des cycles de construction de <b> <a href="https://f-droid.org">F-Droid</a></b><b><a href="https://f-droid.org/repo/status/build.json">Terminés</a></b> et/ou <b><a href="https://f-droid.org/repo/status/running.json">En cours</a></b>.<br/>. Elle est distribuée sous licence <b><a href="http://choosealicense.com/licenses/mit/">MIT</a></b>.<br/> Développement de l\'application et suivi des problèmes sur Codeberg : <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
+    <string name="about_info">Cette application retranscrit l\'état des cycles de compilation de<b> <a href="https://f-droid.org">F-Droid</a></b><b><a href="https://f-droid.org/repo/status/build.json">terminés</a></b> et/ou <b><a href="https://f-droid.org/repo/status/running.json">en cours</a></b><br/>. Elle est distribuée sous licence <b><a href="http://choosealicense.com/licenses/mit/">MIT</a></b>.<br/> Développement de l\'application et suivi des problèmes sur Codeberg : <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
     <string name="about_last_update_build_label">Dernière mise à jour de build.json :</string>
     <string name="about_last_update_running_label">Dernière mise à jour de running.json :</string>
     <string name="disabled_icon">L\'application est désactivée</string>
