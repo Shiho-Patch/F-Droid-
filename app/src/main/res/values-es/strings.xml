@@ -93,7 +93,7 @@
     <string name="error_crash_title">%1$s falló</string>
     <string name="bottom_bar_success">éxito</string>
     <string name="bottom_bar_failed">fallido</string>
-    <string name="about_info">Esta aplicación lee el estado de compilación del <b><a href="https://f-droid.org">F-Droid</a></b> desde los ciclos de compilación <b><a href="https://f-droid.org/repo/status/build.json">Terminado</a></b> y/o <b><a href="https://f-droid.org/repo/status/running.json">En ejecución</a></b>. <br /> Está licenciado bajo <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>. <br /> Desarrollo de aplicaciones y problemas en Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
+    <string name="about_info">Esta aplicación lee el estado de compilación del <b><a href="https://f-droid.org">F-Droid</a></b> desde los ciclos de compilación <b><a href="https://f-droid.org/repo/status/build.json">Terminado</a></b> y/o <b><a href="https://f-droid.org/repo/status/running.json">En ejecución</a></b>. <br/> Está licenciado bajo <b><a href="http://choosealicense.com/licenses/mit/">MIT-License</a></b>. <br/> Desarrollo de aplicaciones y problemas en Codeberg: <b><a href="https://codeberg.org/pstorch/F-Droid_Build_Status">pstorch/F-Droid_Build_Status</a></b>.</string>
     <string name="notification_permission_needed">Se necesita un permiso de notificación para activar la comprobación de antecedentes.</string>
     <string name="website_build_status_running">actualmente en curso</string>
     <string name="website_build_status_loading">cargando…</string>
@@ -136,4 +136,5 @@
     <string name="notify_publish">Publicado en F-Droid.org</string>
     <string name="new_fdroid_publish_of">La versión %1$d de %2$s se publicó en F-Droid</string>
     <string name="update_background_check_category_summary">Supervisa el estado de tus aplicaciones favoritas</string>
+    <string name="error_no_app_found_to_open_buildlog">Sin ninguna aplicación para abrir el registro de la compilación.</string>
 </resources>
