@@ -1,5 +1,5 @@
 [versions]
-activity = "1.11.0"
+activity = "1.12.0"
 androidGradlePlugin = "8.11.1"
 androidJunit5 = "1.14.0.0"
 androidTest = "1.9.0"
