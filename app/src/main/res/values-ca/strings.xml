@@ -128,4 +128,12 @@
     <string name="backup">Còpia de seguretat</string>
     <string name="menu_import_favorites">Importeu preferits</string>
     <string name="error_no_app_found_to_open_buildlog">No s\'han trobat aplicacions per obrir el registre de compilació.</string>
+    <string name="update_background_check_category_title">Comprovació en segon pla</string>
+    <string name="build_status_head_running">en execució</string>
+    <string name="build_status_last_modified">Modificat/da:</string>
+    <string name="ic_questionmark_outline_24px_label">Falta la compilació</string>
+    <string name="ic_build_24_label">Cicle de compilació</string>
+    <string name="ic_upgrade_black_24dp_label">L\'aplicació requereix una actualització / un cicle d\'actualització</string>
+    <string name="metadata_link_type">Enllaç de metadades</string>
+    <string name="bug_report">Informar d\'un error</string>
 </resources>
