@@ -124,7 +124,7 @@
     <string name="load_website_build_status_failed">Не вдалося завантажити статус збірки сайту: %s</string>
     <string name="action_website_build_status">Статус збірки вебсайту</string>
     <string name="no_update_check_icon">Перевірку оновлень для додатка вимкнено</string>
-    <string name="website_build_status_info">Поточний статус розгортання веб-сайту.</string>
+    <string name="website_build_status_info">Поточний статус розгортання вебсайту.</string>
     <string name="bottom_bar_no_update_check">не перевіряти оновлення</string>
     <string name="import_as_favourites">Імпорт до обраного</string>
     <string name="import_result">Імпортовано до обраного %d додатків</string>
