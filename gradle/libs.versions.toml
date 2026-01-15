@@ -1,6 +1,6 @@
 [versions]
 activity = "1.12.2"
-androidGradlePlugin = "8.13.2"
+androidGradlePlugin = "9.0.0"
 androidJunit5 = "2.0.1"
 androidTest = "2.0.1"
 appcompat = "1.7.1"
