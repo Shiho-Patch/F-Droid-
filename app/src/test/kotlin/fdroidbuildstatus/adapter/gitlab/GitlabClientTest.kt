@@ -6,8 +6,8 @@ import de.storchp.fdroidbuildstatus.adapter.gitlab.Metadata
 import fdroidbuildstatus.utils.TestUtils
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
-import org.assertj.core.api.Assertions
-import org.awaitility.Awaitility
+import org.assertj.core.api.Assertions.assertThat
+import org.awaitility.Awaitility.await
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
@@ -37,10 +37,10 @@ internal class GitlabClientTest {
         val response = AtomicReference<ApiResponse<Metadata?>>()
         client!!.getFdroidDataMetadata("my.app.id")
         { apiResponse: ApiResponse<Metadata?> -> response.set(apiResponse) }
-        Awaitility.await().atMost(1, TimeUnit.SECONDS).until { response.get() != null }
-        Assertions.assertThat(server!!.takeRequest().path)
+        await().atMost(1, TimeUnit.SECONDS).until { response.get() != null }
+        assertThat(server!!.takeRequest().path)
             .isEqualTo("/fdroid/fdroiddata/-/raw/master/metadata/my.app.id.yml")
-        Assertions.assertThat(
+        assertThat(
             response.get()!!.value()
         ).isEqualTo(
             Metadata(
@@ -60,13 +60,13 @@ internal class GitlabClientTest {
         val response = AtomicReference<ApiResponse<Metadata?>>()
         client!!.getFdroidDataMetadata("my.app.id")
         { apiResponse: ApiResponse<Metadata?> -> response.set(apiResponse) }
-        Awaitility.await().atMost(1, TimeUnit.SECONDS).until { response.get() != null }
-        Assertions.assertThat(server!!.takeRequest().path)
+        await().atMost(1, TimeUnit.SECONDS).until { response.get() != null }
+        assertThat(server!!.takeRequest().path)
             .isEqualTo("/fdroid/fdroiddata/-/raw/master/metadata/my.app.id.yml")
-        Assertions.assertThat(
+        assertThat(
             response.get()!!.status()
         ).isEqualTo(ApiResponse.Status.NOT_FOUND)
-        Assertions.assertThat(
+        assertThat(
             response.get()!!.value()
         ).isNull()
     }

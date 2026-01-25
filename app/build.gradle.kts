@@ -5,7 +5,7 @@ import java.nio.charset.Charset
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
-    alias(libs.plugins.android.junit5)
+    alias(libs.plugins.android.junit)
     alias(libs.plugins.hilt.android)
     alias(libs.plugins.google.devtools.ksp)
 }
@@ -35,8 +35,8 @@ android {
         compileSdk = 36
         minSdk = 26
         targetSdk = 36
-        versionCode = 117
-        versionName = "5.13.0"
+        versionCode = 118
+        versionName = "5.14.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -178,9 +178,7 @@ dependencies {
     androidTestImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.runner)
-    androidTestImplementation(libs.android.test.core)
     androidTestImplementation(libs.junit.jupiter.api)
     androidTestImplementation(libs.junit.jupiter.params)
     androidTestImplementation(libs.assertj.core)
-    androidTestRuntimeOnly(libs.android.test.runner)
 }

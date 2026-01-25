@@ -5,7 +5,6 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties
 import com.fasterxml.jackson.annotation.JsonProperty
 import de.storchp.fdroidbuildstatus.utils.FormatUtils
-import java.util.*
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 data class Metadata @JsonCreator constructor(
@@ -34,7 +33,7 @@ data class Metadata @JsonCreator constructor(
             if (!TextUtils.isEmpty(name)) {
                 return name
             }
-            return if (!TextUtils.isEmpty(autoName) && !autoName!!.startsWith("\${")) {
+            return if (!TextUtils.isEmpty(autoName) && !autoName!!.startsWith($$"${")) {
                 autoName
             } else FormatUtils.getNameFromSource(sourceCode)
         }

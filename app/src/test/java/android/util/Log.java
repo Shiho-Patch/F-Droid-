@@ -26,6 +26,11 @@ public class Log {
         return 0;
     }
 
+    public static int e(String tag, String msg, Throwable throwable) {
+        System.out.println("ERROR: " + tag + ": " + msg + ", throwable: " + throwable);
+        return 0;
+    }
+
     public static boolean isLoggable(String tag, int level) {
         return true;
     }
