@@ -7,7 +7,7 @@ Jellemzők
 - Megjeleníti az alkalmazás közzétett verzióit
 - Megmutatja, hogy egy alkalmazás frissítésre szorul-e vagy le van-e tiltva.
 - Alkalmazások kedvencként való megjelölése a rendezéshez
-- Értesítés az új összeállítás állapotáról, választható módon csak a kedvenc alkalmazások esetén
+- Értesítés kedvenc alkalmazásainak új verzióiról vagy kiadásairól
 
 A használt F-Droid API:
 
